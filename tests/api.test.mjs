@@ -1,0 +1,87 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+process.env.ANTHROPIC_API_KEY = 'test-key';
+process.env.RESEND_API_KEY = 'test-resend';
+process.env.WORKFLOW_MODE = 'branch';
+
+const realFetch = globalThis.fetch;
+let calls = [];
+let anthropicReply = '결제·환불';
+let failClassify = false;
+
+globalThis.fetch = async (url, opts = {}) => {
+  const body = opts.body ? JSON.parse(opts.body) : {};
+  calls.push({ url: String(url), body });
+  if (String(url).includes('api.resend.com')) return new Response('{"id":"1"}', { status: 200 });
+  if (body.stream) return new Response('data: {"type":"content_block_delta","delta":{"text":"ok"}}\n\n');
+  if (failClassify) return new Response('{}', { status: 500 });
+  return new Response(JSON.stringify({ content: [{ text: anthropicReply }] }));
+};
+
+const chat = (await import('../api/chat.js')).default;
+const extract = (await import('../api/extract.js')).default;
+const report = (await import('../api/report.js')).default;
+const req = (path, body) => new Request('http://x' + path, { method: 'POST', body: JSON.stringify(body) });
+const generation = () => calls.find((c) => c.body.stream);
+
+test('chat: 분야로 분류되면 해당 지식만 담은 짧은 프롬프트로 답한다', async () => {
+  calls = []; anthropicReply = '결제·환불'; failClassify = false;
+  const res = await chat(req('/api/chat', { message: '환불 어떻게 해요?', history: [], simple: false }));
+  assert.equal(decodeURIComponent(res.headers.get('X-Workflow-Category')), '결제·환불');
+  const sys = generation().body.system;
+  assert.ok(sys.includes('### 결제/환불/세금계산서') && !sys.includes('### 셔틀버스 시간표'));
+});
+
+test('chat: 범위 밖으로 분류되면 지식 전체로 답한다', async () => {
+  calls = []; anthropicReply = '범위 밖'; failClassify = false;
+  const res = await chat(req('/api/chat', { message: '주식 추천해줘', history: [], simple: false }));
+  assert.equal(res.headers.get('X-Workflow-Category'), 'full');
+  assert.ok(generation().body.system.includes('### 셔틀버스 시간표'));
+});
+
+test('chat: 분류 호출이 실패하면 지식 전체로 답한다', async () => {
+  calls = []; failClassify = true;
+  const res = await chat(req('/api/chat', { message: '환불 어떻게 해요?', history: [], simple: false }));
+  assert.equal(res.headers.get('X-Workflow-Category'), 'full');
+  assert.equal(res.status, 200);
+});
+
+test('chat: 이미지 질문과 simple 호출은 분류를 거치지 않는다', async () => {
+  calls = []; failClassify = false;
+  await chat(req('/api/chat', { message: '번역', history: [], simple: true }));
+  assert.equal(calls.length, 1);
+  calls = [];
+  await chat(req('/api/chat', { message: '이 사진', history: [], simple: false, image: { data: 'abc', media_type: 'image/png' } }));
+  assert.equal(calls.length, 1);
+});
+
+test('chat: message가 없으면 400, GET이면 405', async () => {
+  assert.equal((await chat(req('/api/chat', {}))).status, 400);
+  assert.equal((await chat(new Request('http://x/api/chat'))).status, 405);
+});
+
+test('extract: 후보에 있는 업종·직무만 돌려준다', async () => {
+  calls = []; failClassify = false;
+  anthropicReply = '{"industry":"서비스업","jobs":["영업·마케팅","없는직무","계층·리더십"]}';
+  const res = await extract(req('/api/extract', { message: '서비스업 영업 팀장' }));
+  assert.deepEqual(await res.json(), { industry: '서비스업', jobs: ['영업·마케팅', '계층·리더십'] });
+});
+
+test('extract: 해석할 수 없는 답이면 빈 결과, 업스트림 실패면 502', async () => {
+  anthropicReply = '모르겠어요';
+  assert.deepEqual(await (await extract(req('/api/extract', { message: 'x' }))).json(), { industry: null, jobs: [] });
+  failClassify = true;
+  assert.equal((await extract(req('/api/extract', { message: 'x' }))).status, 502);
+  failClassify = false;
+});
+
+test('report: 내용이 있으면 메일을 보내고, 비어 있으면 400', async () => {
+  calls = [];
+  const res = await report(req('/api/report', { category: '시설', message: '불이 안 켜져요' }));
+  assert.equal(res.status, 200);
+  const mail = calls.find((c) => c.url.includes('resend'));
+  assert.ok(mail.body.subject.includes('시설') && mail.body.text.includes('불이 안 켜져요'));
+  assert.equal((await report(req('/api/report', { message: '  ' }))).status, 400);
+});
+
