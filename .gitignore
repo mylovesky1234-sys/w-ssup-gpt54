@@ -10,3 +10,6 @@ data/eval/view/*
 !data/eval/view/labels.example.csv
 data/eval/*.mock.json
 data/eval/report.html
+data/eval/pick/*.mock*
+data/eval/*.mock.html
+data/eval/*.mock.md
