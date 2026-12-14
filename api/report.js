@@ -1,5 +1,6 @@
 export const config = { runtime: 'edge' };
-import { track } from './_track.js';
+import { track, redis, trackEnabled, key } from './_track.js';
+import { maskText } from './_pii.js';
 import { guard } from './_guard.js';
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
@@ -36,8 +37,18 @@ export default async function handler(req) {
 
     const kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
     const timestamp = kst.toISOString().replace('T', ' ').slice(0, 19) + ' (KST)';
+    // 상태관리용 기록 저장(사진·연락처 등 개인정보는 저장하지 않고, 본문은 마스킹 후 500자까지만)
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    if (trackEnabled()) {
+      try {
+        const k = key('rep:items');
+        const rec = { id, t: Date.now(), category: String(category || '미지정').slice(0, 30), message: maskText(message, 500), status: 'received', note: '' };
+        const cnt = await redis([['HLEN', k]]);
+        if ((cnt?.[0]?.result || 0) < 1000) await redis([['HSET', k, id, JSON.stringify(rec)], ['EXPIRE', k, 60 * 60 * 24 * 180]]);
+      } catch { /* 저장 실패가 신고 접수를 막으면 안 된다 */ }
+    }
     const subject = `[W-SSUP 불편신고]${category ? ' ' + category : ''}`;
-    const text = `분류: ${category || '미지정'}\n접수 시각: ${timestamp}\n\n신고 내용:\n${message}`;
+    const text = `접수번호: ${id}\n분류: ${category || '미지정'}\n접수 시각: ${timestamp}\n\n신고 내용:\n${message}`;
 
     const upstream = await fetch('https://api.resend.com/emails', {
       method: 'POST',

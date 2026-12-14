@@ -26,6 +26,15 @@ export default async function handler(req) {
       }
       return json({ error: 'all 또는 item 이 필요합니다.' }, 400);
     }
+    if (b.target === 'reports') {
+      const k = key('rep:items');
+      if (b.all === true) { await redis([['DEL', k]]); return json({ ok: true, deleted: 'all' }); }
+      if (typeof b.id === 'string' && /^[a-z0-9]{6,20}$/.test(b.id)) {
+        const out = await redis([['HDEL', k, b.id]]);
+        return json({ ok: true, deleted: out?.[0]?.result ?? 0 });
+      }
+      return json({ error: 'all 또는 id 가 필요합니다.' }, 400);
+    }
     if (b.target === 'stats') {
       const ok = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '');
       if (!ok(b.from) || !ok(b.to)) return json({ error: '기간이 올바르지 않습니다.' }, 400);

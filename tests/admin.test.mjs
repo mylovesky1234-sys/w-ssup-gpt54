@@ -6,6 +6,7 @@ process.env.ADMIN_PASSWORD = 'pw-for-test';
 process.env.KV_REST_API_URL = 'https://r.test';
 process.env.KV_REST_API_TOKEN = 't';
 process.env.VERCEL_ENV = 'production';
+process.env.RESEND_API_KEY = 're_test';
 
 let redisCalls = [];
 let incrResult = 1;
@@ -152,4 +153,47 @@ test('근거 부족(범위 밖) 질문은 마스킹된 채로 미해결 질문�
   assert.ok(has('HINCRBY', 'refusal') && has('HINCRBY', 'refusal:out_of_scope') && has('HINCRBY', 'unresolved'));
   const push = redisCalls.find((c) => c[0] === 'LPUSH' && c[1] === 'unres:log');
   assert.ok(push && !push[2].includes('8888') && push[2].includes('out_of_scope'));
+});
+
+
+test('위험신고: 접수 시 마스킹 저장, 관리자만 상태·조치 메모 변경, 삭제', async () => {
+  const store = {};
+  const prev = globalThis.fetch;
+  globalThis.fetch = async (url, opts = {}) => {
+    const u = String(url);
+    if (u.includes('resend')) return new Response('{}');
+    if (u.startsWith('https://r.test')) {
+      const cmds = JSON.parse(opts.body);
+      return new Response(JSON.stringify(cmds.map((c) => {
+        if (c[0] === 'HLEN') return { result: Object.keys(store).length };
+        if (c[0] === 'HSET') { store[c[2]] = c[3]; return { result: 1 }; }
+        if (c[0] === 'HGET') return { result: store[c[2]] ?? null };
+        if (c[0] === 'HDEL') { const had = c[2] in store; delete store[c[2]]; return { result: had ? 1 : 0 }; }
+        return { result: [] };
+      })));
+    }
+    return prev(url, opts);
+  };
+  try {
+    const report = (await import('../api/report.js')).default;
+    const adminReports = (await import('../api/admin/reports.js')).default;
+    const purge = (await import('../api/admin/purge.js')).default;
+    assert.equal((await report(post('/api/report', { category: '시설', message: '복도 조명 고장 010-1111-2222' }))).status, 200);
+    const [id] = Object.keys(store);
+    const rec = JSON.parse(store[id]);
+    assert.equal(rec.status, 'received');
+    assert.ok(!rec.message.includes('1111') && rec.message.includes('[전화번호]'));
+
+    assert.equal((await adminReports(post('/api/admin/reports', { id, status: 'progress' }))).status, 401);
+    const { token } = await (await login(post('/api/admin/login', { password: 'pw-for-test' }))).json();
+    const auth = { authorization: 'Bearer ' + token };
+    assert.equal((await adminReports(post('/api/admin/reports', { id, status: 'weird' }, auth))).status, 400);
+    assert.equal((await adminReports(post('/api/admin/reports', { id: 'nope1234', status: 'done' }, auth))).status, 404);
+    const ok = await (await adminReports(post('/api/admin/reports', { id, status: 'done', note: '전구 교체 완료 담당 a@b.co' }, auth))).json();
+    assert.equal(ok.report.status, 'done');
+    assert.ok(ok.report.doneAt && ok.report.note.includes('[이메일]') && !ok.report.note.includes('a@b.co'));
+
+    assert.equal((await purge(post('/api/admin/purge', { target: 'reports', id }, auth))).status, 200);
+    assert.equal(Object.keys(store).length, 0);
+  } finally { globalThis.fetch = prev; }
 });

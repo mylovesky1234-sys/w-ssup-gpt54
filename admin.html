@@ -138,7 +138,8 @@ th{color:var(--sub);font-weight:600}
 
     <section class="view" id="v-reports">
       <div class="grid k4" id="kpiReports"></div>
-      <div class="card sec"><h3>위험신고 목록</h3><div class="list" id="repList"></div></div>
+      <div class="card sec"><h3>유형별 신고 <small>저장된 신고 기준</small></h3><div id="repCats"></div></div>
+      <div class="card sec"><h3>위험신고 목록 <small>상태·조치 메모 관리 · 사진은 저장하지 않아요</small></h3><div class="list" id="repList"></div></div>
     </section>
 
     <section class="view" id="v-data">
@@ -306,16 +307,32 @@ function render(){
   $('unresList').innerHTML=ul.length?ul.map(function(u,i){return '<div class="it"><div><div class="m">'+new Date(u.t).toLocaleString('ko-KR')+' <span class="tag">'+esc(WHY[u.why]||u.why)+'</span>'+(u.cat?'<span class="tag">'+esc(u.cat)+'</span>':'')+'</div><div>'+esc(u.q)+'</div></div><button class="del" data-t="unresolved" data-i="'+i+'">삭제</button></div>';}).join(''):'<div class="empty">미해결 질문이 아직 없어요</div>';
   renderReports();
 }
+var RST={received:'접수',progress:'처리 중',done:'개선 완료'};
 function renderReports(){
   var rl=D.reports||[];var rn=S('report');
-  $('kpiReports').innerHTML=kpi('신고 접수(기간)',nf(rn),'이메일 발송 성공 기준',COLORS.view)+kpi('저장된 신고 기록',nf(rl.length),'최근 100건',null)+kpi('처리 중',rl.length?nf(rl.filter(function(r){return r.status==='progress';}).length):'—','',COLORS.warn)+kpi('개선 완료율',rl.length?pct(rl.filter(function(r){return r.status==='done';}).length/rl.length):'—','저장된 기록 기준',COLORS.view);
-  $('repList').innerHTML=rl.length?rl.map(function(r){return '<div class="it"><div><div class="m">'+new Date(r.t).toLocaleString('ko-KR')+' <span class="tag">'+esc(r.category||'')+'</span><span class="tag">'+esc(r.status||'')+'</span></div><div>'+esc(r.message||'')+'</div></div></div>';}).join(''):'<div class="empty">저장된 신고 기록이 아직 없어요</div>';
+  var c={received:0,progress:0,done:0};rl.forEach(function(r){if(c[r.status]!==undefined)c[r.status]++;});
+  $('kpiReports').innerHTML=kpi('신고 접수(기간)',nf(rn),'이메일 발송 성공 기준',COLORS.view)+kpi('접수 대기',rl.length?nf(c.received):'—','아직 처리 전',COLORS.bad)+kpi('처리 중',rl.length?nf(c.progress):'—','',COLORS.warn)+kpi('개선 완료율',rl.length?pct(c.done/rl.length):'—','저장된 '+rl.length+'건 중 '+c.done+'건'+nSmall(rl.length),COLORS.view);
+  var cat={};rl.forEach(function(r){cat[r.category||'미지정']=(cat[r.category||'미지정']||0)+1;});
+  var catEl=$('repCats');if(catEl)catEl.innerHTML=rl.length?bars(sorted(cat),COLORS.view,rl.length):'<div class="empty">유형별 통계가 없어요</div>';
+  $('repList').innerHTML=rl.length?rl.map(function(r,i){
+    var h='<div class="it" style="flex-direction:column;align-items:stretch;gap:8px"><div class="m">'+new Date(r.t).toLocaleString('ko-KR')+' <span class="tag">'+esc(r.category||'')+'</span><span class="tag" style="font-weight:700">'+esc(RST[r.status]||r.status)+'</span> <small>#'+esc(r.id||'')+'</small></div><div>'+esc(r.message||'')+'</div>';
+    h+='<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select class="rs" data-i="'+i+'">'+Object.keys(RST).map(function(k){return '<option value="'+k+'"'+(k===r.status?' selected':'')+'>'+RST[k]+'</option>';}).join('')+'</select><input class="rn" data-i="'+i+'" maxlength="300" placeholder="조치 내용 메모 (예: 전구 교체 완료)" value="'+esc(r.note||'')+'" style="flex:1;min-width:180px;padding:7px 10px;border:1px solid #d9dee8;border-radius:8px;font:inherit"><button class="btn2 rsave" data-i="'+i+'">저장</button><button class="del" data-t="reports" data-i="'+i+'">삭제</button></div>';
+    if(r.doneAt)h+='<div class="m">완료 '+new Date(r.doneAt).toLocaleString('ko-KR')+' · 접수 후 '+Math.max(0,Math.round((r.doneAt-r.t)/36e5))+'시간</div>';
+    return h+'</div>';}).join(''):'<div class="empty">저장된 신고 기록이 아직 없어요 (이 기능 적용 이후 접수분부터 저장돼요)</div>';
 }
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.rsave');if(!b||!D)return;
+  var r=(D.reports||[])[Number(b.dataset.i)];if(!r)return;
+  if(DEMO){alert('시연 모드에서는 저장할 수 없어요.');return;}
+  var st=document.querySelector('.rs[data-i="'+b.dataset.i+'"]').value,nt=document.querySelector('.rn[data-i="'+b.dataset.i+'"]').value;
+  api('/api/admin/reports',{method:'POST',body:JSON.stringify({id:r.id,status:st,note:nt})}).then(function(x){return x.json();}).then(function(j){if(j.ok){load();}else alert(j.error||'저장하지 못했어요.');});
+});
 
 // ── 삭제 ──
 function purge(body,done){if(DEMO){alert('시연 모드에서는 삭제할 수 없어요.');return;}api('/api/admin/purge',{method:'POST',body:JSON.stringify(body)}).then(function(r){return r.json();}).then(function(j){if(j.ok){done&&done();load();}else alert(j.error||'삭제하지 못했어요.');});}
 document.addEventListener('click',function(e){
   var b=e.target.closest('.del');if(!b||!D)return;
+  if(b.dataset.t==='reports'){var rr=(D.reports||[])[Number(b.dataset.i)];if(rr&&confirm('이 신고 기록을 삭제할까요?'))purge({target:'reports',id:rr.id});return;}
   var list=b.dataset.t==='feedback'?D.feedback:D.unresolved,item=list[Number(b.dataset.i)];
   if(item&&confirm('이 항목을 삭제할까요?'))purge({target:b.dataset.t,item:item});
 });
@@ -347,7 +364,7 @@ function demoData(r){
   var total={};
   return {enabled:true,scope:'demo',range:r,total:total,days:days,
     feedback:[{t:Date.now()-3600e3,cat:'교통',reason:'오래된 정보',q:'[샘플] 셔틀 시간이 바뀐 것 같아요',comment:'[샘플] 최신 시간표 반영 필요'}],
-    unresolved:[{t:Date.now()-7200e3,q:'[샘플] 수료 후 재교육 지원금이 있나요?',cat:'범위 밖',why:'out_of_scope'}],reports:[]};
+    unresolved:[{t:Date.now()-7200e3,q:'[샘플] 수료 후 재교육 지원금이 있나요?',cat:'범위 밖',why:'out_of_scope'}],reports:[{id:'demo0001',t:Date.now()-5*36e5,category:'시설',message:'[샘플] 3층 복도 조명이 깜빡여요',status:'received',note:''},{id:'demo0002',t:Date.now()-30*36e5,category:'안전',message:'[샘플] 계단 난간이 흔들려요',status:'progress',note:'시설팀 점검 예정'},{id:'demo0003',t:Date.now()-80*36e5,category:'시설',message:'[샘플] 강의실 에어컨 소음',status:'done',note:'필터 교체 완료',doneAt:Date.now()-60*36e5}]};
 }
 
 // ── 시작 ──

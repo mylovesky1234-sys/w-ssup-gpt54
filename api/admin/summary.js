@@ -30,7 +30,7 @@ export default async function handler(req) {
       ...dates.map((d) => ['HGETALL', key(`stats:${d}`)]),
       ['LRANGE', key('fb:log'), 0, 49],
       ['LRANGE', key('unres:log'), 0, 49],
-      ['LRANGE', key('rep:log'), 0, 99]
+      ['HVALS', key('rep:items')]
     ]);
     const n = dates.length;
     const list = (i) => (out[i].result || []).map((s) => { try { return JSON.parse(s); } catch { return null; } }).filter(Boolean);
@@ -42,7 +42,7 @@ export default async function handler(req) {
       days: dates.map((d, i) => ({ date: d, counts: toObj(out[i + 1].result) })),
       feedback: list(n + 1),
       unresolved: list(n + 2),
-      reports: list(n + 3)
+      reports: list(n + 3).sort((a, b) => b.t - a.t).slice(0, 200)
     });
   } catch {
     return json({ enabled: true, error: true }, 502);
