@@ -281,11 +281,11 @@ function render(){
     bars([['정상 답변',Math.max(0,chat-refusal)],['근거 부족 → 표준 안내',refusal]],COLORS.warn,chat);
   $('aiNote').innerHTML='※ 모든 수치는 서비스에서 실제로 기록한 값의 합계/평균이며, 기록이 없으면 "—"로 표시합니다. 응답 완료시간은 답변 스트림이 끝날 때까지의 시간, 토큰은 분기형의 경우 분류 호출을 포함합니다. 비용은 Claude Haiku 4.5 공개 단가(입력 $'+PRICE.in+' / 출력 $'+PRICE.out+' per 1M 토큰) 기준 <b>추정치</b>이며 실제 청구액과 다를 수 있습니다. 표본이 30건 미만이면 참고용으로 표기합니다.';
   // TALK
-  var cats=sumPrefix('chat:');delete cats['이미지'];var ct=0;for(var k in cats)ct+=cats[k];
+  var cats=sumPrefix('chat:');delete cats['이미지'];if(cats.card){cats['안내 카드(즉시 답변)']=cats.card;}delete cats.card;var ct=0;for(var k in cats)ct+=cats[k];
   $('cats').innerHTML=bars(sorted(cats),COLORS.talk,ct);
   $('evidence').innerHTML=
     bars([['정상 답변',Math.max(0,chat-refusal)]],COLORS.talk,chat)+bars([['근거 부족 → 표준 안내',refusal]],COLORS.warn,chat)+
-    '<div class="note">근거 부족 유형 — 범위 밖 '+S('refusal:out_of_scope')+'건 · 근거 없음(모델 판단) '+S('refusal:no_evidence')+'건</div>';
+    '<div class="note">근거 부족 유형 — 범위 밖 '+S('refusal:out_of_scope')+'건 · 근거 없음(모델 판단) '+S('refusal:no_evidence')+'건<br>※ AI 답변 기준입니다. 안내 카드(셔틀·식단 등 즉시 답변) '+card+'건은 AI를 거치지 않아 제외됩니다.</div>';
   // PICK
   var pm={'업종·직무 선택':S('pick:industry'),'자연어 입력':S('pick:nl'),'수강이력 기반(가상 연수생)':S('pick:history'),'TALK 대화 추천':S('pick:talk')};
   var pmT=0;for(var q in pm)pmT+=pm[q];
