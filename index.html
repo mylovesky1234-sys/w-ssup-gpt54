@@ -888,6 +888,17 @@ details[open] .faq-arr{transform:rotate(180deg);}
 @media(min-width:1024px) and (max-height:820px){.app{zoom:.88;height:calc(100vh / .88) !important;}}
 @media(min-width:1024px) and (max-height:720px){.app{zoom:.78;height:calc(100vh / .78) !important;}}
 @media(min-width:1024px) and (max-height:620px){.app{zoom:.68;height:calc(100vh / .68) !important;}}
+
+/* PICK(처음이세요?): 넓은 화면에서는 AI 자연어 입력과 조건 선택을 나란히 놓아 한 화면에 보이게 한다 */
+@media(min-width:1100px){
+  #upanel-new{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:start;}
+  #upanel-new>.nl-pick-box{grid-column:1;grid-row:1 / span 3;}
+  #upanel-new>div:nth-child(2){display:none !important;}
+  #upanel-new>.pick-hero{grid-column:2;grid-row:1;padding:12px 18px !important;margin-bottom:10px !important;}
+  #upanel-new>.pick-hero>div:nth-child(3){display:none;}
+  #upanel-new>.fblock{grid-column:2;grid-row:2;gap:10px !important;padding:14px !important;}
+  #upanel-new>#pres{grid-column:1 / -1;grid-row:4;}
+}
 </style>
 <script src="/courses-2026.js"></script>
 <script src="/pick-engine.js"></script>
@@ -1660,8 +1671,8 @@ function isExp(ds){const p=ds.replace('수료예정','').trim().split('.');retur
 function swUser(type,btn){
   document.querySelectorAll('.utab').forEach(function(b){b.classList.remove('on');});
   btn.classList.add('on');
-  document.getElementById('upanel-new').style.display=type==='new'?'block':'none';
-  document.getElementById('upanel-ex').style.display=type==='ex'?'block':'none';
+  document.getElementById('upanel-new').style.display=type==='new'?'':'none';
+  document.getElementById('upanel-ex').style.display=type==='ex'?'':'none';
   if(type==='ex')selT(0,document.querySelector('.trainee-btn'));
 }
 
