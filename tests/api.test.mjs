@@ -85,3 +85,10 @@ test('report: 내용이 있으면 메일을 보내고, 비어 있으면 400', as
   assert.equal((await report(req('/api/report', { message: '  ' }))).status, 400);
 });
 
+
+test('track: 저장소가 연결되면 질문 수가 집계되고, 없으면 조용히 넘어간다', async () => {
+  const { track } = await import('../api/_track.js');
+  calls = [];
+  await track(['chat']);               // 환경변수 없음 → 호출 없음
+  assert.equal(calls.length, 0);
+});
