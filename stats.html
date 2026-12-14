@@ -68,7 +68,15 @@ main{max-width:860px;margin:-46px auto 40px;padding:0 16px}
     h+='<div class="foot">30초마다 자동 새로고침 · 질문 내용은 저장하지 않고 횟수만 집계합니다</div>';
     out.className='';out.removeAttribute('class');out.style.cssText='';out.innerHTML=h;
   }
+  var DEMO=/[?&]demo=1/.test(location.search);
+  function demoData(){
+    var chat=[26,34,21,12,29,17,23],pick=[9,13,6,4,10,7,8];
+    var d={enabled:true,total:{chat:162,pick:57,report:7,'chat:이미지':11,'chat:교통':38,'chat:숙박·생활':27,'chat:결제·환불':21,'chat:출석·수료':16,'chat:신청·취소':14,'chat:이러닝':9,'pick:industry':31,'pick:nl':17,'pick:history':9},daily:[]};
+    for(var i=0;i<7;i++){var dt=new Date(Date.now()+9*3600*1000-i*86400000).toISOString().slice(0,10);d.daily.push({date:dt,counts:{chat:chat[i],pick:pick[i],report:i%3===0?1:0}});}
+    return d;
+  }
   async function load(){
+    if(DEMO){render(demoData());var b=document.createElement('div');b.style.cssText='position:fixed;right:12px;bottom:12px;background:#f59e4b;color:#fff;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;box-shadow:0 4px 12px #0003';b.textContent='샘플 데이터 (실제 집계 아님)';document.body.appendChild(b);return;}
     try{
       var d=await (await fetch('/api/stats',{cache:'no-store'})).json();
       if(!d.enabled){out.className='msg';out.textContent='집계 저장소(Upstash)가 아직 연결되지 않았어요.';return;}
@@ -76,6 +84,6 @@ main{max-width:860px;margin:-46px auto 40px;padding:0 16px}
       render(d);
     }catch(e){out.className='msg';out.textContent='통계를 불러오지 못했어요.';}
   }
-  load();setInterval(load,30000);
+  load();if(!DEMO)setInterval(load,30000);
 })();
 </script></body></html>
