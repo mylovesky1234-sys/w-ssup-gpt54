@@ -6,6 +6,6 @@
     "@vercel/functions": "*"
   },
   "scripts": {
-    "test": "node --test tests/pick-engine.test.mjs tests/api.test.mjs"
+    "test": "node --test tests/pick-engine.test.mjs tests/api.test.mjs tests/admin.test.mjs"
   }
 }

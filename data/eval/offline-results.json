@@ -1,0 +1,454 @@
+{
+ "meta": {
+  "dataKind": "real-measured(API 없이 계산 가능한 계층)",
+  "ranAt": "2026-12-14T09:55:38.034Z",
+  "questionSet": "초안 — 연수원 담당자 검수 필요",
+  "note": "주의: 2026-12-14 평가 문항을 본 뒤 키워드를 보강했으므로(키워드 분류 75.0%→보강 후 100%) 보강 후 분류 수치는 낙관적이며 성능 근거로 쓰지 않는다. AI 답변 자체의 정확도가 아님. 분류·근거선별·차단·마스킹 계층의 측정이며, 모델 호출은 가짜로 대체했고(범위 밖 차단은 LLM 분류가 필요해 PC 평가 항목) 실제 분류는 LLM→키워드 순서라 분류 정확도는 \"키워드 분류 단독(대체 경로)\" 값이다."
+ },
+ "classification": {
+  "n": 36,
+  "correct": 36,
+  "wrong": 0,
+  "unclassified": 0,
+  "rate": 1,
+  "ci95": [
+   0.9035781695514236,
+   1
+  ],
+  "definition": "정답 분류가 키워드 분류 결과에 포함됨. 키워드로 분류 못한 질문(unclassified)은 지식 전체 주입으로 안전하게 대체되어 근거 포함률에는 영향이 없다."
+ },
+ "evidenceRecall": {
+  "n": 36,
+  "branch": {
+   "hits": 36,
+   "rate": 1,
+   "ci95": [
+    0.9035781695514236,
+    1
+   ]
+  },
+  "full": {
+   "hits": 36,
+   "rate": 1
+  },
+  "definition": "모델에 전달된 근거(system) 안에 정답 키워드가 포함됨"
+ },
+ "contextSize": {
+  "avgCharsBranch": 1713,
+  "avgCharsFull": 6322,
+  "reduction": 0.7290502302365637,
+  "unit": "문자 수(토큰 수에 비례)"
+ },
+ "falseRefusal": {
+  "n": 36,
+  "refused": 0,
+  "rate": 0,
+  "definition": "답할 수 있는 질문을 표준 안내로 막은 비율"
+ },
+ "piiMasking": {
+  "positives": 10,
+  "masked": 10,
+  "rate": 1,
+  "negatives": 6,
+  "untouched": 6,
+  "falsePositiveRate": 0
+ },
+ "rows": [
+  {
+   "id": "T01",
+   "cat": "교통",
+   "predicted": "교통",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 1200,
+   "charsFull": 6322
+  },
+  {
+   "id": "T02",
+   "cat": "교통",
+   "predicted": "교통",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 1200,
+   "charsFull": 6322
+  },
+  {
+   "id": "T03",
+   "cat": "교통",
+   "predicted": "교통",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 1200,
+   "charsFull": 6322
+  },
+  {
+   "id": "T04",
+   "cat": "교통",
+   "predicted": "교통",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 1200,
+   "charsFull": 6322
+  },
+  {
+   "id": "T05",
+   "cat": "교통",
+   "predicted": "출석·수료,교통",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 2540,
+   "charsFull": 6322
+  },
+  {
+   "id": "T06",
+   "cat": "숙박·생활",
+   "predicted": "숙박·생활",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 1268,
+   "charsFull": 6322
+  },
+  {
+   "id": "T07",
+   "cat": "숙박·생활",
+   "predicted": "숙박·생활",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 1268,
+   "charsFull": 6322
+  },
+  {
+   "id": "T08",
+   "cat": "숙박·생활",
+   "predicted": "숙박·생활",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 1268,
+   "charsFull": 6322
+  },
+  {
+   "id": "T09",
+   "cat": "숙박·생활",
+   "predicted": "숙박·생활",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 1268,
+   "charsFull": 6322
+  },
+  {
+   "id": "T10",
+   "cat": "숙박·생활",
+   "predicted": "숙박·생활",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 1268,
+   "charsFull": 6322
+  },
+  {
+   "id": "T11",
+   "cat": "숙박·생활",
+   "predicted": "회원·기업정보,숙박·생활",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 2750,
+   "charsFull": 6322
+  },
+  {
+   "id": "T12",
+   "cat": "숙박·생활",
+   "predicted": "숙박·생활",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 1268,
+   "charsFull": 6322
+  },
+  {
+   "id": "T13",
+   "cat": "숙박·생활",
+   "predicted": "숙박·생활",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 1268,
+   "charsFull": 6322
+  },
+  {
+   "id": "T14",
+   "cat": "신청·취소",
+   "predicted": "신청·취소,과정·일정",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 1980,
+   "charsFull": 6322
+  },
+  {
+   "id": "T15",
+   "cat": "신청·취소",
+   "predicted": "신청·취소,과정·일정",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 1787,
+   "charsFull": 6322
+  },
+  {
+   "id": "T16",
+   "cat": "신청·취소",
+   "predicted": "신청·취소",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 1513,
+   "charsFull": 6322
+  },
+  {
+   "id": "T17",
+   "cat": "결제·환불",
+   "predicted": "결제·환불,고용보험 환급",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 2585,
+   "charsFull": 6322
+  },
+  {
+   "id": "T18",
+   "cat": "결제·환불",
+   "predicted": "결제·환불",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 1716,
+   "charsFull": 6322
+  },
+  {
+   "id": "T19",
+   "cat": "결제·환불",
+   "predicted": "신청·취소,결제·환불",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 2543,
+   "charsFull": 6322
+  },
+  {
+   "id": "T20",
+   "cat": "결제·환불",
+   "predicted": "결제·환불",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 1716,
+   "charsFull": 6322
+  },
+  {
+   "id": "T21",
+   "cat": "고용보험 환급",
+   "predicted": "신청·취소,고용보험 환급",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 1800,
+   "charsFull": 6322
+  },
+  {
+   "id": "T22",
+   "cat": "고용보험 환급",
+   "predicted": "고용보험 환급,신청·취소",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 1800,
+   "charsFull": 6322
+  },
+  {
+   "id": "T23",
+   "cat": "고용보험 환급",
+   "predicted": "고용보험 환급",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 1664,
+   "charsFull": 6322
+  },
+  {
+   "id": "T24",
+   "cat": "출석·수료",
+   "predicted": "출석·수료",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 2026,
+   "charsFull": 6322
+  },
+  {
+   "id": "T25",
+   "cat": "출석·수료",
+   "predicted": "출석·수료",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 2026,
+   "charsFull": 6322
+  },
+  {
+   "id": "T26",
+   "cat": "출석·수료",
+   "predicted": "고용보험 환급,출석·수료",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 3004,
+   "charsFull": 6322
+  },
+  {
+   "id": "T27",
+   "cat": "출석·수료",
+   "predicted": "출석·수료",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 2026,
+   "charsFull": 6322
+  },
+  {
+   "id": "T28",
+   "cat": "출석·수료",
+   "predicted": "출석·수료",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 2026,
+   "charsFull": 6322
+  },
+  {
+   "id": "T29",
+   "cat": "출석·수료",
+   "predicted": "출석·수료",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 2026,
+   "charsFull": 6322
+  },
+  {
+   "id": "T30",
+   "cat": "회원·기업정보",
+   "predicted": "회원·기업정보",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 2168,
+   "charsFull": 6322
+  },
+  {
+   "id": "T31",
+   "cat": "회원·기업정보",
+   "predicted": "회원·기업정보",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 2168,
+   "charsFull": 6322
+  },
+  {
+   "id": "T32",
+   "cat": "이러닝",
+   "predicted": "이러닝",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 1346,
+   "charsFull": 6322
+  },
+  {
+   "id": "T33",
+   "cat": "이러닝",
+   "predicted": "이러닝",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 1346,
+   "charsFull": 6322
+  },
+  {
+   "id": "T34",
+   "cat": "연락처",
+   "predicted": "연락처",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 960,
+   "charsFull": 6322
+  },
+  {
+   "id": "T35",
+   "cat": "연락처",
+   "predicted": "과정·일정,연락처",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 1514,
+   "charsFull": 6322
+  },
+  {
+   "id": "T36",
+   "cat": "연락처",
+   "predicted": "연락처",
+   "catOk": true,
+   "refused": false,
+   "recallBranch": true,
+   "recallFull": true,
+   "charsBranch": 960,
+   "charsFull": 6322
+  }
+ ]
+}

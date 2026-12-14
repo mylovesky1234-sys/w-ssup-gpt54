@@ -9,13 +9,16 @@ const realFetch = globalThis.fetch;
 let calls = [];
 let anthropicReply = '결제·환불';
 let failClassify = false;
+let genText = 'ok';
+let retryReply = '[[근거없음]]'; // 전체 지식으로 다시 물을 때(max_tokens 768, 비스트리밍)의 가짜 답
 
 globalThis.fetch = async (url, opts = {}) => {
   const body = opts.body ? JSON.parse(opts.body) : {};
   calls.push({ url: String(url), body });
   if (String(url).includes('api.resend.com')) return new Response('{"id":"1"}', { status: 200 });
-  if (body.stream) return new Response('data: {"type":"content_block_delta","delta":{"text":"ok"}}\n\n');
+  if (body.stream) return new Response('data: {"type":"content_block_delta","delta":{"text":' + JSON.stringify(genText) + '}}\n\n');
   if (failClassify) return new Response('{}', { status: 500 });
+  if (body.max_tokens === 768) return new Response(JSON.stringify({ content: [{ text: retryReply }], usage: { input_tokens: 6000, output_tokens: 20 } }));
   return new Response(JSON.stringify({ content: [{ text: anthropicReply }] }));
 };
 
@@ -33,11 +36,56 @@ test('chat: 분야로 분류되면 해당 지식만 담은 짧은 프롬프트�
   assert.ok(sys.includes('### 결제/환불/세금계산서') && !sys.includes('### 셔틀버스 시간표'));
 });
 
-test('chat: 범위 밖으로 분류되면 지식 전체로 답한다', async () => {
+test('chat: 범위 밖이고 키워드로도 못 찾으면 모델 호출 없이 표준 안내문(담당자 연락처)으로 답한다', async () => {
   calls = []; anthropicReply = '범위 밖'; failClassify = false;
   const res = await chat(req('/api/chat', { message: '주식 추천해줘', history: [], simple: false }));
-  assert.equal(res.headers.get('X-Workflow-Category'), 'full');
-  assert.ok(generation().body.system.includes('### 셔틀버스 시간표'));
+  assert.equal(res.headers.get('X-Answer-Mode'), 'refusal');
+  assert.equal(generation(), undefined);
+  const out = await res.text();
+  assert.ok(out.includes('031-490-1257') && out.includes('wssup_meta'));
+});
+
+test('chat: 인사 같은 범위 밖 질문은 거절하지 않고 답한다', async () => {
+  calls = []; anthropicReply = '범위 밖'; genText = '안녕하세요!';
+  const res = await chat(req('/api/chat', { message: '안녕하세요', history: [], simple: false }));
+  assert.ok(generation());
+  assert.ok((await res.text()).includes('안녕하세요!'));
+  genText = 'ok';
+});
+
+test('chat: 분기형이 근거없음이어도 전체 지식으로 다시 확인해 답이 있으면 그 답을 준다', async () => {
+  calls = []; anthropicReply = '숙박·생활'; genText = '[[근거없음]]'; retryReply = '카페는 금요일 15:30까지 운영해요.';
+  const res = await chat(req('/api/chat', { message: '카페 금요일엔 몇 시까지 해요?', history: [], simple: false }));
+  const out = await res.text();
+  assert.ok(out.includes('15:30') && !out.includes('wssup_meta') && !out.includes('[[근거없음]]'));
+  assert.equal(calls.filter((c) => !c.body.stream && c.body.max_tokens === 768).length, 1);
+  genText = 'ok'; retryReply = '[[근거없음]]';
+});
+
+test('chat: 모델이 [[근거없음]]만 내면 표준 안내문으로 바꿔 보낸다', async () => {
+  calls = []; anthropicReply = '결제·환불'; genText = '[[근거없음]]'; retryReply = '[[근거없음]]';
+  const res = await chat(req('/api/chat', { message: '환불 수수료율이 정확히 몇 퍼센트인가요', history: [], simple: false }));
+  const out = await res.text();
+  assert.ok(out.includes('031-490-1257') && !out.includes('[[근거없음]]'));
+  genText = 'ok';
+});
+
+test('chat: 영어로 물으면 표준 안내문도 영어로 나온다', async () => {
+  calls = []; anthropicReply = '범위 밖';
+  const res = await chat(req('/api/chat', { message: 'Who will win the world cup? (Please respond in English.)', history: [], simple: false }));
+  assert.ok((await res.text()).includes("couldn't find a reliable answer"));
+});
+
+test('chat: 답변에 제공한 근거 목록(X-Sources)을 서버가 확정해서 알려준다', async () => {
+  calls = []; anthropicReply = '결제·환불'; genText = 'ok';
+  const res = await chat(req('/api/chat', { message: '환불 어떻게 해요?', history: [], simple: false }));
+  const src = JSON.parse(decodeURIComponent(res.headers.get('X-Sources')));
+  assert.ok(src.some((x) => x.k === '안내' && x.n === '결제/환불/세금계산서'));
+  assert.ok(!src.some((x) => x.n === '기본 정보'));
+  calls = []; anthropicReply = '과정·일정';
+  const r2 = await chat(req('/api/chat', { message: 'PLC 특수 프로그래밍 과정 언제 개강해요?', history: [], simple: false }));
+  const s2 = JSON.parse(decodeURIComponent(r2.headers.get('X-Sources')));
+  assert.ok(s2.some((x) => x.k === '일정' && x.n.includes('SSUP-')));
 });
 
 test('chat: 분류 호출이 실패하면 키워드 규칙으로 분류하고, 맞는 분야가 없으면 지식 전체로 답한다', async () => {

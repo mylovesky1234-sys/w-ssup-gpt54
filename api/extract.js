@@ -1,13 +1,10 @@
 export const config = { runtime: 'edge' };
+import { INDUSTRIES, JOB_TAGS } from './_lists.js';
+import { guard } from './_guard.js';
 
 const API_KEY = process.env.ANTHROPIC_API_KEY;
 const MODEL = 'claude-haiku-4-5-20251001';
 
-const INDUSTRIES = ['제조업', 'IT·소프트웨어', '유통·물류', '서비스업', '건설·부동산', '바이오·헬스케어', '식품·외식', '금융·핀테크', '기타'];
-const JOB_TAGS = [
-  '경영·전략', '영업·마케팅', 'HR·교육', '회계·재무', '연구·개발(R&D)', '생산·품질', 'IT·소프트웨어',
-  '계층·리더십', '설비·자동화', '스마트공장·제조AI', '안전·환경', '구매·물류', '전기·전자', '기계·금형'
-];
 
 const SYSTEM_PROMPT = `당신은 교육과정 추천을 위해 학습자의 요청에서 업종과 직무를 추출하는 도구입니다.
 JSON 한 줄만 출력하세요. 다른 말은 쓰지 마세요.
@@ -23,9 +20,13 @@ function json(body, status = 200) {
 export default async function handler(req) {
   if (req.method !== 'POST') return new Response('Method not allowed', { status: 405 });
   if (!API_KEY) return json({ error: 'API 키가 설정되지 않았습니다.' }, 500);
+  const blocked = await guard(req, 'extract', 30, 60);
+  if (blocked) return blocked;
 
   try {
-    const { message } = await req.json();
+    const raw = await req.text();
+    if (raw.length > 5000) return json({ error: '요청이 너무 큽니다.' }, 413);
+    const { message } = JSON.parse(raw);
     if (!message || !String(message).trim()) return json({ error: 'message가 비어 있습니다.' }, 400);
 
     const upstream = await fetch('https://api.anthropic.com/v1/messages', {
