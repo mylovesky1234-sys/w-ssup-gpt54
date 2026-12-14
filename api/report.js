@@ -1,4 +1,5 @@
 export const config = { runtime: 'edge' };
+import { track } from './_track.js';
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const REPORT_TO_EMAIL = 'mylovesky1234@gmail.com';
@@ -52,6 +53,7 @@ export default async function handler(req) {
       });
     }
 
+    await track(['report']);
     return new Response(JSON.stringify({ ok: true }), {
       headers: { 'Content-Type': 'application/json' }
     });

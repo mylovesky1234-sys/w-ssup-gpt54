@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W-SSUP 이용 통계</title>
+<style>
+body{font-family:-apple-system,'Malgun Gothic',sans-serif;margin:0;background:#f4f6fa;color:#1d2433}
+main{max-width:720px;margin:0 auto;padding:20px 16px}
+h1{font-size:20px}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 3px #0001}
+.card b{display:block;font-size:26px;margin-top:4px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;margin-top:16px;font-size:14px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid #eef0f4}th:first-child,td:first-child{text-align:left}
+h2{font-size:15px;margin:22px 0 6px}.msg{padding:30px;text-align:center;color:#667}
+</style></head><body><main>
+<h1>📊 W-SSUP 이용 통계</h1><div id="out" class="msg">불러오는 중…</div></main>
+<script>
+(async function(){
+  var out=document.getElementById('out');
+  try{
+    var d=await (await fetch('/api/stats')).json();
+    if(!d.enabled){out.textContent='집계 저장소(Upstash)가 아직 연결되지 않았어요.';return;}
+    if(d.error){out.textContent='통계를 불러오지 못했어요.';return;}
+    var t=d.total||{},n=function(k){return t[k]||0;};
+    var h='<div class="cards" style="text-align:left">'+
+      '<div class="card">💬 질문<b>'+n('chat')+'</b></div>'+
+      '<div class="card">🎯 과정추천(PICK)<b>'+n('pick')+'</b></div>'+
+      '<div class="card">📝 불편신고<b>'+n('report')+'</b></div>'+
+      '<div class="card">📷 이미지 질문<b>'+n('chat:이미지')+'</b></div></div>';
+    var cats=Object.keys(t).filter(function(k){return k.indexOf('chat:')===0&&k!=='chat:이미지';}).sort(function(a,b){return t[b]-t[a];});
+    if(cats.length){h+='<h2>질문 분야별 (분기형 워크플로우 켜졌을 때)</h2><table>'+cats.map(function(k){return '<tr><td>'+k.slice(5)+'</td><td>'+t[k]+'</td></tr>';}).join('')+'</table>';}
+    h+='<h2>PICK 방식별</h2><table><tr><td>업종·직무 선택</td><td>'+n('pick:industry')+'</td></tr><tr><td>자연어 입력</td><td>'+n('pick:nl')+'</td></tr><tr><td>수강이력 기반</td><td>'+n('pick:history')+'</td></tr></table>';
+    h+='<h2>최근 7일</h2><table><tr><th>날짜</th><th>질문</th><th>PICK</th><th>신고</th></tr>'+d.daily.map(function(x){var c=x.counts;return '<tr><td>'+x.date+'</td><td>'+(c.chat||0)+'</td><td>'+(c.pick||0)+'</td><td>'+(c.report||0)+'</td></tr>';}).join('')+'</table>';
+    out.className='';out.innerHTML=h;
+  }catch(e){out.textContent='통계를 불러오지 못했어요.';}
+})();
+</script></body></html>

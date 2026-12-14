@@ -1,4 +1,5 @@
 export const config = { runtime: 'edge' };
+import { track } from './_track.js';
 
 const SYSTEM_PROMPT = `당신은 중소벤처기업연수원(KOSMES)의 AI 스마트 비서 "왓썹(W-SSUP)"입니다.
 연수생들의 질문에 친절하고 간결하게 답변해주세요.
@@ -395,6 +396,13 @@ export default async function handler(req) {
         status: 500,
         headers: { 'Content-Type': 'application/json' }
       });
+    }
+
+    if (!simple) {
+      const fields = ['chat'];
+      if (image?.data) fields.push('chat:이미지');
+      else if (workflowCategory) workflowCategory.split(',').forEach((c) => fields.push('chat:' + c));
+      await track(fields);
     }
 
     return new Response(upstream.body, {

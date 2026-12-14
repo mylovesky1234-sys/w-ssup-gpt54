@@ -2252,10 +2252,12 @@ function condBox(html){
   return '<div style="margin-bottom:10px;padding:10px 12px;background:var(--surf);border:1px solid var(--border);border-radius:12px;font-size:16px;color:var(--t1);line-height:1.6;">'+html+'</div>';
 }
 
+function ssupTrack(e){try{fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:e}),keepalive:true}).catch(function(){});}catch(x){}}
 function doPick(){
   var ind=document.getElementById('ind').value;
   var job=document.getElementById('job').value;
   if(!ind||!job){alert(CL('pickSelectAlert'));return;}
+  ssupTrack('pick:industry');
   var res=document.getElementById('pres');
   ssupLoading(res,[CL('pickLoad1'),CL('pickLoad2'),CL('pickLoadDone')],900,function(){
     var jobs=job==='기타'?[]:[job];
@@ -2293,6 +2295,7 @@ function nlExtract(text){
 function doNLPick(){
   var input=document.getElementById('nl-input').value.trim();
   if(!input){alert(CL('pickNlAlert'));return;}
+  ssupTrack('pick:nl');
   var res=document.getElementById('nl-result');
   var pending=nlExtract(input);
   ssupLoading(res,[CL('pickNlLoad1'),CL('pickLoad2'),CL('pickLoadDone')],1200,function(){
@@ -2325,6 +2328,7 @@ function doPick2(){
   var id=document.getElementById('vl').value;
   var l=vlearners().filter(function(x){return String(x.id)===id;})[0];
   if(!l){alert('가상 연수생을 선택해 주세요.');return;}
+  ssupTrack('pick:history');
   var res=document.getElementById('pres2');
   ssupLoading(res,[CL('pickLoad1'),CL('pickLoad2'),CL('pickLoadDone')],900,function(){
     var items=SSUPPick.recommendByHistory(SSUP_ANNUAL,l.history,{industry:l.industry});
