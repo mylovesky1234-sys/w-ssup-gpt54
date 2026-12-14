@@ -40,11 +40,24 @@ test('chat: 범위 밖으로 분류되면 지식 전체로 답한다', async () 
   assert.ok(generation().body.system.includes('### 셔틀버스 시간표'));
 });
 
-test('chat: 분류 호출이 실패하면 지식 전체로 답한다', async () => {
+test('chat: 분류 호출이 실패하면 키워드 규칙으로 분류하고, 맞는 분야가 없으면 지식 전체로 답한다', async () => {
   calls = []; failClassify = true;
-  const res = await chat(req('/api/chat', { message: '환불 어떻게 해요?', history: [], simple: false }));
-  assert.equal(res.headers.get('X-Workflow-Category'), 'full');
+  let res = await chat(req('/api/chat', { message: '환불 어떻게 해요?', history: [], simple: false }));
+  assert.equal(decodeURIComponent(res.headers.get('X-Workflow-Category')), '결제·환불');
   assert.equal(res.status, 200);
+  calls = [];
+  res = await chat(req('/api/chat', { message: '오늘 기분이 어때요', history: [], simple: false }));
+  assert.equal(res.headers.get('X-Workflow-Category'), 'full');
+  failClassify = false;
+});
+
+test('chat: 과정·일정 분야는 이름이 가장 비슷한 과정의 일정을 근거로 넣는다', async () => {
+  calls = []; anthropicReply = '과정·일정'; failClassify = false;
+  await chat(req('/api/chat', { message: 'PLC 특수 프로그래밍 과정 언제 개강해요?', history: [], simple: false }));
+  const sys = generation().body.system;
+  assert.ok(sys.includes('### 2026 연간 과정 일정'));
+  assert.ok(sys.includes('PLC 특수 프로그래밍과 응용 명령어'));
+  assert.ok(sys.includes('개강:'));
 });
 
 test('chat: 이미지 질문과 simple 호출은 분류를 거치지 않는다', async () => {

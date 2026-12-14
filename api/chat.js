@@ -1,5 +1,6 @@
 export const config = { runtime: 'edge' };
 import { track } from './_track.js';
+import { COURSES } from './_courses.js';
 
 const SYSTEM_PROMPT = `당신은 중소벤처기업연수원(KOSMES)의 AI 스마트 비서 "왓썹(W-SSUP)"입니다.
 연수생들의 질문에 친절하고 간결하게 답변해주세요.
@@ -125,8 +126,9 @@ const SYSTEM_PROMPT = `당신은 중소벤처기업연수원(KOSMES)의 AI 스�
 const API_KEY = process.env.ANTHROPIC_API_KEY;
 const MODEL = 'claude-haiku-4-5-20251001';
 
-// 분기형 워크플로우: WORKFLOW_MODE=branch 일 때만 동작. 그 외에는 기존 방식(지식 전체 주입) 그대로.
-const WORKFLOW_ENABLED = process.env.WORKFLOW_MODE === 'branch';
+// 분기형 워크플로우(논문 방식): 질문 분류 → 분야별 근거 구성 → 템플릿 생성.
+// 기본값은 켜짐. 문제가 생기면 Vercel 환경변수 WORKFLOW_MODE=off 로 기존 방식(지식 전체 주입)으로 되돌릴 수 있다.
+const WORKFLOW_ENABLED = process.env.WORKFLOW_MODE !== 'off';
 const CLASSIFY_TIMEOUT_MS = 5000;
 
 const CATEGORY_SECTIONS = {
@@ -173,10 +175,75 @@ function splitPrompt(prompt) {
 
 const PROMPT_PARTS = splitPrompt(SYSTEM_PROMPT);
 
-function buildWorkflowPrompt(categories) {
+
+// ── 논문 4단계 중 보강 ──────────────────────────────────────────────
+// (1) 분류 호출이 실패하면 키워드 규칙으로 대신 분류한다. 맞는 분야가 없으면 null(지식 전체 사용).
+const KEYWORD_RULES = {
+  '신청·취소': ['신청', '취소', '변경', '등록'],
+  '결제·환불': ['결제', '환불', '납부', '계산서', '카드', '입금'],
+  '고용보험 환급': ['환급', '고용보험', '고용24', '산인공'],
+  '출석·수료': ['출석', '수료', '출결', 'QR', '입실', '퇴실'],
+  '회원·기업정보': ['회원', '기업정보', '비밀번호', '로그인', '아이디'],
+  '이러닝': ['이러닝', '온라인', '동영상', '수강'],
+  '교통': ['셔틀', '버스', '교통', '주차', '지하철', '초지역', '오시는'],
+  '숙박·생활': ['숙소', '숙박', '식단', '식당', '세탁', '편의', '와이파이', '병원'],
+  '과정·일정': ['과정', '일정', '개강', '강좌', '교육'],
+  '연락처': ['전화', '연락처', '담당자', '문의']
+};
+function keywordClassify(message) {
+  const noSpace = String(message || '').replace(/\s+/g, '');
+  const hits = Object.entries(KEYWORD_RULES)
+    .map(([cat, kws]) => [cat, kws.filter((k) => noSpace.includes(k)).length])
+    .filter(([, n]) => n > 0)
+    .sort((a, b) => b[1] - a[1])
+    .map(([cat]) => cat);
+  return hits.length ? hits.slice(0, 2) : null;
+}
+
+// (2) 과정·일정 분야: 과정명 글자 bigram 코사인 유사도로 가장 비슷한 5개 과정을 근거로 가져온다.
+const GENERIC_WORDS = ['과정', '일정', '언제', '개강', '알려줘', '알려주세요', '있나요', '있어요', '궁금', '시작', '교육', '연수', '몇월', '언제야', '인가요', '입니다', '어떻게', '이번', '올해', '2026년', '2026'];
+function bigrams(text) {
+  const t = String(text).toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
+  const m = new Map();
+  for (let i = 0; i < t.length - 1; i++) m.set(t.slice(i, i + 2), (m.get(t.slice(i, i + 2)) || 0) + 1);
+  return m;
+}
+function cosine(a, b) {
+  let dot = 0, na = 0, nb = 0;
+  for (const [k, v] of a) { na += v * v; if (b.has(k)) dot += v * b.get(k); }
+  for (const v of b.values()) nb += v * v;
+  return na && nb ? dot / Math.sqrt(na * nb) : 0;
+}
+function searchCourses(query, n = 5) {
+  let q = String(query || '');
+  for (const w of GENERIC_WORDS) q = q.split(w).join(' ');
+  const qb = bigrams(q);
+  if (!qb.size) return [];
+  return COURSES.map((c) => ({ c, s: cosine(qb, bigrams(c.title)) }))
+    .filter((x) => x.s > 0.12)
+    .sort((a, b) => b.s - a.s)
+    .slice(0, n)
+    .map((x) => x.c);
+}
+function sessionText(s) {
+  const [sm, sd, em, ed] = s;
+  return sd === 0 ? `${sm}월(일정 미정)` : sm === em && sd === ed ? `${sm}/${sd}` : `${sm}/${sd}~${em}/${ed}`;
+}
+function courseEvidence(message) {
+  const found = searchCourses(message);
+  if (!found.length) return '';
+  const lines = found.map((c) => `- ${c.title} (${c.code}) | ${c.duration} · ${c.hoursNum}시간 | 개강: ${c.sessions.map(sessionText).join(', ')}`);
+  return `### 2026 연간 과정 일정 (질문과 가장 비슷한 과정)\n${lines.join('\n')}\n\n※ 위 목록에 없는 과정은 안내하지 말고, 정확한 일정은 SSUP 홈페이지에서 확인하도록 안내하세요.`;
+}
+
+function buildWorkflowPrompt(categories, message) {
   const titles = new Set(ALWAYS_SECTIONS);
   for (const c of categories) (CATEGORY_SECTIONS[c] || []).forEach((t) => titles.add(t));
-  const body = [...titles].map((t) => PROMPT_PARTS.sections[t]).filter(Boolean).join('\n\n');
+  let body = [...titles].map((t) => PROMPT_PARTS.sections[t]).filter(Boolean).join('\n\n');
+  if (categories.includes('과정·일정')) {
+    const ev = courseEvidence(message);
+    if (ev) body += `\n\n${ev}`;
+  }
   return `${PROMPT_PARTS.head}\n\n## 주요 안내 정보\n\n${body}\n\n${PROMPT_PARTS.rules}\n${TEMPLATE_RULES}`;
 }
 
@@ -350,10 +417,10 @@ export default async function handler(req) {
     let workflowCategory = '';
 
     if (WORKFLOW_ENABLED && !simple && !image?.data && message) {
-      const categories = await classifyQuestion(message, history);
+      const categories = (await classifyQuestion(message, history)) || keywordClassify(message);
       // 범위 밖으로 분류된 질문은 분류가 틀렸을 수 있으므로 지식 전체를 주는 기존 방식으로 답한다.
       if (categories && !categories.includes('범위 밖')) {
-        systemPrompt = buildWorkflowPrompt(categories);
+        systemPrompt = buildWorkflowPrompt(categories, message);
         workflowCategory = categories.join(',');
       }
     }
