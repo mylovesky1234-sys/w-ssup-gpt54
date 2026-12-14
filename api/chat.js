@@ -528,7 +528,7 @@ export default async function handler(req) {
           await track(['chat', 'chat:범위 밖', 'refusal', 'refusal:out_of_scope', 'cls:' + clsSource, ['tok_in:refusal', clsUsage.in], ['tok_out:refusal', clsUsage.out]]);
           await logUnresolved(message, '범위 밖', 'out_of_scope');
           return new Response(refusalStream(detectLang(message)), {
-            headers: { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', 'X-Accel-Buffering': 'no', 'X-Workflow-Category': encodeURIComponent('범위 밖'), 'X-Answer-Mode': 'refusal' }
+            headers: { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', 'X-Accel-Buffering': 'no', 'X-Workflow-Category': encodeURIComponent('범위 밖'), 'X-Answer-Mode': 'refusal', 'X-Classify-Source': clsSource }
           });
         }
       }
@@ -654,6 +654,7 @@ export default async function handler(req) {
       'X-Accel-Buffering': 'no',
       'X-Workflow-Category': workflowCategory ? encodeURIComponent(workflowCategory) : 'full'
     };
+    if (clsSource) headers['X-Classify-Source'] = clsSource;
     if (!simple && !image?.data) headers['X-Sources'] = encodeURIComponent(JSON.stringify(sources));
 
     return new Response(upstream.body.pipeThrough(meter), { headers });

@@ -1,5 +1,15 @@
 // 평가 스크립트 공통 도구: 실제 API 호출 시간·토큰 측정, 스트림 파싱, 신뢰구간
-export const PRICE = { in: 1, out: 5 }; // USD / 1M tokens (Haiku 4.5 공개 단가, 추정치)
+export const PRICE = { in: 1, out: 5 }; // USD / 1M tokens (Claude Haiku 4.5 공개 단가, 추정치)
+// 2개 비율의 상대 변화율(%)
+export const relChange = (a, b) => (a == null || b == null || !b ? null : (a - b) / b);
+// 짝지은 이진 결과(같은 문항)의 McNemar 정확검정 p값 (양측)
+export function mcnemar(b, c) {
+  const n = b + c; if (!n) return 1;
+  const k = Math.min(b, c); let p = 0;
+  const lf = (x) => { let s = 0; for (let i = 2; i <= x; i++) s += Math.log(i); return s; };
+  for (let i = 0; i <= k; i++) p += Math.exp(lf(n) - lf(i) - lf(n - i) - n * Math.LN2);
+  return Math.min(1, 2 * p);
+}
 
 // Anthropic 호출을 가로채 토큰 사용량을 센다 (api/chat.js 코드는 수정하지 않고 측정만 한다).
 export const usage = { in: 0, out: 0, calls: 0 };
@@ -59,7 +69,7 @@ export async function ask(handler, body) {
   }
   const ms = performance.now() - t0;
   await new Promise((r) => setTimeout(r, 30)); // 토큰 집계 마무리 대기
-  return { ok: true, status: 200, ms, firstMs: first, text, refusal, tokIn: usage.in, tokOut: usage.out, category: decodeURIComponent(res.headers.get('X-Workflow-Category') || '') };
+  return { ok: true, status: 200, ms, firstMs: first, text, refusal, tokIn: usage.in, tokOut: usage.out, category: decodeURIComponent(res.headers.get('X-Workflow-Category') || ''), clsSource: res.headers.get('X-Classify-Source') || '' };
 }
 
 export function wilson(k, n, z = 1.96) {
