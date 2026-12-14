@@ -2256,6 +2256,11 @@ function condBox(html){
 }
 
 function ssupTrack(e){try{fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:e}),keepalive:true}).catch(function(){});}catch(x){}}
+// 방문(세션당 1회)과 TALK/PICK/VIEW 탭 열람 횟수 — 기능별 이용현황용
+(function(){
+  try{if(!sessionStorage.getItem('w_visit')){sessionStorage.setItem('w_visit','1');ssupTrack('visit');ssupTrack('tab:talk');}}catch(e){}
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#tab-talk,#tab-pick,#tab-view');if(t)ssupTrack('tab:'+t.id.slice(4));});
+})();
 function ssupTrackDetail(cond,items){try{fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:'pick:detail',industry:cond.industry,jobs:cond.jobs,codes:items.slice(0,3).map(function(x){return x.course.code;})}),keepalive:true}).catch(function(){});}catch(x){}}
 function doPick(){
   var ind=document.getElementById('ind').value;

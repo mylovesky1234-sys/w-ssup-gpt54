@@ -5,6 +5,7 @@ import { INDUSTRIES, JOB_TAGS } from './_lists.js';
 import { COURSES } from './_courses.js';
 
 const ALLOWED = new Set(['pick:industry', 'pick:nl', 'pick:history', 'pick:talk']);
+const USAGE = new Set(['visit', 'tab:talk', 'tab:pick', 'tab:view']);
 const CODES = new Set(COURSES.map((c) => c.code));
 
 export default async function handler(req) {
@@ -23,6 +24,10 @@ export default async function handler(req) {
       for (const j of [].concat(body.jobs || []).slice(0, 3)) if (JOB_TAGS.includes(j)) fields.push('pickjob:' + j);
       for (const c of [].concat(body.codes || []).slice(0, 3)) if (CODES.has(c)) fields.push('pickcourse:' + c);
       await track(fields);
+      return new Response(JSON.stringify({ ok: true }), { headers: { 'Content-Type': 'application/json' } });
+    }
+    if (USAGE.has(event)) {
+      await track([event]);
       return new Response(JSON.stringify({ ok: true }), { headers: { 'Content-Type': 'application/json' } });
     }
     if (!ALLOWED.has(event)) return new Response(JSON.stringify({ error: 'unknown event' }), { status: 400 });
