@@ -891,13 +891,16 @@ details[open] .faq-arr{transform:rotate(180deg);}
 
 /* PICK(처음이세요?): 넓은 화면에서는 AI 자연어 입력과 조건 선택을 나란히 놓아 한 화면에 보이게 한다 */
 @media(min-width:1100px){
-  #upanel-new{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:start;}
-  #upanel-new>.nl-pick-box{grid-column:1;grid-row:1 / span 3;}
+  #upanel-new{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:stretch;}
+  #upanel-new>.nl-pick-box{grid-column:1;grid-row:1;margin-bottom:0 !important;display:flex;flex-direction:column;}
+  #upanel-new>.nl-pick-box>div[style*="align-items:flex-end"]{flex:1;align-items:stretch !important;margin-bottom:10px;}
+  #upanel-new>.nl-pick-box .nl-pick-ta{height:auto !important;min-height:72px;}
+  #upanel-new>.pick-hero>a{align-self:flex-start;}
   #upanel-new>div:nth-child(2){display:none !important;}
-  #upanel-new>.pick-hero{grid-column:2;grid-row:1;padding:12px 18px !important;margin-bottom:10px !important;}
+  #upanel-new>.pick-hero{grid-column:1;grid-row:2;padding:14px 18px !important;margin:12px 0 0 !important;display:flex;flex-direction:column;justify-content:center;}
   #upanel-new>.pick-hero>div:nth-child(3){display:none;}
-  #upanel-new>.fblock{grid-column:2;grid-row:2;gap:10px !important;padding:14px !important;}
-  #upanel-new>#pres{grid-column:1 / -1;grid-row:4;}
+  #upanel-new>.fblock{grid-column:2;grid-row:1 / span 2;margin:0 !important;gap:10px !important;padding:14px !important;}
+  #upanel-new>#pres{grid-column:1 / -1;grid-row:3;}
 }
 </style>
 <script src="/courses-2026.js"></script>
