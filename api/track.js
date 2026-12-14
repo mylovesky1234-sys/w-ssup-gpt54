@@ -1,7 +1,7 @@
 export const config = { runtime: 'edge' };
 import { track } from './_track.js';
 
-const ALLOWED = new Set(['pick:industry', 'pick:nl', 'pick:history']);
+const ALLOWED = new Set(['pick:industry', 'pick:nl', 'pick:history', 'pick:talk']);
 
 export default async function handler(req) {
   if (req.method !== 'POST') return new Response('Method not allowed', { status: 405 });
