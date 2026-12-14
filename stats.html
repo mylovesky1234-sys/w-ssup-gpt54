@@ -62,7 +62,7 @@ main{max-width:860px;margin:-46px auto 40px;padding:0 16px}
     }).join('')+'</div><div class="legend"><span><i style="background:#5b6cf0"></i>질문</span><span><i style="background:#9b6cf0"></i>과정추천</span></div></div>';
     var cats=Object.keys(t).filter(function(k){return k.indexOf('chat:')===0&&k!=='chat:이미지';}).map(function(k){return [k.slice(5),t[k]];}).sort(function(a,b){return b[1]-a[1];});
     var catTotal=cats.reduce(function(s,i){return s+i[1];},0);
-    var pk=[['업종·직무 선택',n('pick:industry')],['자연어 입력',n('pick:nl')],['수강이력 기반',n('pick:history')]];
+    var pk=[['업종·직무 선택',n('pick:industry')],['자연어 입력',n('pick:nl')],['수강이력 기반',n('pick:history')],['TALK 대화 추천',n('pick:talk')]];
     h+='<div class="grid2"><div class="panel"><h2>질문 분야<small>분기형 워크플로우 분류</small></h2>'+rows(cats,'linear-gradient(90deg,#5b6cf0,#9b6cf0)',catTotal)+'</div>'+
        '<div class="panel"><h2>PICK 이용 방식</h2>'+rows(pk,'linear-gradient(90deg,#22b8a0,#5fd9c4)',n('pick'))+'</div></div>';
     h+='<div class="foot">30초마다 자동 새로고침 · 질문 내용은 저장하지 않고 횟수만 집계합니다</div>';
@@ -71,7 +71,7 @@ main{max-width:860px;margin:-46px auto 40px;padding:0 16px}
   var DEMO=/[?&]demo=1/.test(location.search);
   function demoData(){
     var chat=[26,34,21,12,29,17,23],pick=[9,13,6,4,10,7,8];
-    var d={enabled:true,total:{chat:162,pick:57,report:7,'chat:이미지':11,'chat:교통':38,'chat:숙박·생활':27,'chat:결제·환불':21,'chat:출석·수료':16,'chat:신청·취소':14,'chat:이러닝':9,'pick:industry':31,'pick:nl':17,'pick:history':9},daily:[]};
+    var d={enabled:true,total:{chat:162,pick:57,report:7,'chat:이미지':11,'chat:교통':38,'chat:숙박·생활':27,'chat:결제·환불':21,'chat:출석·수료':16,'chat:신청·취소':14,'chat:이러닝':9,'pick:industry':31,'pick:nl':17,'pick:history':9,'pick:talk':12},daily:[]};
     for(var i=0;i<7;i++){var dt=new Date(Date.now()+9*3600*1000-i*86400000).toISOString().slice(0,10);d.daily.push({date:dt,counts:{chat:chat[i],pick:pick[i],report:i%3===0?1:0}});}
     return d;
   }

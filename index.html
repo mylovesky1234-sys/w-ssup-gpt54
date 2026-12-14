@@ -3087,6 +3087,31 @@ function stopNlStt(){
 
 /* ── TALK 핵심 함수 ── */
 var _sendBusy=false;
+
+// TALK 에서 "과정 추천" 질문이 오면 PICK 엔진(2026 연간일정·태그 규칙)으로 답한다.
+var TALK_PICK_RE=/(과정|교육|연수|강의|강좌|코스|프로그램).{0,8}(추천|골라|알려줘.{0,6}추천)|추천.{0,8}(과정|교육|연수|강의|강좌|코스|프로그램)/;
+async function talkPick(t){
+  var cond=await nlExtract(t);
+  rmT();
+  var c=document.getElementById('msgs');
+  var row=document.createElement('div');row.className='mrow';
+  var bid='b'+Date.now();
+  row.innerHTML='<div class="bico">🤖</div><div class="bwrap" style="max-width:100%"><div class="bbl bot" id="'+bid+'"></div><span class="ts">'+gt()+'</span></div>';
+  c.appendChild(row);
+  var el=document.getElementById(bid);
+  var summary;
+  if(!cond.industry&&!cond.jobs.length){
+    summary='어떤 과정을 추천해 드릴지 알려 주세요 😊\n업종이나 담당 업무를 말씀해 주시면 2026년 연간일정에서 골라 드릴게요.\n\n예) "제조업 생산관리 담당인데 과정 추천해줘"\n예) "서비스업 영업팀장이 들을 만한 교육 추천해줘"';
+    el.innerHTML=summary.replace(/\n/g,'<br>');
+  }else{
+    var items=SSUPPick.recommendByTags(SSUP_ANNUAL,{industry:cond.industry,jobs:cond.jobs});
+    annualCards(items,el,condBox('🔎 인식한 조건 — 업종: <b>'+(cond.industry||'미지정')+'</b> · 직무: <b>'+(cond.jobs.join(', ')||'미지정')+'</b>'));
+    summary='(과정 추천 결과: '+items.slice(0,3).map(function(x){return x.course.title;}).join(', ')+')';
+  }
+  scr();
+  return summary;
+}
+
 async function send(){
   if(_sendBusy)return;
   const inp=document.getElementById('txtin');
@@ -3100,6 +3125,13 @@ async function send(){
   addU(t);
   inp.value='';inp.style.height='auto';
   showT();
+  // 과정 추천 질문(한국어) → PICK 엔진으로 답변
+  if(appLang==='ko'&&typeof SSUPPick!=='undefined'&&TALK_PICK_RE.test(t)){
+    ssupTrack('pick:talk');
+    const sm=await talkPick(t);
+    hist.push({role:'user',content:t},{role:'assistant',content:sm});
+    return;
+  }
   // RAG 우선 검색 (한국어만)
   const rag=appLang==='ko'?RAG.find(r=>r.kw.some(k=>t.toLowerCase().includes(k.toLowerCase()))):null;
   if(rag){
