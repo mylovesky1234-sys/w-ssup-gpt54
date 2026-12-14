@@ -10,6 +10,7 @@ let calls = [];
 let anthropicReply = '결제·환불';
 let failClassify = false;
 let genText = 'ok';
+let retryReply = '[[근거없음]]'; // 전체 지식으로 다시 물을 때(max_tokens 768, 비스트리밍)의 가짜 답
 
 globalThis.fetch = async (url, opts = {}) => {
   const body = opts.body ? JSON.parse(opts.body) : {};
@@ -17,6 +18,7 @@ globalThis.fetch = async (url, opts = {}) => {
   if (String(url).includes('api.resend.com')) return new Response('{"id":"1"}', { status: 200 });
   if (body.stream) return new Response('data: {"type":"content_block_delta","delta":{"text":' + JSON.stringify(genText) + '}}\n\n');
   if (failClassify) return new Response('{}', { status: 500 });
+  if (body.max_tokens === 768) return new Response(JSON.stringify({ content: [{ text: retryReply }], usage: { input_tokens: 6000, output_tokens: 20 } }));
   return new Response(JSON.stringify({ content: [{ text: anthropicReply }] }));
 };
 
@@ -51,8 +53,17 @@ test('chat: 인사 같은 범위 밖 질문은 거절하지 않고 답한다', a
   genText = 'ok';
 });
 
+test('chat: 분기형이 근거없음이어도 전체 지식으로 다시 확인해 답이 있으면 그 답을 준다', async () => {
+  calls = []; anthropicReply = '숙박·생활'; genText = '[[근거없음]]'; retryReply = '카페는 금요일 15:30까지 운영해요.';
+  const res = await chat(req('/api/chat', { message: '카페 금요일엔 몇 시까지 해요?', history: [], simple: false }));
+  const out = await res.text();
+  assert.ok(out.includes('15:30') && !out.includes('wssup_meta') && !out.includes('[[근거없음]]'));
+  assert.equal(calls.filter((c) => !c.body.stream && c.body.max_tokens === 768).length, 1);
+  genText = 'ok'; retryReply = '[[근거없음]]';
+});
+
 test('chat: 모델이 [[근거없음]]만 내면 표준 안내문으로 바꿔 보낸다', async () => {
-  calls = []; anthropicReply = '결제·환불'; genText = '[[근거없음]]';
+  calls = []; anthropicReply = '결제·환불'; genText = '[[근거없음]]'; retryReply = '[[근거없음]]';
   const res = await chat(req('/api/chat', { message: '환불 수수료율이 정확히 몇 퍼센트인가요', history: [], simple: false }));
   const out = await res.text();
   assert.ok(out.includes('031-490-1257') && !out.includes('[[근거없음]]'));

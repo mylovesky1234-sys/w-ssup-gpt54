@@ -296,6 +296,26 @@ function buildWorkflowPrompt(categories, message) {
   return `${PROMPT_PARTS.head}\n\n## 주요 안내 정보\n\n${body}\n\n${PROMPT_PARTS.rules}\n${TEMPLATE_RULES}`;
 }
 
+
+// 분기형이 "근거 없음"이라고 했을 때, 전체 지식을 넣고 한 번만 다시 묻는다. 그래도 근거가 없으면 text 는 빈 문자열.
+async function retryWithFullKnowledge(messages) {
+  try {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': API_KEY, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ model: MODEL, max_tokens: 768, system: `${SYSTEM_PROMPT}\n${TEMPLATE_RULES}`, messages })
+    });
+    if (!r.ok) return { text: '', in: 0, out: 0 };
+    const j = await r.json();
+    const text = (j.content || []).map((c) => c.text || '').join('').trim();
+    const usage = { in: j.usage?.input_tokens || 0, out: j.usage?.output_tokens || 0 };
+    if (!text || text.startsWith(NO_EVIDENCE)) return { text: '', ...usage };
+    return { text, ...usage };
+  } catch {
+    return { text: '', in: 0, out: 0 };
+  }
+}
+
 function clip(text, n) {
   const s = typeof text === 'string' ? text : '';
   return s.length > n ? s.slice(0, n) + '…' : s;
@@ -575,11 +595,11 @@ export default async function handler(req) {
     // 워크플로우 답변은 모델이 "[[근거없음]]" 만 출력하면 표준 안내문으로 바꿔 보낸다. (맨 앞 몇 글자만 확인하고 나머지는 그대로 통과)
     const checkMarker = !!workflowCategory;
     let tokIn = clsUsage.in, tokOut = clsUsage.out, buf = '', text = '';
-    let decided = !checkMarker, refused = false;
+    let decided = !checkMarker, refused = false, retried = false, rescued = false;
     const held = [];
     const dec = new TextDecoder();
     const meter = new TransformStream({
-      transform(chunk, ctrl) {
+      async transform(chunk, ctrl) {
         buf += dec.decode(chunk, { stream: true });
         let i;
         while ((i = buf.indexOf('\n')) >= 0) {
@@ -598,16 +618,29 @@ export default async function handler(req) {
         if (t && !NO_EVIDENCE.startsWith(t.slice(0, NO_EVIDENCE.length))) {
           decided = true; held.forEach((c) => ctrl.enqueue(c)); held.length = 0;       // 일반 답변
         } else if (t.startsWith(NO_EVIDENCE)) {
-          decided = true; refused = true; held.length = 0;
-          ctrl.enqueue(sse({ type: 'wssup_meta', mode: 'refusal' }));
-          ctrl.enqueue(sse({ type: 'content_block_delta', delta: { text: STANDARD_MSG[lang] || STANDARD_MSG.ko } }));
-          ctrl.enqueue(sse({ type: 'message_stop' }));
+          decided = true; held.length = 0;
+          // 분류가 일부 근거만 골라 줬을 수 있으니, 거절하기 전에 전체 지식으로 한 번 더 확인한다.
+          const again = await retryWithFullKnowledge(messages, clsUsage);
+          retried = true;
+          tokIn += again.in; tokOut += again.out;
+          if (again.text) {
+            rescued = true;
+            ctrl.enqueue(sse({ type: 'content_block_delta', delta: { text: again.text } }));
+            ctrl.enqueue(sse({ type: 'message_stop' }));
+          } else {
+            refused = true;
+            ctrl.enqueue(sse({ type: 'wssup_meta', mode: 'refusal' }));
+            ctrl.enqueue(sse({ type: 'content_block_delta', delta: { text: STANDARD_MSG[lang] || STANDARD_MSG.ko } }));
+            ctrl.enqueue(sse({ type: 'message_stop' }));
+          }
         }
       },
       async flush(ctrl) {
         if (!decided) { held.forEach((c) => ctrl.enqueue(c)); held.length = 0; }
         if (simple) return;
         const fields = [[`tok_in:${mode}`, tokIn], [`tok_out:${mode}`, tokOut], [`lat_ms:${mode}`, Date.now() - t0], [`lat_n:${mode}`, 1]];
+        if (retried) fields.push('retry:full');
+        if (rescued) fields.push('retry:rescued');
         if (refused) fields.push('refusal', 'refusal:no_evidence');
         await track(fields);
         if (refused) await logUnresolved(message, categoriesUsed ? categoriesUsed[0] : '', 'no_evidence');
