@@ -883,7 +883,12 @@ details[open] .faq-arr{transform:rotate(180deg);}
 .fp-tab.on{background:#fff;color:var(--blue);}
 .fp-img-wrap{width:100%;overflow:hidden;}
 .fp-img-wrap img{width:100%;display:block;}
-.fp-close{background:none;border:none;color:#fff;font-size:20px;cursor:pointer;padding:0 4px;line-height:1;}</style>
+.fp-close{background:none;border:none;color:#fff;font-size:20px;cursor:pointer;padding:0 4px;line-height:1;}
+/* 낮은 화면(노트북·브라우저 확대)에서는 데스크톱 레이아웃 전체를 비율로 줄여 한 화면에 맞춘다 */
+@media(min-width:1024px) and (max-height:820px){.app{zoom:.88;height:calc(100vh / .88) !important;}}
+@media(min-width:1024px) and (max-height:720px){.app{zoom:.78;height:calc(100vh / .78) !important;}}
+@media(min-width:1024px) and (max-height:620px){.app{zoom:.68;height:calc(100vh / .68) !important;}}
+</style>
 <script src="/courses-2026.js"></script>
 <script src="/pick-engine.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -4522,6 +4527,23 @@ function showFloor(bld,fl,btn){
       if(el)el.classList.add('on');
     };
   }
+})();
+</script>
+<script>
+// 첫 화면(스플래시)이 화면 높이보다 크면 비율을 줄여 전부 보이게 한다. (노트북·낮은 창 대응)
+(function(){
+  function fit(){
+    var sp=document.getElementById('splash'),inner=sp&&sp.querySelector('.splash-inner');
+    if(!inner||sp.classList.contains('hide')||sp.style.display==='none')return;
+    inner.style.zoom=1;
+    var avail=window.innerHeight-20,h=inner.offsetHeight;
+    if(h>avail)inner.style.zoom=Math.max(.45,avail/h).toFixed(3);
+  }
+  window.addEventListener('resize',fit);
+  window.addEventListener('load',function(){fit();setTimeout(fit,300);setTimeout(fit,1200);});
+  document.addEventListener('DOMContentLoaded',fit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  window.ssupFitSplash=fit;
 })();
 </script>
 </body>
