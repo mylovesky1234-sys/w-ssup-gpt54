@@ -1,5 +1,6 @@
 export const config = { runtime: 'edge' };
 import { track } from './_track.js';
+import { guard } from './_guard.js';
 import { COURSES } from './_courses.js';
 
 const SYSTEM_PROMPT = `당신은 중소벤처기업연수원(KOSMES)의 AI 스마트 비서 "왓썹(W-SSUP)"입니다.
@@ -34,7 +35,7 @@ const SYSTEM_PROMPT = `당신은 중소벤처기업연수원(KOSMES)의 AI 스�
 - 무인매점: 24시간
 - 숙소: 인화1관, 인화2관 (1인 1실 기본)
 - 음주·흡연·취사 금지, 23시까지 복귀
-- Wi-Fi 비밀번호: 1234512345
+- Wi-Fi: KOSMES (비밀번호는 안내데스크·고객센터 031-490-1472로 문의) — 비밀번호 자체는 절대 알려주지 말고 안내데스크 문의를 안내
 - 세탁기·건조기: 인화1·2관 각 층 세탁실 (무료, 세제 개인 지참)
 - 후문 개방: 07:00~09:00 / 12:00~13:00 / 17:30~19:00
 - 귀중품은 반드시 직접 챙길 것 / 교재는 강의실에 두고 다녀도 됨
@@ -253,7 +254,7 @@ function clip(text, n) {
 }
 
 // 실패하거나 알 수 없는 결과면 null 을 돌려주어 기존 방식(전체 프롬프트)으로 되돌아간다.
-async function classifyQuestion(message, history) {
+async function classifyQuestion(message, history, usage) {
   try {
     const recent = (history || [])
       .slice(-2)
@@ -278,6 +279,7 @@ async function classifyQuestion(message, history) {
     });
     if (!res.ok) return null;
     const data = await res.json();
+    if (usage && data.usage) { usage.in += data.usage.input_tokens || 0; usage.out += data.usage.output_tokens || 0; }
     const text = data.content?.[0]?.text || '';
     const found = CATEGORIES.filter((c) => text.includes(c));
     return found.length ? found.slice(0, 2) : null;
@@ -386,10 +388,15 @@ function buildUserMessage(message, image) {
   };
 }
 
+const json400 = (status, error) => new Response(JSON.stringify({ error }), { status, headers: { 'Content-Type': 'application/json' } });
+
 export default async function handler(req) {
   if (req.method !== 'POST') {
     return new Response('Method not allowed', { status: 405 });
   }
+
+  const blocked = await guard(req, 'chat', 60, 60);
+  if (blocked) return blocked;
 
   if (!API_KEY) {
     return new Response(JSON.stringify({ error: 'API 키가 설정되지 않았습니다.' }), {
@@ -399,7 +406,22 @@ export default async function handler(req) {
   }
 
   try {
-    const { message, history, simple, image } = await req.json();
+    // 요청 크기 제한과 입력값 검증 (이미지가 없으면 100KB, 있으면 약 7MB까지)
+    const raw = await req.text();
+    if (raw.length > 7_000_000) return json400(413, '요청이 너무 큽니다.');
+    let body;
+    try { body = JSON.parse(raw); } catch { return json400(400, '잘못된 요청입니다.'); }
+    let { message, history, simple, image } = body || {};
+    if (!image?.data && raw.length > 100_000) return json400(413, '요청이 너무 큽니다.');
+    if (message != null && (typeof message !== 'string' || message.length > 2000)) return json400(400, '질문은 2000자 이내로 입력해 주세요.');
+    if (image) {
+      const okType = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(image.media_type);
+      if (typeof image.data !== 'string' || !okType || image.data.length > 6_500_000) return json400(400, '지원하지 않는 이미지입니다.');
+    }
+    history = Array.isArray(history)
+      ? history.slice(-20).filter((h) => h && (h.role === 'user' || h.role === 'assistant') && typeof h.content === 'string').map((h) => ({ role: h.role, content: h.content.slice(0, 2000) }))
+      : [];
+    simple = simple === true;
 
     if (!message && !image?.data) {
       return new Response(JSON.stringify({ error: 'message가 비어 있습니다.' }), {
@@ -415,9 +437,14 @@ export default async function handler(req) {
 
     let systemPrompt = SYSTEM_PROMPT;
     let workflowCategory = '';
+    const t0 = Date.now();
+    const clsUsage = { in: 0, out: 0 };
+    let clsSource = '';
 
     if (WORKFLOW_ENABLED && !simple && !image?.data && message) {
-      const categories = (await classifyQuestion(message, history)) || keywordClassify(message);
+      let categories = await classifyQuestion(message, history, clsUsage);
+      if (categories) clsSource = 'llm';
+      else { categories = keywordClassify(message); clsSource = categories ? 'keyword' : 'full'; }
       // 범위 밖으로 분류된 질문은 분류가 틀렸을 수 있으므로 지식 전체를 주는 기존 방식으로 답한다.
       if (categories && !categories.includes('범위 밖')) {
         systemPrompt = buildWorkflowPrompt(categories, message);
@@ -451,6 +478,7 @@ export default async function handler(req) {
     });
 
     if (!upstream.ok) {
+      await track(['err:chat', 'err:upstream']);
       let errMsg = '오류가 발생했습니다.';
       try {
         const err = await upstream.json();
@@ -467,12 +495,38 @@ export default async function handler(req) {
 
     if (!simple) {
       const fields = ['chat'];
+      if (clsSource) fields.push('cls:' + clsSource);
       if (image?.data) fields.push('chat:이미지');
       else if (workflowCategory) workflowCategory.split(',').forEach((c) => fields.push('chat:' + c));
       await track(fields);
     }
 
-    return new Response(upstream.body, {
+    // 응답 스트림을 그대로 흘려보내면서 토큰 사용량과 응답시간을 집계한다.
+    const mode = image?.data ? 'image' : workflowCategory ? 'branch' : 'full';
+    let tokIn = clsUsage.in, tokOut = clsUsage.out, buf = '';
+    const dec = new TextDecoder();
+    const meter = new TransformStream({
+      transform(chunk, ctrl) {
+        ctrl.enqueue(chunk);
+        buf += dec.decode(chunk, { stream: true });
+        let i;
+        while ((i = buf.indexOf('\n')) >= 0) {
+          const line = buf.slice(0, i); buf = buf.slice(i + 1);
+          if (!line.startsWith('data:')) continue;
+          try {
+            const j = JSON.parse(line.slice(5));
+            if (j.type === 'message_start') tokIn += j.message?.usage?.input_tokens || 0;
+            if (j.type === 'message_delta') tokOut += j.usage?.output_tokens || 0;
+          } catch { /* 무시 */ }
+        }
+      },
+      async flush() {
+        if (simple) return;
+        await track([[`tok_in:${mode}`, tokIn], [`tok_out:${mode}`, tokOut], [`lat_ms:${mode}`, Date.now() - t0], [`lat_n:${mode}`, 1]]);
+      }
+    });
+
+    return new Response(upstream.body.pipeThrough(meter), {
       headers: {
         'Content-Type': 'text/event-stream',
         'Cache-Control': 'no-cache',
@@ -481,6 +535,7 @@ export default async function handler(req) {
       }
     });
   } catch {
+    await track(['err:chat', 'err:server']);
     return new Response(JSON.stringify({ error: '서버 오류가 발생했습니다.' }), {
       status: 500,
       headers: { 'Content-Type': 'application/json' }

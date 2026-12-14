@@ -1,5 +1,6 @@
 export const config = { runtime: 'edge' };
 import { track } from './_track.js';
+import { guard } from './_guard.js';
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const REPORT_TO_EMAIL = 'mylovesky1234@gmail.com';
@@ -9,6 +10,9 @@ export default async function handler(req) {
     return new Response('Method not allowed', { status: 405 });
   }
 
+  const blocked = await guard(req, 'report', 10, 60);
+  if (blocked) return blocked;
+
   if (!RESEND_API_KEY) {
     return new Response(JSON.stringify({ error: '이메일 발송 설정이 완료되지 않았습니다.' }), {
       status: 500,
@@ -17,7 +21,11 @@ export default async function handler(req) {
   }
 
   try {
-    const { category, message } = await req.json();
+    const raw = await req.text();
+    if (raw.length > 8000) {
+      return new Response(JSON.stringify({ error: '신고 내용이 너무 깁니다.' }), { status: 413, headers: { 'Content-Type': 'application/json' } });
+    }
+    const { category, message } = JSON.parse(raw);
 
     if (!message || !message.trim()) {
       return new Response(JSON.stringify({ error: '신고 내용이 비어 있습니다.' }), {

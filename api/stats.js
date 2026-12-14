@@ -1,5 +1,5 @@
 export const config = { runtime: 'edge' };
-import { redis, trackEnabled, kstDate } from './_track.js';
+import { redis, trackEnabled, kstDate, key } from './_track.js';
 
 const toObj = (arr) => {
   const o = {};
@@ -12,7 +12,7 @@ export default async function handler() {
   if (!trackEnabled()) return json({ enabled: false });
   try {
     const days = Array.from({ length: 7 }, (_, i) => kstDate(i));
-    const out = await redis([['HGETALL', 'stats:all'], ...days.map((d) => ['HGETALL', `stats:${d}`])]);
+    const out = await redis([['HGETALL', key('stats:all')], ...days.map((d) => ['HGETALL', key(`stats:${d}`)])]);
     return json({
       enabled: true,
       total: toObj(out[0].result),
