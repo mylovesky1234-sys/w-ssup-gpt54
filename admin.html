@@ -224,7 +224,7 @@ function nSmall(n){return n>0&&n<30?' · 표본 '+n+'건(참고용)':(n>0?' · n
 
 function trendSvg(days){
   var W=520,H=190,P={l:34,r:10,t:10,b:24};
-  var ser=[['chat','TALK 질문',COLORS.talk],['pick','PICK',COLORS.pick],['report','신고',COLORS.view]];
+  var ser=[['chat','TALK(AI)',COLORS.talk],['pick','PICK',COLORS.pick],['report','신고',COLORS.view]];
   var max=1;days.forEach(function(d){ser.forEach(function(s){max=Math.max(max,d.counts[s[0]]||0);});});
   var iw=W-P.l-P.r,ih=H-P.t-P.b,n=days.length;
   var x=function(i){return P.l+(n<2?iw/2:iw*i/(n-1));},y=function(v){return P.t+ih-ih*v/max;};
@@ -241,12 +241,12 @@ function render(){
   $('scope').textContent=D.scope==='production'?'운영 데이터':(D.scope==='demo'?'시연 샘플':'미리보기 데이터');
   $('scope').className='scope '+(D.scope||'');$('scope2').textContent=$('scope').textContent;
   $('rangeLbl').textContent=D.range.from+' ~ '+D.range.to;
-  var chat=S('chat'),pick=S('pick'),rep=S('report'),img=S('chat:이미지'),visit=S('visit');
+  var chat=S('chat'),card=S('chat:card'),pick=S('pick'),rep=S('report'),img=S('chat:이미지'),visit=S('visit');
   var up=S('fb:up'),down=S('fb:down'),fbn=up+down;
   // 개요
   $('kpiMain').innerHTML=
     kpi('방문(세션)',visit?nf(visit):'—','기간 내 접속 세션',null)+
-    kpi('TALK 질문',nf(chat),'AI·분기형 답변 요청 수',COLORS.talk)+
+    kpi('TALK 질문',nf(chat+card),'AI 답변 '+nf(chat)+' · 안내 카드 '+nf(card),COLORS.talk)+
     kpi('PICK 추천',nf(pick),'업종·직무 / 자연어 / 이력 / 대화',COLORS.pick)+
     kpi('VIEW 이용',nf(img+rep),'이미지 분석 '+nf(img)+' · 불편신고 '+nf(rep),COLORS.view);
   $('trend').innerHTML=trendSvg(D.days);

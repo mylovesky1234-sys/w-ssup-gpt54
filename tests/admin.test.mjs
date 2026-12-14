@@ -197,3 +197,11 @@ test('위험신고: 접수 시 마스킹 저장, 관리자만 상태·조치 메
     assert.equal(Object.keys(store).length, 0);
   } finally { globalThis.fetch = prev; }
 });
+
+
+test('track: 안내 카드로 답한 질문(talk:card)도 TALK 질문 수에 집계된다', async () => {
+  redisCalls = [];
+  const res = await track(post('/api/track', { event: 'talk:card' }));
+  assert.equal(res.status, 200);
+  assert.ok(redisCalls.some((c) => c[0] === 'HINCRBY' && c[2] === 'chat:card'));
+});
