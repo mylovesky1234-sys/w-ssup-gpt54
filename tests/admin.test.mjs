@@ -146,7 +146,7 @@ test('근거 부족(범위 밖) 질문은 마스킹된 채로 미해결 질문�
     return new Response(JSON.stringify({ content: [{ text: '범위 밖' }], usage: { input_tokens: 80, output_tokens: 3 } }));
   };
   redisCalls = [];
-  const res = await chat(post('/api/chat', { message: '로또 번호 알려줘 연락처 010-9999-8888', history: [] }));
+  const res = await chat(post('/api/chat', { message: '로또 당첨번호 알려줘 010-9999-8888', history: [] }));
   globalThis.fetch = orig;
   assert.equal(res.headers.get('X-Answer-Mode'), 'refusal');
   assert.ok(has('HINCRBY', 'refusal') && has('HINCRBY', 'refusal:out_of_scope') && has('HINCRBY', 'unresolved'));
