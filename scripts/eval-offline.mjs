@@ -47,7 +47,7 @@ const maskedOk = pii.filter((s) => !leak(maskText(s))).length;
 const keepOk = keep.filter((s) => maskText(s) === s).length;
 
 const res = {
-  meta: { dataKind: 'real-measured(API 없이 계산 가능한 계층)', ranAt: new Date().toISOString(), questionSet: doc._meta.status, note: 'AI 답변 자체의 정확도가 아님. 분류·근거선별·차단·마스킹 계층의 측정이며, 모델 호출은 가짜로 대체했고(범위 밖 차단은 LLM 분류가 필요해 PC 평가 항목) 실제 분류는 LLM→키워드 순서라 분류 정확도는 "키워드 분류 단독(대체 경로)" 값이다.' },
+  meta: { dataKind: 'real-measured(API 없이 계산 가능한 계층)', ranAt: new Date().toISOString(), questionSet: doc._meta.status, note: '주의: 2026-12-14 평가 문항을 본 뒤 키워드를 보강했으므로(키워드 분류 75.0%→보강 후 100%) 보강 후 분류 수치는 낙관적이며 성능 근거로 쓰지 않는다. AI 답변 자체의 정확도가 아님. 분류·근거선별·차단·마스킹 계층의 측정이며, 모델 호출은 가짜로 대체했고(범위 밖 차단은 LLM 분류가 필요해 PC 평가 항목) 실제 분류는 LLM→키워드 순서라 분류 정확도는 "키워드 분류 단독(대체 경로)" 값이다.' },
   classification: { n, correct: catOk, wrong: n - catOk - unclassified, unclassified, rate: catOk / n, ci95: wilson(catOk, n), definition: '정답 분류가 키워드 분류 결과에 포함됨. 키워드로 분류 못한 질문(unclassified)은 지식 전체 주입으로 안전하게 대체되어 근거 포함률에는 영향이 없다.' },
   evidenceRecall: { n, branch: { hits: recB, rate: recB / n, ci95: wilson(recB, n) }, full: { hits: recF, rate: recF / n }, definition: '모델에 전달된 근거(system) 안에 정답 키워드가 포함됨' },
   contextSize: { avgCharsBranch: Math.round(avgB), avgCharsFull: Math.round(avgF), reduction: 1 - avgB / avgF, unit: '문자 수(토큰 수에 비례)' },

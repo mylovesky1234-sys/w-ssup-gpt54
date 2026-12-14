@@ -1,30 +1,30 @@
 {
  "meta": {
   "dataKind": "real-measured(API 없이 계산 가능한 계층)",
-  "ranAt": "2026-12-14T09:12:39.641Z",
+  "ranAt": "2026-12-14T09:55:38.034Z",
   "questionSet": "초안 — 연수원 담당자 검수 필요",
-  "note": "AI 답변 자체의 정확도가 아님. 분류·근거선별·차단·마스킹 계층의 측정이며, 모델 호출은 가짜로 대체했고(범위 밖 차단은 LLM 분류가 필요해 PC 평가 항목) 실제 분류는 LLM→키워드 순서라 분류 정확도는 \"키워드 분류 단독(대체 경로)\" 값이다."
+  "note": "주의: 2026-12-14 평가 문항을 본 뒤 키워드를 보강했으므로(키워드 분류 75.0%→보강 후 100%) 보강 후 분류 수치는 낙관적이며 성능 근거로 쓰지 않는다. AI 답변 자체의 정확도가 아님. 분류·근거선별·차단·마스킹 계층의 측정이며, 모델 호출은 가짜로 대체했고(범위 밖 차단은 LLM 분류가 필요해 PC 평가 항목) 실제 분류는 LLM→키워드 순서라 분류 정확도는 \"키워드 분류 단독(대체 경로)\" 값이다."
  },
  "classification": {
   "n": 36,
-  "correct": 27,
-  "wrong": 1,
-  "unclassified": 8,
-  "rate": 0.75,
+  "correct": 36,
+  "wrong": 0,
+  "unclassified": 0,
+  "rate": 1,
   "ci95": [
-   0.5892923231679658,
-   0.862496761607746
+   0.9035781695514236,
+   1
   ],
   "definition": "정답 분류가 키워드 분류 결과에 포함됨. 키워드로 분류 못한 질문(unclassified)은 지식 전체 주입으로 안전하게 대체되어 근거 포함률에는 영향이 없다."
  },
  "evidenceRecall": {
   "n": 36,
   "branch": {
-   "hits": 35,
-   "rate": 0.9722222222222222,
+   "hits": 36,
+   "rate": 1,
    "ci95": [
-    0.8582996626496918,
-    0.9950797197044302
+    0.9035781695514236,
+    1
    ]
   },
   "full": {
@@ -34,9 +34,9 @@
   "definition": "모델에 전달된 근거(system) 안에 정답 키워드가 포함됨"
  },
  "contextSize": {
-  "avgCharsBranch": 2772,
+  "avgCharsBranch": 1713,
   "avgCharsFull": 6322,
-  "reduction": 0.5614652536117263,
+  "reduction": 0.7290502302365637,
   "unit": "문자 수(토큰 수에 비례)"
  },
  "falseRefusal": {
@@ -68,23 +68,23 @@
   {
    "id": "T02",
    "cat": "교통",
-   "predicted": "full",
-   "catOk": false,
+   "predicted": "교통",
+   "catOk": true,
    "refused": false,
    "recallBranch": true,
    "recallFull": true,
-   "charsBranch": 6322,
+   "charsBranch": 1200,
    "charsFull": 6322
   },
   {
    "id": "T03",
    "cat": "교통",
-   "predicted": "full",
-   "catOk": false,
+   "predicted": "교통",
+   "catOk": true,
    "refused": false,
    "recallBranch": true,
    "recallFull": true,
-   "charsBranch": 6322,
+   "charsBranch": 1200,
    "charsFull": 6322
   },
   {
@@ -112,12 +112,12 @@
   {
    "id": "T06",
    "cat": "숙박·생활",
-   "predicted": "full",
-   "catOk": false,
+   "predicted": "숙박·생활",
+   "catOk": true,
    "refused": false,
    "recallBranch": true,
    "recallFull": true,
-   "charsBranch": 6322,
+   "charsBranch": 1268,
    "charsFull": 6322
   },
   {
@@ -178,23 +178,23 @@
   {
    "id": "T12",
    "cat": "숙박·생활",
-   "predicted": "full",
-   "catOk": false,
+   "predicted": "숙박·생활",
+   "catOk": true,
    "refused": false,
    "recallBranch": true,
    "recallFull": true,
-   "charsBranch": 6322,
+   "charsBranch": 1268,
    "charsFull": 6322
   },
   {
    "id": "T13",
    "cat": "숙박·생활",
-   "predicted": "full",
-   "catOk": false,
+   "predicted": "숙박·생활",
+   "catOk": true,
    "refused": false,
    "recallBranch": true,
    "recallFull": true,
-   "charsBranch": 6322,
+   "charsBranch": 1268,
    "charsFull": 6322
   },
   {
@@ -211,12 +211,12 @@
   {
    "id": "T15",
    "cat": "신청·취소",
-   "predicted": "과정·일정",
-   "catOk": false,
+   "predicted": "신청·취소,과정·일정",
+   "catOk": true,
    "refused": false,
-   "recallBranch": false,
+   "recallBranch": true,
    "recallFull": true,
-   "charsBranch": 1096,
+   "charsBranch": 1787,
    "charsFull": 6322
   },
   {
@@ -321,12 +321,12 @@
   {
    "id": "T25",
    "cat": "출석·수료",
-   "predicted": "full",
-   "catOk": false,
+   "predicted": "출석·수료",
+   "catOk": true,
    "refused": false,
    "recallBranch": true,
    "recallFull": true,
-   "charsBranch": 6322,
+   "charsBranch": 2026,
    "charsFull": 6322
   },
   {
@@ -376,12 +376,12 @@
   {
    "id": "T30",
    "cat": "회원·기업정보",
-   "predicted": "full",
-   "catOk": false,
+   "predicted": "회원·기업정보",
+   "catOk": true,
    "refused": false,
    "recallBranch": true,
    "recallFull": true,
-   "charsBranch": 6322,
+   "charsBranch": 2168,
    "charsFull": 6322
   },
   {
@@ -409,12 +409,12 @@
   {
    "id": "T33",
    "cat": "이러닝",
-   "predicted": "full",
-   "catOk": false,
+   "predicted": "이러닝",
+   "catOk": true,
    "refused": false,
    "recallBranch": true,
    "recallFull": true,
-   "charsBranch": 6322,
+   "charsBranch": 1346,
    "charsFull": 6322
   },
   {
