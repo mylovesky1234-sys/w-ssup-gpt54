@@ -120,6 +120,7 @@ th{color:var(--sub);font-weight:600}
         <div class="card"><h3>관심 업종</h3><div id="pickInds"></div></div>
         <div class="card"><h3>관심 직무 TOP</h3><div id="pickJobs"></div></div>
         <div class="card"><h3>많이 추천된 과정 TOP <small>상위 3개 기준</small></h3><div id="pickCourses"></div></div>
+        <div class="card"><h3>추천 도움 평가 <small>이용자 실제 평가</small></h3><div id="pickFb"></div></div>
       </div>
     </section>
 
@@ -293,6 +294,8 @@ function render(){
   var cr=sumPrefix('pickcourse:'),crt=0;for(var c in cr)crt+=cr[c];
   var title=function(code){var f=(window.SSUP_ANNUAL||[]).filter(function(x){return x.code===code;})[0];return f?f.title:code;};
   $('pickCourses').innerHTML=bars(sorted(cr).slice(0,8),COLORS.pick,crt,title);
+  var pu=S('fb:up:pick'),pd=S('fb:down:pick'),pn=pu+pd;
+  $('pickFb').innerHTML=pn?('<div class="kpi"><div class="v">'+pct(pu/pn)+'</div><div class="s">도움이 됐다는 평가 · 👍 '+pu+' / 👎 '+pd+nSmall(pn)+'</div></div>'):'<div class="empty">아직 평가가 없어요</div>';
   // 의견
   $('fbSummary').innerHTML=fbn?('<div class="kpi"><div class="v">'+pct(posRate)+'</div><div class="s">긍정 평가율 · 👍 '+up+' / 👎 '+down+nSmall(fbn)+'</div></div>'+bars([['👍 도움이 됐어요',up]],COLORS.view,fbn)+bars([['👎 아쉬웠어요',down]],COLORS.bad,fbn)):'<div class="empty">아직 평가가 없어요</div>';
   $('fbReasons').innerHTML=bars(sorted(sumPrefix('fb:reason:')),COLORS.bad,down);

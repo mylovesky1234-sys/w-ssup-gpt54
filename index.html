@@ -2145,6 +2145,7 @@ function ssupPickCards(courses, resEl, intro, pcts, note){
           +'<div style="flex-shrink:0;font-size:16px;font-weight:700;color:var(--blue);background:var(--blue-lt);padding:2px 7px;border-radius:6px;white-space:nowrap;">'+CL('reason')+'</div>'
           +'<div style="font-size:17px;color:var(--t1);line-height:1.5;">'+c.reason+'</div>'
         +'</div>'
+        +(c.basisHtml||'')
         +'<div style="display:flex;gap:8px;margin-bottom:12px;">'
           +'<div style="flex-shrink:0;font-size:16px;font-weight:700;color:#0CA678;background:var(--teal-lt);padding:2px 7px;border-radius:6px;white-space:nowrap;">'+(note?'과정 정보':CL('effect'))+'</div>'
           +'<div style="font-size:17px;color:var(--t1);line-height:1.5;">'+c.effect+'</div>'
@@ -2235,6 +2236,32 @@ function pickFromDB(tags, count){
 
 var ANNUAL_NOTE='※ 2026년 연간일정 기준 추천입니다. 태그는 과정명으로 자동 부여한 초안이며, 정확한 일정은 SSUP 홈페이지를 확인해주세요.';
 
+
+// 추천 산출 근거 패널: 알고리즘이 실제로 계산한 값을 그대로 보여준다.
+function basisHtml(x){
+  var b=x&&x.basis;if(!b)return '';
+  function chip(t,on){return '<span style="display:inline-block;margin:2px 4px 2px 0;padding:1px 9px;border-radius:99px;font-size:14px;border:1px solid '+(on?'#0CA678':'var(--border)')+';background:'+(on?'#E6FCF5':'transparent')+';color:'+(on?'#087f5b':'var(--t2)')+';font-weight:'+(on?'700':'400')+';">'+(on?'✓ ':'')+t+'</span>';}
+  var rows='';
+  if(b.method==='R1'){
+    rows+='<div style="margin-bottom:6px;"><b>내 조건 태그</b><br>'+b.userTags.map(function(t){return chip(t,b.matched.indexOf(t)>=0);}).join('')+'</div>';
+    rows+='<div style="margin-bottom:6px;"><b>과정 태그</b><br>'+b.courseTags.map(function(t){return chip(t,b.matched.indexOf(t)>=0);}).join('')+'</div>';
+    rows+='<div>① 점수 = |내 조건 ∩ 과정 태그| = <b>'+b.score+'</b><br>② 동점일 때 보조값 = 일치 ÷ 과정 태그 수 = '+b.matched.length+' ÷ '+b.courseTags.length+' = <b>'+b.ratio.toFixed(2)+'</b><br>③ 적합도 = 일치 ÷ 내 조건 태그 수 = '+b.matched.length+' ÷ '+b.userTags.length+' = <b>'+Math.round(100*b.matched.length/b.userTags.length)+'%</b></div>';
+    rows+='<div style="color:var(--t2);margin-top:4px;">방식: 태그 매칭(R1) — 점수가 높은 순, 동점이면 보조값이 높은 순</div>';
+  }else if(b.method==='R2'){
+    var vk=Object.keys(b.vec);
+    rows+='<div style="margin-bottom:6px;"><b>관심 벡터</b> (들은 과정의 태그 빈도)<br>'+vk.map(function(t){return chip(t+' ×'+b.vec[t],b.matched.indexOf(t)>=0);}).join('')+'</div>';
+    rows+='<div style="margin-bottom:6px;"><b>과정 태그</b><br>'+b.courseTags.map(function(t){return chip(t,b.matched.indexOf(t)>=0);}).join('')+'</div>';
+    rows+='<div>코사인 유사도 = (벡터·과정태그) ÷ (|벡터| × √태그수)<br>= '+b.dot+' ÷ ('+b.norm.toFixed(2)+' × √'+b.nTc+') = <b>'+b.cos.toFixed(2)+'</b></div>';
+    rows+='<div style="color:var(--t2);margin-top:4px;">방식: 수강이력 기반(R2) — 유사도가 높은 순</div>';
+  }
+  if(b.industryRule)rows+='<div style="color:var(--t2);margin-top:4px;">업종 규칙: '+b.industryRule+'</div>';
+  return '<details style="margin:0 0 12px;"><summary style="cursor:pointer;font-size:16px;font-weight:700;color:var(--blue);">📐 추천 산출 근거 보기</summary><div style="margin-top:8px;padding:10px 12px;background:var(--surf);border:1px solid var(--border);border-radius:10px;font-size:15.5px;line-height:1.6;color:var(--t1);">'+rows+'<div style="color:var(--t2);margin-top:6px;">※ 과정 태그는 과정명에서 자동 부여한 초안이에요.</div></div></details>';
+}
+function pickFb(btn,vote){
+  var row=btn.closest('.pick-fb');
+  ssupSendFb({vote:vote,reason:vote==='down'?'기타':undefined,cat:'pick'});
+  row.innerHTML='<span style="font-size:15px;color:var(--teal);font-weight:700;">'+(vote==='up'?'👍 감사합니다!':'🙏 의견 감사합니다. 개선에 반영할게요!')+'</span>';
+}
 function annualCards(items,resEl,extraHtml,matchLabel){
   if(!items.length){
     resEl.innerHTML=(extraHtml||'')+'<div style="padding:18px 14px;text-align:center;color:var(--t2);font-size:17px;line-height:1.6;">조건에 맞는 과정을 찾지 못했어요.<br>직무를 선택하거나 요청을 조금 더 구체적으로 적어 주세요.</div>';
@@ -2245,10 +2272,11 @@ function annualCards(items,resEl,extraHtml,matchLabel){
     return {code:c.code,title:c.title,days:c.days||Math.max(1,Math.ceil(c.hoursNum/8)),fee:'',tags:c.tags,
       reason:(matchLabel||'일치 태그')+': '+x.matched.join(', '),
       effect:'연수시간 '+c.hoursNum+'시간 · '+c.duration+' · 2026년 개강 '+SSUPPick.monthsLabel(c),
-      apply:nx?nx.label:'올해 남은 일정 없음',badge:''};
+      apply:nx?nx.label:'올해 남은 일정 없음',badge:'',basisHtml:basisHtml(x)};
   });
   ssupPickCards(courses,resEl,'',items.map(function(x){return Math.max(1,Math.min(100,x.fit));}),ANNUAL_NOTE);
   if(extraHtml)resEl.insertAdjacentHTML('afterbegin',extraHtml);
+  resEl.insertAdjacentHTML('beforeend','<div class="pick-fb" style="display:flex;align-items:center;gap:8px;margin:8px 2px 0;font-size:15px;color:var(--t2);">이 추천이 도움이 됐나요? <button onclick="pickFb(this,\'up\')" style="background:none;border:1px solid var(--border);border-radius:99px;padding:3px 12px;cursor:pointer;font-size:16px;">👍</button><button onclick="pickFb(this,\'down\')" style="background:none;border:1px solid var(--border);border-radius:99px;padding:3px 12px;cursor:pointer;font-size:16px;">👎</button></div>');
 }
 
 function condBox(html){
@@ -2348,7 +2376,7 @@ function doPick2(){
     var hit=top5.some(function(x){return x.course.code===l.hidden;});
     var taken=l.history.map(function(c){return '· '+courseByCode(c).title;}).join('<br>');
     var box=condBox('📚 <b>수강 이력</b> (직무: '+l.job+')<br>'+taken
-      +'<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);font-size:15px;color:var(--t2);">🎯 검증: 숨겨둔 과정 「'+hidden.title+'」이 전체 일정 기준 상위 5개 추천에 '+(hit?'<b style="color:#0CA678;">포함됩니다</b>':'<b>포함되지 않습니다</b>')+'.</div>');
+      +'<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);font-size:15px;color:var(--t2);">🎯 가상 검증: 숨겨둔 과정 「'+hidden.title+'」이 전체 일정 기준 상위 5개 추천에 '+(hit?'<b style="color:#0CA678;">포함됩니다</b>':'<b>포함되지 않습니다</b>')+'.<br><span style="font-size:13px;">※ 가상 연수생 1명에 대한 참고용 확인이며 실제 추천 성능을 뜻하지 않아요.</span></div>');
     annualCards(items,res,box,'들은 과정과 겹치는 분야');
   });
 }

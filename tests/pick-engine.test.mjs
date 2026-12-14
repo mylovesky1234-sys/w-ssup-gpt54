@@ -79,3 +79,68 @@ test('날짜 미정(월만 있는 일정)은 월로만 표시된다', () => {
   const tbd = C.filter((x) => x.sessions.some((s) => s[1] === 0));
   assert.equal(tbd.length, 4);
 });
+
+test('근거: R1 결과에 일치 태그·점수·보조값이 담겨 화면의 산출 근거와 일치한다', () => {
+  const r = P.recommendByTags(C, { industry: '제조업', jobs: ['생산·품질', '설비·자동화'] }, { n: 3, today: early });
+  for (const x of r) {
+    const b = x.basis;
+    assert.equal(b.method, 'R1');
+    assert.equal(b.score, x.score);
+    assert.equal(b.score, b.matched.length);
+    assert.deepEqual(b.matched, b.userTags.filter((t) => b.courseTags.includes(t)));
+    assert.ok(Math.abs(b.ratio - b.matched.length / b.courseTags.length) < 1e-12);
+    assert.equal(x.fit, Math.round((100 * b.matched.length) / b.userTags.length));
+  }
+});
+
+test('근거: R2 코사인 유사도는 벡터·과정 태그로 다시 계산한 값과 같다', () => {
+  const taken = C.filter((c) => c.tags.includes('생산·품질')).slice(0, 2).map((c) => c.code);
+  const r = P.recommendByHistory(C, taken, { industry: '제조업', n: 3, upcomingOnly: false });
+  assert.ok(r.length);
+  for (const x of r) {
+    const b = x.basis;
+    let dot = 0;
+    for (const t of b.courseTags) dot += b.vec[t] || 0;
+    const norm = Math.sqrt(Object.values(b.vec).reduce((s, v) => s + v * v, 0));
+    assert.ok(Math.abs(b.cos - dot / (norm * Math.sqrt(b.courseTags.length))) < 1e-12);
+    assert.equal(b.dot, dot);
+  }
+});
+
+test('업종: 제조업이 아니면 근거에 "공통 과정만" 규칙이 표시된다', () => {
+  const r = P.recommendByTags(C, { industry: '서비스업', jobs: ['영업·마케팅'] }, { n: 3, today: early });
+  assert.ok(r.length && r.every((x) => x.course.ind === '공통' && x.basis.industryRule));
+});
+
+test('평가 독립성: 제목 유사형 정답은 태그를 바꿔도(섞어도) 똑같이 만들어진다', () => {
+  const a = P.makeLearnersTitleTruth(C, 50, 7);
+  const tags = C.map((c) => c.tags);
+  const shuffled = C.map((c, i) => ({ ...c, tags: tags[(i * 7 + 3) % tags.length] }));
+  const b = P.makeLearnersTitleTruth(shuffled, 50, 7);
+  assert.deepEqual(a, b);
+  // 반대로 태그형 정답은 태그에 의존한다(그래서 두 기준을 함께 보고한다)
+  const t1 = P.makeLearnersTagTruth(C, globalThis.SSUP_JOB_TAGS, 30, 7);
+  const t2 = P.makeLearnersTagTruth(shuffled, globalThis.SSUP_JOB_TAGS, 30, 7);
+  assert.notDeepEqual(t1, t2);
+});
+
+test('교차 평가: 같은 시드면 결과가 같고, 모든 방식이 무작위보다 높으며, 기준마다 유리한 방식이 다르다', () => {
+  const m1 = P.evaluateMatrix(C, globalThis.SSUP_JOB_TAGS, { k: 5, n: 120, seed: 11 });
+  const m2 = P.evaluateMatrix(C, globalThis.SSUP_JOB_TAGS, { k: 5, n: 120, seed: 11 });
+  assert.deepEqual(m1, m2);
+  for (const t of ['tag', 'title']) {
+    const r = m1.truths[t];
+    for (const a of ['R1', 'R2', 'B1']) {
+      assert.ok(r[a].rate > r.R0.rate, `${t}/${a}`);
+      assert.ok(r[a].ci[0] <= r[a].rate && r[a].rate <= r[a].ci[1]);
+    }
+  }
+  assert.ok(m1.truths.title.B1.rate > m1.truths.title.R1.rate);   // 제목 기준에서는 제목 유사도가 유리
+  assert.ok(m1.truths.tag.R2.rate > m1.truths.tag.B1.rate);       // 태그 기준에서는 태그 기반이 유리
+});
+
+test('Wilson 구간: 경계 값 처리', () => {
+  assert.deepEqual(P.wilson(0, 0), [0, 0]);
+  const [lo, hi] = P.wilson(8, 18);
+  assert.ok(lo > 0.2 && hi < 0.7 && lo < 8 / 18 && hi > 8 / 18);
+});
