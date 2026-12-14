@@ -1,5 +1,5 @@
 export const config = { runtime: 'edge' };
-import { track } from './_track.js';
+import { track, logUnresolved } from './_track.js';
 import { guard } from './_guard.js';
 import { COURSES } from './_courses.js';
 
@@ -158,7 +158,8 @@ const TEMPLATE_RULES = `
 - 질문에 대한 핵심 답을 첫 문장에 먼저 제시
 - 절차 설명은 최대 3항목, 전체 5문장 이내 (시간표·목록처럼 항목 나열이 필요한 경우는 예외)
 - 번호·날짜·금액·전화번호는 위 안내 정보의 표기를 그대로 사용
-- 위 안내 정보에 없는 내용은 추측하지 말고 문의처를 안내`;
+- 위 안내 정보에 없는 내용은 추측하지 말 것
+- (최우선, 위의 '모르는 내용은 문의처 안내' 규칙보다 우선) 위 안내 정보만으로 질문에 답할 수 없으면 다른 말 없이 정확히 [[근거없음]] 한 단어만 출력`;
 
 function splitPrompt(prompt) {
   const rulesIdx = prompt.indexOf('## 답변 규칙');
@@ -235,6 +236,53 @@ function courseEvidence(message) {
   if (!found.length) return '';
   const lines = found.map((c) => `- ${c.title} (${c.code}) | ${c.duration} · ${c.hoursNum}시간 | 개강: ${c.sessions.map(sessionText).join(', ')}`);
   return `### 2026 연간 과정 일정 (질문과 가장 비슷한 과정)\n${lines.join('\n')}\n\n※ 위 목록에 없는 과정은 안내하지 말고, 정확한 일정은 SSUP 홈페이지에서 확인하도록 안내하세요.`;
+}
+
+// ── 근거 부족 처리 + 출처 표시 ─────────────────────────────────────
+const NO_EVIDENCE = '[[근거없음]]';
+const STANDARD_MSG = {
+  ko: '죄송해요. 제가 가진 안내 자료에서는 이 질문의 정확한 답을 찾지 못했어요.\n잘못된 정보를 드리지 않기 위해 추측해서 답하지 않을게요.\n\n📞 담당 사무실: 봉사관 203호 031-490-1257\n☎️ 대표 전화: 031-490-1472\n🌐 ssup.kosmes.or.kr\n\n담당자에게 문의하시면 정확하게 안내받으실 수 있어요 😊',
+  en: "Sorry, I couldn't find a reliable answer to this in my reference materials.\nTo avoid giving you wrong information, I won't guess.\n\n📞 Office (Bongsa Hall 203): 031-490-1257\n☎️ Main line: 031-490-1472\n🌐 ssup.kosmes.or.kr\n\nPlease contact the staff for an accurate answer 😊",
+  id: 'Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.\nAgar tidak memberi informasi yang salah, saya tidak akan menebak.\n\n📞 Kantor (Gedung Bongsa 203): 031-490-1257\n☎️ Telepon utama: 031-490-1472\n🌐 ssup.kosmes.or.kr\n\nSilakan hubungi petugas untuk jawaban yang akurat 😊',
+  ja: '申し訳ありません。手元の案内資料では、この質問への正確な回答が見つかりませんでした。\n誤った情報をお伝えしないよう、推測ではお答えしません。\n\n📞 担当事務室：奉仕館203号 031-490-1257\n☎️ 代表電話：031-490-1472\n🌐 ssup.kosmes.or.kr\n\n担当者へお問い合わせください 😊',
+  zh: '抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。\n为避免提供错误信息，我不会随意猜测。\n\n📞 负责办公室：奉仕馆203室 031-490-1257\n☎️ 总机：031-490-1472\n🌐 ssup.kosmes.or.kr\n\n请联系工作人员获取准确信息 😊'
+};
+function detectLang(message) {
+  const m = String(message || '');
+  if (m.includes('Please respond in English')) return 'en';
+  if (m.includes('Bahasa Indonesia')) return 'id';
+  if (m.includes('日本語で答えてください')) return 'ja';
+  if (m.includes('请用中文回答')) return 'zh';
+  return 'ko';
+}
+const SMALLTALK = /안녕|고마워|고맙|감사|반가|수고|하이|헬로|hello|hi\b|thanks|thank you|감사합니다|잘가|바이/i;
+
+const enc = new TextEncoder();
+const sse = (obj) => enc.encode(`data: ${JSON.stringify(obj)}\n\n`);
+// 표준 안내문을 Anthropic 스트림과 같은 형식으로 만든다 (클라이언트 처리 경로를 하나로 유지)
+function refusalStream(lang) {
+  return new ReadableStream({
+    start(c) {
+      c.enqueue(sse({ type: 'wssup_meta', mode: 'refusal' }));
+      c.enqueue(sse({ type: 'content_block_delta', delta: { text: STANDARD_MSG[lang] || STANDARD_MSG.ko } }));
+      c.enqueue(sse({ type: 'message_stop' }));
+      c.close();
+    }
+  });
+}
+// 이번 답변에 실제로 제공한 근거 목록(서버가 확정한 값만, 모델이 만든 값이 아님)
+function sourcesFor(categories, message) {
+  const out = [];
+  const seen = new Set(ALWAYS_SECTIONS);
+  for (const c of categories || []) {
+    for (const t of CATEGORY_SECTIONS[c] || []) {
+      if (!seen.has(t) && PROMPT_PARTS.sections[t]) { seen.add(t); out.push({ k: '안내', n: t }); }
+    }
+  }
+  if ((categories || []).includes('과정·일정')) {
+    for (const c of searchCourses(message)) out.push({ k: '일정', n: `${c.title} (${c.code})` });
+  }
+  return out;
 }
 
 function buildWorkflowPrompt(categories, message) {
@@ -441,24 +489,44 @@ export default async function handler(req) {
     const clsUsage = { in: 0, out: 0 };
     let clsSource = '';
 
+    let categoriesUsed = null;
+    const extraSources = [];
+    const special = needsWeather(message) || needsRestaurant(message);
+
     if (WORKFLOW_ENABLED && !simple && !image?.data && message) {
       let categories = await classifyQuestion(message, history, clsUsage);
       if (categories) clsSource = 'llm';
       else { categories = keywordClassify(message); clsSource = categories ? 'keyword' : 'full'; }
-      // 범위 밖으로 분류된 질문은 분류가 틀렸을 수 있으므로 지식 전체를 주는 기존 방식으로 답한다.
-      if (categories && !categories.includes('범위 밖')) {
+
+      if (categories && categories.includes('범위 밖')) {
+        // 분류가 틀렸을 수 있으니 키워드로 한 번 더 확인하고, 인사·날씨·맛집처럼 따로 처리되는 질문은 통과시킨다.
+        const alt = keywordClassify(message);
+        if (alt) { categories = alt; clsSource = 'keyword'; }
+        else if (special || SMALLTALK.test(message)) categories = ['범위 밖'];
+        else {
+          // 근거 부족: 모델을 호출하지 않고 표준 안내문 + 담당자 연락처로 답한다.
+          await track(['chat', 'chat:범위 밖', 'refusal', 'refusal:out_of_scope', 'cls:' + clsSource, ['tok_in:refusal', clsUsage.in], ['tok_out:refusal', clsUsage.out]]);
+          await logUnresolved(message, '범위 밖', 'out_of_scope');
+          return new Response(refusalStream(detectLang(message)), {
+            headers: { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', 'X-Accel-Buffering': 'no', 'X-Workflow-Category': encodeURIComponent('범위 밖'), 'X-Answer-Mode': 'refusal' }
+          });
+        }
+      }
+      if (categories) {
         systemPrompt = buildWorkflowPrompt(categories, message);
         workflowCategory = categories.join(',');
+        categoriesUsed = categories;
       }
     }
 
     if (needsWeather(message)) {
       const weatherInfo = await getWeather();
-      if (weatherInfo) systemPrompt += `\n\n${weatherInfo}`;
+      if (weatherInfo) { systemPrompt += `\n\n${weatherInfo}`; extraSources.push({ k: '실시간', n: '기상청 단기예보' }); }
     }
 
     if (needsRestaurant(message)) {
       systemPrompt += `\n\n${RESTAURANT_INFO}`;
+      extraSources.push({ k: '안내', n: '안산 지역 맛집 목록(연수생 추천 기준)' });
     }
 
     const upstream = await fetch('https://api.anthropic.com/v1/messages', {
@@ -503,11 +571,15 @@ export default async function handler(req) {
 
     // 응답 스트림을 그대로 흘려보내면서 토큰 사용량과 응답시간을 집계한다.
     const mode = image?.data ? 'image' : workflowCategory ? 'branch' : 'full';
-    let tokIn = clsUsage.in, tokOut = clsUsage.out, buf = '';
+    const lang = detectLang(message);
+    // 워크플로우 답변은 모델이 "[[근거없음]]" 만 출력하면 표준 안내문으로 바꿔 보낸다. (맨 앞 몇 글자만 확인하고 나머지는 그대로 통과)
+    const checkMarker = !!workflowCategory;
+    let tokIn = clsUsage.in, tokOut = clsUsage.out, buf = '', text = '';
+    let decided = !checkMarker, refused = false;
+    const held = [];
     const dec = new TextDecoder();
     const meter = new TransformStream({
       transform(chunk, ctrl) {
-        ctrl.enqueue(chunk);
         buf += dec.decode(chunk, { stream: true });
         let i;
         while ((i = buf.indexOf('\n')) >= 0) {
@@ -517,23 +589,41 @@ export default async function handler(req) {
             const j = JSON.parse(line.slice(5));
             if (j.type === 'message_start') tokIn += j.message?.usage?.input_tokens || 0;
             if (j.type === 'message_delta') tokOut += j.usage?.output_tokens || 0;
+            if (!decided && j.type === 'content_block_delta' && j.delta?.text) text += j.delta.text;
           } catch { /* 무시 */ }
         }
+        if (decided) { if (!refused) ctrl.enqueue(chunk); return; }
+        held.push(chunk);
+        const t = text.trim();
+        if (t && !NO_EVIDENCE.startsWith(t.slice(0, NO_EVIDENCE.length))) {
+          decided = true; held.forEach((c) => ctrl.enqueue(c)); held.length = 0;       // 일반 답변
+        } else if (t.startsWith(NO_EVIDENCE)) {
+          decided = true; refused = true; held.length = 0;
+          ctrl.enqueue(sse({ type: 'wssup_meta', mode: 'refusal' }));
+          ctrl.enqueue(sse({ type: 'content_block_delta', delta: { text: STANDARD_MSG[lang] || STANDARD_MSG.ko } }));
+          ctrl.enqueue(sse({ type: 'message_stop' }));
+        }
       },
-      async flush() {
+      async flush(ctrl) {
+        if (!decided) { held.forEach((c) => ctrl.enqueue(c)); held.length = 0; }
         if (simple) return;
-        await track([[`tok_in:${mode}`, tokIn], [`tok_out:${mode}`, tokOut], [`lat_ms:${mode}`, Date.now() - t0], [`lat_n:${mode}`, 1]]);
+        const fields = [[`tok_in:${mode}`, tokIn], [`tok_out:${mode}`, tokOut], [`lat_ms:${mode}`, Date.now() - t0], [`lat_n:${mode}`, 1]];
+        if (refused) fields.push('refusal', 'refusal:no_evidence');
+        await track(fields);
+        if (refused) await logUnresolved(message, categoriesUsed ? categoriesUsed[0] : '', 'no_evidence');
       }
     });
 
-    return new Response(upstream.body.pipeThrough(meter), {
-      headers: {
-        'Content-Type': 'text/event-stream',
-        'Cache-Control': 'no-cache',
-        'X-Accel-Buffering': 'no',
-        'X-Workflow-Category': workflowCategory ? encodeURIComponent(workflowCategory) : 'full'
-      }
-    });
+    const sources = [...(categoriesUsed ? sourcesFor(categoriesUsed, message) : []), ...extraSources];
+    const headers = {
+      'Content-Type': 'text/event-stream',
+      'Cache-Control': 'no-cache',
+      'X-Accel-Buffering': 'no',
+      'X-Workflow-Category': workflowCategory ? encodeURIComponent(workflowCategory) : 'full'
+    };
+    if (!simple && !image?.data) headers['X-Sources'] = encodeURIComponent(JSON.stringify(sources));
+
+    return new Response(upstream.body.pipeThrough(meter), { headers });
   } catch {
     await track(['err:chat', 'err:server']);
     return new Response(JSON.stringify({ error: '서버 오류가 발생했습니다.' }), {

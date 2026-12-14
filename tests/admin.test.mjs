@@ -138,3 +138,18 @@ test('삭제: 관리자만 목록·통계를 지울 수 있다', async () => {
   assert.equal((await r.json()).deleted, 3);
   assert.equal((await purge(post('/api/admin/purge', { target: 'nope' }, h))).status, 400);
 });
+
+test('근거 부족(범위 밖) 질문은 마스킹된 채로 미해결 질문에 쌓이고 refusal 로 집계된다', async () => {
+  const orig = globalThis.fetch;
+  globalThis.fetch = async (u, o) => {
+    if (String(u).startsWith('https://r.test')) return orig(u, o);
+    return new Response(JSON.stringify({ content: [{ text: '범위 밖' }], usage: { input_tokens: 80, output_tokens: 3 } }));
+  };
+  redisCalls = [];
+  const res = await chat(post('/api/chat', { message: '로또 번호 알려줘 연락처 010-9999-8888', history: [] }));
+  globalThis.fetch = orig;
+  assert.equal(res.headers.get('X-Answer-Mode'), 'refusal');
+  assert.ok(has('HINCRBY', 'refusal') && has('HINCRBY', 'refusal:out_of_scope') && has('HINCRBY', 'unresolved'));
+  const push = redisCalls.find((c) => c[0] === 'LPUSH' && c[1] === 'unres:log');
+  assert.ok(push && !push[2].includes('8888') && push[2].includes('out_of_scope'));
+});

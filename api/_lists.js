@@ -6,5 +6,5 @@ export const JOB_TAGS = [
 ];
 export const QUESTION_CATEGORIES = ['신청·취소', '결제·환불', '고용보험 환급', '출석·수료', '회원·기업정보', '이러닝', '교통', '숙박·생활', '과정·일정', '연락처', '범위 밖'];
 // 피드백이 붙는 답변의 출처 구분: 카드(즉답), PICK(추천), full(지식 전체), image(VIEW)
-export const FEEDBACK_SOURCES = [...QUESTION_CATEGORIES, 'card', 'pick', 'full', 'image'];
+export const FEEDBACK_SOURCES = [...QUESTION_CATEGORIES, 'card', 'pick', 'full', 'image', 'refusal'];
 export const FEEDBACK_REASONS = ['부정확함', '오래된 정보', '질문과 무관', '너무 길거나 어려움', '기타'];

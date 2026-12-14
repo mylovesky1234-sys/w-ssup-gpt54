@@ -791,6 +791,9 @@ details[open] .faq-arr{transform:rotate(180deg);}
 .qr-scen-nm{font-size:18px;font-weight:700;color:var(--t0);}
 .qr-scen-desc{font-size:17px;color:var(--t2);}
 .rich-card{border-radius:14px;overflow:hidden;margin:6px 0;}
+.src-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:4px 0 2px;font-size:12.5px;color:var(--t2);line-height:1.5;}
+.src-chip{background:var(--surf);border:1px solid var(--border);border-radius:99px;padding:1px 9px;color:var(--t1);}
+.src-chip.s-sched{border-color:#c4b5fd;}
 .wifi-card{background:linear-gradient(135deg,#4C6EF5,#6C5CE7);padding:16px;color:#fff;}
 .wifi-pw{font-size:34px;font-weight:800;letter-spacing:5px;font-family:'Outfit',sans-serif;margin:6px 0;}
 .rc-label{font-size:17px;font-weight:700;opacity:.75;letter-spacing:.5px;}
@@ -2888,6 +2891,15 @@ function scr(){const c=document.getElementById('msgs');c.scrollTop=c.scrollHeigh
 function addU(t){const c=document.getElementById('msgs'),r=document.createElement('div');r.className='mrow me';r.innerHTML=`<div class="bwrap"><div class="bbl me">${t.replace(/\n/g,'<br>')}</div><span class="ts">${gt()}</span></div>`;c.appendChild(r);scr();}
 function showT(){const c=document.getElementById('msgs'),r=document.createElement('div');r.className='typing-r';r.id='tr';r.innerHTML=`<div class="bico">🤖</div><div class="typing-b"><span></span><span></span><span></span></div>`;c.appendChild(r);scr();}
 function rmT(){const e=document.getElementById('tr');if(e)e.remove();}
+var SRC_LBL={ko:'📎 참고한 안내 자료',en:'📎 Sources used',id:'📎 Sumber',ja:'📎 参照した案内',zh:'📎 参考资料'};
+function addSrc(afterEl,items,note){
+  if(!afterEl||(!(items&&items.length)&&!note))return;
+  var d=document.createElement('div');d.className='src-row';
+  var lb=document.createElement('span');lb.textContent=(SRC_LBL[appLang]||SRC_LBL.ko)+(items&&items.length?'':' ');d.appendChild(lb);
+  (items||[]).forEach(function(it){var c=document.createElement('span');c.className='src-chip'+(it.k==='일정'?' s-sched':'');c.textContent=it.n;d.appendChild(c);});
+  if(note){var n=document.createElement('span');n.textContent=note;d.appendChild(n);}
+  afterEl.insertAdjacentElement('afterend',d);
+}
 var _fbQ='',_fbCat='full',_fbCtx={};
 function ssupSendFb(p){try{fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),keepalive:true}).catch(function(){});}catch(x){}}
 var FB_REASONS=['부정확함','오래된 정보','질문과 무관','너무 길거나 어려움','기타'];
@@ -3139,7 +3151,7 @@ async function talkPick(t){
     annualCards(items,el,condBox('🔎 인식한 조건 — 업종: <b>'+(cond.industry||'미지정')+'</b> · 직무: <b>'+(cond.jobs.join(', ')||'미지정')+'</b>'));
     summary='(과정 추천 결과: '+items.slice(0,3).map(function(x){return x.course.title;}).join(', ')+')';
   }
-  if(cond.industry||cond.jobs.length){var _w=row.querySelector('.bwrap');_fbQ=t;_fbCat='pick';var _a=document.createElement('div');_a.innerHTML=msgActionsHtml(bid,false);while(_a.firstChild)_w.appendChild(_a.firstChild);}
+  if(cond.industry||cond.jobs.length){addSrc(el,[{k:'일정',n:'2026 연간일정표'},{k:'규칙',n:'업종·직무 태그 매칭'}]);var _w=row.querySelector('.bwrap');_fbQ=t;_fbCat='pick';var _a=document.createElement('div');_a.innerHTML=msgActionsHtml(bid,false);while(_a.firstChild)_w.appendChild(_a.firstChild);}
   scr();
   return summary;
 }
@@ -3173,6 +3185,7 @@ async function send(){
     _fbCat='card';
     const ans=rag.fn?rag.fn():rag.ans;
     addB(ans||'죄송합니다. 답변을 불러올 수 없습니다.');
+    if(ans){var _bb=document.querySelectorAll('#msgs .bbl.bot');addSrc(_bb[_bb.length-1],[{k:'안내',n:'연수원 운영 안내 카드'}]);}
     hist.push({role:'user',content:t},{role:'assistant',content:String(ans||'')});
     return;
   }
@@ -3185,6 +3198,7 @@ async function send(){
     const reader=res.body.getReader();
     const dec=new TextDecoder();
     let full='';
+    let _refused=false;
     rmT();
     const c=document.getElementById('msgs');
     const row=document.createElement('div');row.className='mrow';
@@ -3200,10 +3214,17 @@ async function send(){
         if(!line.startsWith('data:'))continue;
         const d=line.slice(5).trim();
         if(d==='[DONE]')continue;
-        try{const j=JSON.parse(d);if(j.type==='content_block_delta'&&j.delta?.text){full+=j.delta.text;el.innerHTML=full.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');scr();}}catch(e){}
+        try{const j=JSON.parse(d);if(j.type==='wssup_meta'&&j.mode==='refusal'){_fbCat='refusal';_refused=true;}if(j.type==='content_block_delta'&&j.delta?.text){full+=j.delta.text;el.innerHTML=full.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');scr();}}catch(e){}
       }
     }
     const wrap=row.querySelector('.bwrap');
+    if(!_refused){
+      let srcList=null;
+      try{const xs=res.headers.get('X-Sources');if(xs!==null)srcList=JSON.parse(decodeURIComponent(xs));}catch(e){}
+      if(srcList&&srcList.length)addSrc(el,srcList);
+      else if(srcList&&!srcList.length&&wc&&wc!=='full')addSrc(el,[],'연수원 기본 안내');
+      else if(wc==='full')addSrc(el,[],'연수원 안내 자료 전체 기준 (세부 출처는 특정되지 않아요)');
+    }
     const ad=document.createElement('div');
     ad.innerHTML=msgActionsHtml(bid,true);
     while(ad.firstChild)wrap.appendChild(ad.firstChild);
