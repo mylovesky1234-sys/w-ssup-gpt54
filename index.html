@@ -370,8 +370,17 @@ details[open] .faq-arr{transform:rotate(180deg);}
 .splash-btn:active{transform:scale(.98);}
 
 @media(max-width:599px){
-  .app{zoom:.88;}
+  /* 휴대폰: 화면 전체 축소(zoom) 대신 헤더만 촘촘하게 — zoom 은 높이가 88%만 차서 하단이 비고 브라우저마다 다르게 보임 */
+  .hdr{gap:6px;padding:8px 10px;}
+  .kosme{padding:4px 8px;}
+  .kosme span{font-size:15px;}
+  .help-btn-pill,.lang-btn{font-size:15px;padding:5px 9px;}
+  .live{display:none;}
+  .hdr-txt{display:none;}
 }
+@media(max-width:360px){.wf-dest-grid{grid-template-columns:minmax(0,1fr);}#help-btn{display:none;}}
+.wf-dest-btn>*{min-width:0;}
+@media(max-width:599px){.wf-dest-time{font-size:12px;padding:2px 6px;}.wf-dest-btn{padding:9px 9px;gap:6px;}.wf-dest-ico{font-size:21px;}}
 @media(max-width:480px){
   .splash-logo{font-size:58px;letter-spacing:-1px;}
   .help-btn-label,.lang-btn-label{display:none;}
@@ -749,7 +758,7 @@ details[open] .faq-arr{transform:rotate(180deg);}
 .campus-nav-ai{background:var(--surf);border-radius:14px;padding:12px;border:1px solid var(--border);}
 .campus-nav-ai-label{font-size:17px;font-weight:800;color:var(--t0);margin-bottom:8px;}
 .campus-nav-quick-label{font-size:16px;font-weight:700;color:var(--t2);margin-bottom:8px;}
-.wf-dest-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.wf-dest-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;}
 .ai-wf-result{background:var(--surf);border-radius:12px;padding:10px;border:1px solid var(--border);font-size:17px;line-height:1.7;}
 .campus-nav-side-col .wf-result{margin-top:0;}
 .campus-nav-map-col .bld-sheet{margin:8px 0 0;}
@@ -762,12 +771,12 @@ details[open] .faq-arr{transform:rotate(180deg);}
 }
 .wayfind-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:var(--sh);}
 .wf-input-row{display:flex;gap:8px;margin-top:8px;}
-.wf-input{flex:1;padding:10px 13px;border:1.5px solid var(--border);border-radius:12px;font-size:18px;font-family:inherit;outline:none;background:var(--surf);transition:border-color .2s;}
+.wf-input{flex:1;min-width:0;padding:10px 13px;border:1.5px solid var(--border);border-radius:12px;font-size:18px;font-family:inherit;outline:none;background:var(--surf);transition:border-color .2s;}
 .wf-input:focus{border-color:var(--teal);background:#fff;}
 .wf-btn{padding:10px 14px;background:var(--g-teal);color:#fff;border:none;border-radius:12px;font-size:18px;font-weight:700;cursor:pointer;flex-shrink:0;white-space:nowrap;}
 .wf-result{margin-top:4px;display:none;}
 /* 목적지 버튼 */
-.wf-dest-btn{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:var(--surf);border:1.5px solid var(--border);cursor:pointer;text-align:left;width:100%;transition:all .15s;}
+.wf-dest-btn{display:flex;align-items:center;gap:8px;min-width:0;padding:10px 12px;border-radius:14px;background:var(--surf);border:1.5px solid var(--border);cursor:pointer;text-align:left;width:100%;transition:all .15s;}
 .wf-dest-btn:hover,.wf-dest-btn.active{background:var(--blue-lt);border-color:rgba(76,110,245,.4);}
 .wf-dest-ico{font-size:25px;flex-shrink:0;}
 .wf-dest-name{font-size:17px;font-weight:800;color:var(--t0);word-break:keep-all;}
@@ -2972,15 +2981,15 @@ function addSrc(afterEl,items,note){
 function addTrace(afterEl,t){
   if(!afterEl||!t)return;
   var en=appLang&&appLang!=='ko';
-  var L=en?{title:'AI processing info',cat:'Question type',clsBy:'classified by',ai:'AI',kw:'keyword rule',route:'Knowledge used',branch:'Selected sections only',full:'Full guide',src:'Sources given to AI',none:'Basic guide',chk:'Evidence check',ok:'Answered from evidence',resc:'Re-checked with full guide, then answered',ref:'Not enough evidence → standard notice',oos:'Out of scope → standard notice (no AI answer)',time:'Response time',first:'first text',total:'total',server:'server',note:'Shows actual system processing only, not the AI\'s internal reasoning.'}
-    :{title:'AI 처리정보',cat:'질문 분류',clsBy:'분류 방식',ai:'AI 분류',kw:'키워드 규칙',route:'참조 지식',branch:'분야별 지식만 선별',full:'안내 자료 전체',src:'AI에 제공한 근거',none:'기본 안내',chk:'근거 확인',ok:'근거 안에서 답변',resc:'근거 부족 → 전체 자료로 재확인 후 답변',ref:'근거 부족 → 표준 안내(추측 답변 차단)',oos:'범위 밖 → 표준 안내(AI 답변 생성 안 함)',time:'응답시간',first:'첫 글자',total:'전체',server:'서버 처리',note:'실제 시스템 처리 결과만 표시하며, AI의 내부 사고과정은 표시하지 않습니다.'};
+  var L=en?{title:'AI processing info',cat:'Question type',clsBy:'classified by',ai:'AI',kw:'keyword rule',unk:'uncertain → full guide',route:'Knowledge used',branch:'Selected sections only',full:'Full guide',src:'Sources given to AI',none:'Basic guide',chk:'Evidence check',ok:'Answered from evidence',resc:'Re-checked with full guide, then answered',ref:'Not enough evidence → standard notice',oos:'Out of scope → standard notice (no AI answer)',time:'Response time',first:'first text',total:'total',server:'server',note:'Shows actual system processing only, not the AI\'s internal reasoning.'}
+    :{title:'AI 처리정보',cat:'질문 분류',clsBy:'분류 방식',ai:'AI 분류',kw:'키워드 규칙',unk:'분류 불확실 → 전체 안내 자료',route:'참조 지식',branch:'분야별 지식만 선별',full:'안내 자료 전체',src:'AI에 제공한 근거',none:'기본 안내',chk:'근거 확인',ok:'근거 안에서 답변',resc:'근거 부족 → 전체 자료로 재확인 후 답변',ref:'근거 부족 → 표준 안내(추측 답변 차단)',oos:'범위 밖 → 표준 안내(AI 답변 생성 안 함)',time:'응답시간',first:'첫 글자',total:'전체',server:'서버 처리',note:'실제 시스템 처리 결과만 표시하며, AI의 내부 사고과정은 표시하지 않습니다.'};
   function sec(ms){return ms==null?'—':(ms/1000).toFixed(1)+(en?'s':'초');}
   function row(k,v){return '<div style="display:flex;gap:8px;padding:3px 0;"><span style="flex:0 0 7.5em;color:var(--t2);">'+k+'</span><span style="flex:1;color:var(--t1);">'+v+'</span></div>';}
   var esc=function(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
   var cats=t.cat&&t.cat!=='full'?t.cat.split(',').map(esc).join(' · '):'—';
   var chk=t.oos?L.oos:t.refused?L.ref:t.rescued?L.resc:L.ok;
   var srcs=t.sources&&t.sources.length?t.sources.map(function(x){return esc(x.n);}).join(', '):(t.oos?'—':(t.route==='full'?L.full:L.none));
-  var h=row(L.cat,'<b>'+cats+'</b>'+(t.cls?' <span style="color:var(--t2);">('+L.clsBy+': '+(t.cls==='llm'?L.ai:L.kw)+')</span>':''))
+  var h=row(L.cat,'<b>'+cats+'</b>'+(t.cls?' <span style="color:var(--t2);">('+L.clsBy+': '+(t.cls==='llm'?L.ai:t.cls==='keyword'?L.kw:L.unk)+')</span>':''))
     +(t.oos?'':row(L.route,t.route==='branch'?L.branch:L.full))
     +row(L.src,srcs)
     +row(L.chk,chk)

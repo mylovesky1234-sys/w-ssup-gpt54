@@ -71,9 +71,19 @@ test('chat: 모델이 [[근거없음]]만 내면 표준 안내문으로 바꿔 �
 });
 
 test('chat: 영어로 물으면 표준 안내문도 영어로 나온다', async () => {
-  calls = []; anthropicReply = '범위 밖';
+  // 외국어 질문은 '범위 밖'이어도 바로 거절하지 않고 전체 지식 + 추측 방지 규칙으로 한 번 확인한다 → 모델이 [[근거없음]]이면 영어 표준 안내
+  calls = []; anthropicReply = '범위 밖'; genText = '[[근거없음]]';
   const res = await chat(req('/api/chat', { message: 'Who will win the world cup? (Please respond in English.)', history: [], simple: false }));
   assert.ok((await res.text()).includes("couldn't find a reliable answer"));
+  genText = 'ok';
+});
+
+test('chat: 외국어 질문이 범위 밖으로 잘못 분류돼도 전체 지식으로 답할 수 있다', async () => {
+  calls = []; anthropicReply = '범위 밖'; genText = '11:30~13:30';
+  const res = await chat(req('/api/chat', { message: '午饭几点开始？ (请用中文回答。)', history: [], simple: false }));
+  const out = await res.text();
+  assert.ok(out.includes('11:30') && !out.includes('[[근거없음]]'));
+  genText = 'ok';
 });
 
 test('chat: 답변에 제공한 근거 목록(X-Sources)을 서버가 확정해서 알려준다', async () => {

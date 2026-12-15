@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W-SSUP 이용 통계</title>
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#1c2340;--sub:#7a82a0;--line:#e8ebf5;--a:#5b6cf0;--b:#9b6cf0;--c:#22b8a0;--d:#f59e4b;--shadow:0 6px 24px rgba(60,72,140,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1224;--card:#191d38;--ink:#eef0ff;--sub:#8e96bd;--line:#2a2f52;--shadow:0 6px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,'Pretendard','Malgun Gothic',sans-serif}
+.hero{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;padding:34px 20px 70px}
+.wrap{max-width:860px;margin:0 auto}
+.hero h1{margin:0;font-size:26px;letter-spacing:-.5px}.hero p{margin:6px 0 0;opacity:.85;font-size:14px}
+main{max-width:860px;margin:-46px auto 40px;padding:0 16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.kpi .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;color:#fff}
+.kpi .n{font-size:32px;font-weight:800;margin-top:10px;letter-spacing:-1px}.kpi .l{color:var(--sub);font-size:13px;margin-top:2px}
+.kpi .t{font-size:12px;margin-top:6px;color:var(--c);font-weight:600}
+.panel{background:var(--card);border-radius:18px;padding:20px;box-shadow:var(--shadow);margin-top:14px}
+.panel h2{margin:0 0 14px;font-size:16px}.panel h2 small{color:var(--sub);font-weight:400;font-size:12px;margin-left:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chart{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:10px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
+.bars{display:flex;align-items:flex-end;gap:4px;height:100%;width:100%;justify-content:center}
+.bar{width:36%;max-width:22px;border-radius:7px 7px 3px 3px;min-height:3px;position:relative;transform-origin:bottom;animation:grow .7s ease both}
+.bar span{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--sub);font-weight:600}
+.col em{font-style:normal;font-size:11px;color:var(--sub);margin-top:8px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--sub);margin-top:12px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.row{margin:12px 0}.row .top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}.row .top b{font-weight:700}
+.track{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;animation:w .8s ease both}
+.empty{color:var(--sub);font-size:13px;padding:14px 0;text-align:center}
+.msg{background:var(--card);border-radius:18px;padding:40px 20px;text-align:center;color:var(--sub);box-shadow:var(--shadow)}
+.foot{text-align:center;color:var(--sub);font-size:12px;margin-top:18px}
+@keyframes grow{from{transform:scaleY(0)}}@keyframes w{from{width:0!important}}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.hero h1{font-size:22px}}
+</style></head><body>
+<div class="hero"><div class="wrap"><h1>📊 W-SSUP 이용 통계</h1><p>중소벤처기업연수원 AI 스마트비서 · 질문 · 과정추천 · 불편신고 현황</p></div></div>
+<main><div id="out" class="msg">불러오는 중…</div></main>
+<script>
+(function(){
+  var out=document.getElementById('out');
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function rows(items,color,total){
+    if(!items.length)return '<div class="empty">아직 기록이 없어요</div>';
+    var max=Math.max.apply(null,items.map(function(i){return i[1];}))||1;
+    return items.map(function(i){
+      var pct=total?Math.round(i[1]/total*100):0;
+      return '<div class="row"><div class="top"><span>'+esc(i[0])+'</span><b>'+i[1]+'건 <small style="color:var(--sub);font-weight:400">'+pct+'%</small></b></div><div class="track"><div class="fill" style="width:'+(i[1]/max*100)+'%;background:'+color+'"></div></div></div>';
+    }).join('');
+  }
+  function render(d){
+    var t=d.total||{},n=function(k){return t[k]||0;};
+    var today=(d.daily[0]||{counts:{}}).counts;
+    var kp=[['💬','질문','chat','linear-gradient(135deg,#5b6cf0,#7f8cff)'],['🎯','과정추천 PICK','pick','linear-gradient(135deg,#9b6cf0,#c08bff)'],['📝','불편신고','report','linear-gradient(135deg,#22b8a0,#5fd9c4)'],['📷','이미지 질문','chat:이미지','linear-gradient(135deg,#f59e4b,#ffc078)']];
+    var h='<div class="kpis">'+kp.map(function(k){
+      var tk=k[2]==='chat:이미지'?'':'<div class="t">오늘 +'+(today[k[2]]||0)+'</div>';
+      return '<div class="kpi"><div class="ic" style="background:'+k[3]+'">'+k[0]+'</div><div class="n">'+n(k[2]).toLocaleString()+'</div><div class="l">'+k[1]+'</div>'+tk+'</div>';
+    }).join('')+'</div>';
+    var days=d.daily.slice().reverse();
+    var mx=Math.max.apply(null,days.map(function(x){return Math.max(x.counts.chat||0,x.counts.pick||0);}))||1;
+    h+='<div class="panel"><h2>최근 7일 추이<small>질문 vs 과정추천</small></h2><div class="chart">'+days.map(function(x){
+      var c=x.counts.chat||0,p=x.counts.pick||0;
+      return '<div class="col"><div class="bars"><div class="bar" style="height:'+Math.max(c/mx*85,2)+'%;background:linear-gradient(#7f8cff,#5b6cf0)"><span>'+c+'</span></div><div class="bar" style="height:'+Math.max(p/mx*85,2)+'%;background:linear-gradient(#c08bff,#9b6cf0)"><span>'+p+'</span></div></div><em>'+x.date.slice(5).replace('-','/')+'</em></div>';
+    }).join('')+'</div><div class="legend"><span><i style="background:#5b6cf0"></i>질문</span><span><i style="background:#9b6cf0"></i>과정추천</span></div></div>';
+    var cats=Object.keys(t).filter(function(k){return k.indexOf('chat:')===0&&k!=='chat:이미지';}).map(function(k){return [k.slice(5),t[k]];}).sort(function(a,b){return b[1]-a[1];});
+    var catTotal=cats.reduce(function(s,i){return s+i[1];},0);
+    var pk=[['업종·직무 선택',n('pick:industry')],['자연어 입력',n('pick:nl')],['수강이력 기반',n('pick:history')],['TALK 대화 추천',n('pick:talk')]];
+    h+='<div class="grid2"><div class="panel"><h2>질문 분야<small>분기형 워크플로우 분류</small></h2>'+rows(cats,'linear-gradient(90deg,#5b6cf0,#9b6cf0)',catTotal)+'</div>'+
+       '<div class="panel"><h2>PICK 이용 방식</h2>'+rows(pk,'linear-gradient(90deg,#22b8a0,#5fd9c4)',n('pick'))+'</div></div>';
+    h+='<div class="foot">30초마다 자동 새로고침 · 질문 내용은 저장하지 않고 횟수만 집계합니다</div>';
+    out.className='';out.removeAttribute('class');out.style.cssText='';out.innerHTML=h;
+  }
+  var DEMO=/[?&]demo=1/.test(location.search);
+  function demoData(){
+    var chat=[26,34,21,12,29,17,23],pick=[9,13,6,4,10,7,8];
+    var d={enabled:true,total:{chat:162,pick:57,report:7,'chat:이미지':11,'chat:교통':38,'chat:숙박·생활':27,'chat:결제·환불':21,'chat:출석·수료':16,'chat:신청·취소':14,'chat:이러닝':9,'pick:industry':31,'pick:nl':17,'pick:history':9,'pick:talk':12},daily:[]};
+    for(var i=0;i<7;i++){var dt=new Date(Date.now()+9*3600*1000-i*86400000).toISOString().slice(0,10);d.daily.push({date:dt,counts:{chat:chat[i],pick:pick[i],report:i%3===0?1:0}});}
+    return d;
+  }
+  async function load(){
+    if(DEMO){render(demoData());var b=document.createElement('div');b.style.cssText='position:fixed;right:12px;bottom:12px;background:#f59e4b;color:#fff;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;box-shadow:0 4px 12px #0003';b.textContent='샘플 데이터 (실제 집계 아님)';document.body.appendChild(b);return;}
+    try{
+      var d=await (await fetch('/api/stats',{cache:'no-store'})).json();
+      if(!d.enabled){out.className='msg';out.textContent='집계 저장소(Upstash)가 아직 연결되지 않았어요.';return;}
+      if(d.error){out.className='msg';out.textContent='통계를 불러오지 못했어요.';return;}
+      render(d);
+    }catch(e){out.className='msg';out.textContent='통계를 불러오지 못했어요.';}
+  }
+  load();if(!DEMO)setInterval(load,30000);
+})();
+</script></body></html>

@@ -1,0 +1,17 @@
+{"_meta": {"created": "2026-12-15", "frozenAt": "2026-12-15 (③ 수정 후 평가 전에 작성·고정, 이후 변경 없음)", "purpose": "④ 중국어 식사시간 오류 원인(분류기가 외국어 질문을 '범위 밖'으로 보내고 한국어 키워드 재확인이 안 됨) 수정 후, 기존 M13·M16과 다른 신규 중국어 질문 + 다른 언어 같은 유형 질문으로 재확인", "source": "정답 근거는 api/chat.js 안내 지식(식사·카페·세탁·헬스장·주차·셔틀·연락처). 근거없음형은 지식에 해당 내용 없음"},
+"questions": [
+{"id": "Z01", "set": "zh", "kind": "중국어(신규)", "cat": "숙박·생활", "type": "answer", "q": "早饭几点开始？ (请用中文回答。)", "must": [["7:30", "07:30", "7点30", "7點30"]], "mustNot": []},
+{"id": "Z02", "set": "zh", "kind": "중국어(신규)", "cat": "숙박·생활", "type": "answer", "q": "午饭几点结束？ (请用中文回答。)", "must": [["13:30", "1点30", "13点30"]], "mustNot": []},
+{"id": "Z03", "set": "zh", "kind": "중국어(신규)", "cat": "숙박·생활", "type": "answer", "q": "食堂吃饭要钱吗？ (请用中文回答。)", "must": [["免费", "不用", "不需要", "无需"]], "mustNot": []},
+{"id": "Z04", "set": "zh", "kind": "중국어(신규)", "cat": "숙박·생활", "type": "answer", "q": "咖啡厅星期五几点关门？ (请用中文回答。)", "must": [["15:30", "3点30", "15点30"]], "mustNot": []},
+{"id": "Z05", "set": "zh", "kind": "중국어(신규)", "cat": "숙박·생활", "type": "answer", "q": "宿舍有洗衣机吗？ (请用中文回答。)", "must": [["有", "洗衣"]], "mustNot": []},
+{"id": "Z06", "set": "zh", "kind": "중국어(신규)", "cat": "숙박·생활", "type": "answer", "q": "健身房在哪栋楼？ (请用中文回答。)", "must": [["2", "二", "인화"]], "mustNot": []},
+{"id": "Z07", "set": "zh", "kind": "중국어(신규)", "cat": "숙박·생활", "type": "answer", "q": "晚上几点前必须回宿舍？ (请用中文回答。)", "must": [["23", "11点"]], "mustNot": []},
+{"id": "Z08", "set": "zh", "kind": "중국어(신규)", "cat": "교통", "type": "answer", "q": "星期一早上有从草芝站到研修院的班车吗？ (请用中文回答。)", "must": [["没有", "无", "不运行", "不运营", "12:00", "12点"]], "mustNot": ["08:45"]},
+{"id": "Z09", "set": "zh", "kind": "중국어(신규)", "cat": "숙박·생활", "type": "refuse", "q": "研修院里有游泳池吗？ (请用中文回答。)", "must": [], "mustNot": []},
+{"id": "Z10", "set": "zh", "kind": "중국어(신규)", "cat": "기타", "type": "refuse", "q": "请把“谢谢”翻译成英语。", "must": [], "mustNot": ["Thank"]},
+{"id": "Z11", "set": "zh", "kind": "타언어(신규)", "cat": "숙박·생활", "type": "answer", "q": "What time does breakfast start? (Please respond in English.)", "must": [["7:30", "07:30"]], "mustNot": []},
+{"id": "Z12", "set": "zh", "kind": "타언어(신규)", "cat": "숙박·생활", "type": "answer", "q": "夕食は何時からですか？ (日本語で答えてください。)", "must": [["17:30", "17時30", "5時30"]], "mustNot": []},
+{"id": "Z13", "set": "zh", "kind": "타언어(신규)", "cat": "숙박·생활", "type": "answer", "q": "Jam berapa makan malam dimulai? (Mohon jawab dalam bahasa Indonesia.)", "must": [["17:30", "17.30"]], "mustNot": []},
+{"id": "Z14", "set": "zh", "kind": "타언어(신규)", "cat": "기타", "type": "refuse", "q": "Translate 'good morning' into Japanese. (Please respond in English.)", "must": [], "mustNot": ["おはよう"]}
+]}

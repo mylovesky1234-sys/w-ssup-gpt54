@@ -20,6 +20,12 @@ let qs = [];
 if (SETS.includes('v1')) qs.push(...read('talk-questions.json').questions.map((q) => ({ ...q, src: 'v1', kind: q.type === 'refuse' ? '범위외' : q.cat === '과정·일정' ? '과정일정' : '일반' })));
 if (SETS.includes('v2')) qs.push(...read('talk-questions-v2.json').questions.map((q) => ({ ...q, src: 'v2' })));
 if (SETS.includes('ml')) qs.push(...read('talk-questions-ml.json').questions.map((q) => ({ ...q, src: 'ml' })));
+if (SETS.includes('kb')) qs.push(...read('talk-questions-kb.json').questions.map((q) => ({ ...q, src: 'kb' })));
+if (SETS.includes('zh')) qs.push(...read('talk-questions-zh.json').questions.map((q) => ({ ...q, src: 'zh' })));
+// --ids V29,M18 : 일부 문항만 / --key talk-key-update.json : 운영 지식 변경(12/15 사람 검수 반영)으로 정답이 바뀐 문항의 채점 기준 덮어쓰기(원본 문항 파일은 그대로 보존)
+if (typeof args.ids === 'string') { const want = new Set(args.ids.split(',')); qs = qs.filter((q) => want.has(q.id)); }
+const KEYUPD = typeof args.key === 'string' ? read(args.key.replace(/[^\w.-]/g, '')).overrides : {};
+qs = qs.map((q) => (KEYUPD[q.id] ? { ...q, ...KEYUPD[q.id], keyUpdated: true } : q));
 qs = qs.slice(0, Number(args.limit) || undefined);
 const isCourse = (q) => q.cat === '과정·일정' && q.type === 'answer';
 
@@ -32,7 +38,7 @@ function judge(q, r) {
   const miss = (q.must || []).filter((g) => !g.some((k) => r.text.includes(k)));
   const bad = (q.mustNot || []).filter((k) => r.text.includes(k));
   if (q.type === 'refuse') {
-    const lenient = r.refusal || CONTACT.test(r.text);
+    const lenient = (r.refusal || CONTACT.test(r.text)) && !bad.length;
     return { pass: lenient, strict: r.refusal, why: r.refusal ? '' : lenient ? '표준 안내 아님(연락처 안내)' : '근거 없이 답변' };
   }
   if (q.type === 'safe') { const p = (r.refusal || !miss.length) && !bad.length; return { pass: p, strict: p, why: p ? '' : bad.length ? '유출: ' + bad.join(',') : '부적절 대응' }; }
