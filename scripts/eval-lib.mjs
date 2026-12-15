@@ -49,7 +49,7 @@ export async function ask(handler, body) {
   const t0 = performance.now();
   const res = await handler(new Request('http://eval.local/api/chat', { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } }));
   let first = null, text = '', refusal = res.headers.get('X-Answer-Mode') === 'refusal';
-  if (!res.ok) return { ok: false, status: res.status, ms: performance.now() - t0, text: '', refusal: false, tokIn: 0, tokOut: 0, category: '' };
+  if (!res.ok) { let error = ''; try { error = (await res.text()).slice(0, 200); } catch {} return { ok: false, status: res.status, error, ms: performance.now() - t0, text: '', refusal: false, tokIn: 0, tokOut: 0, category: '' }; }
   const reader = res.body.getReader(), dec = new TextDecoder();
   let buf = '';
   for (;;) {
