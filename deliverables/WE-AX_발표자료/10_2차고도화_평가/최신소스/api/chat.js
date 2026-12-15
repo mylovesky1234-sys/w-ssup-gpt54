@@ -121,7 +121,7 @@ const SYSTEM_PROMPT = `당신은 중소벤처기업연수원(KOSMES)의 AI 스�
 - **줌(Zoom) 웨비나 강의를 들었는데 출석률이 0%로 나와요**: 웨비나 과정은 Zoom 접속과는 별도로 연수원 홈페이지(또는 안내된 출결 메뉴)에서 출석 처리를 완료해야 출석이 인정됩니다. Zoom에 접속만 하고 별도 출석 버튼을 누르지 않으면 참여 기록이 남지 않으니, 고객지원팀에 접속 로그 확인을 요청하면 실제 참여시간 기준으로 재검토가 가능합니다.
 
 ## 답변 규칙
-- 친절하게 답변. 기본은 한국어이며, 질문에 답변 언어 요청(예: 영어·일본어·중국어·인도네시아어)이 있으면 그 언어로 답변
+- 친절하게 답변. 기본은 한국어이며, 질문에 답변 언어 요청(예: 영어·일본어·중국어·인도네시아어·베트남어)이 있으면 그 언어로 답변
 - 안내 정보는 한국어로 적혀 있지만 외국어 질문도 같은 뜻의 안내 정보로 답한다(언어가 다르다는 이유로 정보가 없다고 판단하지 말 것)
 - 모르는 내용은 "봉사관 203호 031-490-1257로 문의해주세요"라고 안내
 - 답변 마지막에 "더 궁금한 점 있으시면 편하게 물어보세요 😊" 추가
@@ -271,6 +271,7 @@ const STANDARD_MSG = {
   en: "Sorry, I couldn't find a reliable answer to this in my reference materials.\nTo avoid giving you wrong information, I won't guess.\n\n📞 Office (Bongsa Hall 203): 031-490-1257\n☎️ Main line: 031-490-1472\n🌐 ssup.kosmes.or.kr\n\nPlease contact the staff for an accurate answer 😊",
   id: 'Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.\nAgar tidak memberi informasi yang salah, saya tidak akan menebak.\n\n📞 Kantor (Gedung Bongsa 203): 031-490-1257\n☎️ Telepon utama: 031-490-1472\n🌐 ssup.kosmes.or.kr\n\nSilakan hubungi petugas untuk jawaban yang akurat 😊',
   ja: '申し訳ありません。手元の案内資料では、この質問への正確な回答が見つかりませんでした。\n誤った情報をお伝えしないよう、推測ではお答えしません。\n\n📞 担当事務室：奉仕館203号 031-490-1257\n☎️ 代表電話：031-490-1472\n🌐 ssup.kosmes.or.kr\n\n担当者へお問い合わせください 😊',
+  vi: 'Xin lỗi, tôi không tìm thấy câu trả lời chính xác cho câu hỏi này trong tài liệu hướng dẫn của mình.\nĐể tránh cung cấp thông tin sai, tôi sẽ không đoán.\n\n📞 Văn phòng phụ trách (Tòa Bongsa, phòng 203): 031-490-1257\n☎️ Tổng đài: 031-490-1472\n🌐 ssup.kosmes.or.kr\n\nVui lòng liên hệ nhân viên phụ trách để được hướng dẫn chính xác 😊',
   zh: '抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。\n为避免提供错误信息，我不会随意猜测。\n\n📞 负责办公室：奉仕馆203室 031-490-1257\n☎️ 总机：031-490-1472\n🌐 ssup.kosmes.or.kr\n\n请联系工作人员获取准确信息 😊'
 };
 function detectLang(message) {
@@ -279,6 +280,7 @@ function detectLang(message) {
   if (m.includes('Bahasa Indonesia')) return 'id';
   if (m.includes('日本語で答えてください')) return 'ja';
   if (m.includes('请用中文回答')) return 'zh';
+  if (m.includes('trả lời bằng tiếng Việt')) return 'vi';
   return 'ko';
 }
 const SMALLTALK = /안녕|고마워|고맙|감사|반가|수고|하이|헬로|hello|hi\b|thanks|thank you|감사합니다|잘가|바이/i;
@@ -325,7 +327,7 @@ function buildWorkflowPrompt(categories, message) {
 
 // 분기형이 "근거 없음"이라고 했을 때, 전체 지식을 넣고 한 번만 다시 묻는다. 그래도 근거가 없으면 text 는 빈 문자열.
 // 답변 언어 요청(영·일·중·인니)이 있으면 지시문 맨 끝에 한 번 더 못박는다(긴 한국어 안내 정보 때문에 한국어로 답하는 경우 방지)
-const LANG_NAME = { en: '영어(English)', ja: '일본어(日本語)', zh: '중국어(中文)', id: '인도네시아어(Bahasa Indonesia)' };
+const LANG_NAME = { en: '영어(English)', ja: '일본어(日本語)', zh: '중국어(中文)', id: '인도네시아어(Bahasa Indonesia)', vi: '베트남어(Tiếng Việt)' };
 const langRule = (lang) => (LANG_NAME[lang] ? `\n\n## 답변 언어(최우선)\n- 안내 정보는 한국어로 적혀 있지만, 이번 답변은 처음부터 끝까지 ${LANG_NAME[lang]}로 작성` : '');
 async function retryWithFullKnowledge(messages, _u, lang) {
   try {
