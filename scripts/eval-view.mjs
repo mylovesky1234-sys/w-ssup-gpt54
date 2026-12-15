@@ -8,7 +8,9 @@ import path from 'node:path';
 import { installMeter, ask, costUSD, wilson, mean, pctl } from './eval-lib.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => (x.startsWith('--') ? [...a, [x.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : true]] : a), []));
-const DIR = new URL('../data/eval/view/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+// --set holdout → data/eval/view/holdout/ 의 새 사진만 평가(결과: view-results-holdout.json)
+const SET = typeof args.set === 'string' ? args.set.replace(/[^\w-]/g, '') : '';
+const DIR = new URL('../data/eval/view/' + (SET ? SET + '/' : ''), import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const LABELS = ['전기·조명', '냉난방', '시설파손', '인터넷', '청소·위생', '기타'];
 if (!process.env.ANTHROPIC_API_KEY) { console.error('ANTHROPIC_API_KEY 환경변수가 필요합니다.'); process.exit(1); }
 if (!fs.existsSync(path.join(DIR, 'labels.csv'))) { console.error('data/eval/view/labels.csv 가 없습니다. data/eval/view/README.md 를 먼저 읽어 주세요.'); process.exit(1); }
@@ -23,7 +25,7 @@ const { default: handler } = await import('../api/chat.js');
 const PROMPT = '이 이미지를 보고 불편 신고 유형을 분류해주세요. (전기·조명/냉난방/시설파손/인터넷/청소·위생/기타 중 하나) 그리고 문제 상황을 2줄로 설명해주세요.'; // index.html analyzeImg 와 동일(한국어)
 // index.html 의 catMap 규칙 그대로: 아래 순서대로 처음 맞는 키워드 묶음의 유형을 자동 선택
 const CATMAP = [['전기', '조명'], ['냉난방'], ['파손'], ['인터넷'], ['청소', '위생'], ['기타']];
-const predict = (t) => { const i = CATMAP.findIndex((ks) => ks.some((k) => t.includes(k))); return i >= 0 ? LABELS[i] : '판별불가'; };
+const predict = (t) => { const ty = (t.match(/유형\s*[:：]\s*([^\n]+)/) || [])[1] || t; const i = CATMAP.findIndex((ks) => ks.some((k) => ty.includes(k))); return i >= 0 ? LABELS[i] : '판별불가'; };
 
 const out = [];
 for (const [file, label] of rows) {
@@ -57,8 +59,8 @@ const res = {
   avgTokIn: mean(out.map((x) => x.tokIn)), avgTokOut: mean(out.map((x) => x.tokOut)), avgCostUSD: mean(out.map((x) => costUSD(x.tokIn, x.tokOut))),
   perClass, matrix, rows: out
 };
-fs.writeFileSync(new URL('../data/eval/view-results.json', import.meta.url), JSON.stringify(res, null, 1));
+fs.writeFileSync(new URL('../data/eval/view-results' + (SET ? '-' + SET : '') + '.json', import.meta.url), JSON.stringify(res, null, 1));
 const P = (x) => (x == null ? '—' : (x * 100).toFixed(1) + '%');
 console.log(`\n정확도 ${P(res.accuracy)} (${ok}/${n}) CI95 ${res.ci95.map(P).join('–')} · Macro-F1 ${P(res.macroF1)} · 평균 ${Math.round(res.avgMs || 0)}ms (p90 ${res.p90Ms}ms)`);
 perClass.forEach((c) => console.log(`  ${c.label}: ${c.correct}/${c.n} (재현율 ${P(c.recall)}, 정밀도 ${P(c.precision)})`));
-console.log('→ data/eval/view-results.json');
+console.log('→ data/eval/view-results' + (SET ? '-' + SET : '') + '.json');

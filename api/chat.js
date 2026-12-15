@@ -153,6 +153,15 @@ const CLASSIFY_PROMPT = `당신은 중소벤처기업연수원 챗봇의 질문 
 분야: ${CATEGORIES.join(' / ')}
 분야 이름만 출력하고 다른 말은 쓰지 마세요. 이전 대화가 있으면 맥락을 참고하되 마지막 질문을 분류하세요.`;
 
+// VIEW(시설 불편신고) 사진 분석 전용 지시문. TALK 지시문(연수 안내 외 질문 거절)을 쓰면 사진 분류를 거절하는 문제가 있어 분리했다.
+const VISION_PROMPT = `당신은 중소벤처기업연수원 연수생 AI 비서 "왓썹(W-SSUP)"의 시설 불편신고 접수 도우미입니다.
+연수생이 연수원 시설에서 찍은 사진을 보내면 사용자의 요청에 따라 불편 신고 유형을 분류하고 문제 상황을 짧게 설명하세요.
+- 사진 분석과 신고 유형 분류는 당신의 업무입니다. 거절하지 마세요.
+- 유형은 반드시 전기·조명, 냉난방, 시설파손, 인터넷, 청소·위생, 기타 중 정확히 하나를 고르고, 답변 첫 줄에 "유형: (유형명)" 형식으로만 쓰세요. 다른 유형 이름은 첫 줄 이외에 언급하지 마세요.
+- 둘째 줄부터 문제 상황을 2줄 이내로 설명하세요. 사진에 없는 내용은 추측하지 마세요.
+- 사람 얼굴·이름·차량번호 등 개인정보는 설명에 쓰지 마세요.
+- 문제가 뚜렷하지 않으면 가장 가까운 유형을 고르고 "문제가 잘 보이지 않아 확인이 필요합니다"라고 덧붙이세요.`;
+
 const TEMPLATE_RULES = `
 ## 답변 형식
 - 질문에 대한 핵심 답을 첫 문장에 먼저 제시
@@ -503,7 +512,7 @@ export default async function handler(req) {
       buildUserMessage(message, image)
     ];
 
-    let systemPrompt = SYSTEM_PROMPT;
+    let systemPrompt = image?.data ? VISION_PROMPT : SYSTEM_PROMPT;
     let workflowCategory = '';
     const t0 = Date.now();
     const clsUsage = { in: 0, out: 0 };
