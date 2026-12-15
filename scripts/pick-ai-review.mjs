@@ -26,11 +26,19 @@ const top5 = {
   'R3 하이브리드+제외(현재 서비스)': (p) => R3.recommendHybrid(C, { industry: p.industry, jobs: [p.job], history: p.history, need: p.need }, { n: 5, weights: W, allow: allow(p.need) }).map((x) => x.course.code)
 };
 
-const SYSTEM = `당신은 중소벤처기업연수원의 교육 운영 담당자입니다. 학습자 정보를 읽고, 아래 과정 각각이 이 학습자에게 추천하기에 적절한지 채점합니다.
+// 루브릭 버전: v1(엄격) → 사람 채점과 일치 43.5%로 낮아, 사람 채점 성향을 설명하는 v2로 1회만 수정(이후 추가 수정 없음).
+const RUBRIC = args.rubric === 'v1' ? 'v1' : 'v2';
+const SYSTEM = RUBRIC === 'v1' ? `당신은 중소벤처기업연수원의 교육 운영 담당자입니다. 학습자 정보를 읽고, 아래 과정 각각이 이 학습자에게 추천하기에 적절한지 채점합니다.
 채점 기준(연수원 담당자 기준):
 - O: 이 학습자가 신청하면 실제로 도움이 되는 과정(직무·교육 요구와 직접 관련)
 - △: 관련은 있지만 요구와 거리가 있거나, 난이도·대상이 다소 맞지 않아 애매함
 - X: 교육 요구와 관련이 없음 / 모집 대상이 따로 정해진 특화과정(특정 기수 모집, CEO 아카데미, 창업사관학교, 지원사업 행사형, 특정 대학 연계반 등)이라 일반 추천에 맞지 않음 / 다른 업종 전용 과정
+각 과정을 독립적으로 판단하고, 개수를 맞추려 하지 마세요.
+출력은 JSON 한 줄만: {"grades":{"1":"O","2":"△",...}}` : `당신은 중소벤처기업연수원의 교육 운영 담당자입니다. 학습자 정보를 읽고, 아래 과정 각각을 이 학습자에게 추천해도 되는지 채점합니다.
+채점 기준(연수원 담당자 기준):
+- O: 학습자의 직무·업종·교육 요구와 관련이 있어, 이 사람이 신청해도 괜찮은 과정. 교육 요구 문장과 완전히 같지 않아도 같은 직무 분야에서 도움이 되면 O
+- △: 관련은 있지만 난이도(예: 고급·심화)나 범위가 학습자와 다소 맞지 않아 애매한 과정
+- X: 학습자의 직무·교육 요구와 관련이 없는 과정 / 모집 대상이 따로 정해진 특화과정(특정 기수 모집, CEO 아카데미, 창업사관학교, 지원사업 행사형, 특정 대학 연계반 등) / 다른 업종 전용 과정
 각 과정을 독립적으로 판단하고, 개수를 맞추려 하지 마세요.
 출력은 JSON 한 줄만: {"grades":{"1":"O","2":"△",...}}`;
 
@@ -95,9 +103,9 @@ const boot = (d, n = 2000) => { let s = 7; const r = () => ((s = (s * 1103515245
 const diff = (a, b) => { const d = summary[a].perProfile.map((x, i) => x - summary[b].perProfile[i]); return { mean: mean(d), ci95: boot(d) }; };
 const compare = { 'R3현재−R1기존': diff('R3 하이브리드+제외(현재 서비스)', 'R1 기존'), '제외 효과(R3)': diff('R3 하이브리드+제외(현재 서비스)', 'R3 하이브리드'), '제외 효과(R1)': diff('R1 기존+제외', 'R1 기존') };
 const costUSD = null; // 토큰 수만 기록(단가는 계정 요금표 기준으로 별도 계산)
-const out = { meta: { dataKind: 'ai-review(blind, human-rubric)', ranAt: new Date().toISOString(), model: MODEL, runs: RUNS, profiles: 'profiles-new.json(독립 30명)', note: '사람 채점 기준(O/△/X)을 쓴 AI 판정자. 과정명만 보고 순서 섞어 채점(방식·순위 숨김). 3회 다수결, 동률은 △.', usage, seconds: Math.round((Date.now() - t0) / 1000) },
+const out = { meta: { dataKind: 'ai-review(blind, human-rubric)', rubric: RUBRIC, ranAt: new Date().toISOString(), model: MODEL, runs: RUNS, profiles: 'profiles-new.json(독립 30명)', note: '사람 채점 기준(O/△/X)을 쓴 AI 판정자. 과정명만 보고 순서 섞어 채점(방식·순위 숨김). 3회 다수결, 동률은 △.', usage, seconds: Math.round((Date.now() - t0) / 1000) },
   calibration: { n: pairs.length, exact, binaryO: binO, binaryX: binX, confusion: conf }, summary, compare,
   rows: profs.map((p, i) => ({ id: p.id, need: p.need, recs: recs[i], grades: mainRes[i] })) };
-fs.writeFileSync(new URL('../data/eval/v2/pick-ai-review.json', import.meta.url), JSON.stringify(out, null, 1));
+fs.writeFileSync(new URL('../data/eval/v2/pick-ai-review' + (RUBRIC === 'v1' ? '-v1strict' : '') + '.json', import.meta.url), JSON.stringify(out, null, 1));
 for (const [m, s] of Object.entries(summary)) console.log(`${m}: 적절 ${(s.O * 100).toFixed(1)}% · 적절+부분 ${(s.O_or_partial * 100).toFixed(1)}% · 1순위 적절 ${(s.top1_O * 100).toFixed(1)}% · 부적절 ${(s.X * 100).toFixed(1)}%`);
 console.log(compare, `토큰 입력 ${usage.in} · 출력 ${usage.out} · ${out.meta.seconds}s`);
