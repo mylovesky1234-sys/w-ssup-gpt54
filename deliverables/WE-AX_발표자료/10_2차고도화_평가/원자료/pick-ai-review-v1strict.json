@@ -1,0 +1,2240 @@
+{
+ "meta": {
+  "dataKind": "ai-review(blind, human-rubric)",
+  "ranAt": "2026-12-15T10:58:15.766Z",
+  "model": "claude-opus-5-5",
+  "runs": 3,
+  "profiles": "profiles-new.json(독립 30명)",
+  "note": "사람 채점 기준(O/△/X)을 쓴 AI 판정자. 과정명만 보고 순서 섞어 채점(방식·순위 숨김). 3회 다수결, 동률은 △.",
+  "usage": {
+   "in": 85674,
+   "out": 52169
+  },
+  "seconds": 143,
+  "rubric": "v1"
+ },
+ "calibration": {
+  "n": 85,
+  "exact": 0.43529411764705883,
+  "binaryO": 0.5176470588235295,
+  "binaryX": 0.7529411764705882,
+  "confusion": {
+   "사람O_AIO": 20,
+   "사람X_AIX": 8,
+   "사람O_AI△": 25,
+   "사람△_AI△": 9,
+   "사람O_AIX": 14,
+   "사람△_AIX": 7,
+   "사람△_AIO": 2
+  }
+ },
+ "summary": {
+  "R1 기존": {
+   "n": 140,
+   "O": 0.22857142857142856,
+   "O_or_partial": 0.65,
+   "score": 0.4392857142857143,
+   "top1_O": 0.13793103448275862,
+   "X": 0.35,
+   "perProfile": [
+    0.3,
+    0.7,
+    0.2,
+    0.2,
+    0.4,
+    0.4,
+    0.1,
+    0.3,
+    0.2,
+    null,
+    0.875,
+    0.4,
+    0.5,
+    0.8,
+    0.625,
+    0.6666666666666666,
+    0.4,
+    0.2,
+    0.3,
+    0.7,
+    0.2,
+    0.5,
+    0.625,
+    0.3,
+    0.4,
+    0.7,
+    0.1,
+    0.6,
+    0.8,
+    0.5
+   ]
+  },
+  "R1 기존+제외": {
+   "n": 140,
+   "O": 0.24285714285714285,
+   "O_or_partial": 0.6857142857142857,
+   "score": 0.4642857142857143,
+   "top1_O": 0.1724137931034483,
+   "X": 0.3142857142857143,
+   "perProfile": [
+    0.3,
+    0.7,
+    0.3,
+    0.2,
+    0.4,
+    0.4,
+    0.1,
+    0.5,
+    0.2,
+    null,
+    0.875,
+    0.4,
+    0.5,
+    0.8,
+    0.625,
+    0.6666666666666666,
+    0.4,
+    0.3,
+    0.3,
+    0.7,
+    0.2,
+    0.5,
+    0.625,
+    0.5,
+    0.5,
+    0.7,
+    0.1,
+    0.6,
+    0.8,
+    0.5
+   ]
+  },
+  "R3 하이브리드": {
+   "n": 150,
+   "O": 0.43333333333333335,
+   "O_or_partial": 0.7666666666666667,
+   "score": 0.6,
+   "top1_O": 0.8333333333333334,
+   "X": 0.23333333333333334,
+   "perProfile": [
+    0.9,
+    0.6,
+    0.7,
+    0.3,
+    0.7,
+    0.8,
+    0.6,
+    0.5,
+    0.3,
+    0.1,
+    0.7,
+    0.3,
+    0.6,
+    0.8,
+    0.6,
+    0.1,
+    0.4,
+    0.3,
+    0.8,
+    1,
+    0.9,
+    0.6,
+    0.6,
+    0.9,
+    0.9,
+    0.8,
+    0.2,
+    0.6,
+    0.7,
+    0.7
+   ]
+  },
+  "R3 하이브리드+제외(현재 서비스)": {
+   "n": 150,
+   "O": 0.43333333333333335,
+   "O_or_partial": 0.78,
+   "score": 0.6066666666666667,
+   "top1_O": 0.8666666666666667,
+   "X": 0.22,
+   "perProfile": [
+    0.9,
+    0.6,
+    0.7,
+    0.3,
+    0.7,
+    0.8,
+    0.8,
+    0.5,
+    0.3,
+    0.1,
+    0.7,
+    0.3,
+    0.6,
+    0.8,
+    0.6,
+    0.1,
+    0.4,
+    0.3,
+    0.8,
+    1,
+    0.9,
+    0.6,
+    0.6,
+    0.9,
+    0.9,
+    0.8,
+    0.2,
+    0.6,
+    0.7,
+    0.7
+   ]
+  }
+ },
+ "compare": {
+  "R3현재−R1기존": {
+   "mean": 0.17361111111111116,
+   "ci95": [
+    0.06555555555555555,
+    0.275
+   ]
+  },
+  "제외 효과(R3)": {
+   "mean": 0.006666666666666669,
+   "ci95": [
+    0,
+    0.026666666666666675
+   ]
+  },
+  "제외 효과(R1)": {
+   "mean": 0.02333333333333333,
+   "ci95": [
+    0.0033333333333333327,
+    0.04333333333333334
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "N01",
+   "need": "전자부품 조립라인 품질담당. 검사 기준을 정비하고 측정 데이터를 제대로 해석하고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-003",
+     "SSUP-012",
+     "SSUP-042",
+     "SSUP-057",
+     "SSUP-058"
+    ],
+    "R1 기존+제외": [
+     "SSUP-003",
+     "SSUP-012",
+     "SSUP-042",
+     "SSUP-057",
+     "SSUP-058"
+    ],
+    "R3 하이브리드": [
+     "SSUP-090",
+     "SSUP-213",
+     "SSUP-185",
+     "SSUP-219",
+     "SSUP-188"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-090",
+     "SSUP-213",
+     "SSUP-185",
+     "SSUP-219",
+     "SSUP-188"
+    ]
+   },
+   "grades": {
+    "SSUP-219": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-012": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-185": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-042": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-090": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-213": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-058": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-003": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-057": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-188": {
+     "grade": "O",
+     "votes": "OO△"
+    }
+   }
+  },
+  {
+   "id": "N02",
+   "need": "입사 2년차 설비 엔지니어. 공장 PLC를 직접 수정할 수 있도록 기초부터 배우고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-004",
+     "SSUP-052",
+     "SSUP-061",
+     "SSUP-067",
+     "SSUP-068"
+    ],
+    "R1 기존+제외": [
+     "SSUP-004",
+     "SSUP-052",
+     "SSUP-061",
+     "SSUP-067",
+     "SSUP-068"
+    ],
+    "R3 하이브리드": [
+     "SSUP-094",
+     "SSUP-096",
+     "SSUP-010",
+     "SSUP-143",
+     "SSUP-134"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-094",
+     "SSUP-096",
+     "SSUP-010",
+     "SSUP-143",
+     "SSUP-134"
+    ]
+   },
+   "grades": {
+    "SSUP-061": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-143": {
+     "grade": "△",
+     "votes": "△X△"
+    },
+    "SSUP-134": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-094": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-010": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-052": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-096": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-004": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-068": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-067": {
+     "grade": "O",
+     "votes": "OOO"
+    }
+   }
+  },
+  {
+   "id": "N03",
+   "need": "MES는 도입했는데 데이터를 활용하지 못함. 공정 데이터로 불량을 예측하는 방법을 알고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-002",
+     "SSUP-143",
+     "SSUP-001",
+     "SSUP-020",
+     "SSUP-066"
+    ],
+    "R1 기존+제외": [
+     "SSUP-002",
+     "SSUP-143",
+     "SSUP-020",
+     "SSUP-066",
+     "SSUP-077"
+    ],
+    "R3 하이브리드": [
+     "SSUP-219",
+     "SSUP-175",
+     "SSUP-077",
+     "SSUP-078",
+     "SSUP-079"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-219",
+     "SSUP-175",
+     "SSUP-077",
+     "SSUP-078",
+     "SSUP-079"
+    ]
+   },
+   "grades": {
+    "SSUP-143": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-020": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-078": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-002": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-175": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-077": {
+     "grade": "△",
+     "votes": "△△O"
+    },
+    "SSUP-219": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-079": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-001": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-066": {
+     "grade": "X",
+     "votes": "XXX"
+    }
+   }
+  },
+  {
+   "id": "N04",
+   "need": "프레스 금형 설계자. 금형 수명을 늘리고 단조·프레스 공정 이해를 넓히고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-053",
+     "SSUP-054",
+     "SSUP-101",
+     "SSUP-108",
+     "SSUP-111"
+    ],
+    "R1 기존+제외": [
+     "SSUP-053",
+     "SSUP-054",
+     "SSUP-101",
+     "SSUP-108",
+     "SSUP-111"
+    ],
+    "R3 하이브리드": [
+     "SSUP-200",
+     "SSUP-053",
+     "SSUP-054",
+     "SSUP-123",
+     "SSUP-101"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-200",
+     "SSUP-053",
+     "SSUP-054",
+     "SSUP-123",
+     "SSUP-101"
+    ]
+   },
+   "grades": {
+    "SSUP-111": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-123": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-101": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-108": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-200": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-054": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-053": {
+     "grade": "X",
+     "votes": "XXX"
+    }
+   }
+  },
+  {
+   "id": "N05",
+   "need": "기구설계 엔지니어. 3D 설계는 하는데 구조해석으로 설계 검증까지 하고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-007",
+     "SSUP-018",
+     "SSUP-036",
+     "SSUP-041",
+     "SSUP-044"
+    ],
+    "R1 기존+제외": [
+     "SSUP-007",
+     "SSUP-018",
+     "SSUP-036",
+     "SSUP-041",
+     "SSUP-044"
+    ],
+    "R3 하이브리드": [
+     "SSUP-083",
+     "SSUP-041",
+     "SSUP-201",
+     "SSUP-118",
+     "SSUP-155"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-083",
+     "SSUP-041",
+     "SSUP-201",
+     "SSUP-118",
+     "SSUP-155"
+    ]
+   },
+   "grades": {
+    "SSUP-044": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-036": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-007": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-018": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-083": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-041": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-201": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-155": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-118": {
+     "grade": "△",
+     "votes": "X△△"
+    }
+   }
+  },
+  {
+   "id": "N06",
+   "need": "PCB 회로 설계 신입. 전원회로와 노이즈 대책을 실무 수준으로 익히고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-011",
+     "SSUP-109",
+     "SSUP-137",
+     "SSUP-179",
+     "SSUP-184"
+    ],
+    "R1 기존+제외": [
+     "SSUP-011",
+     "SSUP-109",
+     "SSUP-137",
+     "SSUP-179",
+     "SSUP-184"
+    ],
+    "R3 하이브리드": [
+     "SSUP-109",
+     "SSUP-187",
+     "SSUP-137",
+     "SSUP-186",
+     "SSUP-198"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-109",
+     "SSUP-187",
+     "SSUP-137",
+     "SSUP-186",
+     "SSUP-198"
+    ]
+   },
+   "grades": {
+    "SSUP-011": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-198": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-109": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-137": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-184": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-187": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-179": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-186": {
+     "grade": "△",
+     "votes": "△△△"
+    }
+   }
+  },
+  {
+   "id": "N07",
+   "need": "중소 제조기업 대표. 우리 회사에 AI를 어디부터 도입할지 전략을 세우고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-008",
+     "SSUP-107",
+     "SSUP-009",
+     "SSUP-034",
+     "SSUP-051"
+    ],
+    "R1 기존+제외": [
+     "SSUP-107",
+     "SSUP-034",
+     "SSUP-051",
+     "SSUP-113",
+     "SSUP-121"
+    ],
+    "R3 하이브리드": [
+     "SSUP-080",
+     "SSUP-114",
+     "SSUP-152",
+     "SSUP-017",
+     "SSUP-190"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-114",
+     "SSUP-017",
+     "SSUP-190",
+     "SSUP-164",
+     "SSUP-034"
+    ]
+   },
+   "grades": {
+    "SSUP-164": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-034": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-190": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-051": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-121": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-152": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-009": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-113": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-114": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-008": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-080": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-107": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-017": {
+     "grade": "O",
+     "votes": "OOO"
+    }
+   }
+  },
+  {
+   "id": "N08",
+   "need": "SI 개발자. 제조 고객사 프로젝트가 늘어 스마트공장 데이터 연동과 AI 활용을 이해하고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-010",
+     "SSUP-023",
+     "SSUP-024",
+     "SSUP-025",
+     "SSUP-029"
+    ],
+    "R1 기존+제외": [
+     "SSUP-010",
+     "SSUP-023",
+     "SSUP-025",
+     "SSUP-029",
+     "SSUP-040"
+    ],
+    "R3 하이브리드": [
+     "SSUP-130",
+     "SSUP-040",
+     "SSUP-174",
+     "SSUP-196",
+     "SSUP-197"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-130",
+     "SSUP-040",
+     "SSUP-174",
+     "SSUP-196",
+     "SSUP-197"
+    ]
+   },
+   "grades": {
+    "SSUP-010": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-197": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-130": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-196": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-029": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-024": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-174": {
+     "grade": "△",
+     "votes": "X△△"
+    },
+    "SSUP-023": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-025": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-040": {
+     "grade": "O",
+     "votes": "OOO"
+    }
+   }
+  },
+  {
+   "id": "N09",
+   "need": "교육서비스 회사 마케터. 생성형 AI로 광고 콘텐츠와 영상을 직접 만들고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-091",
+     "SSUP-165",
+     "SSUP-031",
+     "SSUP-166",
+     "SSUP-027"
+    ],
+    "R1 기존+제외": [
+     "SSUP-091",
+     "SSUP-165",
+     "SSUP-031",
+     "SSUP-166",
+     "SSUP-027"
+    ],
+    "R3 하이브리드": [
+     "SSUP-202",
+     "SSUP-031",
+     "SSUP-091",
+     "SSUP-165",
+     "SSUP-166"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-202",
+     "SSUP-031",
+     "SSUP-091",
+     "SSUP-165",
+     "SSUP-166"
+    ]
+   },
+   "grades": {
+    "SSUP-027": {
+     "grade": "△",
+     "votes": "△X△"
+    },
+    "SSUP-031": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-165": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-091": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-166": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-202": {
+     "grade": "O",
+     "votes": "OOO"
+    }
+   }
+  },
+  {
+   "id": "N10",
+   "need": "물류센터 재고 담당 과장. 재고 정확도를 높이고 시스템으로 관리하고 싶음",
+   "recs": {
+    "R1 기존": [],
+    "R1 기존+제외": [],
+    "R3 하이브리드": [
+     "SSUP-159",
+     "SSUP-005",
+     "SSUP-027",
+     "SSUP-092",
+     "SSUP-195"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-159",
+     "SSUP-005",
+     "SSUP-027",
+     "SSUP-092",
+     "SSUP-195"
+    ]
+   },
+   "grades": {
+    "SSUP-195": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-092": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-005": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-159": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-027": {
+     "grade": "X",
+     "votes": "XXX"
+    }
+   }
+  },
+  {
+   "id": "N11",
+   "need": "회계팀장. 세무 실무를 정리하고 원가 분석으로 경영진 보고를 하고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-120",
+     "SSUP-168",
+     "SSUP-033",
+     "SSUP-169"
+    ],
+    "R1 기존+제외": [
+     "SSUP-120",
+     "SSUP-168",
+     "SSUP-033",
+     "SSUP-169"
+    ],
+    "R3 하이브리드": [
+     "SSUP-169",
+     "SSUP-168",
+     "SSUP-033",
+     "SSUP-120",
+     "SSUP-159"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-169",
+     "SSUP-168",
+     "SSUP-033",
+     "SSUP-120",
+     "SSUP-159"
+    ]
+   },
+   "grades": {
+    "SSUP-120": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-033": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-159": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-168": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-169": {
+     "grade": "O",
+     "votes": "OOO"
+    }
+   }
+  },
+  {
+   "id": "N12",
+   "need": "인사담당자. 신입사원 교육체계를 만들고 리더 육성 과정을 기획해야 함",
+   "recs": {
+    "R1 기존": [
+     "SSUP-153",
+     "SSUP-154",
+     "SSUP-177",
+     "SSUP-217",
+     "SSUP-032"
+    ],
+    "R1 기존+제외": [
+     "SSUP-153",
+     "SSUP-154",
+     "SSUP-177",
+     "SSUP-217",
+     "SSUP-032"
+    ],
+    "R3 하이브리드": [
+     "SSUP-154",
+     "SSUP-153",
+     "SSUP-032",
+     "SSUP-177",
+     "SSUP-166"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-154",
+     "SSUP-153",
+     "SSUP-032",
+     "SSUP-177",
+     "SSUP-166"
+    ]
+   },
+   "grades": {
+    "SSUP-154": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-032": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-217": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-166": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-177": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-153": {
+     "grade": "△",
+     "votes": "△△X"
+    }
+   }
+  },
+  {
+   "id": "N13",
+   "need": "안전관리자. ISO 45001 인증 준비와 현장 위험성 평가 체계를 갖추고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-051",
+     "SSUP-056",
+     "SSUP-141",
+     "SSUP-159",
+     "SSUP-204"
+    ],
+    "R1 기존+제외": [
+     "SSUP-051",
+     "SSUP-056",
+     "SSUP-141",
+     "SSUP-159",
+     "SSUP-204"
+    ],
+    "R3 하이브리드": [
+     "SSUP-056",
+     "SSUP-159",
+     "SSUP-218",
+     "SSUP-086",
+     "SSUP-051"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-056",
+     "SSUP-159",
+     "SSUP-218",
+     "SSUP-086",
+     "SSUP-051"
+    ]
+   },
+   "grades": {
+    "SSUP-051": {
+     "grade": "△",
+     "votes": "△X△"
+    },
+    "SSUP-056": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-141": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-204": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-218": {
+     "grade": "X",
+     "votes": "X△X"
+    },
+    "SSUP-159": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-086": {
+     "grade": "△",
+     "votes": "△△△"
+    }
+   }
+  },
+  {
+   "id": "N14",
+   "need": "생산팀장으로 막 승진함. 팀원 갈등관리와 리더십을 배우고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-005",
+     "SSUP-006",
+     "SSUP-092",
+     "SSUP-195",
+     "SSUP-210"
+    ],
+    "R1 기존+제외": [
+     "SSUP-005",
+     "SSUP-006",
+     "SSUP-092",
+     "SSUP-195",
+     "SSUP-210"
+    ],
+    "R3 하이브리드": [
+     "SSUP-211",
+     "SSUP-195",
+     "SSUP-210",
+     "SSUP-121",
+     "SSUP-092"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-211",
+     "SSUP-195",
+     "SSUP-210",
+     "SSUP-121",
+     "SSUP-092"
+    ]
+   },
+   "grades": {
+    "SSUP-210": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-005": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-006": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-121": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-195": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-092": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-211": {
+     "grade": "O",
+     "votes": "OOO"
+    }
+   }
+  },
+  {
+   "id": "N15",
+   "need": "건설현장 전기 담당. 전기설비와 배선 실무를 체계적으로 정리하고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-184",
+     "SSUP-220",
+     "SSUP-183",
+     "SSUP-207"
+    ],
+    "R1 기존+제외": [
+     "SSUP-184",
+     "SSUP-220",
+     "SSUP-183",
+     "SSUP-207"
+    ],
+    "R3 하이브리드": [
+     "SSUP-220",
+     "SSUP-183",
+     "SSUP-184",
+     "SSUP-207",
+     "SSUP-218"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-220",
+     "SSUP-183",
+     "SSUP-184",
+     "SSUP-207",
+     "SSUP-218"
+    ]
+   },
+   "grades": {
+    "SSUP-184": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-207": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-183": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-218": {
+     "grade": "△",
+     "votes": "△△X"
+    },
+    "SSUP-220": {
+     "grade": "O",
+     "votes": "OOO"
+    }
+   }
+  },
+  {
+   "id": "N16",
+   "need": "식품공장 생산관리자. 식품 제조에 맞는 스마트공장과 품질관리 방법을 찾고 있음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-056",
+     "SSUP-129",
+     "SSUP-218"
+    ],
+    "R1 기존+제외": [
+     "SSUP-056",
+     "SSUP-129",
+     "SSUP-218"
+    ],
+    "R3 하이브리드": [
+     "SSUP-218",
+     "SSUP-092",
+     "SSUP-199",
+     "SSUP-006",
+     "SSUP-195"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-218",
+     "SSUP-092",
+     "SSUP-199",
+     "SSUP-006",
+     "SSUP-195"
+    ]
+   },
+   "grades": {
+    "SSUP-056": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-199": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-129": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-218": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-092": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-195": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-006": {
+     "grade": "X",
+     "votes": "XXX"
+    }
+   }
+  },
+  {
+   "id": "N17",
+   "need": "의료기기 개발자. 신제품 개발 프로젝트 관리와 역설계 기술을 배우고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-044",
+     "SSUP-045",
+     "SSUP-194",
+     "SSUP-027",
+     "SSUP-026"
+    ],
+    "R1 기존+제외": [
+     "SSUP-044",
+     "SSUP-045",
+     "SSUP-194",
+     "SSUP-027",
+     "SSUP-026"
+    ],
+    "R3 하이브리드": [
+     "SSUP-194",
+     "SSUP-044",
+     "SSUP-045",
+     "SSUP-027",
+     "SSUP-026"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-194",
+     "SSUP-044",
+     "SSUP-045",
+     "SSUP-027",
+     "SSUP-026"
+    ]
+   },
+   "grades": {
+    "SSUP-026": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-194": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-044": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-045": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-027": {
+     "grade": "X",
+     "votes": "XXX"
+    }
+   }
+  },
+  {
+   "id": "N18",
+   "need": "핀테크 기획팀 차장. 전략기획 업무에 AI를 활용해 보고서 작성 시간을 줄이고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-008",
+     "SSUP-009",
+     "SSUP-034",
+     "SSUP-051",
+     "SSUP-121"
+    ],
+    "R1 기존+제외": [
+     "SSUP-034",
+     "SSUP-051",
+     "SSUP-121",
+     "SSUP-159",
+     "SSUP-169"
+    ],
+    "R3 하이브리드": [
+     "SSUP-034",
+     "SSUP-008",
+     "SSUP-051",
+     "SSUP-202",
+     "SSUP-009"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-034",
+     "SSUP-051",
+     "SSUP-202",
+     "SSUP-121",
+     "SSUP-159"
+    ]
+   },
+   "grades": {
+    "SSUP-008": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-121": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-034": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-051": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-202": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-159": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-169": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-009": {
+     "grade": "X",
+     "votes": "XXX"
+    }
+   }
+  },
+  {
+   "id": "N19",
+   "need": "설비보전 파트장. 고장 전에 예측하는 예지보전과 설비진단을 도입하고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-004",
+     "SSUP-052",
+     "SSUP-061",
+     "SSUP-067",
+     "SSUP-068"
+    ],
+    "R1 기존+제외": [
+     "SSUP-004",
+     "SSUP-052",
+     "SSUP-061",
+     "SSUP-067",
+     "SSUP-068"
+    ],
+    "R3 하이브리드": [
+     "SSUP-134",
+     "SSUP-093",
+     "SSUP-133",
+     "SSUP-064",
+     "SSUP-146"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-134",
+     "SSUP-093",
+     "SSUP-133",
+     "SSUP-064",
+     "SSUP-146"
+    ]
+   },
+   "grades": {
+    "SSUP-004": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-064": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-061": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-093": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-068": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-067": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-134": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-052": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-146": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-133": {
+     "grade": "X",
+     "votes": "XXX"
+    }
+   }
+  },
+  {
+   "id": "N20",
+   "need": "사출성형 현장 엔지니어. 사출 조건과 금형 구조를 제대로 이해하고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-053",
+     "SSUP-054",
+     "SSUP-055",
+     "SSUP-101",
+     "SSUP-108"
+    ],
+    "R1 기존+제외": [
+     "SSUP-053",
+     "SSUP-054",
+     "SSUP-055",
+     "SSUP-101",
+     "SSUP-108"
+    ],
+    "R3 하이브리드": [
+     "SSUP-123",
+     "SSUP-108",
+     "SSUP-053",
+     "SSUP-054",
+     "SSUP-162"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-123",
+     "SSUP-108",
+     "SSUP-053",
+     "SSUP-054",
+     "SSUP-162"
+    ]
+   },
+   "grades": {
+    "SSUP-162": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-055": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-123": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-101": {
+     "grade": "X",
+     "votes": "X△X"
+    },
+    "SSUP-054": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-053": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-108": {
+     "grade": "O",
+     "votes": "OOO"
+    }
+   }
+  },
+  {
+   "id": "N21",
+   "need": "반도체 장비사 엔지니어. 반도체 패키지 해석과 최신 AI 반도체 기술 흐름을 알고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-011",
+     "SSUP-109",
+     "SSUP-137",
+     "SSUP-179",
+     "SSUP-184"
+    ],
+    "R1 기존+제외": [
+     "SSUP-011",
+     "SSUP-109",
+     "SSUP-137",
+     "SSUP-179",
+     "SSUP-184"
+    ],
+    "R3 하이브리드": [
+     "SSUP-119",
+     "SSUP-118",
+     "SSUP-117",
+     "SSUP-116",
+     "SSUP-222"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-119",
+     "SSUP-118",
+     "SSUP-117",
+     "SSUP-116",
+     "SSUP-222"
+    ]
+   },
+   "grades": {
+    "SSUP-184": {
+     "grade": "X",
+     "votes": "X△X"
+    },
+    "SSUP-117": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-137": {
+     "grade": "△",
+     "votes": "X△△"
+    },
+    "SSUP-011": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-119": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-179": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-222": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-118": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-116": {
+     "grade": "△",
+     "votes": "△O△"
+    },
+    "SSUP-109": {
+     "grade": "△",
+     "votes": "△△△"
+    }
+   }
+  },
+  {
+   "id": "N22",
+   "need": "자동차부품 품질팀 과장. 공정감사와 협력사 품질관리를 강화해야 함",
+   "recs": {
+    "R1 기존": [
+     "SSUP-003",
+     "SSUP-012",
+     "SSUP-042",
+     "SSUP-058",
+     "SSUP-090"
+    ],
+    "R1 기존+제외": [
+     "SSUP-003",
+     "SSUP-012",
+     "SSUP-042",
+     "SSUP-058",
+     "SSUP-090"
+    ],
+    "R3 하이브리드": [
+     "SSUP-097",
+     "SSUP-214",
+     "SSUP-090",
+     "SSUP-098",
+     "SSUP-038"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-097",
+     "SSUP-214",
+     "SSUP-090",
+     "SSUP-098",
+     "SSUP-038"
+    ]
+   },
+   "grades": {
+    "SSUP-012": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-097": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-214": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-098": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-003": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-038": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-042": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-058": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-090": {
+     "grade": "△",
+     "votes": "△△△"
+    }
+   }
+  },
+  {
+   "id": "N23",
+   "need": "구매 담당. 외주·협력업체 관리와 원가 협상 역량을 키우고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-100",
+     "SSUP-181",
+     "SSUP-039",
+     "SSUP-149"
+    ],
+    "R1 기존+제외": [
+     "SSUP-100",
+     "SSUP-181",
+     "SSUP-039",
+     "SSUP-149"
+    ],
+    "R3 하이브리드": [
+     "SSUP-100",
+     "SSUP-181",
+     "SSUP-097",
+     "SSUP-039",
+     "SSUP-149"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-100",
+     "SSUP-181",
+     "SSUP-097",
+     "SSUP-039",
+     "SSUP-149"
+    ]
+   },
+   "grades": {
+    "SSUP-149": {
+     "grade": "△",
+     "votes": "△X△"
+    },
+    "SSUP-100": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-039": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-181": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-097": {
+     "grade": "△",
+     "votes": "△△△"
+    }
+   }
+  },
+  {
+   "id": "N24",
+   "need": "사내 IT 담당 사원. 엑셀 자동화와 AI 에이전트로 반복업무를 줄이고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-010",
+     "SSUP-014",
+     "SSUP-023",
+     "SSUP-024",
+     "SSUP-025"
+    ],
+    "R1 기존+제외": [
+     "SSUP-010",
+     "SSUP-014",
+     "SSUP-023",
+     "SSUP-025",
+     "SSUP-029"
+    ],
+    "R3 하이브리드": [
+     "SSUP-203",
+     "SSUP-156",
+     "SSUP-029",
+     "SSUP-178",
+     "SSUP-197"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-203",
+     "SSUP-156",
+     "SSUP-029",
+     "SSUP-178",
+     "SSUP-197"
+    ]
+   },
+   "grades": {
+    "SSUP-014": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-024": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-010": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-025": {
+     "grade": "X",
+     "votes": "X△X"
+    },
+    "SSUP-029": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-197": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-023": {
+     "grade": "△",
+     "votes": "X△△"
+    },
+    "SSUP-203": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-156": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-178": {
+     "grade": "O",
+     "votes": "OOO"
+    }
+   }
+  },
+  {
+   "id": "N25",
+   "need": "스마트공장 추진 담당. 로봇과 비전검사를 연동한 자동화 라인을 기획 중",
+   "recs": {
+    "R1 기존": [
+     "SSUP-002",
+     "SSUP-089",
+     "SSUP-143",
+     "SSUP-001",
+     "SSUP-015"
+    ],
+    "R1 기존+제외": [
+     "SSUP-002",
+     "SSUP-089",
+     "SSUP-143",
+     "SSUP-015",
+     "SSUP-020"
+    ],
+    "R3 하이브리드": [
+     "SSUP-136",
+     "SSUP-019",
+     "SSUP-115",
+     "SSUP-192",
+     "SSUP-089"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-136",
+     "SSUP-019",
+     "SSUP-115",
+     "SSUP-192",
+     "SSUP-089"
+    ]
+   },
+   "grades": {
+    "SSUP-015": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-143": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-019": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-089": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-136": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-001": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-115": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-192": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-020": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-002": {
+     "grade": "△",
+     "votes": "△△△"
+    }
+   }
+  },
+  {
+   "id": "N26",
+   "need": "유통사 영업팀 과장. 고객관리와 영업계획 수립 역량을 높이고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-091",
+     "SSUP-165",
+     "SSUP-031",
+     "SSUP-027",
+     "SSUP-202"
+    ],
+    "R1 기존+제외": [
+     "SSUP-091",
+     "SSUP-165",
+     "SSUP-031",
+     "SSUP-027",
+     "SSUP-202"
+    ],
+    "R3 하이브리드": [
+     "SSUP-165",
+     "SSUP-091",
+     "SSUP-027",
+     "SSUP-031",
+     "SSUP-005"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-165",
+     "SSUP-091",
+     "SSUP-027",
+     "SSUP-031",
+     "SSUP-005"
+    ]
+   },
+   "grades": {
+    "SSUP-027": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-005": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-165": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-031": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-202": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-091": {
+     "grade": "O",
+     "votes": "OOO"
+    }
+   }
+  },
+  {
+   "id": "N27",
+   "need": "연구소장. 탄소중립·수소·이차전지 등 신사업 기술 동향을 파악하고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-007",
+     "SSUP-018",
+     "SSUP-036",
+     "SSUP-041",
+     "SSUP-044"
+    ],
+    "R1 기존+제외": [
+     "SSUP-007",
+     "SSUP-018",
+     "SSUP-036",
+     "SSUP-041",
+     "SSUP-044"
+    ],
+    "R3 하이브리드": [
+     "SSUP-207",
+     "SSUP-084",
+     "SSUP-085",
+     "SSUP-116",
+     "SSUP-117"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-207",
+     "SSUP-084",
+     "SSUP-085",
+     "SSUP-116",
+     "SSUP-117"
+    ]
+   },
+   "grades": {
+    "SSUP-036": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-018": {
+     "grade": "X",
+     "votes": "△XX"
+    },
+    "SSUP-044": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-041": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-207": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-117": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-084": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-116": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-085": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-007": {
+     "grade": "X",
+     "votes": "XXX"
+    }
+   }
+  },
+  {
+   "id": "N28",
+   "need": "제조기업 회계 담당 사원. 제조원가 계산을 실무로 익히고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-120",
+     "SSUP-168",
+     "SSUP-191",
+     "SSUP-033",
+     "SSUP-169"
+    ],
+    "R1 기존+제외": [
+     "SSUP-120",
+     "SSUP-168",
+     "SSUP-191",
+     "SSUP-033",
+     "SSUP-169"
+    ],
+    "R3 하이브리드": [
+     "SSUP-168",
+     "SSUP-191",
+     "SSUP-021",
+     "SSUP-033",
+     "SSUP-120"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-168",
+     "SSUP-191",
+     "SSUP-021",
+     "SSUP-033",
+     "SSUP-120"
+    ]
+   },
+   "grades": {
+    "SSUP-169": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-168": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-120": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-191": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-033": {
+     "grade": "△",
+     "votes": "△△X"
+    },
+    "SSUP-021": {
+     "grade": "△",
+     "votes": "△△△"
+    }
+   }
+  },
+  {
+   "id": "N29",
+   "need": "개발팀 파트장. 처음 팀을 맡아 리더십과 업무 위임을 배우고 싶음",
+   "recs": {
+    "R1 기존": [
+     "SSUP-005",
+     "SSUP-006",
+     "SSUP-092",
+     "SSUP-195",
+     "SSUP-199"
+    ],
+    "R1 기존+제외": [
+     "SSUP-005",
+     "SSUP-006",
+     "SSUP-092",
+     "SSUP-195",
+     "SSUP-199"
+    ],
+    "R3 하이브리드": [
+     "SSUP-210",
+     "SSUP-211",
+     "SSUP-030",
+     "SSUP-009",
+     "SSUP-026"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-210",
+     "SSUP-211",
+     "SSUP-030",
+     "SSUP-026",
+     "SSUP-114"
+    ]
+   },
+   "grades": {
+    "SSUP-006": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-030": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-211": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-092": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-195": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-005": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-199": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-009": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-026": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-114": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-210": {
+     "grade": "O",
+     "votes": "OOO"
+    }
+   }
+  },
+  {
+   "id": "N30",
+   "need": "환경안전 담당. ESG 대응과 탄소중립 추진 방안을 회사에 제안해야 함",
+   "recs": {
+    "R1 기존": [
+     "SSUP-124",
+     "SSUP-051",
+     "SSUP-056",
+     "SSUP-141",
+     "SSUP-159"
+    ],
+    "R1 기존+제외": [
+     "SSUP-124",
+     "SSUP-051",
+     "SSUP-056",
+     "SSUP-141",
+     "SSUP-159"
+    ],
+    "R3 하이브리드": [
+     "SSUP-051",
+     "SSUP-205",
+     "SSUP-206",
+     "SSUP-204",
+     "SSUP-207"
+    ],
+    "R3 하이브리드+제외(현재 서비스)": [
+     "SSUP-051",
+     "SSUP-205",
+     "SSUP-206",
+     "SSUP-204",
+     "SSUP-207"
+    ]
+   },
+   "grades": {
+    "SSUP-207": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-124": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-141": {
+     "grade": "X",
+     "votes": "XXX"
+    },
+    "SSUP-204": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-051": {
+     "grade": "O",
+     "votes": "△OO"
+    },
+    "SSUP-206": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-205": {
+     "grade": "O",
+     "votes": "OOO"
+    },
+    "SSUP-159": {
+     "grade": "△",
+     "votes": "△△△"
+    },
+    "SSUP-056": {
+     "grade": "△",
+     "votes": "△△△"
+    }
+   }
+  }
+ ]
+}

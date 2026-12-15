@@ -96,6 +96,18 @@ if hr:
           [[m, v['n'], P(v['O']), P(v['O_or_partial']), P(v['score(O=1,△=0.5)']), P(v['top1_O'])] for m, v in Pb.items()],
           f"R3−R1 점수(프로필 단위) {d['mean']*100:+.1f}%p [{d['ci95'][0]*100:.1f}, {d['ci95'][1]*100:.1f}], n={d['nProfiles']} — 유의하지 않음(경계). LLM 정답 과정 중 사람 O {P(lt['LLM정답_Y'])}(n={lt['nY']}), LLM 비정답 과정 중 사람 O {P(lt['LLM정답_N'])}(n={lt['nN']}). 사람 지적: 모집 대상이 정해진 특화과정(CEO아카데미·청년창업사관학교 등) 추천은 부적절, R3가 '재고 정확도' 요구에 무관한 관리직 과정을 추천한 사례 1명.", 'PICK')
 
+# ── PICK AI 검수(사람 기준 루브릭, 블라인드) ──
+ar, ar1 = opt('pick-ai-review.json'), opt('pick-ai-review-v1strict.json')
+if ar:
+    rows = [[m, s['n'], P(s['O']), P(s['O_or_partial']), P(s['top1_O']), P(s['X'])] for m, s in ar['summary'].items()]
+    cal = ar['calibration']; c1 = ar1['calibration'] if ar1 else None
+    cmp_ = ar['compare']
+    f = lambda d: f"{d['mean']*100:+.1f}%p [{d['ci95'][0]*100:.1f}, {d['ci95'][1]*100:.1f}]"
+    table('표 P10. PICK AI 검수(독립 30명, 사람 채점 기준 O/△/X, 방식·순위 숨김, 3회 다수결)', ['방식', '채점 과정 수', '적절(O)', '적절+부분', '1순위 적절', '부적절(X)'], rows,
+          f"판정자 {ar['meta']['model']}. 사람 채점 85개와 일치: 3단계 {P(cal['exact'])}, 부적절(X) 여부 {P(cal['binaryX'])}"
+          + (f" (첫 루브릭 v1은 3단계 {P(c1['exact'])}로 사람보다 엄격 → 사람 채점 성향을 설명한 v2로 1회만 수정)" if c1 else '')
+          + f". 루브릭 수정에 쓴 사람 채점 10명이 30명에 포함됨. R3현재−R1기존 {f(cmp_['R3현재−R1기존'])}, 제외 효과 R3 {f(cmp_['제외 효과(R3)'])} · R1 {f(cmp_['제외 효과(R1)'])}.", 'PICK')
+
 # ── 선택 실험: 지식 크기 ──
 kb = opt('kb-size-results.json')
 if kb:
