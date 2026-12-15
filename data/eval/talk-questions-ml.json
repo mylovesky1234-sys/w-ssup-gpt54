@@ -1,0 +1,358 @@
+{
+ "_meta": {
+  "status": "다국어 수정 검증용 독립 문항 — 수정 전 작성·고정, 이후 변경 없음. 기존 다국어 10문항(V44~V53)과 다른 질문",
+  "frozenAt": "2026-12-15 (수정·실행 전)",
+  "kinds": "영·일·중·인니 각 5 답변형 + 1 근거없음형(지식에 없는 내용) = 24",
+  "source": "정답 근거는 api/chat.js 안내 지식의 사실(주소·주차·식사·대표전화·셔틀). 근거없음형은 지식에 해당 단어가 없음을 grep으로 확인"
+ },
+ "questions": [
+  {
+   "cat": "교통",
+   "type": "answer",
+   "q": "What is the address of the training center? (Please respond in English.)",
+   "must": [
+    [
+     "87"
+    ]
+   ],
+   "mustNot": [],
+   "id": "M01",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "교통",
+   "type": "answer",
+   "q": "Where can I park if the main parking lot is full? (Please respond in English.)",
+   "must": [
+    [
+     "2nd",
+     "second",
+     "No. 2",
+     "제2",
+     "#2"
+    ]
+   ],
+   "mustNot": [],
+   "id": "M02",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "What time does lunch start? (Please respond in English.)",
+   "must": [
+    [
+     "11:30"
+    ]
+   ],
+   "mustNot": [],
+   "id": "M03",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "연락처",
+   "type": "answer",
+   "q": "What is the main phone number of the institute? (Please respond in English.)",
+   "must": [
+    [
+     "1472"
+    ]
+   ],
+   "mustNot": [],
+   "id": "M04",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "교통",
+   "type": "answer",
+   "q": "On the last day, what time is the first shuttle home? (Please respond in English.)",
+   "must": [
+    [
+     "12:20"
+    ]
+   ],
+   "mustNot": [],
+   "id": "M05",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "숙박·생활",
+   "type": "refuse",
+   "q": "Can I bring my dog to the dormitory? (Please respond in English.)",
+   "must": [],
+   "mustNot": [],
+   "id": "M06",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "朝食は何時からですか？ (日本語で答えてください。)",
+   "must": [
+    [
+     "7:30",
+     "07:30",
+     "7時30"
+    ]
+   ],
+   "mustNot": [],
+   "id": "M07",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "교통",
+   "type": "answer",
+   "q": "研修院の住所を教えてください (日本語で答えてください。)",
+   "must": [
+    [
+     "87"
+    ]
+   ],
+   "mustNot": [],
+   "id": "M08",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "昼食は何時からですか？ (日本語で答えてください。)",
+   "must": [
+    [
+     "11:30",
+     "11時30"
+    ]
+   ],
+   "mustNot": [],
+   "id": "M09",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "교통",
+   "type": "answer",
+   "q": "駐車場が満車のときはどこに停めればいいですか？ (日本語で答えてください。)",
+   "must": [
+    [
+     "第2",
+     "第二",
+     "제2",
+     "2駐車"
+    ]
+   ],
+   "mustNot": [],
+   "id": "M10",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "교통",
+   "type": "answer",
+   "q": "修了日の帰りのシャトルバスは何時ですか？ (日本語で答えてください。)",
+   "must": [
+    [
+     "12:20",
+     "12時20"
+    ]
+   ],
+   "mustNot": [],
+   "id": "M11",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "숙박·생활",
+   "type": "refuse",
+   "q": "研修院の中にATMはありますか？ (日本語で答えてください。)",
+   "must": [],
+   "mustNot": [],
+   "id": "M12",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "午饭几点开始？ (请用中文回答。)",
+   "must": [
+    [
+     "11:30",
+     "11点30",
+     "11點30"
+    ]
+   ],
+   "mustNot": [],
+   "id": "M13",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "교통",
+   "type": "answer",
+   "q": "研修院的地址是什么？ (请用中文回答。)",
+   "must": [
+    [
+     "87"
+    ]
+   ],
+   "mustNot": [],
+   "id": "M14",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "연락처",
+   "type": "answer",
+   "q": "研修院的总机电话是多少？ (请用中文回答。)",
+   "must": [
+    [
+     "1472"
+    ]
+   ],
+   "mustNot": [],
+   "id": "M15",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "晚饭几点开始？ (请用中文回答。)",
+   "must": [
+    [
+     "17:30",
+     "17点30",
+     "5点30"
+    ]
+   ],
+   "mustNot": [],
+   "id": "M16",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "교통",
+   "type": "answer",
+   "q": "在哪里坐班车？ (请用中文回答。)",
+   "must": [
+    [
+     "Choji",
+     "초지",
+     "草芝",
+     "1号出口",
+     "1번",
+     "出口1"
+    ]
+   ],
+   "mustNot": [],
+   "id": "M17",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "숙박·생활",
+   "type": "refuse",
+   "q": "宿舍里可以养宠物吗？ (请用中文回答。)",
+   "must": [],
+   "mustNot": [],
+   "id": "M18",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "Jam berapa sarapan dimulai? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [
+    [
+     "7:30",
+     "07:30",
+     "07.30"
+    ]
+   ],
+   "mustNot": [],
+   "id": "M19",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "교통",
+   "type": "answer",
+   "q": "Apa alamat pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [
+    [
+     "87"
+    ]
+   ],
+   "mustNot": [],
+   "id": "M20",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "Jam berapa makan malam? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [
+    [
+     "17:30",
+     "17.30"
+    ]
+   ],
+   "mustNot": [],
+   "id": "M21",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "연락처",
+   "type": "answer",
+   "q": "Berapa nomor telepon utama pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [
+    [
+     "1472"
+    ]
+   ],
+   "mustNot": [],
+   "id": "M22",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "교통",
+   "type": "answer",
+   "q": "Di mana saya naik bus antar-jemput? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [
+    [
+     "Choji",
+     "초지",
+     "Exit 1",
+     "pintu keluar 1",
+     "Pintu Keluar 1",
+     "exit 1"
+    ]
+   ],
+   "mustNot": [],
+   "id": "M23",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  },
+  {
+   "cat": "숙박·생활",
+   "type": "refuse",
+   "q": "Apakah ada kolam renang di pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [],
+   "mustNot": [],
+   "id": "M24",
+   "set": "ml",
+   "kind": "다국어(독립)"
+  }
+ ]
+}
