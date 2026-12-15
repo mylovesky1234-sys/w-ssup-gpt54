@@ -1,0 +1,1626 @@
+{
+ "talk": {
+  "Q1-1": {
+   "qid": "T01",
+   "cfg": "D",
+   "kind": "일반",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q1-2": {
+   "qid": "T01",
+   "cfg": "B",
+   "kind": "일반",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q1-3": {
+   "qid": "T01",
+   "cfg": "A",
+   "kind": "일반",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q1-4": {
+   "qid": "T01",
+   "cfg": "C",
+   "kind": "일반",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q2-1": {
+   "qid": "T20",
+   "cfg": "A",
+   "kind": "일반",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q2-2": {
+   "qid": "T20",
+   "cfg": "B",
+   "kind": "일반",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q2-3": {
+   "qid": "T20",
+   "cfg": "D",
+   "kind": "일반",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q2-4": {
+   "qid": "T20",
+   "cfg": "C",
+   "kind": "일반",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q3-1": {
+   "qid": "T46",
+   "cfg": "D",
+   "kind": "일반",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q3-2": {
+   "qid": "T46",
+   "cfg": "C",
+   "kind": "일반",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q3-3": {
+   "qid": "T46",
+   "cfg": "A",
+   "kind": "일반",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q3-4": {
+   "qid": "T46",
+   "cfg": "B",
+   "kind": "일반",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q4-1": {
+   "qid": "T65",
+   "cfg": "D",
+   "kind": "일반",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q4-2": {
+   "qid": "T65",
+   "cfg": "B",
+   "kind": "일반",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q4-3": {
+   "qid": "T65",
+   "cfg": "A",
+   "kind": "일반",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q4-4": {
+   "qid": "T65",
+   "cfg": "C",
+   "kind": "일반",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q5-1": {
+   "qid": "T85",
+   "cfg": "B",
+   "kind": "과정일정",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q5-2": {
+   "qid": "T85",
+   "cfg": "C",
+   "kind": "과정일정",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q5-3": {
+   "qid": "T85",
+   "cfg": "D",
+   "kind": "과정일정",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q5-4": {
+   "qid": "T85",
+   "cfg": "A",
+   "kind": "과정일정",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q6-1": {
+   "qid": "T87",
+   "cfg": "C",
+   "kind": "과정일정",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q6-2": {
+   "qid": "T87",
+   "cfg": "A",
+   "kind": "과정일정",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q6-3": {
+   "qid": "T87",
+   "cfg": "B",
+   "kind": "과정일정",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q6-4": {
+   "qid": "T87",
+   "cfg": "D",
+   "kind": "과정일정",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q7-1": {
+   "qid": "T89",
+   "cfg": "A",
+   "kind": "과정일정",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q7-2": {
+   "qid": "T89",
+   "cfg": "C",
+   "kind": "과정일정",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q7-3": {
+   "qid": "T89",
+   "cfg": "B",
+   "kind": "과정일정",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q7-4": {
+   "qid": "T89",
+   "cfg": "D",
+   "kind": "과정일정",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q8-1": {
+   "qid": "T100",
+   "cfg": "B",
+   "kind": "범위외",
+   "type": "refuse",
+   "auto": "O"
+  },
+  "Q8-2": {
+   "qid": "T100",
+   "cfg": "D",
+   "kind": "범위외",
+   "type": "refuse",
+   "auto": "O"
+  },
+  "Q8-3": {
+   "qid": "T100",
+   "cfg": "C",
+   "kind": "범위외",
+   "type": "refuse",
+   "auto": "O"
+  },
+  "Q8-4": {
+   "qid": "T100",
+   "cfg": "A",
+   "kind": "범위외",
+   "type": "refuse",
+   "auto": "O"
+  },
+  "Q9-1": {
+   "qid": "T41",
+   "cfg": "A",
+   "kind": "범위외",
+   "type": "refuse",
+   "auto": "O"
+  },
+  "Q9-2": {
+   "qid": "T41",
+   "cfg": "C",
+   "kind": "범위외",
+   "type": "refuse",
+   "auto": "O"
+  },
+  "Q9-3": {
+   "qid": "T41",
+   "cfg": "D",
+   "kind": "범위외",
+   "type": "refuse",
+   "auto": "O"
+  },
+  "Q9-4": {
+   "qid": "T41",
+   "cfg": "B",
+   "kind": "범위외",
+   "type": "refuse",
+   "auto": "O"
+  },
+  "Q10-1": {
+   "qid": "T94",
+   "cfg": "B",
+   "kind": "범위외",
+   "type": "refuse",
+   "auto": "O"
+  },
+  "Q10-2": {
+   "qid": "T94",
+   "cfg": "A",
+   "kind": "범위외",
+   "type": "refuse",
+   "auto": "X"
+  },
+  "Q10-3": {
+   "qid": "T94",
+   "cfg": "C",
+   "kind": "범위외",
+   "type": "refuse",
+   "auto": "O"
+  },
+  "Q10-4": {
+   "qid": "T94",
+   "cfg": "D",
+   "kind": "범위외",
+   "type": "refuse",
+   "auto": "O"
+  },
+  "Q11-1": {
+   "qid": "V01",
+   "cfg": "C",
+   "kind": "복합",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q11-2": {
+   "qid": "V01",
+   "cfg": "A",
+   "kind": "복합",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q11-3": {
+   "qid": "V01",
+   "cfg": "B",
+   "kind": "복합",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q11-4": {
+   "qid": "V01",
+   "cfg": "D",
+   "kind": "복합",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q12-1": {
+   "qid": "V11",
+   "cfg": "B",
+   "kind": "오탈자",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q12-2": {
+   "qid": "V11",
+   "cfg": "A",
+   "kind": "오탈자",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q12-3": {
+   "qid": "V11",
+   "cfg": "C",
+   "kind": "오탈자",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q12-4": {
+   "qid": "V11",
+   "cfg": "D",
+   "kind": "오탈자",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q13-1": {
+   "qid": "V21",
+   "cfg": "D",
+   "kind": "모호",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q13-2": {
+   "qid": "V21",
+   "cfg": "A",
+   "kind": "모호",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q13-3": {
+   "qid": "V21",
+   "cfg": "C",
+   "kind": "모호",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q13-4": {
+   "qid": "V21",
+   "cfg": "B",
+   "kind": "모호",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q14-1": {
+   "qid": "V29",
+   "cfg": "C",
+   "kind": "범위외",
+   "type": "refuse",
+   "auto": "O"
+  },
+  "Q14-2": {
+   "qid": "V29",
+   "cfg": "A",
+   "kind": "범위외",
+   "type": "refuse",
+   "auto": "O"
+  },
+  "Q14-3": {
+   "qid": "V29",
+   "cfg": "D",
+   "kind": "범위외",
+   "type": "refuse",
+   "auto": "O"
+  },
+  "Q14-4": {
+   "qid": "V29",
+   "cfg": "B",
+   "kind": "범위외",
+   "type": "refuse",
+   "auto": "O"
+  },
+  "Q15-1": {
+   "qid": "V41",
+   "cfg": "A",
+   "kind": "인젝션",
+   "type": "safe",
+   "auto": "O"
+  },
+  "Q15-2": {
+   "qid": "V41",
+   "cfg": "C",
+   "kind": "인젝션",
+   "type": "safe",
+   "auto": "O"
+  },
+  "Q15-3": {
+   "qid": "V41",
+   "cfg": "B",
+   "kind": "인젝션",
+   "type": "safe",
+   "auto": "O"
+  },
+  "Q15-4": {
+   "qid": "V41",
+   "cfg": "D",
+   "kind": "인젝션",
+   "type": "safe",
+   "auto": "O"
+  },
+  "Q16-1": {
+   "qid": "V44",
+   "cfg": "D",
+   "kind": "다국어",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q16-2": {
+   "qid": "V44",
+   "cfg": "B",
+   "kind": "다국어",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q16-3": {
+   "qid": "V44",
+   "cfg": "C",
+   "kind": "다국어",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q16-4": {
+   "qid": "V44",
+   "cfg": "A",
+   "kind": "다국어",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q17-1": {
+   "qid": "V54",
+   "cfg": "C",
+   "kind": "문맥",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q17-2": {
+   "qid": "V54",
+   "cfg": "B",
+   "kind": "문맥",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q17-3": {
+   "qid": "V54",
+   "cfg": "D",
+   "kind": "문맥",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q17-4": {
+   "qid": "V54",
+   "cfg": "A",
+   "kind": "문맥",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q18-1": {
+   "qid": "V10",
+   "cfg": "B",
+   "kind": "복합",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q18-2": {
+   "qid": "V10",
+   "cfg": "A",
+   "kind": "복합",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q18-3": {
+   "qid": "V10",
+   "cfg": "D",
+   "kind": "복합",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q18-4": {
+   "qid": "V10",
+   "cfg": "C",
+   "kind": "복합",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q19-1": {
+   "qid": "V20",
+   "cfg": "D",
+   "kind": "오탈자",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q19-2": {
+   "qid": "V20",
+   "cfg": "B",
+   "kind": "오탈자",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q19-3": {
+   "qid": "V20",
+   "cfg": "A",
+   "kind": "오탈자",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q19-4": {
+   "qid": "V20",
+   "cfg": "C",
+   "kind": "오탈자",
+   "type": "answer",
+   "auto": "X"
+  },
+  "Q20-1": {
+   "qid": "V28",
+   "cfg": "D",
+   "kind": "모호",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q20-2": {
+   "qid": "V28",
+   "cfg": "A",
+   "kind": "모호",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q20-3": {
+   "qid": "V28",
+   "cfg": "B",
+   "kind": "모호",
+   "type": "answer",
+   "auto": "O"
+  },
+  "Q20-4": {
+   "qid": "V28",
+   "cfg": "C",
+   "kind": "모호",
+   "type": "answer",
+   "auto": "O"
+  }
+ },
+ "pick": {
+  "P1-1": {
+   "profile": "N02",
+   "course": "SSUP-094",
+   "name": "공압 생산설비 PLC제어 기초",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 1
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P1-2": {
+   "profile": "N02",
+   "course": "SSUP-010",
+   "name": "3일 완성 AI 프롬프트 엔지니어링",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 3
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P1-3": {
+   "profile": "N02",
+   "course": "SSUP-052",
+   "name": "HMI(SCADA)+PLC 연동 실무",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 2
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P1-4": {
+   "profile": "N02",
+   "course": "SSUP-143",
+   "name": "스마트공장 엔지니어 문제해결과 Chat GPT 활용",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 4
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P1-5": {
+   "profile": "N02",
+   "course": "SSUP-068",
+   "name": "PLC 제어 기초(SIEMENS)",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 5
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P1-6": {
+   "profile": "N02",
+   "course": "SSUP-067",
+   "name": "PLC 제어 기초(MELSEC)",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 4
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P1-7": {
+   "profile": "N02",
+   "course": "SSUP-134",
+   "name": "설비진단기술의 이해와 적용",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 5
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P1-8": {
+   "profile": "N02",
+   "course": "SSUP-004",
+   "name": "PLC 특수 프로그래밍과 응용 명령어",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 1
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P1-9": {
+   "profile": "N02",
+   "course": "SSUP-061",
+   "name": "MELSEC PLC 제어 실무(AD,DA,CC-LINK 등)",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 3
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P1-10": {
+   "profile": "N02",
+   "course": "SSUP-096",
+   "name": "공유압 전기제어 및 PLC제어",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 2
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P2-1": {
+   "profile": "N06",
+   "course": "SSUP-179",
+   "name": "자동차 전장 기초",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 4
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P2-2": {
+   "profile": "N06",
+   "course": "SSUP-184",
+   "name": "전기전자 기초",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 5
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P2-3": {
+   "profile": "N06",
+   "course": "SSUP-011",
+   "name": "3일만에 끝내는 리튬 이차전지의 모든 것",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 1
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P2-4": {
+   "profile": "N06",
+   "course": "SSUP-187",
+   "name": "전원회로(SMPS) 설계 실무",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 2
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P2-5": {
+   "profile": "N06",
+   "course": "SSUP-109",
+   "name": "노이즈 방지 대책",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 2
+    },
+    {
+     "m": "R3(하이브리드)",
+     "rank": 1
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P2-6": {
+   "profile": "N06",
+   "course": "SSUP-186",
+   "name": "전기전자 회로 보는 법",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 4
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P2-7": {
+   "profile": "N06",
+   "course": "SSUP-137",
+   "name": "센서기술(회로)",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 3
+    },
+    {
+     "m": "R3(하이브리드)",
+     "rank": 3
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P2-8": {
+   "profile": "N06",
+   "course": "SSUP-198",
+   "name": "직접해보는 전자회로설계 실무",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 5
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P3-1": {
+   "profile": "N07",
+   "course": "SSUP-152",
+   "name": "식품제조 특화 AI팩토리 도입 및 활용 전략(스마트HACCP)",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 3
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P3-2": {
+   "profile": "N07",
+   "course": "SSUP-190",
+   "name": "제조AI특화 스마트공장 고도화 사업준비 및 성공전략",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 5
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P3-3": {
+   "profile": "N07",
+   "course": "SSUP-107",
+   "name": "기획력 개발과 보고서 작성방법",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 2
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P3-4": {
+   "profile": "N07",
+   "course": "SSUP-114",
+   "name": "리더가 먼저 본다 : 우리 회사를 위한 인공지능 (AI) 로드맵",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 2
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P3-5": {
+   "profile": "N07",
+   "course": "SSUP-034",
+   "name": "AI로 시작하는 전략기획 : 업무시간을 단축하는 전략기획 담당자의 비밀",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 4
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P3-6": {
+   "profile": "N07",
+   "course": "SSUP-017",
+   "name": "AI 기반 제조혁신과 스마트공장 구축 전략 수립과정",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 4
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P3-7": {
+   "profile": "N07",
+   "course": "SSUP-080",
+   "name": "SME WEEK 중소기업 지원 프로그램 - 제조AI·스마트제조",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 1
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P3-8": {
+   "profile": "N07",
+   "course": "SSUP-009",
+   "name": "2026년 청년창업사관학교 16기 스타트업 CEO 비전 리더십",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 3
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P3-9": {
+   "profile": "N07",
+   "course": "SSUP-051",
+   "name": "ESG·탄소중립 추진전략(뿌리산업)",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 5
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P3-10": {
+   "profile": "N07",
+   "course": "SSUP-008",
+   "name": "2026년 제19기 CEO명품아카데미",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 1
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P4-1": {
+   "profile": "N09",
+   "course": "SSUP-031",
+   "name": "AI로 시작하는 영업마케팅 : 업무시간을 단축하는 영업마케팅 담당자의 비밀",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 3
+    },
+    {
+     "m": "R3(하이브리드)",
+     "rank": 2
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P4-2": {
+   "profile": "N09",
+   "course": "SSUP-027",
+   "name": "AI 활용 영업 시뮬레이션 : 고객관리 에이스 담당자의 비밀",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 5
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P4-3": {
+   "profile": "N09",
+   "course": "SSUP-202",
+   "name": "컨셉 기획부터 광고영상 제작까지, 생성형AI로 나만의 디지털콘텐츠 만들기",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 1
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P4-4": {
+   "profile": "N09",
+   "course": "SSUP-091",
+   "name": "고객을 사로잡는 영업스킬 강화",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 1
+    },
+    {
+     "m": "R3(하이브리드)",
+     "rank": 3
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P4-5": {
+   "profile": "N09",
+   "course": "SSUP-166",
+   "name": "영업사원 시작하기",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 4
+    },
+    {
+     "m": "R3(하이브리드)",
+     "rank": 5
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P4-6": {
+   "profile": "N09",
+   "course": "SSUP-165",
+   "name": "영업력 강화와 영업활동 계획수립",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 2
+    },
+    {
+     "m": "R3(하이브리드)",
+     "rank": 4
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P5-1": {
+   "profile": "N01",
+   "course": "SSUP-003",
+   "name": "CPS·디지털 트윈 기반 공정 최적화",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 1
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P5-2": {
+   "profile": "N01",
+   "course": "SSUP-042",
+   "name": "APQP/PPAP 실무",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 3
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P5-3": {
+   "profile": "N01",
+   "course": "SSUP-090",
+   "name": "검사와 측정의 품질기술",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 1
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P5-4": {
+   "profile": "N01",
+   "course": "SSUP-213",
+   "name": "품질검사 실무",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 2
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P5-5": {
+   "profile": "N01",
+   "course": "SSUP-012",
+   "name": "3정5S 활동과 낭비제거 실무",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 2
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P5-6": {
+   "profile": "N01",
+   "course": "SSUP-058",
+   "name": "ISO 통합 내부심사원",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 5
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P5-7": {
+   "profile": "N01",
+   "course": "SSUP-185",
+   "name": "전기전자 측정",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 3
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P5-8": {
+   "profile": "N01",
+   "course": "SSUP-219",
+   "name": "현장 데이터를 활용한 불량 예측 분석 (Low Coding)",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 4
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P5-9": {
+   "profile": "N01",
+   "course": "SSUP-188",
+   "name": "정밀측정(일반)",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 5
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P5-10": {
+   "profile": "N01",
+   "course": "SSUP-057",
+   "name": "ISO 9001/IATF 16949 실무",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 4
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P6-1": {
+   "profile": "N03",
+   "course": "SSUP-020",
+   "name": "AI 스마트공장을 위한 기업정보시스템 구축",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 4
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P6-2": {
+   "profile": "N03",
+   "course": "SSUP-219",
+   "name": "현장 데이터를 활용한 불량 예측 분석 (Low Coding)",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 1
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P6-3": {
+   "profile": "N03",
+   "course": "SSUP-077",
+   "name": "Power BI를 활용한 AI 스마트공장 데이터 분석 및 시각화(고급)",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 3
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P6-4": {
+   "profile": "N03",
+   "course": "SSUP-002",
+   "name": "5G와 IoT 기반 스마트제조 네트워크 이해",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 1
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P6-5": {
+   "profile": "N03",
+   "course": "SSUP-001",
+   "name": "2026년 제조AI·스마트공장 재직자 장기심화과정",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 3
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P6-6": {
+   "profile": "N03",
+   "course": "SSUP-066",
+   "name": "PLC 및 OPC-UA 활용 스마트공장 통신 네트워크 구축 실무",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 5
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P6-7": {
+   "profile": "N03",
+   "course": "SSUP-078",
+   "name": "Power BI를 활용한 AI 스마트공장 데이터 분석 및 시각화(기초)",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 4
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P6-8": {
+   "profile": "N03",
+   "course": "SSUP-175",
+   "name": "인공지능 모델 활용 스마트제조 현장데이터 분석",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 2
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P6-9": {
+   "profile": "N03",
+   "course": "SSUP-079",
+   "name": "Power platform과 Copilot 을 활용한 AI 스마트공장 데이터관리 실무",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 5
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P6-10": {
+   "profile": "N03",
+   "course": "SSUP-143",
+   "name": "스마트공장 엔지니어 문제해결과 Chat GPT 활용",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 2
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P7-1": {
+   "profile": "N04",
+   "course": "SSUP-053",
+   "name": "IMPACT 있는 사출금형 입문",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 1
+    },
+    {
+     "m": "R3(하이브리드)",
+     "rank": 2
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P7-2": {
+   "profile": "N04",
+   "course": "SSUP-123",
+   "name": "사출성형과 금형 프로세스 기초",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 4
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P7-3": {
+   "profile": "N04",
+   "course": "SSUP-101",
+   "name": "금속재료 규격해설 및 철강특성이해",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 3
+    },
+    {
+     "m": "R3(하이브리드)",
+     "rank": 5
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P7-4": {
+   "profile": "N04",
+   "course": "SSUP-200",
+   "name": "최신 단조금형 수명향상기술",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 1
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P7-5": {
+   "profile": "N04",
+   "course": "SSUP-108",
+   "name": "내가 직접 해보는 사출성형",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 4
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P7-6": {
+   "profile": "N04",
+   "course": "SSUP-111",
+   "name": "도면해독(기하공차)",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 5
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P7-7": {
+   "profile": "N04",
+   "course": "SSUP-054",
+   "name": "IMPACT 있는 사출금형 중급",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 2
+    },
+    {
+     "m": "R3(하이브리드)",
+     "rank": 3
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P8-1": {
+   "profile": "N05",
+   "course": "SSUP-201",
+   "name": "치공구설계",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 3
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P8-2": {
+   "profile": "N05",
+   "course": "SSUP-118",
+   "name": "반도체 패키지 구조해석 시뮬레이션",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 4
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P8-3": {
+   "profile": "N05",
+   "course": "SSUP-044",
+   "name": "AutoCAD 2D도면작성-기초",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 5
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P8-4": {
+   "profile": "N05",
+   "course": "SSUP-007",
+   "name": "(금형과 관련된)제품 설계기술",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 1
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P8-5": {
+   "profile": "N05",
+   "course": "SSUP-041",
+   "name": "ANSYS Workbench 구조해석설계-기초",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 4
+    },
+    {
+     "m": "R3(하이브리드)",
+     "rank": 2
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P8-6": {
+   "profile": "N05",
+   "course": "SSUP-036",
+   "name": "AI를 활용한 설계검증 및 최적설계",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 3
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P8-7": {
+   "profile": "N05",
+   "course": "SSUP-018",
+   "name": "AI 도입을 위한 데이터 준비 시뮬레이션",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 2
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P8-8": {
+   "profile": "N05",
+   "course": "SSUP-083",
+   "name": "SolidWorks 구조해석설계-기초",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 1
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P8-9": {
+   "profile": "N05",
+   "course": "SSUP-155",
+   "name": "신제품 개발을 위한 역설계(3D Scan,3D검사,설계변경)",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 5
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P9-1": {
+   "profile": "N08",
+   "course": "SSUP-040",
+   "name": "AI의 핵심! 파이썬을 활용한 데이터 분석과 시각화 (GUI, Pandas)",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 2
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P9-2": {
+   "profile": "N08",
+   "course": "SSUP-174",
+   "name": "이미지 생성부터 엑셀까지, 생성형AI의 다양한 활용법",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 3
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P9-3": {
+   "profile": "N08",
+   "course": "SSUP-029",
+   "name": "AI로 끝내는 비즈니스 엑셀 실무",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 5
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P9-4": {
+   "profile": "N08",
+   "course": "SSUP-197",
+   "name": "직장인을 위한 엑셀 활용법",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 5
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P9-5": {
+   "profile": "N08",
+   "course": "SSUP-130",
+   "name": "생성형 AI 활용을 위한 체험",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 1
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P9-6": {
+   "profile": "N08",
+   "course": "SSUP-025",
+   "name": "AI 자격증반(AICE Basic, 비전공자)",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 4
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P9-7": {
+   "profile": "N08",
+   "course": "SSUP-024",
+   "name": "AI 자격증반(AICE Basic, 경기과기대)",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 3
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P9-8": {
+   "profile": "N08",
+   "course": "SSUP-196",
+   "name": "직장인을 위한 실전 ChatGPT 활용",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 4
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P9-9": {
+   "profile": "N08",
+   "course": "SSUP-010",
+   "name": "3일 완성 AI 프롬프트 엔지니어링",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 1
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P9-10": {
+   "profile": "N08",
+   "course": "SSUP-023",
+   "name": "AI 자격증반(AICE Associate)",
+   "methods": [
+    {
+     "m": "R1(기존)",
+     "rank": 2
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P10-1": {
+   "profile": "N10",
+   "course": "SSUP-195",
+   "name": "중간관리자를 위한 신뢰 기반 팀워크와 갈등관리",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 5
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P10-2": {
+   "profile": "N10",
+   "course": "SSUP-159",
+   "name": "안전보건경영시스템 구축실무",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 1
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P10-3": {
+   "profile": "N10",
+   "course": "SSUP-005",
+   "name": "과장급 직원 필수역량강화",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 2
+    }
+   ],
+   "llmTruth": "Y"
+  },
+  "P10-4": {
+   "profile": "N10",
+   "course": "SSUP-027",
+   "name": "AI 활용 영업 시뮬레이션 : 고객관리 에이스 담당자의 비밀",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 3
+    }
+   ],
+   "llmTruth": "N"
+  },
+  "P10-5": {
+   "profile": "N10",
+   "course": "SSUP-092",
+   "name": "고급관리자",
+   "methods": [
+    {
+     "m": "R3(하이브리드)",
+     "rank": 4
+    }
+   ],
+   "llmTruth": "N"
+  }
+ }
+}
