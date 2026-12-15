@@ -1527,35 +1527,11 @@ function updateCampusMapImg(lang){
                   <div id="sht-title" style="font-size:18px;font-weight:800;color:#1D4ED8;margin-bottom:8px;">🚌 셔틀버스 시간표</div>
                   <div style="margin-bottom:8px;">
                     <div id="sht-to-lbl" style="font-size:17px;font-weight:700;color:#4C6EF5;background:#E0E7FF;border-radius:6px;padding:4px 8px;margin-bottom:5px;">▶ 연수원 → 초지역</div>
-                    <div style="display:flex;flex-wrap:wrap;gap:4px;">
-                      <span style="background:#fff;border:1px solid #C5D0FF;border-radius:6px;padding:3px 8px;font-size:17px;font-weight:700;color:#1D4ED8;">08:30</span>
-                      <span style="background:#fff;border:1px solid #C5D0FF;border-radius:6px;padding:3px 8px;font-size:17px;font-weight:700;color:#1D4ED8;">09:00</span>
-                      <span style="background:#FFF3CD;border:1px solid #F59F00;border-radius:6px;padding:3px 8px;font-size:17px;font-weight:700;color:#B45309;">11:50 (수·목)</span>
-                      <span style="background:#fff;border:1px solid #C5D0FF;border-radius:6px;padding:3px 8px;font-size:17px;font-weight:700;color:#1D4ED8;">12:20</span>
-                      <span style="background:#fff;border:1px solid #C5D0FF;border-radius:6px;padding:3px 8px;font-size:17px;font-weight:700;color:#1D4ED8;">12:40</span>
-                      <span style="background:#fff;border:1px solid #C5D0FF;border-radius:6px;padding:3px 8px;font-size:17px;font-weight:700;color:#1D4ED8;">13:20</span>
-                      <span style="background:#fff;border:1px solid #C5D0FF;border-radius:6px;padding:3px 8px;font-size:17px;font-weight:700;color:#1D4ED8;">13:40</span>
-                      <span style="background:#fff;border:1px solid #C5D0FF;border-radius:6px;padding:3px 8px;font-size:17px;font-weight:700;color:#1D4ED8;">14:20</span>
-                      <span style="background:#fff;border:1px solid #C5D0FF;border-radius:6px;padding:3px 8px;font-size:17px;font-weight:700;color:#1D4ED8;">15:20</span>
-                      <span style="background:#fff;border:1px solid #C5D0FF;border-radius:6px;padding:3px 8px;font-size:17px;font-weight:700;color:#1D4ED8;">16:20</span>
-                      <span style="background:#fff;border:1px solid #C5D0FF;border-radius:6px;padding:3px 8px;font-size:17px;font-weight:700;color:#1D4ED8;">17:20</span>
-                      <span style="background:#fff;border:1px solid #C5D0FF;border-radius:6px;padding:3px 8px;font-size:17px;font-weight:700;color:#1D4ED8;">18:10</span>
-                    </div>
+                    <div class="sht-week" data-dir="to"></div>
                   </div>
                   <div style="margin-bottom:8px;">
                     <div id="sht-from-lbl" style="font-size:17px;font-weight:700;color:#0D9488;background:#CCFBF1;border-radius:6px;padding:4px 8px;margin-bottom:5px;">▶ 초지역 → 연수원</div>
-                    <div style="display:flex;flex-wrap:wrap;gap:4px;">
-                      <span style="background:#fff;border:1px solid #99F6E4;border-radius:6px;padding:3px 8px;font-size:17px;font-weight:700;color:#0D9488;">08:45</span>
-                      <span style="background:#fff;border:1px solid #99F6E4;border-radius:6px;padding:3px 8px;font-size:17px;font-weight:700;color:#0D9488;">09:10</span>
-                      <span style="background:#fff;border:1px solid #99F6E4;border-radius:6px;padding:3px 8px;font-size:17px;font-weight:700;color:#0D9488;">12:30</span>
-                      <span style="background:#fff;border:1px solid #99F6E4;border-radius:6px;padding:3px 8px;font-size:17px;font-weight:700;color:#0D9488;">12:50</span>
-                      <span style="background:#fff;border:1px solid #99F6E4;border-radius:6px;padding:3px 8px;font-size:17px;font-weight:700;color:#0D9488;">13:30</span>
-                      <span style="background:#fff;border:1px solid #99F6E4;border-radius:6px;padding:3px 8px;font-size:17px;font-weight:700;color:#0D9488;">13:50</span>
-                      <span style="background:#fff;border:1px solid #99F6E4;border-radius:6px;padding:3px 8px;font-size:17px;font-weight:700;color:#0D9488;">14:30</span>
-                      <span style="background:#fff;border:1px solid #99F6E4;border-radius:6px;padding:3px 8px;font-size:17px;font-weight:700;color:#0D9488;">15:30</span>
-                      <span style="background:#fff;border:1px solid #99F6E4;border-radius:6px;padding:3px 8px;font-size:17px;font-weight:700;color:#0D9488;">16:30</span>
-                      <span style="background:#fff;border:1px solid #99F6E4;border-radius:6px;padding:3px 8px;font-size:17px;font-weight:700;color:#0D9488;">17:30</span>
-                    </div>
+                    <div class="sht-week" data-dir="from"></div>
                   </div>
                   <div id="sht-note" style="background:#FFF9DB;border-radius:8px;padding:6px 10px;font-size:17px;color:#92400E;font-weight:600;">📍 탑승: 초지역 1번출구 앞 버스승강장 &nbsp;|&nbsp; ⚠️ 시우역 셔틀 없음</div>
                 </div>
@@ -1974,6 +1950,7 @@ function renderViewRoute(){
   if(shtBtn){var open=document.getElementById('sht-img')&&document.getElementById('sht-img').style.display!=='none';shtBtn.innerHTML=VL(open?'route-sht-close':'route-sht-open');}
   var shtT=document.getElementById('sht-title');if(shtT)shtT.textContent=VL('route-sht');
   var shtTo=document.getElementById('sht-to-lbl');if(shtTo)shtTo.textContent=VL('route-sht-to');
+  if(typeof fillShuttleWeeks==='function')fillShuttleWeeks();
   var shtFrom=document.getElementById('sht-from-lbl');if(shtFrom)shtFrom.textContent=VL('route-sht-from');
   var shtNote=document.getElementById('sht-note');if(shtNote)shtNote.textContent=VL('route-sht-note');
 }
@@ -2258,9 +2235,14 @@ var ANNUAL_NOTE='※ 2026년 연간일정 기준 추천입니다. 태그는 과�
 // R3 하이브리드(자연어 추천에 사용): S = α·태그 적합도 + β·수강이력 유사도 + γ·텍스트 적합도.
 // 가중치는 개발용 가상 학습자 50명에서 정해 고정한 값(신규 30명 독립 평가에 그대로 사용). 쓸 수 없는 요소는 빼고 나머지 가중치를 다시 나눈다.
 var R3_WEIGHTS={a:0.3,b:0.2,g:0.5};
+// 추천 제외 과정(2026-12-15 운영 담당자 검수 반영): 모집 대상이 따로 정해진 특화과정은 일반 추천 후보에서 뺀다.
+// 업종 한정 과정은 교육 요구 문장에 해당 업종 단어가 있을 때만 후보로 둔다. 과정 목록·일정 화면과 수강이력 계산에는 그대로 쓴다.
+var PICK_EXCLUDE={'SSUP-001':1,'SSUP-008':1,'SSUP-009':1,'SSUP-024':1,'SSUP-080':1};
+var PICK_ONLY_IF={'SSUP-152':/식품|HACCP|해썹/i};
+function pickAllow(text){return function(c){if(PICK_EXCLUDE[c.code])return false;var r=PICK_ONLY_IF[c.code];return !r||r.test(text||'');};}
 function r3Recommend(cond,text,history){
-  if(!window.SSUPPickR3)return SSUPPick.recommendByTags(SSUP_ANNUAL,{industry:cond.industry,jobs:cond.jobs});
-  var all=SSUPPickR3.recommendHybrid(SSUP_ANNUAL,{industry:cond.industry,jobs:cond.jobs,history:history||[],need:text},{n:30,weights:R3_WEIGHTS});
+  if(!window.SSUPPickR3)return SSUPPick.recommendByTags(SSUP_ANNUAL,{industry:cond.industry,jobs:cond.jobs},{allow:pickAllow(text)});
+  var all=SSUPPickR3.recommendHybrid(SSUP_ANNUAL,{industry:cond.industry,jobs:cond.jobs,history:history||[],need:text},{n:30,weights:R3_WEIGHTS,allow:pickAllow(text)});
   // 서비스 R1과 같은 방식으로 올해 남은 일정이 있는 과정을 먼저 보여 준다(순위는 유지).
   var up=all.filter(function(x){return SSUPPick.nextSession(x.course);}),rest=all.filter(function(x){return !SSUPPick.nextSession(x.course);});
   return up.concat(rest).slice(0,3).map(function(x){
@@ -2351,7 +2333,7 @@ function doPick(){
   var res=document.getElementById('pres');
   ssupLoading(res,[CL('pickLoad1'),CL('pickLoad2'),CL('pickLoadDone')],900,function(){
     var jobs=job==='기타'?[]:[job];
-    var items=SSUPPick.recommendByTags(SSUP_ANNUAL,{industry:ind,jobs:jobs});
+    var items=SSUPPick.recommendByTags(SSUP_ANNUAL,{industry:ind,jobs:jobs},{allow:pickAllow('')});
     ssupTrackDetail({industry:ind,jobs:jobs},items);
     annualCards(items,res,condBox('🔎 선택한 조건 — 업종: <b>'+ind+'</b> · 직무: <b>'+job+'</b>'));
   });
@@ -2423,8 +2405,8 @@ function doPick2(){
   ssupTrack('pick:history');
   var res=document.getElementById('pres2');
   ssupLoading(res,[CL('pickLoad1'),CL('pickLoad2'),CL('pickLoadDone')],900,function(){
-    var items=SSUPPick.recommendByHistory(SSUP_ANNUAL,l.history,{industry:l.industry});
-    var top5=SSUPPick.recommendByHistory(SSUP_ANNUAL,l.history,{industry:l.industry,n:5,upcomingOnly:false});
+    var items=SSUPPick.recommendByHistory(SSUP_ANNUAL,l.history,{industry:l.industry,allow:pickAllow('')});
+    var top5=SSUPPick.recommendByHistory(SSUP_ANNUAL,l.history,{industry:l.industry,n:5,upcomingOnly:false,allow:pickAllow('')});
     var hidden=courseByCode(l.hidden);
     var hit=top5.some(function(x){return x.course.code===l.hidden;});
     var taken=l.history.map(function(c){return '· '+courseByCode(c).title;}).join('<br>');
@@ -3357,7 +3339,7 @@ function offlineAnswer(t){
   var q=t.toLowerCase();
   var L=appLang||'ko';
   var topics=[
-    {kws:['wifi','와이파이','비밀번호','wi-fi','비번'],ans:{ko:'📶 Wi-Fi 이름: KOSMES\n비밀번호는 안내데스크 또는 고객센터(031-490-1472)로 문의해 주세요.',en:'📶 Wi-Fi name: KOSMES\nPlease ask the front desk or the help center (031-490-1472) for the password.',zh:'📶 Wi-Fi名称：KOSMES\n密码请咨询前台或客服中心（031-490-1472）。',ja:'📶 Wi-Fi名：KOSMES\nパスワードはフロントまたはサポート(031-490-1472)へお問い合わせください。',id:'📶 Nama Wi-Fi: KOSMES\nSilakan tanyakan kata sandi ke resepsionis atau pusat layanan (031-490-1472).'}},
+    {kws:['wifi','와이파이','비밀번호','wi-fi','비번'],ans:{ko:'📶 연수원에는 Wi-Fi가 여러 개 있어요.\n비밀번호는 숙소·시설 벽면 안내문을 확인하시고, 안내문이 없으면 안내데스크(031-490-1472)로 문의해 주세요.',en:'📶 There are several Wi-Fi networks on campus.\nCheck the notice posted on the wall of your room or facility for the password; if there is none, ask the front desk (031-490-1472).',zh:'📶 研修院有多个Wi-Fi网络。\n密码请查看宿舍或设施墙上的告示；如没有告示，请咨询前台（031-490-1472）。',ja:'📶 研修院にはWi-Fiが複数あります。\nパスワードは宿舎・施設の壁の案内をご確認ください。案内がない場合はフロント(031-490-1472)へお問い合わせください。',id:'📶 Ada beberapa jaringan Wi-Fi di kampus.\nLihat pengumuman di dinding kamar atau fasilitas untuk kata sandinya; jika tidak ada, tanyakan ke resepsionis (031-490-1472).'}},
     {kws:['셔틀','shuttle','班车','シャトル'],ans:{ko:'🚌 셔틀버스는 초지역 1번출구 앞 승강장에서 탑승하세요. 자세한 시간표는 연결이 복구된 후 다시 확인해주세요.',en:'🚌 The shuttle boards at Choji Station Exit 1. Please check again for the full schedule once the connection is back.',zh:'🚌 班车在楚枝站1号出口前乘车，详细时刻表请稍后重新连接查看。',ja:'🚌 シャトルは楚枝駅1番出口前で乗車できます。詳しい時刻表は再接続後にご確認ください。',id:'🚌 Shuttle naik di Pintu 1 Stasiun Choji. Jadwal lengkap, cek lagi setelah koneksi kembali.'}},
     {kws:['출석','attendance','出勤','出席','absensi'],ans:{ko:'✅ 출석은 고용24 앱에서 QR코드로 입실·퇴실 스캔, 하루 2회 필수예요.',en:'✅ Attendance: scan the check-in/out QR via the Employment24 app, twice a day.',zh:'✅ 出勤请通过雇佣24应用扫描QR签到/签退，每天2次。',ja:'✅ 出席は雇用24アプリでQRコードによる入退室スキャン、1日2回必須です。',id:'✅ Absensi: scan QR masuk/keluar via app Employment24, 2x sehari.'}}
   ];
@@ -3860,15 +3842,21 @@ const RAG=[
 📞 연수원 대표: 031-490-1472
 
 더 궁금한 점 있으시면 편하게 물어보세요 😊`},
-  {kw:['셔틀시간표','상세시간','셔틀운행','몇시','오전셔틀','오후셔틀'],ans:`🚌 셔틀버스 상세 시간표
+  {kw:['셔틀시간표','상세시간','셔틀운행','몇시','오전셔틀','오후셔틀'],ans:`🚌 셔틀버스 상세 시간표 (요일별 · 토·일 운행 없음)
 
 **연수원 → 초지역**
-오전: 08:30 / 09:00 / 11:50(수목)
-오후: 12:20 / 12:40 / 13:20 / 13:40 / 14:20 / 15:20 / 16:20 / 17:20 / 18:10
+월: 11:50 / 12:20 / 12:40 / 17:20 / 18:10 (오전 08시대 없음)
+화: 08:30 / 09:00 / 16:20 / 17:20 / 18:10
+수: 08:30 / 09:00 / 12:20 / 12:40 / 16:20 / 17:20 / 18:10
+목: 08:30 / 09:00 / 12:20 / 13:20 / 13:40 / 15:20 / 16:20 / 17:20 / 18:10
+금: 08:30 / 09:00 / 12:20 / 13:20 / 13:40 / 14:20 / 15:20 / 16:20
 
 **초지역 → 연수원**
-오전: 08:45 / 09:10
-오후: 12:30 / 12:50 / 13:30 / 13:50 / 14:30 / 15:30 / 16:30 / 17:30
+월: 12:00 / 12:30 / 12:50 / 17:30 (오전 없음)
+화: 08:45 / 09:10 / 16:30 / 17:30
+수: 08:45 / 09:10 / 12:30 / 12:50 / 16:30 / 17:30
+목: 08:45 / 09:10 / 12:30 / 13:30 / 13:50 / 15:30 / 16:30 / 17:30
+금: 08:45 / 09:10 / 12:30 / 13:30 / 13:50 / 14:30 / 15:30 / 16:30
 
 탑승 위치
 - 연수원 출발: 정문 안쪽 셔틀버스 정류장
@@ -3966,10 +3954,25 @@ function getMealCard(){
   const meals=[['🌅','조식','07:30~09:00',md.b],['☀️','중식','11:30~13:30',md.l],['🌙','석식','17:30~19:00',md.d]];
   return `<div class="meal-card"><div class="meal-head">🍽️ ${weekend?'다음 주 ':''}${days[wd]}요일 식단 · 교류동 식당</div>${weekend?'<div style="padding:8px 14px;font-size:17px;color:var(--t2);">📢 주말(토·일)에는 식사가 제공되지 않아요. 다음 주 월요일 식단을 알려드릴게요.</div>':''}${meals.map(([ico,nm,tm,menu])=>`<div class="meal-row"><div class="meal-type">${ico} ${nm}</div><div class="meal-items"><span style="font-size:17px;color:var(--t2);">${tm}</span><br>${menu}</div></div>`).join('')}<div style="padding:8px 14px;font-size:17px;color:var(--t2);">💡 전자명찰 = 식권 · SSUP 앱에서 명찰 캡처하세요</div></div>`;
 }
+// 셔틀 시간표(요일별) — 2026 연수원 셔틀버스 운행안내(운영 담당자 제공) 기준. 토·일 운행 없음.
+var SHUTTLE={
+  to:{1:['11:50','12:20','12:40','17:20','18:10'],2:['08:30','09:00','16:20','17:20','18:10'],3:['08:30','09:00','12:20','12:40','16:20','17:20','18:10'],4:['08:30','09:00','12:20','13:20','13:40','15:20','16:20','17:20','18:10'],5:['08:30','09:00','12:20','13:20','13:40','14:20','15:20','16:20']},
+  from:{1:['12:00','12:30','12:50','17:30'],2:['08:45','09:10','16:30','17:30'],3:['08:45','09:10','12:30','12:50','16:30','17:30'],4:['08:45','09:10','12:30','13:30','13:50','15:30','16:30','17:30'],5:['08:45','09:10','12:30','13:30','13:50','14:30','15:30','16:30']}
+};
+var SHT_DAYS={ko:['월','화','수','목','금'],en:['Mon','Tue','Wed','Thu','Fri'],zh:['周一','周二','周三','周四','周五'],ja:['月','火','水','木','金'],id:['Sen','Sel','Rab','Kam','Jum']};
+function shuttleWeekHtml(dir){
+  var L=(typeof appLang!=='undefined'&&SHT_DAYS[appLang])?appLang:'ko',today=new Date().getDay(),c=dir==='to'?'#1D4ED8':'#0D9488',bd=dir==='to'?'#C5D0FF':'#99F6E4';
+  return '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;">'+[1,2,3,4,5].map(function(d){
+    var on=d===today;
+    return '<div style="background:'+(on?'#FFF3CD':'#fff')+';border:1px solid '+(on?'#F59F00':bd)+';border-radius:8px;padding:4px 2px;text-align:center;">'
+      +'<div style="font-size:15px;font-weight:800;color:'+(on?'#B45309':c)+';margin-bottom:2px;">'+SHT_DAYS[L][d-1]+(on?' ●':'')+'</div>'
+      +SHUTTLE[dir][d].map(function(t){return '<div style="font-size:15px;font-weight:700;color:'+c+';line-height:1.5;">'+t+'</div>';}).join('')+'</div>';
+  }).join('')+'</div>';
+}
+function fillShuttleWeeks(){document.querySelectorAll('.sht-week').forEach(function(el){el.innerHTML=shuttleWeekHtml(el.getAttribute('data-dir'));});}
+fillShuttleWeeks();
 function getShuttleCard(){
-  const to=['08:30','09:00','11:50(수·목)','12:20','12:40','13:20','13:40','14:20','15:20','16:20','17:20','18:10'];
-  const from=['08:45','09:10','12:30','12:50','13:30','13:50','14:30','15:30','16:30','17:30'];
-  return `<div class="scard"><div class="scard-ttl">🚌 셔틀버스 시간표</div><div class="scard-dir">연수원 → 초지역 (정문 안쪽 정류장)</div><div class="scard-chips">${to.map(t=>`<span class="scard-chip">${t}</span>`).join('')}</div><div class="scard-dir" style="margin-top:12px;">초지역 → 연수원 (1번출구 버스승강장)</div><div class="scard-chips">${from.map(t=>`<span class="scard-chip">${t}</span>`).join('')}</div><div class="scard-warn">⚠️ 서해선 시우역은 셔틀 없어요! (4번출구 도보 약 18분)</div></div>`;
+  return `<div class="scard"><div class="scard-ttl">🚌 셔틀버스 시간표 (요일별 · 토·일 운행 없음)</div><div class="scard-dir">연수원 → 초지역 (정문 안쪽 정류장)</div>${shuttleWeekHtml('to')}<div class="scard-dir" style="margin-top:12px;">초지역 → 연수원 (1번출구 버스승강장)</div>${shuttleWeekHtml('from')}<div class="scard-warn">⚠️ 월요일은 오전 셔틀이 없어요 · 서해선 시우역은 셔틀 없어요! (4번출구 도보 약 18분)</div></div>`;
 }
 function getAttendCard(){
   const steps=[['고용24 앱 실행','홈 화면 → QR 버튼 탭'],['입실 QR 스캔','교육 시작 전 · 지각 기준 시작 후 10분'],['퇴실 QR 스캔','교육 종료 후 · 조퇴 기준 종료 10분 전'],['하루 2회 필수','2회 모두 스캔해야 1일 출석 인정됩니다']];

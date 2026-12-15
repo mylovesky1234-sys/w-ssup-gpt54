@@ -47,7 +47,7 @@
     var n = opts.n || 3, U = user.jobs || [], exclude = opts.exclude || [];
     if (!U.length) return [];
     var scored = filterIndustry(courses, user.industry)
-      .filter(function (c) { return exclude.indexOf(c.code) < 0 && c.tags.length; })
+      .filter(function (c) { return exclude.indexOf(c.code) < 0 && c.tags.length && (!opts.allow || opts.allow(c)); })
       .map(function (c) {
         var m = intersect(U, c.tags);
         return {
@@ -73,7 +73,7 @@
     norm = Math.sqrt(norm);
     if (!norm) return [];
     var scored = filterIndustry(courses, opts.industry)
-      .filter(function (c) { return takenCodes.indexOf(c.code) < 0 && takenTitles.indexOf(c.title) < 0 && c.tags.length; })
+      .filter(function (c) { return takenCodes.indexOf(c.code) < 0 && takenTitles.indexOf(c.title) < 0 && c.tags.length && (!opts.allow || opts.allow(c)); })
       .map(function (c) {
         var dot = 0;
         c.tags.forEach(function (t) { dot += vec[t] || 0; });
