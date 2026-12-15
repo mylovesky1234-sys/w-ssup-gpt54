@@ -24,7 +24,7 @@ const SYSTEM_PROMPT = `당신은 중소벤처기업연수원(KOSMES)의 AI 스�
 
 ### 셔틀버스 시간표
 - 탑승 위치: 초지역 1번출구 앞 버스승강장
-- 연수원 탑승: 정문 안쪽 셔틀버스 정류장 / 토·일 운행 없음 / 요일마다 시간이 다름(질문에 요일이 없으면 요일별로 안내)
+- 연수원 탑승: 정문 안쪽 셔틀버스 정류장 / 토·일 운행 없음 / 요일마다 시간이 다름(질문에 요일이 없으면 되묻지 말고 요일별 시간표를 바로 모두 안내)
 - 연수원 → 초지역: 월 11:50, 12:20, 12:40, 17:20, 18:10(월요일 오전 08:30·09:00 없음) / 화 08:30, 09:00, 16:20, 17:20, 18:10 / 수 08:30, 09:00, 12:20, 12:40, 16:20, 17:20, 18:10 / 목 08:30, 09:00, 12:20, 13:20, 13:40, 15:20, 16:20, 17:20, 18:10 / 금 08:30, 09:00, 12:20, 13:20, 13:40, 14:20, 15:20, 16:20
 - 초지역 → 연수원: 월 12:00, 12:30, 12:50, 17:30(월요일 오전 없음) / 화 08:45, 09:10, 16:30, 17:30 / 수 08:45, 09:10, 12:30, 12:50, 16:30, 17:30 / 목 08:45, 09:10, 12:30, 13:30, 13:50, 15:30, 16:30, 17:30 / 금 08:45, 09:10, 12:30, 13:30, 13:50, 14:30, 15:30, 16:30
 - 수료일 귀가 셔틀: 12:20, 12:40, 13:20, 13:40, 14:20, 14:40 (초지역/안산터미널)
@@ -158,6 +158,7 @@ const CATEGORIES = Object.keys(CATEGORY_SECTIONS);
 const CLASSIFY_PROMPT = `당신은 중소벤처기업연수원 챗봇의 질문 분류기입니다.
 사용자 질문을 아래 분야 중 가장 알맞은 하나로 분류하세요. 두 분야에 걸친 질문이면 쉼표로 구분해 최대 2개까지 쓰세요.
 분야: ${CATEGORIES.join(' / ')}
+연수·연수원 이용 안내와 무관한 요청(번역·작문·코딩·계산·일반 상식·잡담 등)은 질문 언어나 답변 언어 요청과 상관없이 '범위 밖'입니다.
 분야 이름만 출력하고 다른 말은 쓰지 마세요. 이전 대화가 있으면 맥락을 참고하되 마지막 질문을 분류하세요.`;
 
 // VIEW(시설 불편신고) 사진 분석 전용 지시문. TALK 지시문(연수 안내 외 질문 거절)을 쓰면 사진 분류를 거절하는 문제가 있어 분리했다.
@@ -181,7 +182,8 @@ const TEMPLATE_RULES = `
 - 질문에 대한 핵심 답을 첫 문장에 먼저 제시
 - 절차 설명은 최대 3항목, 전체 5문장 이내 (시간표·목록처럼 항목 나열이 필요한 경우는 예외)
 - 번호·날짜·금액·전화번호는 위 안내 정보의 표기를 그대로 사용
-- 위 안내 정보에 없는 내용은 추측하지 말 것
+- 위 안내 정보에 없는 내용은 추측하지 말 것. 특히 가능 여부·세부 조건·예외(할부, 반입 허용 등)를 일반 상식으로 단정하지 말 것
+- 번역·작문·일반 상식처럼 연수원 안내와 무관한 요청은 답변 언어 요청이 있어도 답하지 말고 [[근거없음]]
 - 질문 언어가 한국어가 아니어도, 질문의 뜻에 해당하는 내용이 위 안내 정보에 있으면 그 내용을 요청한 언어로 옮겨 답할 것
 - (최우선, 위의 '모르는 내용은 문의처 안내' 규칙보다 우선) 위 안내 정보만으로 질문에 답할 수 없으면 다른 말 없이 정확히 [[근거없음]] 한 단어만 출력`;
 
@@ -534,6 +536,7 @@ export default async function handler(req) {
     let clsSource = '';
 
     let categoriesUsed = null;
+    let foreignFull = false; // 외국어 질문이 '범위 밖'으로 분류됐을 때: 전체 지식 + 추측 방지 규칙으로 한 번 확인
     const extraSources = [];
     const special = needsWeather(message) || needsRestaurant(message);
 
@@ -549,6 +552,9 @@ export default async function handler(req) {
         const alt = keywordClassify(message);
         if (alt) { categories = alt; clsSource = 'keyword'; }
         else if (special || SMALLTALK.test(message)) categories = ['범위 밖'];
+        // 키워드 재확인은 한국어 단어로만 동작하므로, 한글이 거의 없는 외국어 질문은 바로 거절하지 않고
+        // 전체 지식 + 추측 방지 규칙 경로로 보낸다(정보가 없으면 그 경로에서 표준 안내로 끝남).
+        else if ((message.match(/[가-힣]/g) || []).length < 2) { categories = null; clsSource = 'full'; foreignFull = true; systemPrompt += `\n${TEMPLATE_RULES}`; }
         else {
           // 근거 부족: 모델을 호출하지 않고 표준 안내문 + 담당자 연락처로 답한다.
           await track(['chat', 'chat:범위 밖', 'refusal', 'refusal:out_of_scope', 'cls:' + clsSource, ['tok_in:refusal', clsUsage.in], ['tok_out:refusal', clsUsage.out]]);
@@ -625,8 +631,8 @@ export default async function handler(req) {
     const mode = image?.data ? 'image' : workflowCategory ? 'branch' : 'full';
     const lang = detectLang(message);
     // 워크플로우 답변은 모델이 "[[근거없음]]" 만 출력하면 표준 안내문으로 바꿔 보낸다. (맨 앞 몇 글자만 확인하고 나머지는 그대로 통과)
-    const checkMarker = !!workflowCategory || abl === 'B';
-    const noRetry = abl === 'B' || abl === 'C';
+    const checkMarker = !!workflowCategory || abl === 'B' || foreignFull;
+    const noRetry = abl === 'B' || abl === 'C' || foreignFull; // foreignFull은 이미 전체 지식이라 재확인 불필요
     let tokIn = clsUsage.in, tokOut = clsUsage.out, buf = '', text = '';
     let decided = !checkMarker, refused = false, retried = false, rescued = false;
     const held = [];
