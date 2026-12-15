@@ -85,6 +85,16 @@ const check = (area, name, ok, detail = '') => { rows.push({ area, name, result:
     check('사진 신고', `${f} → 유형 자동 선택(기대: ${want})`, sel.includes(want), `선택=${sel.trim() || '없음'} · ${ms}ms · ${vr.replace(/\n/g, ' ').slice(0, 70)}`);
     if (SHOTS && f === 'report_multitap.jpg') { await p.locator('#vision-result').scrollIntoViewIfNeeded(); await p.screenshot({ path: path.join(SHOTS, 'view-photo-report.png') }); }
   }
+  // 6) AI가 고른 유형이 틀렸을 때 사용자가 직접 바꿀 수 있는지(마지막 사진 분석 직후 상태에서)
+  {
+    const before = await p.evaluate(() => (document.querySelector('.repty.sel') || {}).textContent || '');
+    await p.locator('.repty', { hasText: '시설 파손' }).click();
+    const after = await p.evaluate(() => Array.from(document.querySelectorAll('.repty.sel')).map((b) => b.textContent.trim()));
+    if (!(await p.inputValue('#reptxt'))) await p.fill('#reptxt', '계단 타일이 들떠 있어요');
+    const n0 = reports.length; await p.evaluate(() => doRep()); await p.waitForTimeout(500);
+    const sent = reports[n0] || {};
+    check('사진 신고', 'AI 자동 선택 후 사용자가 유형을 직접 변경 → 변경한 유형으로 전송', after.length === 1 && after[0].includes('파손') && String(sent.category || '').includes('파손'), `AI 선택=${before.trim() || '없음'} → 변경=${after.join(',')} · 전송 유형=${sent.category || '없음'}`);
+  }
   check('공통', '페이지 오류 없음', errs.length === 0, errs.join(' / '));
   await b.close();
   const out = { ranAt: new Date().toISOString(), env: '로컬 서버(운영과 같은 코드) + 실제 AI 호출, 신고 메일 발송만 가로챔', seconds: Math.round((Date.now() - t0) / 1000), pass: rows.filter((r) => r.result === 'PASS').length, total: rows.length, rows,

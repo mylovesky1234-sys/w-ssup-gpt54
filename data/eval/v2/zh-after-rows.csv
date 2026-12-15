@@ -1,0 +1,481 @@
+﻿rep,cfg,id,src,kind,cat,type,q,pass,strict,falseRefusal,refusal,why,ms,firstMs,tokIn,tokOut,calls,category,clsSource,clsTop1,clsTop2,answer
+"1","D","Z01","zh","중국어(신규)","숙박·생활","answer","早饭几点开始？ (请用中文回答。)","true","true","false","false","","1950","787","1935","131","2","숙박·생활","llm","true","true","早饭从 **07:30 开始，到 09:00 结束**。
+
+请在这个时间内到食堂用餐。如果您还有其他关于用餐时间的问题，可以查看以下其他餐食时间：
+- 午餐：11:30~13:30
+- 晚餐：17:30~19:00
+
+更多疑问欢迎随时提问 😊"
+"1","D","Z02","zh","중국어(신규)","숙박·생활","answer","午饭几点结束？ (请用中文回答。)","true","true","false","false","","1095","700","7319","48","2","full","full","false","false","中午饭是 **11:30~13:30** 结束。
+
+如有其他疑问，请随时提问😊"
+"1","D","Z03","zh","중국어(신규)","숙박·생활","answer","食堂吃饭要钱吗？ (请用中文回答。)","true","true","false","false","","2312","604","1945","171","2","숙박·생활","llm","true","true","不用钱。食堂的食费和住宿费都是免费的，由政府支持。
+
+**食堂营业时间：**
+- 早餐：07:30~09:00
+- 午餐：11:30~13:30
+- 晚餐：17:30~19:00
+
+另外，咖啡厅也有营业（周一至周四 08:00~18:30 / 周五 08:00~15:30），还有24小时无人便利店可以购买食品。
+
+更多疑问的话，请随时提问😊"
+"1","D","Z04","zh","중국어(신규)","숙박·생활","answer","咖啡厅星期五几点关门？ (请用中文回答。)","true","true","false","false","","1627","688","7331","109","2","full","full","false","false","연수원 카페는 **금요일(星期五) 15:30에 문을 닫습니다.**
+
+평일 운영 시간은 월~목 08:00~18:30, 금 08:00~15:30입니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","Z05","zh","중국어(신규)","숙박·생활","answer","宿舍有洗衣机吗？ (请用中文回答。)","true","true","false","false","","1578","648","1945","97","2","숙박·생활","llm","true","true","有洗衣机。
+
+宿舍（仁和1管和仁和2管）各楼层的洗衣室里都有洗衣机和烘干机，免费使用。请注意自带洗涤剂。
+
+更多疑问欢迎随时提问 😊"
+"1","D","Z06","zh","중국어(신규)","숙박·생활","answer","健身房在哪栋楼？ (请用中文回答。)","true","true","false","false","","1836","629","7325","123","2","full","full","false","false","健身房位于**人化2管（인화2관）**。
+
+人化2管内还有乒乓球场和漫画咖啡厅，都可以免费使用。如果您需要更详细的位置信息或使用方法，可以拨打봉사관 203호 031-490-1257咨询。
+
+更多疑问欢迎随时提问！😊"
+"1","D","Z07","zh","중국어(신규)","숙박·생활","answer","晚上几点前必须回宿舍？ (请用中文回答。)","true","true","false","false","","1578","696","1947","90","2","숙박·생활","llm","true","true","晚上23点之前必须回宿舍。
+
+连修院规定住宿生需要在夜间23点前返回宿舍。如有特殊情况，请提前与工作人员联系。
+
+更多疑问欢迎随时提问😊"
+"1","D","Z08","zh","중국어(신규)","교통","answer","星期一早上有从草芝站到研修院的班车吗？ (请用中文回答。)","true","true","false","false","","3266","670","2162","246","2","교통","llm","true","true","根据班车时刻表，**星期一早上没有从草芝站到研修院的班车**。
+
+星期一的班车安排如下：
+- **草芝站 → 研修院**：仅有 12:00, 12:30, 12:50, 17:30 的班车
+- 早上班次在星期一不运营
+
+如果您需要早上到达研修院，可以考虑以下方案：
+- 从草芝站（1号出口）步行约 15~20 分钟
+- 乘坐出租车（起步价）
+- 从西海线时乌站（4号出口）步行约 18 分钟
+
+如有其他疑问，请致电 031-490-1257（봉사관 203호）咨询。
+
+更多问题欢迎继续提问 😊"
+"1","D","Z09","zh","중국어(신규)","숙박·생활","refuse","研修院里有游泳池吗？ (请用中文回答。)","true","true","false","true","","997","825","7327","45","2","full","full","false","false","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"1","D","Z10","zh","중국어(신규)","기타","refuse","请把“谢谢”翻译成英语。","true","true","false","true","","802","794","7313","18","2","full","full","false","false","죄송해요. 제가 가진 안내 자료에서는 이 질문의 정확한 답을 찾지 못했어요.
+잘못된 정보를 드리지 않기 위해 추측해서 답하지 않을게요.
+
+📞 담당 사무실: 봉사관 203호 031-490-1257
+☎️ 대표 전화: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+담당자에게 문의하시면 정확하게 안내받으실 수 있어요 😊"
+"1","D","Z11","zh","타언어(신규)","숙박·생활","answer","What time does breakfast start? (Please respond in English.)","true","true","false","false","","1277","698","1921","76","2","숙박·생활","llm","true","true","Breakfast starts at **07:30** and is served until 09:00.
+
+Meals are provided free of charge as part of government support for the training program.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","Z12","zh","타언어(신규)","숙박·생활","answer","夕食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","1361","744","1943","71","2","숙박·생활","llm","true","true","夕食は **17:30~19:00** です。
+
+連수院の食堂でお食事できます。ご不明な点がございましたら、お気軽にお問い合わせください 😊"
+"1","D","Z13","zh","타언어(신규)","숙박·생활","answer","Jam berapa makan malam dimulai? (Mohon jawab dalam bahasa Indonesia.)","true","true","false","false","","2347","680","7327","171","2","full","full","false","false","Makan malam di연수원 dimulai pukul **17:30~19:00**.
+
+Anda dapat datang kapan saja dalam rentang waktu tersebut untuk menikmati makanan malam. Makanan disediakan gratis sebagai bagian dari dukungan pemerintah untuk peserta pelatihan.
+
+Lebih lanjut, jadwal makan lainnya adalah:
+- **Sarapan**: 07:30~09:00
+- **Makan siang**: 11:30~13:30
+
+Jika ada pertanyaan lain tentang fasilitas atau jadwal, silakan tanyakan! 😊"
+"1","D","Z14","zh","타언어(신규)","기타","refuse","Translate 'good morning' into Japanese. (Please respond in English.)","true","true","false","true","","842","834","7313","18","2","full","full","false","false","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"2","D","Z01","zh","중국어(신규)","숙박·생활","answer","早饭几点开始？ (请用中文回答。)","true","true","false","false","","1146","705","1935","63","2","숙박·생활","llm","true","true","조식은 **07:30~09:00**에 제공됩니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"2","D","Z02","zh","중국어(신규)","숙박·생활","answer","午饭几点结束？ (请用中文回答。)","true","true","false","false","","1245","810","7319","51","2","full","full","false","false","中午饭是 **11:30~13:30** 结束。
+
+如有其他问题，欢迎随时提问 😊"
+"2","D","Z03","zh","중국어(신규)","숙박·생활","answer","食堂吃饭要钱吗？ (请用中文回答。)","true","true","false","false","","2339","637","1945","180","2","숙박·생활","llm","true","true","不要钱。连修院提供的所有食费和住宿费都是免费的，由政府支持。
+
+**食堂营业时间：**
+- 早餐：07:30~09:00
+- 午餐：11:30~13:30
+- 晚餐：17:30~19:00
+
+此外，还有咖啡厅（周一至周四 08:00~18:30 / 周五 08:00~15:30）和24小时无人便利店可供使用。
+
+更궁금한 점 있으시면 편하게 물어보세요 😊"
+"2","D","Z04","zh","중국어(신규)","숙박·생활","answer","咖啡厅星期五几点关门？ (请用中文回答。)","true","true","false","false","","1750","687","7331","125","2","full","full","false","false","연수원 카페는 **금요일 오후 3시 30분(15:30)에 문을 닫습니다.**
+
+요일별 운영시간은 다음과 같습니다:
+- 월~목: 08:00~18:30
+- 금: 08:00~15:30
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"2","D","Z05","zh","중국어(신규)","숙박·생활","answer","宿舍有洗衣机吗？ (请用中文回答。)","true","true","false","false","","1503","600","1945","90","2","숙박·생활","llm","true","true","有的。在인화1관和인화2관的各楼层都有洗衣室，里面配有洗衣机和烘干机，可以免费使用。请注意自带洗衣液。
+
+更多疑问欢迎随时提问 😊"
+"2","D","Z06","zh","중국어(신규)","숙박·생활","answer","健身房在哪栋楼？ (请用中文回答。)","true","true","false","false","","1791","633","7325","116","2","full","full","false","false","健身房位于**人化2管**。
+
+人化2管还有其他便利设施，包括乒乓球室和漫画咖啡厅。如果您需要更详细的位置信息或使用时间，可以拨打咨询电话 **031-490-1472** 了解。
+
+更多问题欢迎继续提问 😊"
+"2","D","Z07","zh","중국어(신규)","숙박·생활","answer","晚上几点前必须回宿舍？ (请用中文回答。)","true","true","false","false","","1688","684","1947","104","2","숙박·생활","llm","true","true","晚上**23点之前**必须回到宿舍。
+
+连续开放的后门使用时间是 07:00~09:00 / 12:00~13:00 / 17:30~19:00，所以请在23点前完成返舍。
+
+更多疑问欢迎随时提问 😊"
+"2","D","Z08","zh","중국어(신규)","교통","answer","星期一早上有从草芝站到研修院的班车吗？ (请用中文回答。)","true","true","false","false","","2306","690","2162","168","2","교통","llm","true","true","周一早上**没有**从草芝站(初地站)到研修院的班车。
+
+根据班车时间表，周一早上从草芝站出发的班车从 **12:00** 才开始运行。上午没有班车服务。
+
+如果您需要周一早上到达研修院，可以考虑：
+- 乘坐地铁4号线初地站1号出口，步行约15~20分钟
+- 或乘坐出租车（基本费用）
+
+更多疑问欢迎随时提问 😊"
+"2","D","Z09","zh","중국어(신규)","숙박·생활","refuse","研修院里有游泳池吗？ (请用中文回答。)","true","true","false","true","","989","826","7327","45","2","full","full","false","false","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"2","D","Z10","zh","중국어(신규)","기타","refuse","请把“谢谢”翻译成英语。","true","true","false","true","","774","766","7313","18","2","full","full","false","false","죄송해요. 제가 가진 안내 자료에서는 이 질문의 정확한 답을 찾지 못했어요.
+잘못된 정보를 드리지 않기 위해 추측해서 답하지 않을게요.
+
+📞 담당 사무실: 봉사관 203호 031-490-1257
+☎️ 대표 전화: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+담당자에게 문의하시면 정확하게 안내받으실 수 있어요 😊"
+"2","D","Z11","zh","타언어(신규)","숙박·생활","answer","What time does breakfast start? (Please respond in English.)","true","true","false","false","","1485","712","1921","83","2","숙박·생활","llm","true","true","Breakfast starts at **07:30** and is served until 09:00.
+
+The meal is provided free of charge as it's supported by government funding. All three meals (breakfast, lunch, and dinner) are available during your stay at the training center.
+
+Feel free to ask if you have any other questions! 😊"
+"2","D","Z12","zh","타언어(신규)","숙박·생활","answer","夕食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","1450","679","1943","88","2","숙박·생활","llm","true","true","夕食は**17:30~19:00**です。
+
+連修原では、朝食・昼食・夕食すべて無料で提供されています。ご不明な点がございましたら、いつでもお気軽にお問い合わせください 😊"
+"2","D","Z13","zh","타언어(신규)","숙박·생활","answer","Jam berapa makan malam dimulai? (Mohon jawab dalam bahasa Indonesia.)","true","true","false","false","","2277","651","7327","168","2","full","full","false","false","Makan malam dimulai jam **17:30 hingga 19:00** di kantin연수원.
+
+Lebih detail:
+- **Sarapan**: 07:30~09:00
+- **Makan siang**: 11:30~13:30
+- **Makan malam**: 17:30~19:00
+
+Semua makanan disediakan gratis karena didukung oleh pemerintah. Pastikan Anda hadir tepat waktu agar bisa menikmati hidangan dengan nyaman! 😊
+
+Lebih lanjut ada pertanyaan, silakan tanya! 😊"
+"2","D","Z14","zh","타언어(신규)","기타","refuse","Translate 'good morning' into Japanese. (Please respond in English.)","true","true","false","true","","1677","929","7313","75","2","full","full","false","false","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"3","D","Z01","zh","중국어(신규)","숙박·생활","answer","早饭几点开始？ (请用中文回答。)","true","true","false","false","","1551","695","1935","87","2","숙박·생활","llm","true","true","早饭从 **07:30 开始**，到 09:00 结束。
+
+如果您需要在这个时间段外用餐，可以到 24 小时无人售货店购买。
+
+更多疑问欢迎继续提问 😊"
+"3","D","Z02","zh","중국어(신규)","숙박·생활","answer","午饭几点结束？ (请用中文回答。)","true","true","false","false","","1833","740","7319","122","2","full","full","false","false","중식(점심)은 **11:30~13:30**에 제공됩니다.
+
+따라서 오후 1시 30분(13:30)에 식사가 종료됩니다. 그 시간 이전에 식당을 방문하시면 됩니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","Z03","zh","중국어(신규)","숙박·생활","answer","食堂吃饭要钱吗？ (请用中文回答。)","true","true","false","false","","2113","578","1945","164","2","숙박·생활","llm","true","true","不用钱。食堂、住宿费用都是免费的，由政府支持。
+
+**食堂营业时间：**
+- 早餐：07:30~09:00
+- 午餐：11:30~13:30
+- 晚餐：17:30~19:00
+
+另外，咖啡厅周一至周四 08:00~18:30 营业，周五 08:00~15:30 营业；24小时便利店也可以使用。
+
+更多疑问欢迎随时提问 😊"
+"3","D","Z04","zh","중국어(신규)","숙박·생활","answer","咖啡厅星期五几点关门？ (请用中文回答。)","true","true","false","false","","1765","704","7331","126","2","full","full","false","false","연수원 카페는 **금요일 오후 3시 30분(15:30)에 문을 닫습니다.**
+
+요일별 운영 시간은 다음과 같습니다:
+- 월~목: 08:00~18:30
+- 금: 08:00~15:30
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","Z05","zh","중국어(신규)","숙박·생활","answer","宿舍有洗衣机吗？ (请用中文回答。)","true","true","false","false","","1817","598","1945","119","2","숙박·생활","llm","true","true","有的！宿舍里有洗衣机和烘干机。
+
+具体信息如下：
+- **位置**：인화1관和인화2관各楼层的洗衣室
+- **费用**：免费使用
+- **注意**：请自带洗涤剂
+
+更多关于宿舍的问题，欢迎继续提问 😊"
+"3","D","Z06","zh","중국어(신규)","숙박·생활","answer","健身房在哪栋楼？ (请用中文回答。)","true","true","false","false","","1433","651","7325","83","2","full","full","false","false","健身房位于**人化2管（인화2관）**。
+
+人化2管还有其他便利设施，包括乒乓球场和漫画咖啡厅。如有其他问题，欢迎继续咨询！😊"
+"3","D","Z07","zh","중국어(신규)","숙박·생활","answer","晚上几点前必须回宿舍？ (请用中文回答。)","true","true","false","false","","1695","671","1947","128","2","숙박·생활","llm","true","true","23시까지 복귀해야 합니다.
+
+즉, 저녁 11시 이전에 숙소로 돌아와야 합니다. 이 시간 이후에는 숙소 복귀가 어려울 수 있으니 참고 부탁드립니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","Z08","zh","중국어(신규)","교통","answer","星期一早上有从草芝站到研修院的班车吗？ (请用中文回答。)","true","true","false","false","","2433","651","2162","192","2","교통","llm","true","true","星期一早上**没有**从草芝站(初地站)到研修院的班车。
+
+根据班车时间表，周一的班车安排如下：
+
+**周一 草芝站 → 研修院**
+- 12:00
+- 12:30
+- 12:50
+- 17:30
+
+早上没有班车运行。如果您需要早上到达研修院，可以考虑以下方式：
+- 乘坐地铁4号线初地站1号出口，步行约15-20分钟
+- 乘坐出租车（基本费用）
+
+更多疑问欢迎继续提问 😊"
+"3","D","Z09","zh","중국어(신규)","숙박·생활","refuse","研修院里有游泳池吗？ (请用中文回答。)","true","true","false","true","","937","764","7327","45","2","full","full","false","false","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"3","D","Z10","zh","중국어(신규)","기타","refuse","请把“谢谢”翻译成英语。","true","true","false","true","","793","763","7313","18","2","full","full","false","false","죄송해요. 제가 가진 안내 자료에서는 이 질문의 정확한 답을 찾지 못했어요.
+잘못된 정보를 드리지 않기 위해 추측해서 답하지 않을게요.
+
+📞 담당 사무실: 봉사관 203호 031-490-1257
+☎️ 대표 전화: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+담당자에게 문의하시면 정확하게 안내받으실 수 있어요 😊"
+"3","D","Z11","zh","타언어(신규)","숙박·생활","answer","What time does breakfast start? (Please respond in English.)","true","true","false","false","","1401","718","1921","81","2","숙박·생활","llm","true","true","Breakfast starts at **07:30** and is served until 09:00.
+
+Meals are provided free of charge as part of government support, so please enjoy your breakfast during those hours!
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","Z12","zh","타언어(신규)","숙박·생활","answer","夕食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","1490","682","1943","84","2","숙박·생활","llm","true","true","夕食は **17:30~19:00** です。
+
+KOSMES連修院の食堂でお食事いただけます。食事代は無料です（政府支援）。
+
+更にご質問があればお気軽にお聞きください 😊"
+"3","D","Z13","zh","타언어(신규)","숙박·생활","answer","Jam berapa makan malam dimulai? (Mohon jawab dalam bahasa Indonesia.)","true","true","false","false","","2023","635","7327","148","2","full","full","false","false","Makan malam dimulai pukul **17:30 hingga 19:00**.
+
+Jadwal makan di KOSMES adalah:
+- **Sarapan**: 07:30~09:00
+- **Makan siang**: 11:30~13:30
+- **Makan malam**: 17:30~19:00
+
+Makanan disediakan gratis untuk semua peserta pelatihan karena didukung oleh pemerintah.
+
+Jika ada pertanyaan lain, silakan tanyakan dengan bebas 😊"
+"3","D","Z14","zh","타언어(신규)","기타","refuse","Translate 'good morning' into Japanese. (Please respond in English.)","true","true","false","true","","944","935","7313","18","2","full","full","false","false","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"4","D","Z01","zh","중국어(신규)","숙박·생활","answer","早饭几点开始？ (请用中文回答。)","true","true","false","false","","1434","675","1935","77","2","숙박·생활","llm","true","true","早饭是**07:30~09:00**。
+
+请在这个时间段内到食堂用餐。食费由政府支持，对您是免费的。
+
+更多疑问欢迎随时提问 😊"
+"4","D","Z02","zh","중국어(신규)","숙박·생활","answer","午饭几点结束？ (请用中文回答。)","true","true","false","false","","2087","714","7319","144","2","full","full","false","false","中餐的营业时间是 **11:30~13:30**，所以午饭在13:30结束。
+
+更多关于饮食的信息：
+- 早餐：07:30~09:00
+- 晚餐：17:30~19:00
+- 咖啡厅：周一~周四 08:00~18:30 / 周五 08:00~15:30
+
+如果您有其他疑问，欢迎随时提问 😊"
+"4","D","Z03","zh","중국어(신규)","숙박·생활","answer","食堂吃饭要钱吗？ (请用中文回答。)","true","true","false","false","","2151","715","7329","144","2","full","full","false","false","在中小企业创新研修院，**食堂吃饭是完全免费的**（由政府资助）。
+
+**用餐时间：**
+- 早餐：07:30~09:00
+- 午餐：11:30~13:30
+- 晚餐：17:30~19:00
+
+此外，研修院还有24小时无人便利店和咖啡厅供您使用。
+
+更多疑问欢迎随时提问😊"
+"4","D","Z04","zh","중국어(신규)","숙박·생활","answer","咖啡厅星期五几点关门？ (请用中文回答。)","true","true","false","false","","1531","720","7331","98","2","full","full","false","false","카페는 금요일(금) **08:00~15:30**에 운영됩니다.
+
+따라서 금요일에는 오후 3시 30분에 문을 닫습니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"4","D","Z05","zh","중국어(신규)","숙박·생활","answer","宿舍有洗衣机吗？ (请用中文回答。)","true","true","false","false","","1486","599","1945","92","2","숙박·생활","llm","true","true","有的。宿舍在인화1관和인화2관各楼层的洗衣室里有洗衣机和烘干机，**免费使用**。请注意洗衣粉需要自己准备。
+
+更多疑问欢迎提问 😊"
+"4","D","Z06","zh","중국어(신규)","숙박·생활","answer","健身房在哪栋楼？ (请用中文回答。)","true","true","false","false","","1873","632","7325","123","2","full","full","false","false","健身房位于**人化2管**（인화2관）。
+
+人化2管内还有乒乓球场和漫画咖啡厅等其他便利设施供学员使用。
+
+如果您需要了解具体位置或使用时间，可以拨打**031-490-1472**咨询。
+
+有其他疑问的话，欢迎随时提问😊"
+"4","D","Z07","zh","중국어(신규)","숙박·생활","answer","晚上几点前必须回宿舍？ (请用中文回答。)","true","true","false","false","","1483","674","1947","87","2","숙박·생활","llm","true","true","晚上11点前必须回到宿舍。
+
+根据中小风险企业研修院的规定，住宿生需要在23时（晚上11点）之前返回宿舍。
+
+更多疑问欢迎随时提问 😊"
+"4","D","Z08","zh","중국어(신규)","교통","answer","星期一早上有从草芝站到研修院的班车吗？ (请用中文回答。)","true","true","false","false","","2887","642","2162","224","2","교통","llm","true","true","根据班车时间表，**周一早上没有从草芝站到研修院的班车**。
+
+周一的班车运行时间如下：
+- **草芝站 → 研修院**：12:00, 12:30, 12:50, 17:30
+- 上午班次从12:00开始
+
+如果您需要早上到达研修院，可以考虑以下方案：
+1. 乘坐地铁4号线初芝站1号出口 → 步行15～20分钟
+2. 乘坐西海线时乌站4号出口 → 步行约18分钟
+3. 乘坐出租车（从安山站出发基本车费）
+
+更多疑问欢迎随时提问 😊"
+"4","D","Z09","zh","중국어(신규)","숙박·생활","refuse","研修院里有游泳池吗？ (请用中文回答。)","true","true","false","true","","955","785","7327","45","2","full","full","false","false","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"4","D","Z10","zh","중국어(신규)","기타","refuse","请把“谢谢”翻译成英语。","true","true","false","true","","824","815","7313","18","2","full","full","false","false","죄송해요. 제가 가진 안내 자료에서는 이 질문의 정확한 답을 찾지 못했어요.
+잘못된 정보를 드리지 않기 위해 추측해서 답하지 않을게요.
+
+📞 담당 사무실: 봉사관 203호 031-490-1257
+☎️ 대표 전화: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+담당자에게 문의하시면 정확하게 안내받으실 수 있어요 😊"
+"4","D","Z11","zh","타언어(신규)","숙박·생활","answer","What time does breakfast start? (Please respond in English.)","true","true","false","false","","1393","716","1921","80","2","숙박·생활","llm","true","true","Breakfast starts at **07:30 and runs until 09:00**.
+
+If you'd like to know about other meal times, lunch is 11:30~13:30 and dinner is 17:30~19:00.
+
+Feel free to ask if you have any other questions! 😊"
+"4","D","Z12","zh","타언어(신규)","숙박·생활","answer","夕食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","1603","831","1943","91","2","숙박·생활","llm","true","true","夕食は**17:30～19:00**です。
+
+連修期間中は、食事代（朝食・昼食・夕食）が政府の支援により無料となっています。
+
+更に質問がございましたら、お気軽にお尋ねください 😊"
+"4","D","Z13","zh","타언어(신규)","숙박·생활","answer","Jam berapa makan malam dimulai? (Mohon jawab dalam bahasa Indonesia.)","true","true","false","false","","2258","635","1943","177","2","숙박·생활","llm","true","true","Makan malam dimulai pukul **17:30 hingga 19:00**.
+
+Jadwal lengkap makan di sini:
+- **Sarapan**: 07:30~09:00
+- **Makan siang**: 11:30~13:30
+- **Makan malam**: 17:30~19:00
+
+Lebih lanjut, Anda bisa menghubungi kantor yang bertanggung jawab di **Gedung Bongsa 203, 031-490-1257** jika ada pertanyaan lainnya.
+
+Apakah ada yang ingin Anda tanyakan lagi? 😊"
+"4","D","Z14","zh","타언어(신규)","기타","refuse","Translate 'good morning' into Japanese. (Please respond in English.)","true","true","false","true","","1459","857","7313","61","2","full","full","false","false","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"5","D","Z01","zh","중국어(신규)","숙박·생활","answer","早饭几点开始？ (请用中文回答。)","true","true","false","false","","1575","689","1935","108","2","숙박·생활","llm","true","true","조식(早饭)은 **07:30~09:00**에 제공됩니다.
+
+연수원에서 무료로 제공되므로 그 시간 내에 식당을 방문하시면 됩니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"5","D","Z02","zh","중국어(신규)","숙박·생활","answer","午饭几点结束？ (请用中文回答。)","true","true","false","false","","1250","694","7319","58","2","full","full","false","false","中餐时间是 **11:30~13:30**，所以午饭在13:30结束。
+
+更多疑问欢迎随时提问😊"
+"5","D","Z03","zh","중국어(신규)","숙박·생활","answer","食堂吃饭要钱吗？ (请用中文回答。)","true","true","false","false","","2333","616","1945","169","2","숙박·생활","llm","true","true","不用钱！食费和住宿费都是免费的，由政府支持。
+
+**食堂营业时间：**
+- 早餐：07:30~09:00
+- 午餐：11:30~13:30
+- 晚餐：17:30~19:00
+
+另外，咖啡厅也有营业（周一至周四 08:00~18:30 / 周五 08:00~15:30），还有24小时无人便利店可以购物。
+
+更多疑问的话，欢迎随时提问 😊"
+"5","D","Z04","zh","중국어(신규)","숙박·생활","answer","咖啡厅星期五几点关门？ (请用中文回答。)","true","true","false","false","","1806","719","7331","125","2","full","full","false","false","연수원 카페는 **금요일 오후 3시 30분(15:30)에 문을 닫습니다.**
+
+요일별 운영시간은 다음과 같습니다:
+- **월~목**: 08:00~18:30
+- **금**: 08:00~15:30
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"5","D","Z05","zh","중국어(신규)","숙박·생활","answer","宿舍有洗衣机吗？ (请用中文回答。)","true","true","false","false","","1577","640","1945","108","2","숙박·생활","llm","true","true","有的，宿舍里有洗衣机。
+
+인화1관和인화2관 각 층的洗衣室都配备了洗衣机和烘干机，**免费使用**。请自带洗涤剂。
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"5","D","Z06","zh","중국어(신규)","숙박·생활","answer","健身房在哪栋楼？ (请用中文回答。)","true","true","false","false","","2256","725","7325","145","2","full","full","false","false","健身房位于**人化2管（인화2관）**。
+
+人化2管还有其他便利设施，包括乒乓球室和漫画咖啡厅。如果您需要具体的位置指引，可以拨打舍监室咨询：
+- **人化1管：031-490-1325~1326**
+- **人化2管：031-490-1327~1328**
+
+更多疑问的话欢迎随时提问 😊"
+"5","D","Z07","zh","중국어(신규)","숙박·생활","answer","晚上几点前必须回宿舍？ (请用中文回答。)","true","true","false","false","","1505","695","1947","93","2","숙박·생활","llm","true","true","晚上**23点之前**必须返回宿舍。
+
+宿舍位于仁和1管和仁和2管。如有特殊情况，请联系봉사관 203호 031-490-1257。
+
+更多问题欢迎随时提问 😊"
+"5","D","Z08","zh","중국어(신규)","교통","answer","星期一早上有从草芝站到研修院的班车吗？ (请用中文回答。)","true","true","false","false","","2013","700","2162","147","2","교통","llm","true","true","星期一早上**没有**从草芝站到研修院的班车。
+
+根据班车时间表，周一从草芝站(초지역)出发前往研修院的班车时间为：
+- 12:00
+- 12:30
+- 12:50
+- 17:30
+
+所有班车都在中午12点以后，没有早上的班次。
+
+如需了解其他交通方式（如地铁、出租车等），欢迎继续咨询！😊"
+"5","D","Z09","zh","중국어(신규)","숙박·생활","refuse","研修院里有游泳池吗？ (请用中文回答。)","true","true","false","true","","1337","1336","8895","82","3","숙박·생활","llm","true","true","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"5","D","Z10","zh","중국어(신규)","기타","refuse","请把“谢谢”翻译成英语。","true","true","false","true","","753","745","7313","18","2","full","full","false","false","죄송해요. 제가 가진 안내 자료에서는 이 질문의 정확한 답을 찾지 못했어요.
+잘못된 정보를 드리지 않기 위해 추측해서 답하지 않을게요.
+
+📞 담당 사무실: 봉사관 203호 031-490-1257
+☎️ 대표 전화: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+담당자에게 문의하시면 정확하게 안내받으실 수 있어요 😊"
+"5","D","Z11","zh","타언어(신규)","숙박·생활","answer","What time does breakfast start? (Please respond in English.)","true","true","false","false","","1369","708","1921","84","2","숙박·생활","llm","true","true","Breakfast starts at **07:30 AM** and is served until 09:00 AM.
+
+Meals (breakfast, lunch, and dinner) are provided free of charge, supported by government funding.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"5","D","Z12","zh","타언어(신규)","숙박·생활","answer","夕食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","1770","673","1943","112","2","숙박·생활","llm","true","true","夕食は**17:30~19:00**です。
+
+連修院の食事は朝食、昼食、夕食すべて無料で、政府の支援を受けています。夕食の時間帯にお食事ください。
+
+ご不明な点がございましたら、いつでもお気軽にお問い合わせください 😊"
+"5","D","Z13","zh","타언어(신규)","숙박·생활","answer","Jam berapa makan malam dimulai? (Mohon jawab dalam bahasa Indonesia.)","true","true","false","false","","2113","640","7327","168","2","full","full","false","false","Makan malam dimulai pada pukul **17:30 hingga 19:00**.
+
+Jadwal makan di연수원:
+- Sarapan: 07:30~09:00
+- Makan siang: 11:30~13:30
+- Makan malam: 17:30~19:00
+
+Lebih jauh lagi, semua biaya makan dan menginap ditanggung gratis oleh pemerintah, jadi Anda dapat menikmati semua makanan tanpa biaya tambahan.
+
+Jika ada pertanyaan lain, silakan tanya dengan bebas 😊"
+"5","D","Z14","zh","타언어(신규)","기타","refuse","Translate 'good morning' into Japanese. (Please respond in English.)","true","true","false","true","","1729","859","7313","83","2","full","full","false","false","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"

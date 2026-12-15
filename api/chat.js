@@ -324,12 +324,15 @@ function buildWorkflowPrompt(categories, message) {
 
 
 // 분기형이 "근거 없음"이라고 했을 때, 전체 지식을 넣고 한 번만 다시 묻는다. 그래도 근거가 없으면 text 는 빈 문자열.
-async function retryWithFullKnowledge(messages) {
+// 답변 언어 요청(영·일·중·인니)이 있으면 지시문 맨 끝에 한 번 더 못박는다(긴 한국어 안내 정보 때문에 한국어로 답하는 경우 방지)
+const LANG_NAME = { en: '영어(English)', ja: '일본어(日本語)', zh: '중국어(中文)', id: '인도네시아어(Bahasa Indonesia)' };
+const langRule = (lang) => (LANG_NAME[lang] ? `\n\n## 답변 언어(최우선)\n- 안내 정보는 한국어로 적혀 있지만, 이번 답변은 처음부터 끝까지 ${LANG_NAME[lang]}로 작성` : '');
+async function retryWithFullKnowledge(messages, _u, lang) {
   try {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-api-key': API_KEY, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: MODEL, max_tokens: 768, system: `${SYSTEM_PROMPT}\n${TEMPLATE_RULES}`, messages })
+      body: JSON.stringify({ model: MODEL, max_tokens: 768, system: `${SYSTEM_PROMPT}\n${TEMPLATE_RULES}${langRule(lang)}`, messages })
     });
     if (!r.ok) return { text: '', in: 0, out: 0 };
     const j = await r.json();
@@ -587,6 +590,8 @@ export default async function handler(req) {
       extraSources.push({ k: '안내', n: '안산 지역 맛집 목록(연수생 추천 기준)' });
     }
 
+    if (!image?.data) systemPrompt += langRule(detectLang(message));
+
     const upstream = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
@@ -659,7 +664,7 @@ export default async function handler(req) {
         } else if (t.startsWith(NO_EVIDENCE)) {
           decided = true; held.length = 0;
           // 분류가 일부 근거만 골라 줬을 수 있으니, 거절하기 전에 전체 지식으로 한 번 더 확인한다.
-          const again = noRetry ? { text: '', in: 0, out: 0 } : await retryWithFullKnowledge(messages, clsUsage);
+          const again = noRetry ? { text: '', in: 0, out: 0 } : await retryWithFullKnowledge(messages, clsUsage, lang);
           retried = !noRetry;
           tokIn += again.in; tokOut += again.out;
           if (again.text) {
