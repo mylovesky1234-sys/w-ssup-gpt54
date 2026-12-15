@@ -117,5 +117,20 @@
     return parts.join(' / ');
   }
 
-  g.SSUPPickR3 = { tokens: tokens, bm25: bm25, candidates: candidates, recommendByText: recommendByText, recommendHybrid: recommendHybrid, components: components, reason: reason };
+  // 화면 표시용: 실제로 점수에 반영된 토큰(hit)을 포함하는 사용자 문장 속 단어를 과정명과 겹치는 부분만 잘라 보여 준다.
+  function matchWords(need, title, hit) {
+    var out = [];
+    String(need || '').split(/[^0-9A-Za-z가-힣]+/).forEach(function (w) {
+      for (var L = w.length; L >= 2; L--) {
+        var pre = w.slice(0, L), low = pre.toLowerCase();
+        if (title.toLowerCase().indexOf(low) >= 0) {
+          if ((hit || []).some(function (h) { return low.indexOf(h) >= 0; }) && out.indexOf(pre) < 0) out.push(pre);
+          break;
+        }
+      }
+    });
+    return out;
+  }
+
+  g.SSUPPickR3 = { matchWords: matchWords, tokens: tokens, bm25: bm25, candidates: candidates, recommendByText: recommendByText, recommendHybrid: recommendHybrid, components: components, reason: reason };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -131,6 +131,10 @@ const MODEL = 'claude-haiku-4-5-20251001';
 // 기본값은 켜짐. 문제가 생기면 Vercel 환경변수 WORKFLOW_MODE=off 로 기존 방식(지식 전체 주입)으로 되돌릴 수 있다.
 const WORKFLOW_ENABLED = process.env.WORKFLOW_MODE !== 'off';
 const CLASSIFY_TIMEOUT_MS = 5000;
+// 평가 전용 구성요소 제거 실험(Ablation) 스위치. 운영 환경에는 설정하지 않으므로 기본 동작은 그대로(D와 같음).
+//  A: 전체 지식 + 과정 검색 근거 / B: A + 추측 방지([[근거없음]]→표준 안내)
+//  C: 분기형 지식 선별 + 추측 방지(재확인 없음) / D: C + 전체 지식 재확인(현재 운영 방식)
+const ablation = () => (typeof process !== 'undefined' && process.env && process.env.EVAL_ABLATION) || '';
 
 const CATEGORY_SECTIONS = {
   '신청·취소': ['연수 신청 및 취소', '과정 신청/취소/변경'],
@@ -529,7 +533,9 @@ export default async function handler(req) {
     const extraSources = [];
     const special = needsWeather(message) || needsRestaurant(message);
 
-    if (WORKFLOW_ENABLED && !simple && !image?.data && message) {
+    const abl = ablation();
+    const useWorkflow = abl ? abl === 'C' || abl === 'D' : WORKFLOW_ENABLED;
+    if (useWorkflow && !simple && !image?.data && message) {
       let categories = await classifyQuestion(message, history, clsUsage);
       if (categories) clsSource = 'llm';
       else { categories = keywordClassify(message); clsSource = categories ? 'keyword' : 'full'; }
@@ -553,6 +559,12 @@ export default async function handler(req) {
         workflowCategory = categories.join(',');
         categoriesUsed = categories;
       }
+    }
+
+    if ((abl === 'A' || abl === 'B') && !simple && !image?.data && message) {
+      const ev = courseEvidence(message); // 분기형과 같은 과정 데이터·검색 방식(분류 없이 매번 적용)
+      if (ev) systemPrompt += `\n\n${ev}`;
+      if (abl === 'B') systemPrompt += `\n${TEMPLATE_RULES}`;
     }
 
     if (needsWeather(message)) {
@@ -609,7 +621,8 @@ export default async function handler(req) {
     const mode = image?.data ? 'image' : workflowCategory ? 'branch' : 'full';
     const lang = detectLang(message);
     // 워크플로우 답변은 모델이 "[[근거없음]]" 만 출력하면 표준 안내문으로 바꿔 보낸다. (맨 앞 몇 글자만 확인하고 나머지는 그대로 통과)
-    const checkMarker = !!workflowCategory;
+    const checkMarker = !!workflowCategory || abl === 'B';
+    const noRetry = abl === 'B' || abl === 'C';
     let tokIn = clsUsage.in, tokOut = clsUsage.out, buf = '', text = '';
     let decided = !checkMarker, refused = false, retried = false, rescued = false;
     const held = [];
@@ -636,8 +649,8 @@ export default async function handler(req) {
         } else if (t.startsWith(NO_EVIDENCE)) {
           decided = true; held.length = 0;
           // 분류가 일부 근거만 골라 줬을 수 있으니, 거절하기 전에 전체 지식으로 한 번 더 확인한다.
-          const again = await retryWithFullKnowledge(messages, clsUsage);
-          retried = true;
+          const again = noRetry ? { text: '', in: 0, out: 0 } : await retryWithFullKnowledge(messages, clsUsage);
+          retried = !noRetry;
           tokIn += again.in; tokOut += again.out;
           if (again.text) {
             rescued = true;
@@ -654,6 +667,8 @@ export default async function handler(req) {
       async flush(ctrl) {
         if (!decided) { held.forEach((c) => ctrl.enqueue(c)); held.length = 0; }
         if (simple) return;
+        // 화면의 'AI 처리정보' 패널용: 실제 시스템 처리 결과만 보낸다(프롬프트·모델 사고과정·키는 보내지 않음).
+        ctrl.enqueue(sse({ type: 'wssup_trace', route: mode, retried, rescued, refused, serverMs: Date.now() - t0 }));
         const fields = [[`tok_in:${mode}`, tokIn], [`tok_out:${mode}`, tokOut], [`lat_ms:${mode}`, Date.now() - t0], [`lat_n:${mode}`, 1]];
         if (retried) fields.push('retry:full');
         if (rescued) fields.push('retry:rescued');
