@@ -48,7 +48,7 @@ function judgeCls(q, predicted) {
 async function askRetry(handler, body) {
   for (let i = 0; ; i++) {
     const r = await ask(handler, body);
-    if (r.ok || i >= 3 || ![429, 500, 502, 503, 529].includes(r.status)) return r;
+    if (r.ok || i >= 3 || ![429, 500, 502, 503, 529].includes(r.status) || /x-api-key|authentication|credit|서버 오류/i.test(r.error || '')) return r;
     await new Promise((s) => setTimeout(s, 3000 * (i + 1)));
   }
 }
@@ -91,7 +91,12 @@ for (const mode of modes) {
     const j = judge(q, r);
     const c = mode === 'branch' ? judgeCls(q, r.category) : null;
     rows.push({ id: q.id, set: q.set, cat: q.cat, type: q.type, q: q.q, pass: j.pass, why: j.why, refusal: r.refusal, ms: Math.round(r.ms), firstMs: r.firstMs && Math.round(r.firstMs), tokIn: r.tokIn, tokOut: r.tokOut, workflowCategory: r.category, clsSource: r.clsSource, cls: c, answer: r.text.slice(0, 400) });
-    process.stdout.write(`[${mode}] ${q.id} ${j.pass ? 'PASS' : 'FAIL'} ${Math.round(r.ms)}ms${c ? ' 분류:' + (r.category || '-') + (c.top2 ? '' : ' ✗') : ''}\n`);
+    process.stdout.write(`[${mode}] ${q.id} ${j.pass ? 'PASS' : 'FAIL'} ${Math.round(r.ms)}ms${c ? ' 분류:' + (r.category || '-') + (c.top2 ? '' : ' ✗') : ''}${r.ok ? '' : ` (HTTP ${r.status} ${r.error || ''})`}\n`);
+    // 처음부터 연속으로 HTTP 오류면 키·네트워크 문제이므로 잘못된 결과를 저장하지 않고 멈춘다.
+    if (rows.length >= 3 && rows.every((x) => x.why && x.why.startsWith('HTTP'))) {
+      console.error('\n⛔ 처음 3건이 모두 API 오류라 평가를 중단했어요(결과 파일은 저장하지 않음).\n   invalid x-api-key → .env 의 키 확인 / credit → 콘솔 Billing 잔액 확인 / 서버 오류 → 키에 한글·공백이 섞였는지 확인');
+      process.exit(1);
+    }
   }
   const s = summarize(rows);
   if (mode === 'branch') {
