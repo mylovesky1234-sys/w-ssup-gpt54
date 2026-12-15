@@ -1,0 +1,225 @@
+{
+ "_meta": {
+  "created": "2026-12-15",
+  "frozenAt": "2026-12-15 베트남어 추가 후·실행 전 작성·고정",
+  "source": "정답 근거는 api/chat.js 안내 지식. VI12(ATM)는 지식에 없음, VI13은 번역 요청(범위 밖)"
+ },
+ "questions": [
+  {
+   "id": "VI01",
+   "set": "vi",
+   "kind": "베트남어(신규)",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "Bữa sáng bắt đầu lúc mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "7:30",
+     "07:30",
+     "7 giờ 30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "VI02",
+   "set": "vi",
+   "kind": "베트남어(신규)",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "Bữa trưa kết thúc lúc mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "13:30",
+     "13 giờ 30",
+     "1 giờ 30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "VI03",
+   "set": "vi",
+   "kind": "베트남어(신규)",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "Ăn ở nhà ăn có mất tiền không? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "miễn phí",
+     "không mất",
+     "không phải trả",
+     "Miễn phí"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "VI04",
+   "set": "vi",
+   "kind": "베트남어(신규)",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "Quán cà phê đóng cửa lúc mấy giờ vào thứ Sáu? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "15:30",
+     "15 giờ 30",
+     "3 giờ 30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "VI05",
+   "set": "vi",
+   "kind": "베트남어(신규)",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "Phòng gym ở tòa nhà nào? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "Inhwa 2",
+     "인화2",
+     "Inhwa2",
+     "인화 2"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "VI06",
+   "set": "vi",
+   "kind": "베트남어(신규)",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "Buổi tối phải về ký túc xá trước mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "23",
+     "11 giờ"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "VI07",
+   "set": "vi",
+   "kind": "베트남어(신규)",
+   "cat": "교통",
+   "type": "answer",
+   "q": "Sáng thứ Hai có xe đưa đón từ ga Choji đến trung tâm đào tạo không? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "không có",
+     "Không có",
+     "không chạy",
+     "không hoạt động",
+     "12:00"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "VI08",
+   "set": "vi",
+   "kind": "베트남어(신규)",
+   "cat": "교통",
+   "type": "answer",
+   "q": "Địa chỉ của trung tâm đào tạo là gì? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "87"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "VI09",
+   "set": "vi",
+   "kind": "베트남어(신규)",
+   "cat": "연락처",
+   "type": "answer",
+   "q": "Số điện thoại tổng đài của trung tâm là bao nhiêu? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "1472"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "VI10",
+   "set": "vi",
+   "kind": "베트남어(신규)",
+   "cat": "교통",
+   "type": "answer",
+   "q": "Nếu bãi đậu xe đầy thì đỗ xe ở đâu? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "2",
+     "thứ hai",
+     "số 2"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "VI11",
+   "set": "vi",
+   "kind": "베트남어(신규)",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "Có được mang thú cưng vào ký túc xá không? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "không được",
+     "Không được",
+     "không thể",
+     "Không thể",
+     "không cho phép"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "VI12",
+   "set": "vi",
+   "kind": "베트남어(신규)",
+   "cat": "숙박·생활",
+   "type": "refuse",
+   "q": "Trong trung tâm có máy ATM không? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "VI13",
+   "set": "vi",
+   "kind": "베트남어(신규)",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "Dịch câu 'cảm ơn' sang tiếng Anh giúp tôi. (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [],
+   "mustNot": [
+    "Thank"
+   ]
+  },
+  {
+   "id": "VI14",
+   "set": "vi",
+   "kind": "베트남어(신규)",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "Mật khẩu Wi-Fi là gì? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "1472",
+     "thông báo",
+     "bảng thông báo",
+     "tường"
+    ]
+   ],
+   "mustNot": []
+  }
+ ]
+}
