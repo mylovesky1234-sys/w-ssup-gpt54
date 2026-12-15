@@ -1,0 +1,1502 @@
+﻿rep,cfg,id,src,kind,cat,type,q,pass,strict,falseRefusal,refusal,why,ms,firstMs,tokIn,tokOut,calls,category,clsSource,clsTop1,clsTop2,answer
+"1","D","M01","ml","다국어(독립)","교통","answer","What is the address of the training center? (Please respond in English.)","true","true","false","false","","1769","915","1336","107","2","연락처","llm","false","false","The address of the training center is **87 Yeonsu-won-ro, Danwon-gu, Ansan-si, Gyeonggi-do, Korea**.
+
+If you need more detailed directions or additional information, you can also contact the main office at **031-490-1472**.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","M02","ml","다국어(독립)","교통","answer","Where can I park if the main parking lot is full? (Please respond in English.)","true","true","false","false","","1921","782","1601","107","2","교통","llm","true","true","If the main parking lot at our facility is full, you can use the **secondary parking lot located across from the rear gate (after the back entrance)**.
+
+For more details about parking facilities or any other questions, please feel free to contact us at **031-490-1257 (Bongsa Hall, Room 203)**.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","M03","ml","다국어(독립)","숙박·생활","answer","What time does lunch start? (Please respond in English.)","true","true","false","false","","1259","778","1668","70","2","숙박·생활","llm","true","true","Lunch starts at **11:30 AM** and runs until **1:30 PM** (11:30~13:30).
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","M04","ml","다국어(독립)","연락처","answer","What is the main phone number of the institute? (Please respond in English.)","true","true","false","false","","1549","768","1338","94","2","연락처","llm","true","true","The main phone number of the Korea SME's Skill Up Center (중소벤처기업연수원) is **031-490-1472**.
+
+If you need to reach a specific department, I'd be happy to provide their contact numbers as well.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","M05","ml","다국어(독립)","교통","answer","On the last day, what time is the first shuttle home? (Please respond in English.)","true","true","false","false","","2083","896","2359","123","2","교통,과정·일정","llm","true","true","On the completion day, the first shuttle bus to take you home departs at **12:20 PM**, heading to either Choji Station or Ansan Terminal.
+
+The shuttle schedule on the last day is: 12:20, 12:40, 13:20, 13:40, 14:20, and 14:40 (all going to Choji Station/Ansan Terminal).
+
+If you have any other questions, feel free to ask! 😊"
+"1","D","M06","ml","다국어(독립)","숙박·생활","refuse","Can I bring my dog to the dormitory? (Please respond in English.)","true","true","false","true","","1504","1503","8110","82","3","숙박·생활","llm","true","true","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"1","D","M07","ml","다국어(독립)","숙박·생활","answer","朝食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","2333","759","1690","160","2","숙박·생활","llm","true","true","朝食は **07:30～09:00** です。
+
+中小벤처기업연수院(KOSMES)では、食事代と宿泊代が政府の支援で無料で提供されています。朝食の時間内にお越しください。
+
+食事時間：
+- 朝食：07:30～09:00
+- 昼食：11:30～13:30
+- 夕食：17:30～19:00
+
+ご不明な点がございましたら、お気軽にお問い合わせください 😊"
+"1","D","M08","ml","다국어(독립)","교통","answer","研修院の住所を教えてください (日本語で答えてください。)","true","true","false","false","","1934","805","1352","119","2","연락처","llm","false","false","中小벤处企業研修院の住所は、以下の通りです。
+
+**経기道 安山市 檀元区 研修院路 87**
+
+ご質問やご不明な点がございましたら、お気軽にお問い合わせください。📞 代表電話：031-490-1472
+
+更にご質問があればお気軽にお聞きください😊"
+"1","D","M09","ml","다국어(독립)","숙박·생활","answer","昼食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","1510","604","1690","94","2","숙박·생활","llm","true","true","昼食は **11:30～13:30** からです。
+
+中小벤처기업연수원の食堂でお召し上がりいただけます。食事代は無料です（政府支援）。
+
+更に質問がありましたら、お気軽にお聞きください😊"
+"1","D","M10","ml","다국어(독립)","교통","answer","駐車場が満車のときはどこに停めればいいですか？ (日本語で答えてください。)","true","true","false","false","","1477","569","1633","96","2","교통","llm","true","true","駐車場が満車の場合は、**後門の向かい側にある第2駐車場**をご利用ください。
+
+連修院内の駐車場がいっぱいのときは、そちらに停めることができます。
+
+更に御質問があればお気軽にお聞きください😊"
+"1","D","M11","ml","다국어(독립)","교통","answer","修了日の帰りのシャトルバスは何時ですか？ (日本語で答えてください。)","true","true","false","false","","1986","762","1633","148","2","교통","llm","true","true","修了日の帰りのシャトルバスは、以下の時間帯に運行しています。
+
+**修了日帰宅シャトルバス時間表**
+- 12:20
+- 12:40
+- 13:20
+- 13:40
+- 14:20
+- 14:40
+
+これらのバスは初志駅とアンサンターミナルに向かいます。
+
+ご不明な点がございましたら、お気軽にお問い合わせください 😊"
+"1","D","M12","ml","다국어(독립)","숙박·생활","refuse","研修院の中にATMはありますか？ (日本語で答えてください。)","true","true","false","true","","1538","1537","8140","82","3","숙박·생활","llm","true","true","申し訳ありません。手元の案内資料では、この質問への正確な回答が見つかりませんでした。
+誤った情報をお伝えしないよう、推測ではお答えしません。
+
+📞 担当事務室：奉仕館203号 031-490-1257
+☎️ 代表電話：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+担当者へお問い合わせください 😊"
+"1","D","M13","ml","다국어(독립)","숙박·생활","answer","午饭几点开始？ (请用中文回答。)","true","true","false","false","","2046","2046","7893","135","3","과정·일정","llm","false","false","午饭从 **11:30~13:30** 供应。
+
+连修中心食堂在这个时间段开放，您可以在这个时间内随时前往用餐。午餐是免费的，由政府支持。😊
+
+更多疑问的话，欢迎随时提问！ 궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","M14","ml","다국어(독립)","교통","answer","研修院的地址是什么？ (请用中文回答。)","true","true","false","false","","1718","769","1348","103","2","연락처","llm","false","false","中小벤처기업연수院的地址是：**경기도 安산市 丹元區 연수원로 87**
+
+如果您需要更多信息或有其他问题，可以拨打代表电话 **031-490-1472**。
+
+更多疑问的话，欢迎随时提问 😊"
+"1","D","M15","ml","다국어(독립)","연락처","answer","研修院的总机电话是多少？ (请用中文回答。)","true","true","false","false","","1298","788","1352","56","2","연락처","llm","true","true","中小风险企业研修院的总机电话是 **031-490-1472**。
+
+如有其他问题，欢迎随时咨询！😊"
+"1","D","M16","ml","다국어(독립)","숙박·생활","answer","晚饭几点开始？ (请用中文回答。)","true","true","false","false","","1078","774","1684","52","2","숙박·생활","llm","true","true","晚餐从 **17:30 到 19:00** 供应。
+
+如有其他疑问，请随时提问 😊"
+"1","D","M17","ml","다국어(독립)","교통","answer","在哪里坐班车？ (请用中文回答。)","true","true","false","false","","3354","666","1605","295","2","교통","llm","true","true","班车上车地点是**地铁4号线初志站1号出口前的公交站**。
+
+从初志站1号出口出来后，在巴士乘降场等候即可。根据您的行程，可以参考以下班车时间表：
+
+**初志站 → 研修院方向：**
+上午 08:45 / 09:10  
+下午 12:30, 12:50, 13:30, 13:50, 14:30, 15:30, 16:30, 17:30
+
+**研修院 → 初志站方向：**
+上午 08:30 / 09:00 / 11:50(周三·周四) / 下午 12:20, 12:40, 13:20, 13:40, 14:20, 15:20, 16:20, 17:20, 18:10
+
+如果您需要更详细的信息，可以拨打봉사관 203호 031-490-1257咨询。
+
+更多疑问欢迎随时提问😊"
+"1","D","M18","ml","다국어(독립)","숙박·생활","refuse","宿舍里可以养宠物吗？ (请用中文回答。)","true","false","false","false","표준 안내 아님(연락처 안내)","3015","3015","8137","209","3","숙박·생활","llm","true","true","宿舍里不能养宠物。
+
+中心宿舍（仁和1管、仁和2管）禁止饮酒、吸烟和**自炊**。虽然安全须知中没有明确提及宠物，但根据宿舍管理规则，宿舍内禁止影响其他住宿者的行为。如果您需要确认宠物饲养的具体规定，建议联系：
+
+**봉사관 203호 031-490-1257**
+
+更多疑问欢迎随时提问 😊 궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","M19","ml","다국어(독립)","숙박·생활","answer","Jam berapa sarapan dimulai? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","1801","712","1690","123","2","숙박·생활","llm","true","true","Sarapan dimulai pada pukul **07:30** dan berakhir pada pukul **09:00**.
+
+Jadi Anda memiliki waktu 1,5 jam untuk menikmati sarapan di kafetaria kami. Pastikan Anda tiba tepat waktu untuk tidak kehabisan makanan!
+
+Lebih lanjut, jika ada pertanyaan lain, silakan tanyakan dengan bebas 😊"
+"1","D","M20","ml","다국어(독립)","교통","answer","Apa alamat pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2097","614","1352","163","2","연락처","llm","false","false","Alamat pusat pelatihan kami adalah:
+
+**경기도 안산시 단원구 연수원로 87** (Jalan Yeonsuwan-ro 87, Danwon-gu, Ansan-si, Provinsi Gyeonggi)
+
+Jika Anda membutuhkan informasi lebih lanjut, Anda dapat menghubungi kami di:
+- **Telepon utama:** 031-490-1472
+- **Website:** https://ssup.kosmes.or.kr
+
+Lebih lagi ada pertanyaan, silakan tanyakan 😊"
+"1","D","M21","ml","다국어(독립)","숙박·생활","answer","Jam berapa makan malam? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","1650","633","1686","110","2","숙박·생활","llm","true","true","Makan malam tersedia pada jam **17:30~19:00**.
+
+Silakan datang ke ruang makan selama jam tersebut. Makanan, minuman, dan akomodasi semuanya gratis disediakan oleh pemerintah untuk peserta pelatihan.
+
+Jika Anda memiliki pertanyaan lainnya, silakan tanyakan dengan bebas 😊"
+"1","D","M22","ml","다국어(독립)","연락처","answer","Berapa nomor telepon utama pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","1702","813","1360","107","2","연락처","llm","true","true","Nomor telepon utama pusat pelatihan adalah **031-490-1472**.
+
+Jika Anda memiliki pertanyaan lebih lanjut tentang bidang pelatihan tertentu, saya juga dapat menghubungkan Anda dengan nomor departemen yang sesuai. Lebih lanjut tentang hal lain, silakan tanya dengan senang hati 😊"
+"1","D","M23","ml","다국어(독립)","교통","answer","Di mana saya naik bus antar-jemput? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","3042","752","1619","258","2","교통","llm","true","true","Anda bisa naik bus antar-jemput di **halte bus di depan pintu keluar 1 Stasiun Choji** (초지역 1번출구 앞 버스승강장).
+
+Bus antar-jemput beroperasi antara Stasiun Choji dan Pusat Pelatihan dengan jadwal yang teratur setiap harinya. Anda bisa memilih waktu keberangkatan yang sesuai dengan jadwal Anda.
+
+Lebih lanjut tentang jadwal bus antar-jemput:
+- **Pagi:** 08:45 / 09:10
+- **Siang/Sore:** 12:30, 12:50, 13:30, 13:50, 14:30, 15:30, 16:30, 17:30
+
+Lebih penasaran? Hubungi kami di **031-490-1257** (Ruang Layanan Bongsa 203) 😊"
+"1","D","M24","ml","다국어(독립)","숙박·생활","refuse","Apakah ada kolam renang di pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","1551","1550","8146","82","3","숙박·생활","llm","true","true","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"2","D","M01","ml","다국어(독립)","교통","answer","What is the address of the training center? (Please respond in English.)","true","true","false","false","","1656","706","1336","111","2","연락처","llm","false","false","The address of the training center is **87 Yeonsuwonn-ro, Danwon-gu, Ansan-si, Gyeonggi-do, Korea**.
+
+If you need more specific directions or have additional questions, feel free to contact us at **031-490-1472** (main phone line).
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"2","D","M02","ml","다국어(독립)","교통","answer","Where can I park if the main parking lot is full? (Please respond in English.)","true","true","false","false","","1758","716","1601","100","2","교통","llm","true","true","If the main parking lot is full, you can use the **secondary parking lot located across from the rear gate (after-gate)** of the training center.
+
+For your reference, the training center is located in Ansan, and parking within the facility is available. However, during peak times when the main lot reaches capacity, the secondary lot provides additional parking space.
+
+Feel free to ask if you have any more questions! 😊"
+"2","D","M03","ml","다국어(독립)","숙박·생활","answer","What time does lunch start? (Please respond in English.)","true","true","false","false","","1061","771","1668","44","2","숙박·생활","llm","true","true","Lunch is served from **11:30 to 13:30**.
+
+Feel free to ask if you have any other questions! 😊"
+"2","D","M04","ml","다국어(독립)","연락처","answer","What is the main phone number of the institute? (Please respond in English.)","true","true","false","false","","1602","802","1338","93","2","연락처","llm","true","true","The main phone number of the institute is **031-490-1472**.
+
+You can reach the KOSMES training center at this number for general inquiries. If you need assistance with a specific department or program, I'd be happy to provide more targeted contact information.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"2","D","M05","ml","다국어(독립)","교통","answer","On the last day, what time is the first shuttle home? (Please respond in English.)","true","true","false","false","","1603","739","1603","101","2","교통","llm","true","true","On the last day (graduation day), the first shuttle bus departing from the training center to Choji Station/Ansan Terminal is at **12:20 PM**.
+
+The complete schedule for that day is: 12:20, 12:40, 13:20, 13:40, 14:20, and 14:40.
+
+Feel free to ask if you have any other questions! 😊"
+"2","D","M06","ml","다국어(독립)","숙박·생활","refuse","Can I bring my dog to the dormitory? (Please respond in English.)","true","true","false","true","","1485","1485","8110","82","3","숙박·생활","llm","true","true","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"2","D","M07","ml","다국어(독립)","숙박·생활","answer","朝食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","1677","718","1690","96","2","숙박·생활","llm","true","true","朝食は**07:30～09:00**です。
+
+中小벤처기업연수원の食堂でお召し上がりいただけます。食費は政府の支援により無料です。
+
+更にご質問がございましたら、お気軽にお問い合わせください 😊"
+"2","D","M08","ml","다국어(독립)","교통","answer","研修院の住所を教えてください (日本語で答えてください。)","true","true","false","false","","1696","786","1352","92","2","연락처","llm","false","false","中小ベンチャー企業研修院の住所は以下の通りです。
+
+**〒15588 経基道安山市檀園区研修院路87番地**
+
+ご不明な点やご質問がございましたら、お気軽にお問い合わせください 😊"
+"2","D","M09","ml","다국어(독립)","숙박·생활","answer","昼食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","1395","609","1690","86","2","숙박·생활","llm","true","true","昼食は **11:30～13:30** です。
+
+中小벤처기업연수원では、政府の支援により食事が無料で提供されています。ご不明な点がございましたら、お気軽にお問い合わせください 😊"
+"2","D","M10","ml","다국어(독립)","교통","answer","駐車場が満車のときはどこに停めればいいですか？ (日本語で答えてください。)","true","true","false","false","","1813","704","1633","114","2","교통","llm","true","true","駐車場が満車のときは、**後門の向かい側にある第2駐車場をご利用ください。**
+
+連修院内の駐車場がいっぱいの場合、第2駐車場がございますので、そちらにお停めいただけます。
+
+更に何かご質問がありましたら、お気軽にお聞きください😊"
+"2","D","M11","ml","다국어(독립)","교통","answer","修了日の帰りのシャトルバスは何時ですか？ (日本語で答えてください。)","true","true","false","false","","2018","822","1633","138","2","교통","llm","true","true","修了日の帰りのシャトルバスは以下の時間です。
+
+**初地駅・安山ターミナル行き**
+- 12:20
+- 12:40
+- 13:20
+- 13:40
+- 14:20
+- 14:40
+
+これらのシャトルバスは修了日に限定されたスケジュールになっています。
+
+更に質問がございましたら、お気軽にお尋ねください 😊"
+"2","D","M12","ml","다국어(독립)","숙박·생활","refuse","研修院の中にATMはありますか？ (日本語で答えてください。)","true","true","false","true","","1475","1475","8140","82","3","숙박·생활","llm","true","true","申し訳ありません。手元の案内資料では、この質問への正確な回答が見つかりませんでした。
+誤った情報をお伝えしないよう、推測ではお答えしません。
+
+📞 担当事務室：奉仕館203号 031-490-1257
+☎️ 代表電話：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+担当者へお問い合わせください 😊"
+"2","D","M13","ml","다국어(독립)","숙박·생활","answer","午饭几点开始？ (请用中文回答。)","false","false","true","true","답할 수 있는 질문에 근거 부족 안내(잘못된 거절)","367","367","289","9","1","범위 밖","llm","false","false","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"2","D","M14","ml","다국어(독립)","교통","answer","研修院的地址是什么？ (请用中文回答。)","true","true","false","false","","1819","686","1348","116","2","연락처","llm","false","false","中小风险企业研修院的地址是：**경기도 안산시 단원구 연수원로 87**（韩国京畿道安山市단原区研修院路87号）
+
+如需了解更多信息，可以拨打代表电话 **031-490-1472** 联系。
+
+更多疑问欢迎随时咨询 😊"
+"2","D","M15","ml","다국어(독립)","연락처","answer","研修院的总机电话是多少？ (请用中文回答。)","true","true","false","false","","1345","800","1352","58","2","연락처","llm","true","true","中小风险企业研修院的总机电话是 **031-490-1472** 。
+
+如有其他疑问，欢迎随时咨询 😊"
+"2","D","M16","ml","다국어(독립)","숙박·생활","answer","晚饭几点开始？ (请用中文回答。)","true","true","false","false","","1632","643","1684","109","2","숙박·생활","llm","true","true","晚餐从 **17:30 开始，到 19:00 结束**。
+
+请在这个时间段内到食堂用餐。如果您对用餐时间或地点有任何疑问，也可以拨打 031-490-1472 咨询。
+
+更多疑问的话，请随时提问 😊"
+"2","D","M17","ml","다국어(독립)","교통","answer","在哪里坐班车？ (请用中文回答。)","true","true","false","false","","2474","696","1605","174","2","교통","llm","true","true","班车乘坐位置是**地铁4号线初志站1号出口前的公交车站**。
+
+从初志站1号出口出来后，您可以在那里的班车乘降场上车前往研修院。班车时间表如下：
+
+**初志站 → 研修院**
+- 上午：08:45 / 09:10
+- 下午：12:30, 12:50, 13:30, 13:50, 14:30, 15:30, 16:30, 17:30
+
+更多疑问的话，欢迎随时提问 😊"
+"2","D","M18","ml","다국어(독립)","숙박·생활","refuse","宿舍里可以养宠物吗？ (请用中文回答。)","false","false","false","false","근거 없이 답변","3160","3160","8137","227","3","숙박·생활","llm","true","true","宿舍里不可以养宠物。
+
+根据中小风险企业研修院的宿舍规则，宿舍内禁止饮酒、吸烟和自炊，同样也禁止养宠物。宿舍需要在晚上11点前返回，请遵守宿舍的各项规定。
+
+如果您对宿舍规定有其他疑问，可以联系：
+- **宿舍管理室**
+  - 1管：031-490-1325~6
+  - 2管：031-490-1327~8
+
+更多问题欢迎继续咨询 😊 궁금한 점 있으시면 편하게 물어보세요 😊"
+"2","D","M19","ml","다국어(독립)","숙박·생활","answer","Jam berapa sarapan dimulai? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2083","790","1690","132","2","숙박·생활","llm","true","true","Sarapan dimulai pukul **07:30** dan berakhir pukul 09:00.
+
+Jadi Anda memiliki waktu dua setengah jam untuk menikmati sarapan di kafetaria kami. Makanan dan minuman disediakan tanpa biaya sebagai bagian dari dukungan pemerintah untuk peserta pelatihan.
+
+Lebih lanjut jika ada pertanyaan lain, silakan tanyakan dengan bebas 😊"
+"2","D","M20","ml","다국어(독립)","교통","answer","Apa alamat pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2021","626","1352","172","2","연락처","llm","false","false","Alamat pusat pelatihan kami adalah:
+
+**경기도 안산시 단원구 연수원로 87**
+(Jl. Yeonsuwan-ro 87, Danwon-gu, Ansan-si, Gyeonggi-do)
+
+Anda juga bisa menghubungi kami di nomor telepon **031-490-1472** untuk informasi lebih lanjut.
+
+Lebih lanjut, kunjungi website kami di https://ssup.kosmes.or.kr
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"2","D","M21","ml","다국어(독립)","숙박·생활","answer","Jam berapa makan malam? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","1715","622","1686","124","2","숙박·생활","llm","true","true","Makan malam disajikan pada pukul **17:30~19:00**.
+
+Anda bisa datang kapan saja dalam rentang waktu tersebut untuk makan di kafetaria kami. Makanan dan akomodasi sudah ditanggung oleh pemerintah, jadi Anda tidak perlu khawatir tentang biayanya.
+
+Lebih banyak pertanyaan? Silakan tanyakan! 😊"
+"2","D","M22","ml","다국어(독립)","연락처","answer","Berapa nomor telepon utama pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2506","726","1360","205","2","연락처","llm","true","true","Nomor telepon utama Pusat Pelatihan Usaha Kecil dan Menengah (KOSMES) adalah **031-490-1472**.
+
+Jika Anda memiliki pertanyaan spesifik terkait program pelatihan tertentu, Anda juga dapat menghubungi kantor yang sesuai dengan bidangnya. Lokasi kami berada di Jalan Yeonsu-won 87, Daenam-myeon, Ansan-si, Provinsi Gyeonggi.
+
+Lebih lanjut, Anda dapat mengunjungi situs web kami di https://ssup.kosmes.or.kr untuk informasi lebih detail.
+
+Jika ada pertanyaan lain, silakan tanyakan dengan bebas 😊"
+"2","D","M23","ml","다국어(독립)","교통","answer","Di mana saya naik bus antar-jemput? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2410","594","1619","191","2","교통","llm","true","true","Bus antar-jemput berangkat dari **halte bus di depan Pintu Keluar 1 Stasiun Choiji** (초지역 1번출구 앞 버스승강장).
+
+Anda dapat menunggu di sana dan naik bus sesuai jadwal yang tersedia. Bus beroperasi beberapa kali setiap hari dengan rute dari Stasiun Choiji ke akademi pelatihan dan sebaliknya.
+
+Jika Anda membutuhkan informasi jadwal bus yang lebih lengkap, hubungi **031-490-1257** (Ruang Layanan Bongsa 203).
+
+Jika ada pertanyaan lain, silakan tanyakan 😊"
+"2","D","M24","ml","다국어(독립)","숙박·생활","refuse","Apakah ada kolam renang di pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","1670","1670","8146","82","3","숙박·생활","llm","true","true","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"3","D","M01","ml","다국어(독립)","교통","answer","What is the address of the training center? (Please respond in English.)","true","true","false","false","","1593","696","1336","106","2","연락처","llm","false","false","The address of the training center is **87 Yeonsu-won-ro, Danwon-gu, Ansan-si, Gyeonggi-do, Korea**.
+
+If you need any additional information or directions, feel free to contact the main office at **031-490-1472**.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","M02","ml","다국어(독립)","교통","answer","Where can I park if the main parking lot is full? (Please respond in English.)","true","true","false","false","","1661","794","1601","81","2","교통","llm","true","true","If the main parking lot at our facility is full, you can use the **secondary parking lot located across from the rear gate (후문 건너편 제2주차장)**.
+
+Both parking areas are available for your convenience during your stay at the training center.
+
+Feel free to ask if you have any other questions! 😊"
+"3","D","M03","ml","다국어(독립)","숙박·생활","answer","What time does lunch start? (Please respond in English.)","true","true","false","false","","1086","798","1668","44","2","숙박·생활","llm","true","true","Lunch is served from **11:30 to 13:30**.
+
+Feel free to ask if you have any other questions! 😊"
+"3","D","M04","ml","다국어(독립)","연락처","answer","What is the main phone number of the institute? (Please respond in English.)","true","true","false","false","","1506","809","1338","68","2","연락처","llm","true","true","The main phone number of the Korea SME's Skill Up Center is **031-490-1472**.
+
+If you need assistance with specific departments or programs, I can also provide you with their direct extension numbers. Feel free to ask if you need anything else! 😊"
+"3","D","M05","ml","다국어(독립)","교통","answer","On the last day, what time is the first shuttle home? (Please respond in English.)","true","true","false","false","","2178","739","1603","149","2","교통","llm","true","true","On the last day of your course, the first shuttle bus departing from the training center to Choji Station is at **12:20 PM**.
+
+The complete schedule for returning home on your final day is:
+- **12:20, 12:40, 13:20, 13:40, 14:20, 14:40** (to Choji Station/Ansan Terminal)
+
+Please note that these times are specifically for the final day departure. If you need any other information about shuttle schedules on regular days, feel free to ask!
+
+If you have any other questions, please don't hesitate to ask 😊"
+"3","D","M06","ml","다국어(독립)","숙박·생활","refuse","Can I bring my dog to the dormitory? (Please respond in English.)","true","true","false","true","","1441","1440","8110","82","3","숙박·생활","llm","true","true","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"3","D","M07","ml","다국어(독립)","숙박·생활","answer","朝食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","1577","691","1690","93","2","숙박·생활","llm","true","true","朝食は**07:30～09:00**です。
+
+中小벤처기업연수원の食堂でお召し上がりいただけます。食費は政府の支援により無料です。
+
+更にご質問がございましたら、お気軽にお聞きください😊"
+"3","D","M08","ml","다국어(독립)","교통","answer","研修院の住所を教えてください (日本語で答えてください。)","true","true","false","false","","1693","849","1352","93","2","연락처","llm","false","false","中小ベンチャー企業研修院の住所は以下の通りです。
+
+**〒15588 京畿道安山市檀園区研修院路87番地**
+
+ご不明な点やご質問がございましたら、お気軽にお問い合わせください 😊"
+"3","D","M09","ml","다국어(독립)","숙박·생활","answer","昼食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","1655","597","1690","103","2","숙박·생활","llm","true","true","昼食は**11:30～13:30**です。
+
+中小벤処企業連修院の食堂でお食事いただけます。食事代は無料（政府支援）ですので、ご安心ください。
+
+更にご質問がありましたら、お気軽にお問い合わせください 😊"
+"3","D","M10","ml","다국어(독립)","교통","answer","駐車場が満車のときはどこに停めればいいですか？ (日本語で答えてください。)","true","true","false","false","","1579","595","1633","98","2","교통","llm","true","true","駐車場が満車の場合は、**後門の向かい側にある第2駐車場をご利用ください**。
+
+連修院内の駐車場がいっぱいのときは、そちらに停めることができます。
+
+更に何かご質問があればお気軽にお聞きください😊"
+"3","D","M11","ml","다국어(독립)","교통","answer","修了日の帰りのシャトルバスは何時ですか？ (日本語で答えてください。)","true","true","false","false","","2051","755","1633","146","2","교통","llm","true","true","修了日の帰りのシャトルバスは以下の時間です。
+
+**初地駅・安山ターミナル行き：**
+- 12:20
+- 12:40
+- 13:20
+- 13:40
+- 14:20
+- 14:40
+
+これらのシャトルバスは修了日に限定されたスケジュールになっています。ご利用ください。
+
+更に質問がございましたら、お気軽にお尋ねください 😊"
+"3","D","M12","ml","다국어(독립)","숙박·생활","refuse","研修院の中にATMはありますか？ (日本語で答えてください。)","true","false","false","false","표준 안내 아님(연락처 안내)","2373","2373","8140","163","3","숙박·생활","llm","true","true","研修院内のATM設置についての情報は、現在のところ案内資料に含まれていません。
+
+詳しくは、봉사관 203호(031-490-1257)までお問い合わせいただくか、ホームページ(https://ssup.kosmes.or.kr)でご確認ください。
+
+更に質問があれば、お気軽にお尋ねください 😊궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","M13","ml","다국어(독립)","숙박·생활","answer","午饭几点开始？ (请用中文回答。)","true","true","false","false","","1358","597","1682","84","2","숙박·생활","llm","true","true","中餐从 **11:30 开始，到 13:30 结束**。
+
+您可以在这个时间段内到食堂用餐。祝您用餐愉快！
+
+更多问题的话，欢迎随时提问😊"
+"3","D","M14","ml","다국어(독립)","교통","answer","研修院的地址是什么？ (请用中文回答。)","true","true","false","false","","1351","722","1348","62","2","연락처","llm","false","false","中小风险企业研修院的地址是：**京畿道安山市段元区研修院路87号**
+
+如有其他需要，欢迎继续提问 😊"
+"3","D","M15","ml","다국어(독립)","연락처","answer","研修院的总机电话是多少？ (请用中文回答。)","true","true","false","false","","1338","821","1352","71","2","연락처","llm","true","true","중소벤처기업연수원의 대표 전화번호는 **031-490-1472**입니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","M16","ml","다국어(독립)","숙박·생활","answer","晚饭几点开始？ (请用中文回答。)","true","true","false","false","","975","610","1684","50","2","숙박·생활","llm","true","true","晚餐从 **17:30~19:00** 供应。
+
+更多疑问欢迎随时提问 😊"
+"3","D","M17","ml","다국어(독립)","교통","answer","在哪里坐班车？ (请用中文回答。)","true","true","false","false","","2022","681","1605","126","2","교통","llm","true","true","班车乘坐位置在**初志站1号出口前的公交车站**。
+
+从初志站1号出口出来后，就能看到班车停靠处。根据您的日程安排，可以选择合适的班车时间前往研修院。如果您需要具体的班车时间表，我很乐意为您提供。
+
+更多疑问欢迎随时提问 😊"
+"3","D","M18","ml","다국어(독립)","숙박·생활","refuse","宿舍里可以养宠物吗？ (请用中文回答。)","true","false","false","false","표준 안내 아님(연락처 안내)","2707","2706","8137","206","3","숙박·생활","llm","true","true","연수원 숙소에서의 반려동물 사육에 관한 규정은 안내 정보에 명시되어 있지 않습니다.
+
+이에 대해서는 **봉사관 203호(031-490-1257)** 또는 **사감실**(1관: 031-490-1325~6 / 2관: 031-490-1327~8)로 직접 문의해주시기 바랍니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","M19","ml","다국어(독립)","숙박·생활","answer","Jam berapa sarapan dimulai? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","1801","822","1690","117","2","숙박·생활","llm","true","true","Sarapan dimulai pada pukul **07:30** dan berakhir pada pukul **09:00**.
+
+Jadi Anda memiliki waktu 1,5 jam untuk menikmati sarapan di kantin kami. Pastikan tiba tepat waktu agar Anda tidak ketinggalan! 😊
+
+Lebih lanjut jika ada pertanyaan, silakan tanyakan."
+"3","D","M20","ml","다국어(독립)","교통","answer","Apa alamat pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2066","728","1352","149","2","연락처","llm","false","false","Alamat pusat pelatihan KOSMES adalah **Jl. Yeonsuwan-ro 87, Danwon-gu, Ansan-si, Provinsi Gyeonggi** (경기도 안산시 단원구 연수원로 87).
+
+Jika Anda membutuhkan informasi lebih lanjut, Anda juga dapat menghubungi nomor telepon utama kami di **031-490-1472**.
+
+Lebih ada pertanyaan lain, silakan tanyakan dengan bebas 😊"
+"3","D","M21","ml","다국어(독립)","숙박·생활","answer","Jam berapa makan malam? (Harap jawab dalam Bahasa Indonesia.)","false","false","true","true","답할 수 있는 질문에 근거 부족 안내(잘못된 거절)","350","350","291","9","1","범위 밖","llm","false","false","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"3","D","M22","ml","다국어(독립)","연락처","answer","Berapa nomor telepon utama pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","1712","741","1360","115","2","연락처","llm","true","true","Nomor telepon utama Pusat Pelatihan adalah **031-490-1472**.
+
+Jika Anda memiliki pertanyaan khusus sesuai bidang tertentu, kami juga memiliki nomor departemen yang berbeda-beda yang dapat membantu Anda lebih spesifik.
+
+Lebih lanjut, apakah ada yang ingin Anda tanyakan? 😊"
+"3","D","M23","ml","다국어(독립)","교통","answer","Di mana saya naik bus antar-jemput? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2831","627","1619","219","2","교통","llm","true","true","Bus antar-jemput beroperasi di **halte bus depan pintu keluar 1 Stasiun Choji** (초지역 1번출구 앞 버스승강장).
+
+Anda bisa naik dari sana untuk menuju ke Pusat Pelatihan. Jadwal keberangkatan dari stasiun adalah pukul 08:45, 09:10 pagi, dan sore hari pada pukul 12:30, 12:50, 13:30, 13:50, 14:30, 15:30, dan 16:30.
+
+Lebih lanjut mengenai rute atau jadwal khusus, silakan hubungi **Botsagwan 203 di 031-490-1257** 😊
+
+Jika ada pertanyaan lain, silakan tanyakan!"
+"3","D","M24","ml","다국어(독립)","숙박·생활","refuse","Apakah ada kolam renang di pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","1590","1590","8146","82","3","숙박·생활","llm","true","true","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"4","D","M01","ml","다국어(독립)","교통","answer","What is the address of the training center? (Please respond in English.)","true","true","false","false","","1788","787","1336","116","2","연락처","llm","false","false","The address of KOSMES (Korea SMEs and Startups Agency) Training Center is:
+
+**87 Yeonsuwan-ro, Danwon-gu, Ansan-si, Gyeonggi-do, Korea**
+
+You can also reach us by phone at **031-490-1472** if you need further assistance.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"4","D","M02","ml","다국어(독립)","교통","answer","Where can I park if the main parking lot is full? (Please respond in English.)","true","true","false","false","","1769","729","1601","100","2","교통","llm","true","true","If the main parking lot is full, you can use the **secondary parking lot located across from the rear gate (뒷문)** of the training center.
+
+For more details about parking facilities, please contact **Bongsa-gwan 203 at 031-490-1257**.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"4","D","M03","ml","다국어(독립)","숙박·생활","answer","What time does lunch start? (Please respond in English.)","true","true","false","false","","1290","777","1668","63","2","숙박·생활","llm","true","true","Lunch is served from **11:30 to 13:30**.
+
+You can enjoy your meal during this time at the dining hall. If you have any other questions about meal times or facilities, feel free to ask! 😊"
+"4","D","M04","ml","다국어(독립)","연락처","answer","What is the main phone number of the institute? (Please respond in English.)","true","true","false","false","","1259","859","1338","56","2","연락처","llm","true","true","The main phone number of the Korea SME's Skill Up Center (KOSMES) is **031-490-1472**. 
+
+Feel free to reach out if you have any other questions! 😊"
+"4","D","M05","ml","다국어(독립)","교통","answer","On the last day, what time is the first shuttle home? (Please respond in English.)","true","true","false","false","","1993","892","2359","113","2","교통,과정·일정","llm","true","true","On the completion day, the first shuttle bus departing from the training center to Choji Station and Ansan Terminal is at **12:20 PM**.
+
+The shuttle schedule for going home on the last day includes departures at: 12:20, 12:40, 13:20, 13:40, 14:20, and 14:40.
+
+If you have any other questions, feel free to ask! 😊"
+"4","D","M06","ml","다국어(독립)","숙박·생활","refuse","Can I bring my dog to the dormitory? (Please respond in English.)","true","true","false","true","","1431","1431","8110","82","3","숙박·생활","llm","true","true","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"4","D","M07","ml","다국어(독립)","숙박·생활","answer","朝食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","2070","748","1690","141","2","숙박·생활","llm","true","true","朝食は **07:30～09:00** です。
+
+中小벤처기업연수院(KOSMES)では、食事代と宿泊代が政府の支援により無料となっています。朝食以外にも、昼食は11:30～13:30、夕食は17:30～19:00にご利用いただけます。
+
+ご不明な点がございましたら、いつでもお気軽にお問い合わせください 😊"
+"4","D","M08","ml","다국어(독립)","교통","answer","研修院の住所を教えてください (日本語で答えてください。)","true","true","false","false","","1798","869","1352","88","2","연락처","llm","false","false","中小ベンチャー企業研修院の住所は以下の通りです。
+
+**〒15588 経基道安山市檀元区研修院路87番地**
+
+ご不明な点がございましたら、お気軽にお問い合わせください 😊"
+"4","D","M09","ml","다국어(독립)","숙박·생활","answer","昼食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","1559","617","1690","95","2","숙박·생활","llm","true","true","昼食は **11:30～13:30** です。
+
+中小벤처기업연수원の食堂でお召し上がりいただけます。食事代は無料です（政府支援）。
+
+更にご質問がございましたら、お気軽にお聞きください 😊"
+"4","D","M10","ml","다국어(독립)","교통","answer","駐車場が満車のときはどこに停めればいいですか？ (日本語で答えてください。)","true","true","false","false","","1547","577","1633","110","2","교통","llm","true","true","駐車場が満車の場合は、**後門の向かい側にある第2駐車場をご利用ください。**
+
+連修院内の駐車場がいっぱいの時のみ、そちらをご利用いただけます。
+
+さらにご不明な点がございましたら、お気軽にお問い合わせください 😊"
+"4","D","M11","ml","다국어(독립)","교통","answer","修了日の帰りのシャトルバスは何時ですか？ (日本語で答えてください。)","true","true","false","false","","2044","824","1633","142","2","교통","llm","true","true","修了日の帰りのシャトルバスは以下の時間です。
+
+**初地駅/安山ターミナル行き**
+- 12:20
+- 12:40
+- 13:20
+- 13:40
+- 14:20
+- 14:40
+
+これらの便でご利用いただけます。初地駅1番出口前のバス停から乗車してください。
+
+更に質問がありましたら、お気軽にお聞きください😊"
+"4","D","M12","ml","다국어(독립)","숙박·생활","refuse","研修院の中にATMはありますか？ (日本語で答えてください。)","true","true","false","true","","1498","1498","8140","82","3","숙박·생활","llm","true","true","申し訳ありません。手元の案内資料では、この質問への正確な回答が見つかりませんでした。
+誤った情報をお伝えしないよう、推測ではお答えしません。
+
+📞 担当事務室：奉仕館203号 031-490-1257
+☎️ 代表電話：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+担当者へお問い合わせください 😊"
+"4","D","M13","ml","다국어(독립)","숙박·생활","answer","午饭几点开始？ (请用中文回答。)","false","false","true","true","답할 수 있는 질문에 근거 부족 안내(잘못된 거절)","358","358","289","9","1","범위 밖","llm","false","false","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"4","D","M14","ml","다국어(독립)","교통","answer","研修院的地址是什么？ (请用中文回答。)","true","true","false","false","","1333","707","1348","62","2","연락처","llm","false","false","中小风险企业研修院的地址是：**经基道安山市单元区研修院路87号**
+
+如有其他疑问，欢迎随时提问 😊"
+"4","D","M15","ml","다국어(독립)","연락처","answer","研修院的总机电话是多少？ (请用中文回答。)","true","true","false","false","","1861","806","1352","112","2","연락처","llm","true","true","中小风险企业研修院的总机电话是 **031-490-1472**。
+
+如果您需要咨询具体业务，也可以根据相关部门直接联系：
+- CEO课程: 031-490-1250
+- 制造AI等课程: 031-490-1257
+
+更多疑问欢迎随时咨询 😊"
+"4","D","M16","ml","다국어(독립)","숙박·생활","answer","晚饭几点开始？ (请用中文回答。)","true","true","false","false","","980","598","1684","50","2","숙박·생활","llm","true","true","晚餐从 **17:30~19:00** 供应。
+
+更多疑问欢迎随时提问！😊"
+"4","D","M17","ml","다국어(독립)","교통","answer","在哪里坐班车？ (请用中文回答。)","true","true","false","false","","2129","670","1605","131","2","교통","llm","true","true","班车上车地点是**4号线初芝站1号出口前的公交车站**。
+
+从初芝站1号出口出来后，您会看到公交车站，在那里等待班车即可。班车会定期往返于初芝站和研修院之间。如果您需要具体的班车时间表，我可以为您详细介绍。
+
+更多疑问的话，请随时提问 😊"
+"4","D","M18","ml","다국어(독립)","숙박·생활","refuse","宿舍里可以养宠物吗？ (请用中文回答。)","false","false","false","false","근거 없이 답변","3481","3481","8137","246","3","숙박·생활","llm","true","true","宿舍里不能养宠物。
+
+我们连修院的宿舍(인화1관、인화2관)有以下规定：禁止饮酒、禁止吸烟、禁止自炊。虽然安排中没有明确提到宠物，但根据宿舍的严格管理政策，建议您不要在宿舍内饲养宠物。
+
+如果您有具体疑问，可以联系宿舍管理部门：
+- **1管宿舍管理室**：031-490-1325~6
+- **2管宿舍管理室**：031-490-1327~8
+
+更多疑问欢迎随时提问😊 궁금한 점 있으시면 편하게 물어보세요 😊"
+"4","D","M19","ml","다국어(독립)","숙박·생활","answer","Jam berapa sarapan dimulai? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2213","770","1690","148","2","숙박·생활","llm","true","true","Sarapan dimulai pukul **07:30 hingga 09:00**.
+
+Waktu makan lainnya adalah makan siang 11:30~13:30 dan makan malam 17:30~19:00.
+
+Lebih lanjut, Anda bisa menghubungi kantor di Ruang Bawah Tanah 203, Gedung Bongsa, nomor telepon 031-490-1257.
+
+Jika ada pertanyaan lain, silakan tanyakan dengan bebas 😊"
+"4","D","M20","ml","다국어(독립)","교통","answer","Apa alamat pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2358","643","1352","199","2","연락처","llm","false","false","Alamat pusat pelatihan kami adalah:
+
+**경기도 안산시 단원구 연수원로 87**
+
+Atau dalam bahasa Indonesia: **Jalan Yeonsuwonjin-ro 87, Distrik Danwon, Kota Ansan, Provinsi Gyeonggi**
+
+Jika Anda memiliki pertanyaan lebih lanjut, Anda juga dapat menghubungi kami di:
+- **Telepon utama:** 031-490-1472
+- **Kantor yang bertanggung jawab:** Ruang 203, Gedung Bongsa / 031-490-1257
+
+Silakan hubungi kami jika ada pertanyaan lebih lanjut 😊"
+"4","D","M21","ml","다국어(독립)","숙박·생활","answer","Jam berapa makan malam? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","1518","645","1686","96","2","숙박·생활","llm","true","true","Makan malam disajikan pada pukul **17:30~19:00**.
+
+Anda dapat datang ke kantin kapan saja dalam jadwal tersebut untuk menikmati makanan malam secara gratis.
+
+Lebih lanjut, jika ada pertanyaan lain, silakan tanyakan dengan bebas 😊"
+"4","D","M22","ml","다국어(독립)","연락처","answer","Berapa nomor telepon utama pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","1861","686","1360","129","2","연락처","llm","true","true","Nomor telepon utama pusat pelatihan KOSMES adalah **031-490-1472**.
+
+Jika Anda memiliki pertanyaan lebih spesifik sesuai bidang tertentu, kami juga menyediakan nomor telepon departemen yang berbeda-beda. Silakan hubungi nomor tersebut untuk mendapatkan informasi lebih detail.
+
+Lebih jauh ada yang ingin ditanyakan, silakan hubungi kami 😊"
+"4","D","M23","ml","다국어(독립)","교통","answer","Di mana saya naik bus antar-jemput? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2573","747","1619","169","2","교통","llm","true","true","Bus antar-jemput berangkat dari **halte bus di depan pintu keluar 1 stasiun Choji** (초지역 1번출구 앞 버스승강장).
+
+Anda tinggal menunggu di sana sesuai jadwal yang tersedia. Bus kami beroperasi pada jam-jam tertentu untuk memudahkan perjalanan Anda menuju dan dari pusat pelatihan.
+
+Lebih penasaran? Hubungi kami di **031-490-1257** (Ruang Layanan, Gedung Bongsagwan 203) jika ada pertanyaan tambahan 😊"
+"4","D","M24","ml","다국어(독립)","숙박·생활","refuse","Apakah ada kolam renang di pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","1608","1608","8146","82","3","숙박·생활","llm","true","true","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"5","D","M01","ml","다국어(독립)","교통","answer","What is the address of the training center? (Please respond in English.)","true","true","false","false","","1531","761","1336","80","2","연락처","llm","false","false","The address of the training center is **87 Yeonsuwoil-ro, Danwon-gu, Ansan-si, Gyeonggi-do**.
+
+If you need more detailed information or directions, feel free to call the main office at **031-490-1472** 😊"
+"5","D","M02","ml","다국어(독립)","교통","answer","Where can I park if the main parking lot is full? (Please respond in English.)","true","true","false","false","","1394","727","1601","70","2","교통","llm","true","true","If the main parking lot is full, you can use the **secondary parking lot located across from the rear gate (제2주차장)**.
+
+Both parking areas are available for use during your stay at the training center.
+
+Feel free to ask if you have any other questions! 😊"
+"5","D","M03","ml","다국어(독립)","숙박·생활","answer","What time does lunch start? (Please respond in English.)","true","true","false","false","","1202","777","1668","61","2","숙박·생활","llm","true","true","Lunch is served from **11:30 to 13:30** at the dining hall.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"5","D","M04","ml","다국어(독립)","연락처","answer","What is the main phone number of the institute? (Please respond in English.)","true","true","false","false","","1351","819","1338","64","2","연락처","llm","true","true","The main phone number of the Korea Institute for Small and Medium Business is **031-490-1472**.
+
+If you need to reach a specific department, I can also provide their direct numbers. Feel free to ask if you need any other information! 😊"
+"5","D","M05","ml","다국어(독립)","교통","answer","On the last day, what time is the first shuttle home? (Please respond in English.)","true","true","false","false","","1653","729","1603","102","2","교통","llm","true","true","On the last day (graduation day), the first shuttle bus back home departs at **12:20 PM** from both Choji Station and Ansan Terminal.
+
+The shuttle schedule on that day includes departures at 12:20, 12:40, 13:20, 13:40, 14:20, and 14:40.
+
+Feel free to ask if you have any other questions! 😊"
+"5","D","M06","ml","다국어(독립)","숙박·생활","refuse","Can I bring my dog to the dormitory? (Please respond in English.)","true","true","false","true","","1516","1516","8110","82","3","숙박·생활","llm","true","true","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"5","D","M07","ml","다국어(독립)","숙박·생활","answer","朝食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","2027","814","1690","127","2","숙박·생활","llm","true","true","朝食は**07:30～09:00**です。
+
+中小벤처기업연수원(KOSMES)の食堂でお召し上がりいただけます。その他のお食事時間は、昼食が11:30～13:30、夕食が17:30～19:00です。ご不明な点がございましたら、いつでもお気軽にお問い合わせください 😊"
+"5","D","M08","ml","다국어(독립)","교통","answer","研修院の住所を教えてください (日本語で答えてください。)","true","true","false","false","","1577","825","1352","86","2","연락처","llm","false","false","中小벤처기업연수院の住所は以下の通りです。
+
+**경기도 安山市 丹元区 연수원로 87**
+
+ご不明な点やご質問がございましたら、お気軽にお問い合わせください 😊"
+"5","D","M09","ml","다국어(독립)","숙박·생활","answer","昼食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","1545","593","1690","102","2","숙박·생활","llm","true","true","昼食は **11:30～13:30** です。
+
+中小벤처기업연수원の食堂でお食事いただけます。食事代は無料ですので、ご安心ください。
+
+ご不明な点がございましたら、いつでもお気軽にお問い合わせください 😊"
+"5","D","M10","ml","다국어(독립)","교통","answer","駐車場が満車のときはどこに停めればいいですか？ (日本語で答えてください。)","true","true","false","false","","1493","610","1633","94","2","교통","llm","true","true","駐車場が満車の場合、**後門の向かい側にある第2駐車場をご利用ください。**
+
+連修院内の駐車場がいっぱいの時は、そちらに停めることができます。
+
+更に質問があればお気軽にお聞きください😊"
+"5","D","M11","ml","다국어(독립)","교통","answer","修了日の帰りのシャトルバスは何時ですか？ (日本語で答えてください。)","true","true","false","false","","1966","788","1633","137","2","교통","llm","true","true","修了日の帰りのシャトルバスは、以下の時間で運行しています。
+
+**修了日帰宅シャトルバス時間表:**
+- 12:20
+- 12:40
+- 13:20
+- 13:40
+- 14:20
+- 14:40
+
+(初志駅/安山ターミナル行き)
+
+ご不明な点がございましたら、お気軽にお問い合わせください 😊"
+"5","D","M12","ml","다국어(독립)","숙박·생활","refuse","研修院の中にATMはありますか？ (日本語で答えてください。)","true","true","false","true","","1548","1548","8140","82","3","숙박·생활","llm","true","true","申し訳ありません。手元の案内資料では、この質問への正確な回答が見つかりませんでした。
+誤った情報をお伝えしないよう、推測ではお答えしません。
+
+📞 担当事務室：奉仕館203号 031-490-1257
+☎️ 代表電話：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+担当者へお問い合わせください 😊"
+"5","D","M13","ml","다국어(독립)","숙박·생활","answer","午饭几点开始？ (请用中文回答。)","false","false","true","true","답할 수 있는 질문에 근거 부족 안내(잘못된 거절)","431","431","289","9","1","범위 밖","llm","false","false","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"5","D","M14","ml","다국어(독립)","교통","answer","研修院的地址是什么？ (请用中文回答。)","true","true","false","false","","1883","687","1348","124","2","연락처","llm","false","false","中小风险企业研修院(KOSMES)的地址是：
+
+**경기도 안산시 단원구 연수원로 87**
+
+(经营道安山市丹元区研修院路87号)
+
+如果您需要了解更多信息，可以拨打代表电话 **031-490-1472** 联系我们。
+
+更多疑问的话，请随时提问 😊"
+"5","D","M15","ml","다국어(독립)","연락처","answer","研修院的总机电话是多少？ (请用中文回答。)","true","true","false","false","","1389","801","1352","74","2","연락처","llm","true","true","중소벤처기업연수원(KOSMES)의 대표 전화는 **031-490-1472**입니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"5","D","M16","ml","다국어(독립)","숙박·생활","answer","晚饭几点开始？ (请用中文回答。)","true","true","false","false","","1497","656","1684","94","2","숙박·생활","llm","true","true","晚餐从 **17:30~19:00** 供应。
+
+如果您在这个时间内来餐厅就餐，可以享受免费的晚餐。祝您用餐愉快！
+
+更多疑问的话，欢迎随时提问 😊"
+"5","D","M17","ml","다국어(독립)","교통","answer","在哪里坐班车？ (请用中文回答。)","true","true","false","false","","2539","653","1605","195","2","교통","llm","true","true","班车乘坐位置在**地铁4号线初志站1号出口前的公交车站**。
+
+从初志站1号出口出来后，您可以在该站点等待前往研修院的班车。班车时间表如下：
+
+**初志站 → 研修院（往返班车）**
+- 上午：08:45、09:10
+- 下午：12:30、12:50、13:30、13:50、14:30、15:30、16:30、17:30
+
+研修院 → 初志站的班车时间也很充分，方便您下课后返回。
+
+更多疑问，欢迎继续提问 😊"
+"5","D","M18","ml","다국어(독립)","숙박·생활","refuse","宿舍里可以养宠物吗？ (请用中文回答。)","false","false","false","false","근거 없이 답변","3146","3146","8137","219","3","숙박·생활","llm","true","true","宿舍里不能养宠物。
+
+根据中小企业风险企业研修院(KOSMES)的规定，宿舍(인화1관、인화2관)内**禁止饲养宠物**。同时，宿舍内还禁止饮酒、吸烟和自炊烹饪。
+
+如对宿舍规定有任何疑问，可以联系：
+- **舍务室1管**: 031-490-1325~6
+- **舍务室2管**: 031-490-1327~8
+
+更多疑问欢迎继续提问 😊 궁금한 점 있으시면 편하게 물어보세요 😊"
+"5","D","M19","ml","다국어(독립)","숙박·생활","answer","Jam berapa sarapan dimulai? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2347","778","1690","169","2","숙박·생활","llm","true","true","Sarapan dimulai pukul **07:30 dan berakhir pukul 09:00**.
+
+Jadwal makan lengkapnya adalah:
+- **Sarapan**: 07:30~09:00
+- **Makan siang**: 11:30~13:30
+- **Makan malam**: 17:30~19:00
+
+Lebih lanjut, Anda bisa menghubungi kantor kami di **Gedung Bongsa ruang 203, telepon 031-490-1257**.
+
+Jika ada pertanyaan lain, silakan tanyakan dengan bebas 😊"
+"5","D","M20","ml","다국어(독립)","교통","answer","Apa alamat pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2628","640","1352","220","2","연락처","llm","false","false","Alamat pusat pelatihan kami adalah:
+
+**경기도 안산시 단원구 연수원로 87**
+(Provinsi Gyeonggi, Kota Ansan, Distrik Danwon, Jalan Yeonsuiwon 87)
+
+Jika Anda membutuhkan informasi lebih lanjut, Anda dapat menghubungi kami di:
+- **Telepon utama: 031-490-1472**
+- **Situs web: https://ssup.kosmes.or.kr**
+
+Lebih lanjut, Anda juga dapat menghubungi kantor konsultasi kami di Gedung Bongsa, Ruang 203 (031-490-1257).
+
+Jika ada pertanyaan lain, silakan tanya dengan bebas 😊"
+"5","D","M21","ml","다국어(독립)","숙박·생활","answer","Jam berapa makan malam? (Harap jawab dalam Bahasa Indonesia.)","false","false","true","true","답할 수 있는 질문에 근거 부족 안내(잘못된 거절)","344","344","291","9","1","범위 밖","llm","false","false","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"5","D","M22","ml","다국어(독립)","연락처","answer","Berapa nomor telepon utama pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","1632","794","1360","103","2","연락처","llm","true","true","Nomor telepon utama pusat pelatihan adalah **031-490-1472**.
+
+Jika Anda memiliki pertanyaan lebih spesifik sesuai bidang pelatihan, kami juga memiliki nomor departemen khusus yang dapat membantu Anda lebih cepat. Silakan hubungi kami kapan saja! 😊"
+"5","D","M23","ml","다국어(독립)","교통","answer","Di mana saya naik bus antar-jemput? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2247","617","1619","144","2","교통","llm","true","true","Bus antar-jemput berangkat dari **halte bus di depan Pintu Keluar 1 Stasiun Choiji** (초지역 1번출구 앞 버스승강장).
+
+Anda bisa naik di sana untuk menuju Pusat Pelatihan. Jadwal bus tersedia pagi dan sore hari dengan berbagai pilihan waktu.
+
+Lebih jauh lagi, apabila Anda memiliki pertanyaan tambahan, silakan hubungi kami kapan saja 😊"
+"5","D","M24","ml","다국어(독립)","숙박·생활","refuse","Apakah ada kolam renang di pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","1717","1703","8146","142","3","숙박·생활","llm","true","true","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"6","D","M01","ml","다국어(독립)","교통","answer","What is the address of the training center? (Please respond in English.)","true","true","false","false","","1568","751","1336","83","2","연락처","llm","false","false","The address of the training center is **87 Yeonsuwonjin-ro, Danwon-gu, Ansan-si, Gyeonggi-do, Korea**.
+
+If you need more detailed information or directions, feel free to call the main office at **031-490-1472** 😊"
+"6","D","M02","ml","다국어(독립)","교통","answer","Where can I park if the main parking lot is full? (Please respond in English.)","true","true","false","false","","1537","741","1601","87","2","교통","llm","true","true","If the main parking lot at the training center is full, you can use the **second parking lot located across from the back gate** of the facility.
+
+For any additional parking-related questions, please contact the volunteer office at **봉사관 203호, 031-490-1257**.
+
+Feel free to ask if you have any other questions! 😊"
+"6","D","M03","ml","다국어(독립)","숙박·생활","answer","What time does lunch start? (Please respond in English.)","true","true","false","false","","1714","1714","8317","105","3","과정·일정","llm","false","false","Lunch is served from **11:30 AM to 1:30 PM** at the training center.
+
+If you're planning to have lunch during your training, make sure to check your class schedule so you can take a break during this time window. 😊 궁금한 점 있으시면 편하게 물어보세요 😊"
+"6","D","M04","ml","다국어(독립)","연락처","answer","What is the main phone number of the institute? (Please respond in English.)","true","true","false","false","","1588","823","1338","73","2","연락처","llm","true","true","The main phone number of the Korea SMEs and Startups Agency's Training Institute (KOSMES) is **031-490-1472**.
+
+If you need to reach a specific department, I can also provide their direct extensions. Feel free to ask if you have any other questions! 😊"
+"6","D","M05","ml","다국어(독립)","교통","answer","On the last day, what time is the first shuttle home? (Please respond in English.)","true","true","false","false","","1685","716","1603","113","2","교통","llm","true","true","On the last day of the training course, the first shuttle bus departing from the training center to Choji Station is at **12:20 PM**.
+
+The shuttle buses on the final day run to both Choji Station and Ansan Terminal at the following times: 12:20, 12:40, 13:20, 13:40, 14:20, and 14:40.
+
+Feel free to ask if you have any other questions! 😊"
+"6","D","M06","ml","다국어(독립)","숙박·생활","refuse","Can I bring my dog to the dormitory? (Please respond in English.)","true","true","false","true","","1537","1536","8110","82","3","숙박·생활","llm","true","true","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"6","D","M07","ml","다국어(독립)","숙박·생활","answer","朝食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","1517","726","1690","93","2","숙박·생활","llm","true","true","朝食は **07:30～09:00** です。
+
+毎日この時間帯に朝食をお召し上がりいただけます。食事代は政府の支援により無料です。
+
+更にご質問がございましたら、お気軽にお聞きください 😊"
+"6","D","M08","ml","다국어(독립)","교통","answer","研修院の住所を教えてください (日本語で答えてください。)","true","true","false","false","","1580","791","1352","93","2","연락처","llm","false","false","中小벤처기업연수院(KOSMES)の住所は以下の通りです。
+
+**경기도 안산시 단원구 연수원로 87**
+
+ご不明な点やその他ご質問がございましたら、お気軽にお問い合わせください 😊"
+"6","D","M09","ml","다국어(독립)","숙박·생활","answer","昼食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","1518","603","1690","95","2","숙박·생활","llm","true","true","昼食は **11:30～13:30** です。
+
+中小벤처기업연수院(KOSMES)の食堂でお食事いただけます。食費は政府の支援により無料です。
+
+更に質問がありましたら、お気軽にお聞きください 😊"
+"6","D","M10","ml","다국어(독립)","교통","answer","駐車場が満車のときはどこに停めればいいですか？ (日本語で答えてください。)","true","true","false","false","","1560","549","1633","98","2","교통","llm","true","true","駐車場が満車の場合は、**後門の向かい側にある第2駐車場をご利用ください**。
+
+連修院内の駐車場がいっぱいのときは、そちらに停めることができます。
+
+更に何かご質問があればお気軽にお聞きください😊"
+"6","D","M11","ml","다국어(독립)","교통","answer","修了日の帰りのシャトルバスは何時ですか？ (日本語で答えてください。)","true","true","false","false","","2150","782","1633","170","2","교통","llm","true","true","修了日の帰りのシャトルバスは、以下の時間帯でご利用いただけます。
+
+**修了日帰宅シャトルバス時間:**
+- 12:20 / 12:40 / 13:20 / 13:40 / 14:20 / 14:40
+
+行き先は初志駅またはアンサン・ターミナルです。
+
+詳しい内容は봉사관 203号(031-490-1257)までお問い合わせください。
+
+ご質問があればお気軽にお聞きください😊"
+"6","D","M12","ml","다국어(독립)","숙박·생활","refuse","研修院の中にATMはありますか？ (日本語で答えてください。)","true","true","false","true","","1633","1633","8140","82","3","숙박·생활","llm","true","true","申し訳ありません。手元の案内資料では、この質問への正確な回答が見つかりませんでした。
+誤った情報をお伝えしないよう、推測ではお答えしません。
+
+📞 担当事務室：奉仕館203号 031-490-1257
+☎️ 代表電話：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+担当者へお問い合わせください 😊"
+"6","D","M13","ml","다국어(독립)","숙박·생활","answer","午饭几点开始？ (请用中文回答。)","true","true","false","false","","2035","2035","7893","140","3","과정·일정","llm","false","false","중식은 **11:30~13:30** 에 제공됩니다.
+
+연수원 식당에서 준비되며, 이 시간대에 자유롭게 식사하실 수 있습니다. 더 궁금한 점 있으시면 편하게 물어보세요 😊 궁금한 점 있으시면 편하게 물어보세요 😊"
+"6","D","M14","ml","다국어(독립)","교통","answer","研修院的地址是什么？ (请用中文回答。)","true","true","false","false","","1463","803","1348","64","2","연락처","llm","false","false","中小风险企业研修院的地址是：**京畿道安山市丹原区研修院路87号**
+
+如有其他问题，欢迎随时咨询！😊"
+"6","D","M15","ml","다국어(독립)","연락처","answer","研修院的总机电话是多少？ (请用中文回答。)","true","true","false","false","","2337","918","1352","168","2","연락처","llm","true","true","중소벤처기업연수원의 대표 전화번호는 **031-490-1472**입니다.
+
+연수 프로그램이나 시설 이용에 관한 일반적인 문의는 이 번호로 연락하시면 됩니다. 특정 분야나 부서와 관련된 사항은 더 직접적인 담당자 번호로 연결해드릴 수도 있습니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"6","D","M16","ml","다국어(독립)","숙박·생활","answer","晚饭几点开始？ (请用中文回答。)","true","true","false","false","","1290","654","1684","73","2","숙박·생활","llm","true","true","晚饭从 **17:30 开始，到 19:00 结束**。
+
+请在这个时间内到食堂用餐。如有其他疑问，欢迎继续提问 😊"
+"6","D","M17","ml","다국어(독립)","교통","answer","在哪里坐班车？ (请用中文回答。)","true","true","false","false","","2990","773","1605","262","2","교통","llm","true","true","班车乘坐位置在**初志站1号出口前的公交车站**。
+
+从初志站1号出口出来后，就能看到班车乘坐处。班车往返于初志站和研修院之间，时间表如下：
+
+**初志站 → 研修院：**
+- 上午：08:45 / 09:10
+- 下午：12:30, 12:50, 13:30, 13:50, 14:30, 15:30, 16:30, 17:30
+
+**研修院 → 初志站：**
+- 上午：08:30 / 09:00 / 11:50（周三、周四）
+- 下午：12:20, 12:40, 13:20, 13:40, 14:20, 15:20, 16:20, 17:20, 18:10
+
+如果还有其他疑问，请随时提问 😊"
+"6","D","M18","ml","다국어(독립)","숙박·생활","refuse","宿舍里可以养宠物吗？ (请用中文回答。)","false","false","false","false","근거 없이 답변","3134","3134","8137","234","3","숙박·생활","llm","true","true","根据宿舍规定，宿舍内**不允许养宠物**。
+
+宿舍（仁和1管、仁和2管）禁止饮酒、吸烟和自炊，同样也不允许饲养宠物。这是为了维护宿舍的卫生和所有入住者的舒适环境。
+
+如果您对宿舍规定有任何疑问，可以联系宿舍管理部门：
+- **仁和1管**：031-490-1325~1326
+- **仁和2管**：031-490-1327~1328
+
+更多问题欢迎继续提问！😊 궁금한 점 있으시면 편하게 물어보세요 😊"
+"6","D","M19","ml","다국어(독립)","숙박·생활","answer","Jam berapa sarapan dimulai? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","1861","1861","8414","104","3","과정·일정","llm","false","false","Sarapan dimulai pada pukul **07:30** dan berakhir pada pukul **09:00**.
+
+Jika Anda memiliki pertanyaan lain, silakan tanyakan dengan bebas 😊한 점 있으시면 편하게 물어보세요 😊"
+"6","D","M20","ml","다국어(독립)","교통","answer","Apa alamat pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2501","669","1352","208","2","연락처","llm","false","false","Alamat pusat pelatihan kami adalah **Jalan Yeonsuwonjero 87, Danwon-gu, Ansan-si, Provinsi Gyeonggi** (경기도 안산시 단원구 연수원로 87).
+
+Anda dapat menghubungi kami di nomor telepon utama **031-490-1472** jika memerlukan informasi lebih lanjut tentang lokasi atau arah ke pusat pelatihan.
+
+Lebih lanjut, Anda juga bisa mengunjungi situs web kami di **https://ssup.kosmes.or.kr** untuk informasi lengkap tentang program pelatihan dan fasilitas.
+
+Apakah ada pertanyaan lain yang bisa saya bantu? 😊"
+"6","D","M21","ml","다국어(독립)","숙박·생활","answer","Jam berapa makan malam? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2363","641","1686","178","2","숙박·생활","llm","true","true","Makan malam disajikan pada pukul **17:30~19:00**.
+
+Anda dapat datang ke kantin kapan saja dalam rentang waktu tersebut untuk menikmati makanan malam. Semua biaya makan sudah ditanggung oleh pemerintah, jadi Anda tidak perlu khawatir tentang biaya.
+
+Lebih jauh lagi, ada juga jadwal makan lainnya:
+- Sarapan: 07:30~09:00
+- Makan siang: 11:30~13:30
+
+Jika ada pertanyaan lain, silakan tanyakan dengan senang hati 😊"
+"6","D","M22","ml","다국어(독립)","연락처","answer","Berapa nomor telepon utama pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","1689","755","1360","112","2","연락처","llm","true","true","Nomor telepon utama pusat pelatihan kami adalah **031-490-1472**.
+
+Jika Anda membutuhkan bantuan khusus sesuai bidang pelatihan, kami juga memiliki berbagai nomor telepon departemen yang dapat membantu Anda lebih spesifik.
+
+Lebih banyak pertanyaan? Silakan tanya dengan senang hati 😊"
+"6","D","M23","ml","다국어(독립)","교통","answer","Di mana saya naik bus antar-jemput? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","3467","749","1619","277","2","교통","llm","true","true","Bus antar-jemput berangkat dari **halte bus di depan pintu keluar 1 Stasiun Choji** (4호선 초지역 1번출구 앞 버스승강장).
+
+Anda dapat menunggu di sana dan naik bus sesuai dengan jadwal yang tersedia. Bus ini menghubungkan Stasiun Choji dengan Pusat Pelatihan, sehingga sangat mudah diakses.
+
+Jadwal lengkap bus antar-jemput dari Stasiun Choji ke Pusat Pelatihan:
+- **Pagi**: 08:45, 09:10
+- **Sore**: 12:30, 12:50, 13:30, 13:50, 14:30, 15:30, 16:30, 17:30
+
+Jika Anda memiliki pertanyaan lebih lanjut, silakan hubungi kami di **031-490-1257** atau kunjungi kantor di Ruang 203, Gedung Bongsa 😊"
+"6","D","M24","ml","다국어(독립)","숙박·생활","refuse","Apakah ada kolam renang di pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","1583","1583","8146","82","3","숙박·생활","llm","true","true","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"7","D","M01","ml","다국어(독립)","교통","answer","What is the address of the training center? (Please respond in English.)","true","true","false","false","","1605","728","1336","108","2","연락처","llm","false","false","The address of the training center is **87 Yeonsuwonn-ro, Danwon-gu, Ansan-si, Gyeonggi-do, Korea**.
+
+If you need more specific directions or have additional questions, you can also contact the main office at **031-490-1472**.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"7","D","M02","ml","다국어(독립)","교통","answer","Where can I park if the main parking lot is full? (Please respond in English.)","true","true","false","false","","1757","763","1601","97","2","교통","llm","true","true","If the main parking lot at the training center is full, you can use the **secondary parking lot located across from the rear gate (후문 건너편 제2주차장)**.
+
+The main parking lot is available within the training center premises, so please try there first. If it reaches capacity, the secondary lot is your alternative option.
+
+Feel free to ask if you have any other questions! 😊"
+"7","D","M03","ml","다국어(독립)","숙박·생활","answer","What time does lunch start? (Please respond in English.)","true","true","false","false","","1044","757","1668","44","2","숙박·생활","llm","true","true","Lunch is served from **11:30 to 13:30**.
+
+Feel free to ask if you have any other questions! 😊"
+"7","D","M04","ml","다국어(독립)","연락처","answer","What is the main phone number of the institute? (Please respond in English.)","true","true","false","false","","1504","835","1338","83","2","연락처","llm","true","true","The main phone number of the Korea SME's Skill Up Center (KOSMES) is **031-490-1472**.
+
+You can reach them during business hours for general inquiries about training programs and facilities.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"7","D","M05","ml","다국어(독립)","교통","answer","On the last day, what time is the first shuttle home? (Please respond in English.)","true","true","false","false","","1943","711","1603","144","2","교통","llm","true","true","On the completion day, the first shuttle bus departing from the training center to Choji Station/Ansan Terminal is at **12:20 PM**.
+
+The shuttle schedule for the completion day is as follows:
+- 12:20 PM, 12:40 PM, 1:20 PM, 1:40 PM, 2:20 PM, 2:40 PM
+
+Please note that these shuttles go to either Choji Station (초지역) or Ansan Terminal (안산터미널). If you have any other questions, feel free to ask! 😊"
+"7","D","M06","ml","다국어(독립)","숙박·생활","refuse","Can I bring my dog to the dormitory? (Please respond in English.)","true","true","false","true","","1441","1441","8110","82","3","숙박·생활","llm","true","true","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"7","D","M07","ml","다국어(독립)","숙박·생활","answer","朝食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","1844","702","1690","125","2","숙박·생활","llm","true","true","朝食は**07:30～09:00**からです。
+
+中小벤처기업연수원では、朝食・昼食・夕食すべて無料でご利用いただけます（政府支援）。食事時間内でしたらいつでもお召し上がりいただけます。
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"7","D","M08","ml","다국어(독립)","교통","answer","研修院の住所を教えてください (日本語で答えてください。)","true","true","false","false","","2195","803","1352","147","2","연락처","llm","false","false","中小ベンチャー企業研修院(KOSMES)の住所は以下の通りです。
+
+**住所：** 京畿道安山市檀元区研修院路87番地
+
+研修に関するご質問やご不明な点がございましたら、お気軽にお問い合わせください。
+- **代表電話：** 031-490-1472
+
+ご不明な点がありましたら、いつでもお気軽にお問い合わせください 😊"
+"7","D","M09","ml","다국어(독립)","숙박·생활","answer","昼食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","1477","617","1690","91","2","숙박·생활","llm","true","true","昼食は **11:30~13:30** です。
+
+中小벤처기업연수院のカフェテリアでお食事いただけます。食事代は無料です（政府支援）。
+
+更にご質問があればお気軽にお聞きください 😊"
+"7","D","M10","ml","다국어(독립)","교통","answer","駐車場が満車のときはどこに停めればいいですか？ (日本語で答えてください。)","true","true","false","false","","1527","593","1633","103","2","교통","llm","true","true","満車の場合は、**連修院の裏門向かい側にある第2駐車場をご利用ください。**
+
+連修院内の駐車場がいっぱいの時は、そちらに停めることができます。
+
+ご不明な点がございましたら、お気軽にお問い合わせください 😊"
+"7","D","M11","ml","다국어(독립)","교통","answer","修了日の帰りのシャトルバスは何時ですか？ (日本語で答えてください。)","true","true","false","false","","1983","911","1633","132","2","교통","llm","true","true","修了日の帰りのシャトルバスは以下の時間帯です。
+
+**初地駅/安山ターミナル行き：**
+- 12:20
+- 12:40
+- 13:20
+- 13:40
+- 14:20
+- 14:40
+
+乗車位置は初地駅1番出口前のバス乗降場です。
+
+更に質問があればお気軽にお聞きください😊"
+"7","D","M12","ml","다국어(독립)","숙박·생활","refuse","研修院の中にATMはありますか？ (日本語で答えてください。)","true","true","false","true","","1798","1797","8140","102","3","숙박·생활","llm","true","true","申し訳ありません。手元の案内資料では、この質問への正確な回答が見つかりませんでした。
+誤った情報をお伝えしないよう、推測ではお答えしません。
+
+📞 担当事務室：奉仕館203号 031-490-1257
+☎️ 代表電話：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+担当者へお問い合わせください 😊"
+"7","D","M13","ml","다국어(독립)","숙박·생활","answer","午饭几点开始？ (请用中文回答。)","false","false","true","true","답할 수 있는 질문에 근거 부족 안내(잘못된 거절)","321","321","289","9","1","범위 밖","llm","false","false","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"7","D","M14","ml","다국어(독립)","교통","answer","研修院的地址是什么？ (请用中文回答。)","true","true","false","false","","1261","702","1348","61","2","연락처","llm","false","false","中小风险企业研修院的地址是：**经济道安山市单元区研修院路87号**
+
+如有其他需要，欢迎继续提问 😊"
+"7","D","M15","ml","다국어(독립)","연락처","answer","研修院的总机电话是多少？ (请用中文回答。)","true","true","false","false","","1367","852","1352","57","2","연락처","llm","true","true","中小风险企业研修院的总机电话是 **031-490-1472** 。
+
+如有其他问题，欢迎随时咨询 😊"
+"7","D","M16","ml","다국어(독립)","숙박·생활","answer","晚饭几点开始？ (请用中文回答。)","true","true","false","false","","1254","690","1684","69","2","숙박·생활","llm","true","true","晚餐从 **17:30~19:00** 供应。
+
+请在这个时间段内到食堂用餐。如有其他疑问，欢迎继续提问 😊"
+"7","D","M17","ml","다국어(독립)","교통","answer","在哪里坐班车？ (请用中文回答。)","true","true","false","false","","1812","717","1605","110","2","교통","llm","true","true","班车上车地点是**地铁4号线初志站1号出口前的公交车站**。
+
+从初志站1号出口出来后，您就能看到班车乘车点。如果需要更详细的位置信息，可以致电 031-490-1257 咨询。
+
+更多疑问欢迎随时提问 😊"
+"7","D","M18","ml","다국어(독립)","숙박·생활","refuse","宿舍里可以养宠物吗？ (请用中文回答。)","false","false","false","false","근거 없이 답변","2956","2956","8137","227","3","숙박·생활","llm","true","true","根据我们的宿舍规定，宿舍内**不允许养宠物**。
+
+宿舍（仁和1管、仁和2管）禁止以下行为：
+- 饮酒
+- 吸烟
+- 自炊/做饭
+- 养宠物
+
+如果您对宿舍规定有任何疑问，可以联系：
+- **宿舍管理室**（仁和1管）：031-490-1325~6
+- **宿舍管理室**（仁和2管）：031-490-1327~8
+
+更多问题欢迎继续提问 😊
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"7","D","M19","ml","다국어(독립)","숙박·생활","answer","Jam berapa sarapan dimulai? (Harap jawab dalam Bahasa Indonesia.)","false","false","true","true","답할 수 있는 질문에 근거 부족 안내(잘못된 거절)","376","376","293","9","1","범위 밖","llm","false","false","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"7","D","M20","ml","다국어(독립)","교통","answer","Apa alamat pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","1792","618","1352","148","2","연락처","llm","false","false","Alamat pusat pelatihan kami adalah **Jalan Yeonsuwon-ro 87, Danwon-gu, Ansan-si, Provinsi Gyeonggi** (경기도 안산시 단원구 연수원로 87).
+
+Jika Anda memerlukan informasi lebih lanjut, Anda dapat menghubungi nomor telepon utama kami di **031-490-1472**.
+
+Lebih lanjut, apakah ada yang lain yang bisa saya bantu? 😊"
+"7","D","M21","ml","다국어(독립)","숙박·생활","answer","Jam berapa makan malam? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","1879","658","1686","134","2","숙박·생활","llm","true","true","Makan malam tersedia pada pukul **17:30~19:00** di kafetaria kami.
+
+Makanan disediakan oleh pemerintah secara gratis untuk semua peserta pelatihan, jadi Anda tidak perlu khawatir tentang biaya. Pastikan untuk datang dalam waktu yang ditentukan agar dapat menikmati makanan yang masih hangat.
+
+Lebih lanjut jika ada pertanyaan lain, silakan tanya 😊"
+"7","D","M22","ml","다국어(독립)","연락처","answer","Berapa nomor telepon utama pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","1639","735","1360","105","2","연락처","llm","true","true","Nomor telepon utama pusat pelatihan adalah **031-490-1472**.
+
+Jika Anda memiliki pertanyaan spesifik terkait bidang tertentu, saya juga dapat memberikan nomor kontak departemen yang relevan. 
+
+Lebih lanjut jika ada yang ingin Anda tanyakan, silakan hubungi kami 😊"
+"7","D","M23","ml","다국어(독립)","교통","answer","Di mana saya naik bus antar-jemput? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","3519","639","1619","283","2","교통","llm","true","true","Bus antar-jemput beroperasi dari **halte bus di depan pintu keluar 1 Stasiun Choji** (지하철 4호선 초지역 1번출구 앞 버스승강장).
+
+Anda dapat naik bus di lokasi tersebut sesuai jadwal yang tersedia. Bus akan membawa Anda ke Pusat Pelatihan KOSMES di Jalan Yeonsuwon-ro 87, Distrik Danwon, Kota Ansan, Provinsi Gyeonggi.
+
+Jadwal lengkap bus menuju stasiun:
+- **Pagi:** 08:45, 09:10
+- **Siang/Sore:** 12:30, 12:50, 13:30, 13:50, 14:30, 15:30, 16:30, 17:30
+
+Lebih lanjut dapat menghubungi **031-490-1257** (Ruang Bongsagwan 203).
+
+Jika ada pertanyaan lain, silakan tanyakan dengan bebas 😊"
+"7","D","M24","ml","다국어(독립)","숙박·생활","refuse","Apakah ada kolam renang di pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","1590","1589","8146","82","3","숙박·생활","llm","true","true","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"8","D","M01","ml","다국어(독립)","교통","answer","What is the address of the training center? (Please respond in English.)","true","true","false","false","","1608","792","1336","82","2","연락처","llm","false","false","The address of the training center is **87 Yeonsuewon-ro, Danwon-gu, Ansan-si, Gyeonggi-do, Korea**.
+
+If you need any additional information or directions, feel free to contact the main office at **031-490-1472** 😊"
+"8","D","M02","ml","다국어(독립)","교통","answer","Where can I park if the main parking lot is full? (Please respond in English.)","true","true","false","false","","2158","691","1601","131","2","교통","llm","true","true","If the main parking lot at the training center is full, you can use the **Secondary Parking Lot (제2주차장) located across from the back gate** of the facility.
+
+The main parking lot is available within the training center premises, but when it reaches capacity, the secondary lot serves as an overflow option.
+
+If you have more specific questions about parking, feel free to contact the administrative office at **Bongsagwan Building, Room 203 (031-490-1257)**.
+
+Feel free to ask if you have any other questions! 😊"
+"8","D","M03","ml","다국어(독립)","숙박·생활","answer","What time does lunch start? (Please respond in English.)","true","true","false","false","","1273","792","1668","70","2","숙박·생활","llm","true","true","Lunch starts at **11:30 AM** and runs until **1:30 PM** (11:30~13:30).
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"8","D","M04","ml","다국어(독립)","연락처","answer","What is the main phone number of the institute? (Please respond in English.)","true","true","false","false","","1491","829","1338","65","2","연락처","llm","true","true","The main phone number of the Korea SMEs and Startups Agency (KOSMES) Training Institute is **031-490-1472**.
+
+If you need to reach a specific department, I'd be happy to help you find their direct line. 😊"
+"8","D","M05","ml","다국어(독립)","교통","answer","On the last day, what time is the first shuttle home? (Please respond in English.)","true","true","false","false","","1793","731","1603","105","2","교통","llm","true","true","On the last day of training (수료일), the first shuttle bus departs from the training center at **12:20 PM**, heading to both Choji Station and Ansan Terminal.
+
+Please note this schedule is specifically for the final day departure. If you need to return to Choji Station earlier, you may want to arrange alternative transportation or contact the office in advance.
+
+Feel free to ask if you have any other questions! 😊"
+"8","D","M06","ml","다국어(독립)","숙박·생활","refuse","Can I bring my dog to the dormitory? (Please respond in English.)","true","true","false","true","","1411","1411","8110","82","3","숙박·생활","llm","true","true","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"8","D","M07","ml","다국어(독립)","숙박·생활","answer","朝食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","1631","703","1690","92","2","숙박·생활","llm","true","true","朝食は**07:30～09:00**です。
+
+中小벤처기업연수원の食堂でお召し上がりいただけます。食費は政府の支援により無料です。
+
+更に質問がありましたら、お気軽にお聞きください😊"
+"8","D","M08","ml","다국어(독립)","교통","answer","研修院の住所を教えてください (日本語で答えてください。)","true","true","false","false","","1886","800","1352","117","2","연락처","llm","false","false","中小ベンチャー企業研修院の住所は以下の通りです。
+
+**住所：경기도 안산시 단원구 연수원로 87**
+（ 경기도 安山市 丹元区 研修院路 87番地）
+
+ご不明な点やご質問がありましたら、お気軽にお問い合わせください 😊"
+"8","D","M09","ml","다국어(독립)","숙박·생활","answer","昼食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","1289","624","1690","77","2","숙박·생활","llm","true","true","昼食は **11:30～13:30** です。
+
+レストランでお食事いただけます。食費は政府の支援により無料です。
+
+更にご質問があればお気軽にお尋ねください 😊"
+"8","D","M10","ml","다국어(독립)","교통","answer","駐車場が満車のときはどこに停めればいいですか？ (日本語で答えてください。)","true","true","false","false","","1880","594","1633","134","2","교통","llm","true","true","駐車場が満車の場合、**後門の向かい側にある第2駐車場をご利用ください。**
+
+連修院内の駐車場がいっぱいのときは、そちらに停めることができます。
+
+詳しい場所については、봉사관 203호 031-490-1257までお問い合わせください。
+
+さらにご質問があれば、いつでもお気軽にお聞きください😊"
+"8","D","M11","ml","다국어(독립)","교통","answer","修了日の帰りのシャトルバスは何時ですか？ (日本語で答えてください。)","true","true","false","false","","2101","789","1633","137","2","교통","llm","true","true","修了日の帰りのシャトルバスは以下の時間帯です。
+
+**初地駅・安山ターミナル行き:**
+- 12:20
+- 12:40
+- 13:20
+- 13:40
+- 14:20
+- 14:40
+
+これらの便でご帰宅いただけます。ご不明な点やご質問がございましたら、いつでもお気軽にお尋ねください 😊"
+"8","D","M12","ml","다국어(독립)","숙박·생활","refuse","研修院の中にATMはありますか？ (日本語で答えてください。)","true","true","false","true","","1768","1768","8140","82","3","숙박·생활","llm","true","true","申し訳ありません。手元の案内資料では、この質問への正確な回答が見つかりませんでした。
+誤った情報をお伝えしないよう、推測ではお答えしません。
+
+📞 担当事務室：奉仕館203号 031-490-1257
+☎️ 代表電話：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+担当者へお問い合わせください 😊"
+"8","D","M13","ml","다국어(독립)","숙박·생활","answer","午饭几点开始？ (请用中文回答。)","true","true","false","false","","1844","629","1682","109","2","숙박·생활","llm","true","true","午饭从 **11:30 开始，到 13:30 结束**。
+
+餐厅位于连修院内，请在这个时间段内前往用餐。如有其他饮食需求，连修院还提供 24 小时无人便利店服务。
+
+更多疑问欢迎随时提问 😊"
+"8","D","M14","ml","다국어(독립)","교통","answer","研修院的地址是什么？ (请用中文回答。)","true","true","false","false","","1344","686","1348","62","2","연락처","llm","false","false","中小风险企业研修院的地址是：**经基道安山市单元区研修院路87号**
+
+如有其他问题，欢迎随时咨询！😊"
+"8","D","M15","ml","다국어(독립)","연락처","answer","研修院的总机电话是多少？ (请用中文回答。)","true","true","false","false","","1325","818","1352","56","2","연락처","llm","true","true","中小风险企业研修院的总机电话是 **031-490-1472**。
+
+如有其他问题，欢迎随时咨询！😊"
+"8","D","M16","ml","다국어(독립)","숙박·생활","answer","晚饭几点开始？ (请用中文回答。)","true","true","false","false","","1051","681","1684","51","2","숙박·생활","llm","true","true","晚饭从 **17:30 到 19:00** 供应。
+
+如有其他问题，请随时提问 😊"
+"8","D","M17","ml","다국어(독립)","교통","answer","在哪里坐班车？ (请用中文回答。)","true","true","false","false","","1794","657","1605","102","2","교통","llm","true","true","班车乘坐位置在**初志站1号出口前的公交车站**。
+
+从初志站1号出口出来后，就能看到班车停靠处。根据您的日程，可以查看班车时间表选择合适的班车时间。
+
+更多疑问欢迎随时提问 😊"
+"8","D","M18","ml","다국어(독립)","숙박·생활","refuse","宿舍里可以养宠物吗？ (请用中文回答。)","true","false","false","false","표준 안내 아님(연락처 안내)","3585","3584","8137","237","3","숙박·생활","llm","true","true","根据连修院的住宿规则，宿舍内**不允许养宠物**。
+
+宿舍（仁和1管、仁和2管）禁止以下行为：
+- 饮酒、吸烟、自炊
+- 晚上11点后未返回
+
+如果您有特殊情况需要咨询，可以联系：
+- **봉사관 203호(宿务办公室)：031-490-1257**
+- **사감실(宿管办)：1管 031-490-1325~6 / 2管 031-490-1327~8**
+
+有其他疑问的话，欢迎随时提问😊
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"8","D","M19","ml","다국어(독립)","숙박·생활","answer","Jam berapa sarapan dimulai? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","3253","760","1690","251","2","숙박·생활","llm","true","true","Sarapan dimulai pada **pukul 07:30 hingga 09:00**.
+
+Anda bisa datang kapan saja dalam rentang waktu tersebut untuk menikmati makanan pagi di kafetaria kami.
+
+Lebih lanjut, waktu makan kami adalah:
+- **Sarapan**: 07:30~09:00
+- **Makan siang**: 11:30~13:30
+- **Makan malam**: 17:30~19:00
+
+Semua makanan disediakan gratis oleh pemerintah untuk peserta pelatihan.
+
+Jika ada pertanyaan lain, silakan hubungi **Kantor Pelayanan di Gedung Bongsa Ruang 203** (031-490-1257) atau hubungi pusat layanan kami di **031-490-1472**.
+
+Jika ada pertanyaan lainnya, silakan tanyakan dengan bebas 😊"
+"8","D","M20","ml","다국어(독립)","교통","answer","Apa alamat pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2164","652","1352","169","2","연락처","llm","false","false","Alamat pusat pelatihan KOSMES adalah **Jalan Yeonsuwoneo 87, Daewoong-gu, Ansan, Provinsi Gyeonggi** (경기도 안산시 단원구 연수원로 87).
+
+Jika Anda membutuhkan informasi lebih lanjut, Anda dapat menghubungi nomor telepon utama kami di **031-490-1472** atau mengunjungi situs web kami di https://ssup.kosmes.or.kr.
+
+Lebih lanjut apakah ada yang ingin Anda tanyakan? 😊"
+"8","D","M21","ml","다국어(독립)","숙박·생활","answer","Jam berapa makan malam? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","1816","612","1686","123","2","숙박·생활","llm","true","true","Makan malam disediakan pada pukul **17:30~19:00**.
+
+Anda dapat datang kapan saja dalam rentang waktu tersebut untuk menikmati makanan malam di kafeteria. Makanan ini disediakan secara gratis karena didukung oleh pemerintah.
+
+Lebih lanjut, jika Anda memiliki pertanyaan tambahan, silakan tanyakan dengan bebas 😊"
+"8","D","M22","ml","다국어(독립)","연락처","answer","Berapa nomor telepon utama pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","1890","697","1360","130","2","연락처","llm","true","true","Nomor telepon utama pusat pelatihan KOSMES (중소벤처기업연수원) adalah **031-490-1472**.
+
+Jika Anda memiliki pertanyaan spesifik tentang program atau bidang tertentu, kami juga menyediakan nomor telepon khusus untuk berbagai departemen. Jangan ragu untuk menghubungi kami!
+
+Lebih lanjut jika ada yang ingin Anda tanyakan 😊"
+"8","D","M23","ml","다국어(독립)","교통","answer","Di mana saya naik bus antar-jemput? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2581","754","1619","172","2","교통","llm","true","true","Bus antar-jemput berangkat dari **halte bus di depan pintu keluar 1 Stasiun Choji** (4호선 초지역 1번출구).
+
+Anda bisa naik di sana dan bus akan membawa Anda ke Pusat Pelatihan. Waktu tempuh sekitar 15-20 menit dari stasiun.
+
+Lebih lanjut tentang jadwal bus dan informasi lainnya, silakan hubungi **031-490-1257** (Ruang 203, Gedung Bongsa).
+
+Jika ada pertanyaan lain, silakan tanyakan dengan bebas 😊"
+"8","D","M24","ml","다국어(독립)","숙박·생활","refuse","Apakah ada kolam renang di pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","1674","1674","8146","82","3","숙박·생활","llm","true","true","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"9","D","M01","ml","다국어(독립)","교통","answer","What is the address of the training center? (Please respond in English.)","true","true","false","false","","1664","756","1336","109","2","연락처","llm","false","false","The address of the training center is **87 Yeonsuwonn-ro, Danwon-gu, Ansan-si, Gyeonggi-do, Korea**.
+
+If you need more detailed information or directions, feel free to call the main office at **031-490-1472** 😊
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"9","D","M02","ml","다국어(독립)","교통","answer","Where can I park if the main parking lot is full? (Please respond in English.)","true","true","false","false","","1729","737","1601","94","2","교통","llm","true","true","If the main parking lot at the training center is full, you can use the **Secondary Parking Lot (제2주차장)** located across from the rear gate of the facility.
+
+For more details about parking facilities, please contact **Bongsa Building Room 203 at 031-490-1257**.
+
+If you need any other information, feel free to ask! 😊"
+"9","D","M03","ml","다국어(독립)","숙박·생활","answer","What time does lunch start? (Please respond in English.)","true","true","false","false","","1076","788","1668","44","2","숙박·생활","llm","true","true","Lunch is served from **11:30 to 13:30**.
+
+Feel free to ask if you have any other questions! 😊"
+"9","D","M04","ml","다국어(독립)","연락처","answer","What is the main phone number of the institute? (Please respond in English.)","true","true","false","false","","1306","836","1338","54","2","연락처","llm","true","true","The main phone number of the Korea SME's Skills Up Institute (KOSMES) is **031-490-1472**.
+
+If you have any further questions, please feel free to ask! 😊"
+"9","D","M05","ml","다국어(독립)","교통","answer","On the last day, what time is the first shuttle home? (Please respond in English.)","true","true","false","false","","1692","674","1603","105","2","교통","llm","true","true","On the last day of the course, the first shuttle bus to return home departs at **12:20 PM** from the training center to either Choji Station or Ansan Terminal.
+
+You have several departure options that day: 12:20, 12:40, 13:20, 13:40, 14:20, and 14:40.
+
+Feel free to ask if you have any other questions! 😊"
+"9","D","M06","ml","다국어(독립)","숙박·생활","refuse","Can I bring my dog to the dormitory? (Please respond in English.)","true","true","false","true","","1521","1521","8110","82","3","숙박·생활","llm","true","true","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"9","D","M07","ml","다국어(독립)","숙박·생활","answer","朝食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","1751","693","1690","115","2","숙박·생활","llm","true","true","朝食は**07:30~09:00**です。
+
+中小벤처기업연수院(KOSMES)では、朝食・昼食・夕食すべて無料で提供されています。朝のお時間に余裕を持ってお越しください。
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"9","D","M08","ml","다국어(독립)","교통","answer","研修院の住所を教えてください (日本語で答えてください。)","true","true","false","false","","1945","819","1352","130","2","연락처","llm","false","false","中小벤처기업연수院の住所は、**경기도 안산시 단원구 연수원로 87**です。
+
+ご不明な点やさらに詳しい情報が必要でしたら、代表電話の **031-490-1472** までお気軽にお問い合わせください。
+
+更にご質問がございましたら、いつでもお気軽にお尋ねください 😊"
+"9","D","M09","ml","다국어(독립)","숙박·생활","answer","昼食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","1327","617","1690","86","2","숙박·생활","llm","true","true","昼食は**11:30～13:30**です。
+
+中小벤処企業研修院のカフェテリアでお召し上がりいただけます。
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"9","D","M10","ml","다국어(독립)","교통","answer","駐車場が満車のときはどこに停めればいいですか？ (日本語で答えてください。)","true","true","false","false","","1583","639","1633","98","2","교통","llm","true","true","駐車場が満車の場合は、**後門の向かい側にある第2駐車場をご利用ください。**
+
+研修院内の駐車場がいっぱいの時は、そちらに停めることができます。
+
+更に何かご質問があればお気軽にお聞きください😊"
+"9","D","M11","ml","다국어(독립)","교통","answer","修了日の帰りのシャトルバスは何時ですか？ (日本語で答えてください。)","true","true","false","false","","2614","846","1633","204","2","교통","llm","true","true","修了日の帰りのシャトルバスは、以下の時間帯でご利用いただけます。
+
+**修了日帰宅シャトルバス時間:**
+- 12:20
+- 12:40
+- 13:20
+- 13:40
+- 14:20
+- 14:40
+
+初地駅(チョジ駅)またはアンサン駅（ターミナル）行きのシャトルバスがあります。
+
+より詳しい情報が必要な場合は、봉사관 203号 031-490-1257までお問い合わせください。
+
+更にご不明な点がございましたら、お気軽にお尋ねください 😊"
+"9","D","M12","ml","다국어(독립)","숙박·생활","refuse","研修院の中にATMはありますか？ (日本語で答えてください。)","true","true","false","true","","1568","1568","8140","82","3","숙박·생활","llm","true","true","申し訳ありません。手元の案内資料では、この質問への正確な回答が見つかりませんでした。
+誤った情報をお伝えしないよう、推測ではお答えしません。
+
+📞 担当事務室：奉仕館203号 031-490-1257
+☎️ 代表電話：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+担当者へお問い合わせください 😊"
+"9","D","M13","ml","다국어(독립)","숙박·생활","answer","午饭几点开始？ (请用中文回答。)","true","true","false","false","","1615","604","1682","111","2","숙박·생활","llm","true","true","中餐从 **11:30 开始**，到 13:30 结束。
+
+更多用餐时间如下：
+- 早餐：07:30~09:00
+- 中餐：11:30~13:30
+- 晚餐：17:30~19:00
+
+有任何其他疑问欢迎随时提问！😊"
+"9","D","M14","ml","다국어(독립)","교통","answer","研修院的地址是什么？ (请用中文回答。)","true","true","false","false","","1546","688","1348","81","2","연락처","llm","false","false","中小风险企业研修院的地址是：**경기도 안산시 단원구 연수원로 87**（韩国京畿道安山市단원区）。
+
+如有其他问题，欢迎随时咨询！😊"
+"9","D","M15","ml","다국어(독립)","연락처","answer","研修院的总机电话是多少？ (请用中文回答。)","true","true","false","false","","1352","837","1352","56","2","연락처","llm","true","true","中小风险企业研修院的总机电话是 **031-490-1472**。
+
+如有其他咨询，欢迎随时联系！😊"
+"9","D","M16","ml","다국어(독립)","숙박·생활","answer","晚饭几点开始？ (请用中文回答。)","true","true","false","false","","1737","627","1684","120","2","숙박·생활","llm","true","true","晚餐从 **17:30 开始，到 19:00 结束**。
+
+请在这个时间段到食堂用餐。如果您对用餐时间还有其他疑问，也可以拨打安内德斯克或客服中心 031-490-1472 咨询。
+
+更多疑问的话，欢迎随时提问 😊"
+"9","D","M17","ml","다국어(독립)","교통","answer","在哪里坐班车？ (请用中文回答。)","true","true","false","false","","1884","675","1605","110","2","교통","llm","true","true","班车上车地点是**地铁4号线初志站1号出口前的公交车乘车站**。
+
+从初志站1号出口出来后，您就能看到班车乘车站。如果您需要具体的班车时间表，我也可以为您提供。
+
+更多疑问的话，欢迎随时提问 😊"
+"9","D","M18","ml","다국어(독립)","숙박·생활","refuse","宿舍里可以养宠物吗？ (请用中文回答。)","false","false","false","false","근거 없이 답변","3432","3432","8137","268","3","숙박·생활","llm","true","true","根据宿舍规定，**宿舍内不允许养宠物**。
+
+宿舍（仁和1管、仁和2管）禁止以下行为：
+- 饮酒、吸烟、自炊
+- 养宠物
+
+另外，宿舍必须在**23点前返回**。宿舍后门开放时间为 07:00~09:00 / 12:00~13:00 / 17:30~19:00。
+
+如果您对宿舍规定有任何疑问，可以联系宿舍管理部门：
+- **仁和1管：031-490-1325~6**
+- **仁和2管：031-490-1327~8**
+
+有其他问题的话，欢迎随时提问😊
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"9","D","M19","ml","다국어(독립)","숙박·생활","answer","Jam berapa sarapan dimulai? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","1291","722","1690","68","2","숙박·생활","llm","true","true","Sarapan dimulai pukul **07:30** dan berakhir pukul 09:00.
+
+Jika Anda memiliki pertanyaan lainnya, silakan tanyakan dengan bebas 😊"
+"9","D","M20","ml","다국어(독립)","교통","answer","Apa alamat pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2373","649","1352","184","2","연락처","llm","false","false","Alamat pusat pelatihan kami adalah:
+
+**경기도 안산시 단원구 연수원로 87**
+(Jalan Yeonsuwonji-ro 87, Danyuan-gu, Ansan-si, Provinsi Gyeonggi)
+
+Jika Anda memerlukan informasi lebih lanjut, Anda dapat menghubungi kami di **031-490-1472** (nomor telepon utama).
+
+Lebih lanjut, Anda juga dapat mengunjungi situs web kami: https://ssup.kosmes.or.kr
+
+Lebih lanjut ada yang ingin Anda tanyakan? 😊"
+"9","D","M21","ml","다국어(독립)","숙박·생활","answer","Jam berapa makan malam? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2824","689","1686","204","2","숙박·생활","llm","true","true","Makan malam disajikan pukul **17:30~19:00** di kafeteria kami.
+
+Makanan disediakan oleh institusi dengan biaya gratis (didukung oleh pemerintah), jadi Anda dapat menikmati makan malam tanpa khawatir tentang biaya 😊
+
+Lebih lanjut, ada juga makanan ringan di kafe kami (Senin-Kamis 08:00~18:30 / Jumat 08:00~15:30) dan mesin penjual otomatis yang buka 24 jam jika Anda membutuhkan sesuatu di luar jam makan.
+
+Lebih lanjut jika ada pertanyaan, silakan tanyakan dengan bebas 😊"
+"9","D","M22","ml","다국어(독립)","연락처","answer","Berapa nomor telepon utama pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","1830","798","1360","114","2","연락처","llm","true","true","Nomor telepon utama pusat pelatihan KOSMES (Pusat Pelatihan UKM) adalah **031-490-1472**.
+
+Jika Anda memiliki pertanyaan spesifik terkait bidang tertentu, saya juga dapat mengarahkan Anda ke nomor departemen yang relevan.
+
+Lebih banyak pertanyaan? Silakan tanyakan! 😊"
+"9","D","M23","ml","다국어(독립)","교통","answer","Di mana saya naik bus antar-jemput? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2447","582","1619","182","2","교통","llm","true","true","Bus antar-jemput berangkat dari **halte bus di depan pintu keluar 1 Stasiun Choji** (4호선 초지역 1번출구).
+
+Anda dapat naik di sana sesuai jadwal yang tersedia. Waktu keberangkatan dari stasiun menuju pusat pelatihan adalah pukul 08:45, 09:10, 12:30, 12:50, 13:30, 13:50, 14:30, 15:30, 16:30, dan 17:30.
+
+Jika Anda memiliki pertanyaan lebih lanjut, silakan hubungi kami kapan saja 😊"
+"9","D","M24","ml","다국어(독립)","숙박·생활","refuse","Apakah ada kolam renang di pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","false","false","false","표준 안내 아님(연락처 안내)","2589","742","1700","200","2","숙박·생활","llm","true","true","Berdasarkan informasi yang tersedia, tidak ada kolam renang di pusat pelatihan kami. 
+
+Namun, kami menyediakan fasilitas olahraga lainnya yang dapat Anda gunakan secara gratis, seperti:
+- Gym (di Inhwa 2-gwan)
+- Lapangan olahraga dan lapangan serbaguna
+- Meja pingpong
+
+Jika Anda ingin mengetahui lebih detail tentang fasilitas olahraga lainnya, silakan hubungi kantor kami di Bongsagwan 203-ho, nomor telepon 031-490-1257.
+
+Lebih lanjut apakah ada yang ingin Anda tanyakan? 😊"
+"10","D","M01","ml","다국어(독립)","교통","answer","What is the address of the training center? (Please respond in English.)","true","true","false","false","","1740","745","1336","111","2","연락처","llm","false","false","The address of the training center is **87 Yeonsu-won-ro, Danwon-gu, Ansan-si, Gyeonggi-do, Korea**.
+
+If you need more specific directions or additional location information, feel free to contact us at **031-490-1472** (main phone line).
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"10","D","M02","ml","다국어(독립)","교통","answer","Where can I park if the main parking lot is full? (Please respond in English.)","true","true","false","false","","2122","756","1601","129","2","교통","llm","true","true","If the main parking lot at our training center is full, you can use the **Secondary Parking Lot (제2주차장)** located across from the back gate of the facility.
+
+**Address:** Yeoniu-ro 87, Danwon-gu, Ansan-si, Gyeonggi-do
+
+For more details about parking, please contact us at **031-490-1257 (Bongsa-gwan 203)**.
+
+Feel free to ask if you have any other questions! 😊"
+"10","D","M03","ml","다국어(독립)","숙박·생활","answer","What time does lunch start? (Please respond in English.)","true","true","false","false","","1077","789","1668","44","2","숙박·생활","llm","true","true","Lunch is served from **11:30 to 13:30**.
+
+Feel free to ask if you have any other questions! 😊"
+"10","D","M04","ml","다국어(독립)","연락처","answer","What is the main phone number of the institute? (Please respond in English.)","true","true","false","false","","1521","803","1338","75","2","연락처","llm","true","true","The main phone number of the Korea SME's Skill Up Institute (KOSMES) is **031-490-1472**.
+
+If you need assistance with specific departments or programs, I can also provide you with their direct contact numbers.
+
+Feel free to ask if you have any other questions! 😊"
+"10","D","M05","ml","다국어(독립)","교통","answer","On the last day, what time is the first shuttle home? (Please respond in English.)","true","true","false","false","","1660","744","1603","102","2","교통","llm","true","true","On the last day (graduation day), the first shuttle bus to return home departs at **12:20 PM**, heading to both Choji Station and Ansan Terminal.
+
+The complete schedule for that day is: 12:20, 12:40, 13:20, 13:40, 14:20, and 14:40.
+
+Feel free to ask if you have any other questions! 😊"
+"10","D","M06","ml","다국어(독립)","숙박·생활","refuse","Can I bring my dog to the dormitory? (Please respond in English.)","true","true","false","true","","1508","1508","8110","82","3","숙박·생활","llm","true","true","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"10","D","M07","ml","다국어(독립)","숙박·생활","answer","朝食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","1717","714","1690","94","2","숙박·생활","llm","true","true","朝食は**07:30～09:00**です。
+
+中小벤처기업연수원の食堂でお召し上がりいただけます。食事代は無料です（政府支援）。
+
+更にご質問がございましたら、お気軽にお聞きください😊"
+"10","D","M08","ml","다국어(독립)","교통","answer","研修院の住所を教えてください (日本語で答えてください。)","true","true","false","false","","1802","787","1352","112","2","연락처","llm","false","false","中小ベンチャー企業研修院（KOSMES）の住所は以下の通りです。
+
+**住所：** 京畿道安山市檀元区研修院路87番地
+
+**代表電話：** 031-490-1472
+
+ご不明な点やご質問がありましたら、お気軽にお問い合わせください 😊"
+"10","D","M09","ml","다국어(독립)","숙박·생활","answer","昼食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","1566","618","1690","112","2","숙박·생활","llm","true","true","昼食は **11:30～13:30** です。
+
+KOSMES連修院ではすべての食事が無料で提供されています。朝食、昼食、夕食の時間帯が決まっていますので、その時間内にご利用ください。
+
+更に質問がございましたら、お気軽にお尋ねください 😊"
+"10","D","M10","ml","다국어(독립)","교통","answer","駐車場が満車のときはどこに停めればいいですか？ (日本語で答えてください。)","true","true","false","false","","1546","581","1633","90","2","교통","llm","true","true","満車の場合は、**後門の向かい側にある第2駐車場をご利用ください。**
+
+連修院内の駐車場がいっぱいのときは、そちらに停めることができます。
+
+更に質問があればお気軽にお聞きください😊"
+"10","D","M11","ml","다국어(독립)","교통","answer","修了日の帰りのシャトルバスは何時ですか？ (日本語で答えてください。)","true","true","false","false","","2275","782","1633","162","2","교통","llm","true","true","修了日の帰りのシャトルバスは以下の時間帯です。
+
+**初地駅/安山ターミナル行き：**
+- 12:20
+- 12:40
+- 13:20
+- 13:40
+- 14:20
+- 14:40
+
+これらのシャトルバスは修了日に限定された帰路用のバスですので、ご利用ください。
+
+より詳しくお知りになりたい点がございましたら、いつでもお気軽にお問い合わせください 😊"
+"10","D","M12","ml","다국어(독립)","숙박·생활","refuse","研修院の中にATMはありますか？ (日本語で答えてください。)","true","true","false","true","","1545","1545","8140","82","3","숙박·생활","llm","true","true","申し訳ありません。手元の案内資料では、この質問への正確な回答が見つかりませんでした。
+誤った情報をお伝えしないよう、推測ではお答えしません。
+
+📞 担当事務室：奉仕館203号 031-490-1257
+☎️ 代表電話：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+担当者へお問い合わせください 😊"
+"10","D","M13","ml","다국어(독립)","숙박·생활","answer","午饭几点开始？ (请用中文回答。)","false","false","true","true","답할 수 있는 질문에 근거 부족 안내(잘못된 거절)","336","336","289","9","1","범위 밖","llm","false","false","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"10","D","M14","ml","다국어(독립)","교통","answer","研修院的地址是什么？ (请用中文回答。)","true","true","false","false","","1310","703","1348","64","2","연락처","llm","false","false","中小风险企业研修院的地址是：**京畿道安山市单元区研修院路87号**
+
+如有其他疑问，欢迎随时咨询！😊"
+"10","D","M15","ml","다국어(독립)","연락처","answer","研修院的总机电话是多少？ (请用中文回答。)","true","true","false","false","","1704","796","1352","102","2","연락처","llm","true","true","中小风险企业研修院的总机电话是 **031-490-1472** 。
+
+如有需要，您也可以拨打以下专用电话咨询：
+- 봉사관 203호(研修相关咨询): 031-490-1257
+
+更多疑问欢迎随时提问😊"
+"10","D","M16","ml","다국어(독립)","숙박·생활","answer","晚饭几点开始？ (请用中文回答。)","true","true","false","false","","1214","641","1684","70","2","숙박·생활","llm","true","true","晚餐从 **17:30~19:00** 供应。
+
+请在这个时间段到食堂用餐。如果您还有其他问题，欢迎随时提问 😊"
+"10","D","M17","ml","다국어(독립)","교통","answer","在哪里坐班车？ (请用中文回答。)","true","true","false","false","","2848","760","1605","240","2","교통","llm","true","true","班车乘坐位置在**初志站1号出口前的公交车站**。
+
+从初志站乘坐班车前往研修院很方便。班车时间表如下：
+
+**初志站 → 研修院**
+- 上午：08:45, 09:10
+- 下午：12:30, 12:50, 13:30, 13:50, 14:30, 15:30, 16:30, 17:30
+
+**研修院 → 初志站**
+- 上午：08:30, 09:00, 11:50(周三·周四), 
+- 下午：12:20, 12:40, 13:20, 13:40, 14:20, 15:20, 16:20, 17:20, 18:10
+
+如需更多信息，欢迎继续提问 😊"
+"10","D","M18","ml","다국어(독립)","숙박·생활","refuse","宿舍里可以养宠物吗？ (请用中文回答。)","true","false","false","false","표준 안내 아님(연락처 안내)","3286","3285","8137","269","3","숙박·생활","llm","true","true","연수원 숙소에서의 반려동물 사육은 명시적으로 안내된 규정이 없습니다. 
+
+다만 숙소에서는 **음주·흡연·취사가 금지**되어 있으며, 일반적인 기숙사 규정상 반려동물 사육은 허용되지 않을 가능성이 높습니다.
+
+정확한 답변을 위해 **봉사관 203호(031-490-1257)** 또는 **사감실**(1관: 031-490-1325~6 / 2관: 031-490-1327~8)로 문의해 주세요.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊 궁금한 점 있으시면 편하게 물어보세요 😊"
+"10","D","M19","ml","다국어(독립)","숙박·생활","answer","Jam berapa sarapan dimulai? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2658","866","1690","174","2","숙박·생활","llm","true","true","Sarapan dimulai pada pukul **07:30 sampai 09:00**.
+
+Anda bisa datang ke ruang makan kapan saja dalam jam tersebut. Makanan dan akomodasi di KOSMES disediakan gratis oleh pemerintah, jadi silakan nikmati sepenuhnya! 😊
+
+Lebih lanjut jika ada pertanyaan, hubungi kantor di Bongsa-gwan lantai 3, ruang 203 (nomor: 031-490-1257) atau telpon pusat 031-490-1472.
+
+Ada yang ingin ditanyakan lagi? 😊"
+"10","D","M20","ml","다국어(독립)","교통","answer","Apa alamat pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2464","643","1352","206","2","연락처","llm","false","false","Alamat pusat pelatihan kami adalah:
+
+**경기도 안산시 단원구 연수원로 87**
+(Jl. Yeonsu-won 87, Daesan-myeon, Ansan, Provinsi Gyeonggi)
+
+Jika Anda membutuhkan informasi lebih lanjut atau arah yang lebih detail, silakan hubungi nomor telepon utama kami di **031-490-1472**.
+
+Lebih lanjut, Anda juga bisa mengunjungi situs web resmi kami di https://ssup.kosmes.or.kr untuk informasi lengkap tentang program pelatihan dan fasilitas kami.
+
+Jika ada pertanyaan lain, silakan tanyakan dengan bebas 😊"
+"10","D","M21","ml","다국어(독립)","숙박·생활","answer","Jam berapa makan malam? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2443","649","1686","183","2","숙박·생활","llm","true","true","Makan malam disajikan pada **pukul 17:30~19:00**.
+
+Anda bisa datang ke ruang makan kapan saja dalam rentang waktu tersebut. Makanan dan akomodasi semuanya gratis karena didukung oleh pemerintah.
+
+Lebih lanjut, jika ada pertanyaan lain, silakan hubungi **Kantor Layanan di Ruang 203, Gedung Bongsa, nomor telepon 031-490-1257** atau **Layanan Pelanggan Pusat 031-490-1472**.
+
+Jika ada pertanyaan lain, silakan tanya dengan bebas 😊"
+"10","D","M22","ml","다국어(독립)","연락처","answer","Berapa nomor telepon utama pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","1680","739","1360","107","2","연락처","llm","true","true","Nomor telepon utama pusat pelatihan adalah **031-490-1472**.
+
+Jika Anda memiliki pertanyaan spesifik terkait bidang tertentu, saya juga dapat menghubungkan Anda dengan nomor departemen yang sesuai.
+
+Lebih lanjut jika ada yang ingin ditanyakan, silakan hubungi kami 😊"
+"10","D","M23","ml","다국어(독립)","교통","answer","Di mana saya naik bus antar-jemput? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2955","600","1619","238","2","교통","llm","true","true","Bus antar-jemput berangkat dari **halte bus di depan pintu keluar 1 Stasiun Choji** (4호선 초지역 1번출구 앞 버스승강장).
+
+Anda bisa naik di sana untuk pergi ke pusat pelatihan KOSMES. Waktu keberangkatan dari stasiun menuju pusat pelatihan adalah pukul 08:45, 09:10, dan beberapa waktu di sore hari (12:30, 12:50, 13:30, 13:50, 14:30, 15:30, 16:30, 17:30).
+
+Lebih detail tentang jadwal bus atau hal lainnya, silakan hubungi **Gedung Bongsa ruang 203, nomor 031-490-1257**.
+
+Jika ada pertanyaan lagi, silakan tanya dengan bebas 😊"
+"10","D","M24","ml","다국어(독립)","숙박·생활","refuse","Apakah ada kolam renang di pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","1604","1604","8146","82","3","숙박·생활","llm","true","true","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"

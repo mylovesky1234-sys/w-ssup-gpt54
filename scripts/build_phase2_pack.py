@@ -73,6 +73,17 @@ if r3:
     table('표 T7. 운영 방식(D) 3회 반복 일관성 (다국어 수정 후 코드)', ['문항군', '문항 수', '정답률(552회 실행 기준)', '3회 채점 일치', '항상 정답', '항상 오답'], rows,
           f"전체 정답률(문항 평균, 95% CI) {CI(S3['accuracy'])} · 질문당 ${S3['avgCostUSD']:.5f} · 평균 {S3['avgMs']/1000:.2f}초 · p95 {S3['p95Ms']/1000:.2f}초 · 오류 {S3['errors']}건. 흔들린 문항: {shaky}. 항상 오답: {never}.", 'TALK')
 
+# ── 선택 실험: 다국어 반복 통합 ──
+mr = opt('ml-repeat-summary.json')
+if mr:
+    rows = [[b['batch'], b['runs'], CI({'mean': b['accuracy'], 'ci95': b['ci95']}), P(b['falseRefusalRate'])] for b in mr['batches']]
+    pl = mr['pooled']
+    rows.append([f"**통합(문항당 {pl['runs']//pl['nQ']}회)**", pl['runs'], CI({'mean': pl['accuracy'], 'ci95': pl['ci95']}), P(pl['falseRefusalRate'])])
+    weak = ' · '.join(f"{w['id']}({w['pass']}/{w['runs']})" for w in mr['weakQuestions'])
+    langs = ' · '.join(f"{k} {P(v['accuracy'])}" for k, v in mr['byLanguage'].items())
+    table('표 T9. 독립 다국어 24문항 · 운영 방식(D) 반복 통합(다국어 수정 후 코드)', ['실행 묶음', '실행 수', '정답률(문항 평균, 95% CI)', '잘못된 거절률'], rows,
+          f"언어별(각 6문항): {langs}. 15회 모두 정답 {pl['allPassQuestions']}/{pl['nQ']}문항. 약한 문항(정답 횟수): {weak} — M13·M19·M21은 식사시간 질문의 간헐적 거절, M18은 중국어 반려동물(범위 밖) 질문에 근거 없는 답. 평가셋 과적합 방지를 위해 추가 수정하지 않음.", 'TALK')
+
 # ── 선택 실험: 지식 크기 ──
 kb = opt('kb-size-results.json')
 if kb:
