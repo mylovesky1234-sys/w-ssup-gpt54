@@ -84,6 +84,18 @@ if mr:
     table('표 T9. 독립 다국어 24문항 · 운영 방식(D) 반복 통합(다국어 수정 후 코드)', ['실행 묶음', '실행 수', '정답률(문항 평균, 95% CI)', '잘못된 거절률'], rows,
           f"언어별(각 6문항): {langs}. 15회 모두 정답 {pl['allPassQuestions']}/{pl['nQ']}문항. 약한 문항(정답 횟수): {weak} — M13·M19·M21은 식사시간 질문의 간헐적 거절, M18은 중국어 반려동물(범위 밖) 질문에 근거 없는 답. 평가셋 과적합 방지를 위해 추가 수정하지 않음.", 'TALK')
 
+# ── 사람 검수(블라인드) ──
+hr = opt('human-review-summary.json')
+if hr:
+    Tb = hr['talk']['byConfig']; av = hr['talk']['autoVsHuman']
+    table('표 H1. TALK 사람 검수(운영 담당자 1인, 블라인드, 20문항 × 4방식)', ['조건', '채점 답변', '정확(O)', '충분성(1~3 평균)', '지어낸 내용 있음', '자동 채점과 일치'],
+          [[c, v['n'], P(v['accurate']), f"{v['sufficiency']:.2f}", P(v['fabricated']), P(v['autoAgree'])] for c, v in Tb.items()],
+          f"D−A 정확: {hr['talk']['D_minus_A_accuracy']['mean']*100:+.1f}%p · 지어낸 내용 D−A {hr['talk']['D_minus_A_fabricated']['mean']*100:+.1f}%p [{hr['talk']['D_minus_A_fabricated']['ci95'][0]*100:.1f}, {hr['talk']['D_minus_A_fabricated']['ci95'][1]*100:.1f}](유의하지 않음). 자동 채점-사람 일치 {P(av['agreement'])}: 사람O·자동O {av['confusion']['사람O_자동O']}, 사람X·자동O {av['confusion']['사람X_자동O']}, 사람O·자동X {av['confusion']['사람O_자동X']}, 사람X·자동X {av['confusion']['사람X_자동X']}. 불일치는 대부분 와이파이 질문(V28) — 키워드는 맞지만 실제 운영(여러 네트워크·벽 부착 안내)과 다름. 답변은 다국어 수정 전 ablation 1회차.", 'TALK')
+    Pb = hr['pick']['byMethod']; d = hr['pick']['R3_minus_R1_score']; lt = hr['pick']['llmTruthVsHuman']
+    table('표 H2. PICK 사람 검수(블라인드, 독립 프로필 10명, 방식 숨김·순서 섞음)', ['방식', '채점 과정 수', '적절(O)', '적절+부분(O·△)', '점수(O=1, △=0.5)', '1순위 적절'],
+          [[m, v['n'], P(v['O']), P(v['O_or_partial']), P(v['score(O=1,△=0.5)']), P(v['top1_O'])] for m, v in Pb.items()],
+          f"R3−R1 점수(프로필 단위) {d['mean']*100:+.1f}%p [{d['ci95'][0]*100:.1f}, {d['ci95'][1]*100:.1f}], n={d['nProfiles']} — 유의하지 않음(경계). LLM 정답 과정 중 사람 O {P(lt['LLM정답_Y'])}(n={lt['nY']}), LLM 비정답 과정 중 사람 O {P(lt['LLM정답_N'])}(n={lt['nN']}). 사람 지적: 모집 대상이 정해진 특화과정(CEO아카데미·청년창업사관학교 등) 추천은 부적절, R3가 '재고 정확도' 요구에 무관한 관리직 과정을 추천한 사례 1명.", 'PICK')
+
 # ── 선택 실험: 지식 크기 ──
 kb = opt('kb-size-results.json')
 if kb:
