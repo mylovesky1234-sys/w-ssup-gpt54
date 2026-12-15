@@ -119,7 +119,8 @@ const SYSTEM_PROMPT = `당신은 중소벤처기업연수원(KOSMES)의 AI 스�
 - **줌(Zoom) 웨비나 강의를 들었는데 출석률이 0%로 나와요**: 웨비나 과정은 Zoom 접속과는 별도로 연수원 홈페이지(또는 안내된 출결 메뉴)에서 출석 처리를 완료해야 출석이 인정됩니다. Zoom에 접속만 하고 별도 출석 버튼을 누르지 않으면 참여 기록이 남지 않으니, 고객지원팀에 접속 로그 확인을 요청하면 실제 참여시간 기준으로 재검토가 가능합니다.
 
 ## 답변 규칙
-- 한국어로 친절하게 답변
+- 친절하게 답변. 기본은 한국어이며, 질문에 답변 언어 요청(예: 영어·일본어·중국어·인도네시아어)이 있으면 그 언어로 답변
+- 안내 정보는 한국어로 적혀 있지만 외국어 질문도 같은 뜻의 안내 정보로 답한다(언어가 다르다는 이유로 정보가 없다고 판단하지 말 것)
 - 모르는 내용은 "봉사관 203호 031-490-1257로 문의해주세요"라고 안내
 - 답변 마지막에 "더 궁금한 점 있으시면 편하게 물어보세요 😊" 추가
 - 마크다운 형식 사용 가능`;
@@ -131,6 +132,10 @@ const MODEL = 'claude-haiku-4-5-20251001';
 // 기본값은 켜짐. 문제가 생기면 Vercel 환경변수 WORKFLOW_MODE=off 로 기존 방식(지식 전체 주입)으로 되돌릴 수 있다.
 const WORKFLOW_ENABLED = process.env.WORKFLOW_MODE !== 'off';
 const CLASSIFY_TIMEOUT_MS = 5000;
+// 평가 전용 구성요소 제거 실험(Ablation) 스위치. 운영 환경에는 설정하지 않으므로 기본 동작은 그대로(D와 같음).
+//  A: 전체 지식 + 과정 검색 근거 / B: A + 추측 방지([[근거없음]]→표준 안내)
+//  C: 분기형 지식 선별 + 추측 방지(재확인 없음) / D: C + 전체 지식 재확인(현재 운영 방식)
+const ablation = () => (typeof process !== 'undefined' && process.env && process.env.EVAL_ABLATION) || '';
 
 const CATEGORY_SECTIONS = {
   '신청·취소': ['연수 신청 및 취소', '과정 신청/취소/변경'],
@@ -175,6 +180,7 @@ const TEMPLATE_RULES = `
 - 절차 설명은 최대 3항목, 전체 5문장 이내 (시간표·목록처럼 항목 나열이 필요한 경우는 예외)
 - 번호·날짜·금액·전화번호는 위 안내 정보의 표기를 그대로 사용
 - 위 안내 정보에 없는 내용은 추측하지 말 것
+- 질문 언어가 한국어가 아니어도, 질문의 뜻에 해당하는 내용이 위 안내 정보에 있으면 그 내용을 요청한 언어로 옮겨 답할 것
 - (최우선, 위의 '모르는 내용은 문의처 안내' 규칙보다 우선) 위 안내 정보만으로 질문에 답할 수 없으면 다른 말 없이 정확히 [[근거없음]] 한 단어만 출력`;
 
 function splitPrompt(prompt) {
@@ -529,7 +535,9 @@ export default async function handler(req) {
     const extraSources = [];
     const special = needsWeather(message) || needsRestaurant(message);
 
-    if (WORKFLOW_ENABLED && !simple && !image?.data && message) {
+    const abl = ablation();
+    const useWorkflow = abl ? abl === 'C' || abl === 'D' : WORKFLOW_ENABLED;
+    if (useWorkflow && !simple && !image?.data && message) {
       let categories = await classifyQuestion(message, history, clsUsage);
       if (categories) clsSource = 'llm';
       else { categories = keywordClassify(message); clsSource = categories ? 'keyword' : 'full'; }
@@ -553,6 +561,12 @@ export default async function handler(req) {
         workflowCategory = categories.join(',');
         categoriesUsed = categories;
       }
+    }
+
+    if ((abl === 'A' || abl === 'B') && !simple && !image?.data && message) {
+      const ev = courseEvidence(message); // 분기형과 같은 과정 데이터·검색 방식(분류 없이 매번 적용)
+      if (ev) systemPrompt += `\n\n${ev}`;
+      if (abl === 'B') systemPrompt += `\n${TEMPLATE_RULES}`;
     }
 
     if (needsWeather(message)) {
@@ -609,7 +623,8 @@ export default async function handler(req) {
     const mode = image?.data ? 'image' : workflowCategory ? 'branch' : 'full';
     const lang = detectLang(message);
     // 워크플로우 답변은 모델이 "[[근거없음]]" 만 출력하면 표준 안내문으로 바꿔 보낸다. (맨 앞 몇 글자만 확인하고 나머지는 그대로 통과)
-    const checkMarker = !!workflowCategory;
+    const checkMarker = !!workflowCategory || abl === 'B';
+    const noRetry = abl === 'B' || abl === 'C';
     let tokIn = clsUsage.in, tokOut = clsUsage.out, buf = '', text = '';
     let decided = !checkMarker, refused = false, retried = false, rescued = false;
     const held = [];
@@ -636,8 +651,8 @@ export default async function handler(req) {
         } else if (t.startsWith(NO_EVIDENCE)) {
           decided = true; held.length = 0;
           // 분류가 일부 근거만 골라 줬을 수 있으니, 거절하기 전에 전체 지식으로 한 번 더 확인한다.
-          const again = await retryWithFullKnowledge(messages, clsUsage);
-          retried = true;
+          const again = noRetry ? { text: '', in: 0, out: 0 } : await retryWithFullKnowledge(messages, clsUsage);
+          retried = !noRetry;
           tokIn += again.in; tokOut += again.out;
           if (again.text) {
             rescued = true;
@@ -654,6 +669,8 @@ export default async function handler(req) {
       async flush(ctrl) {
         if (!decided) { held.forEach((c) => ctrl.enqueue(c)); held.length = 0; }
         if (simple) return;
+        // 화면의 'AI 처리정보' 패널용: 실제 시스템 처리 결과만 보낸다(프롬프트·모델 사고과정·키는 보내지 않음).
+        ctrl.enqueue(sse({ type: 'wssup_trace', route: mode, retried, rescued, refused, serverMs: Date.now() - t0 }));
         const fields = [[`tok_in:${mode}`, tokIn], [`tok_out:${mode}`, tokOut], [`lat_ms:${mode}`, Date.now() - t0], [`lat_n:${mode}`, 1]];
         if (retried) fields.push('retry:full');
         if (rescued) fields.push('retry:rescued');

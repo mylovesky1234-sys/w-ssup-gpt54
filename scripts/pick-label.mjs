@@ -17,7 +17,9 @@ const ctx = {}; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(new URL('../courses-2026.js', import.meta.url), 'utf8'), ctx);
 const COURSES = ctx.SSUP_ANNUAL.map((c) => ({ code: c.code, title: c.title }));
 const titleOf = Object.fromEntries(COURSES.map((c) => [c.code, c.title]));
-const prof = JSON.parse(fs.readFileSync(new URL('../data/eval/pick/profiles.json', import.meta.url), 'utf8')).profiles;
+// --profiles profiles-new.json --out truth-new : 다른 프로필 묶음(예: R3 독립 평가용)을 판정해 별도 파일로 저장
+const PFILE = typeof args.profiles === 'string' ? args.profiles.replace(/[^\w.-]/g, '') : 'profiles.json';
+const prof = JSON.parse(fs.readFileSync(new URL('../data/eval/pick/' + PFILE, import.meta.url), 'utf8')).profiles;
 const limit = Number(args.limit) || prof.length;
 
 const SYSTEM = `당신은 중소벤처기업연수원의 교육 상담 전문가입니다. 학습자 프로필을 보고, 주어진 2026년 과정 목록에서 이 학습자가 다음에 수강하기에 적합한 과정을 모두 고릅니다.
@@ -30,7 +32,7 @@ const SYSTEM = `당신은 중소벤처기업연수원의 교육 상담 전문가
 const LIST = COURSES.map((c) => `${c.code} ${c.title}`).join('\n');
 
 async function judge(p) {
-  const user = `[학습자]\n- 업종: ${p.industry}\n- 직무: ${p.job}\n- 연차: ${p.years}년\n- 교육 요구: ${p.need}\n- 이미 수강한 과정: ${p.history.map((h) => titleOf[h]).join(' / ')}\n\n[2026 과정 목록]\n${LIST}`;
+  const user = `[학습자]\n- 업종: ${p.industry}\n- 직무: ${p.job}\n- 연차: ${p.years}년\n- 교육 요구: ${p.need}\n- 이미 수강한 과정: ${p.history.length ? p.history.map((h) => titleOf[h]).join(' / ') : '없음'}\n\n[2026 과정 목록]\n${LIST}`;
   if (MOCK) { const r = COURSES.filter(() => Math.random() < 0.04).map((c) => c.code); return { codes: r, in: 0, out: 0 }; }
   for (let i = 0; ; i++) {
     const res = await fetch('https://api.anthropic.com/v1/messages', {
@@ -77,7 +79,7 @@ const out = {
     meanAgreementJaccard: ag.length ? ag.reduce((s, x) => s + x, 0) / ag.length : null, tokens: { in: tin, out: tout }, reviewed: false },
   items
 };
-const base = MOCK ? 'truth.mock' : 'truth';
+const base = MOCK ? 'truth.mock' : typeof args.out === 'string' ? args.out.replace(/[^\w-]/g, '') : 'truth';
 fs.writeFileSync(new URL(`../data/eval/pick/${base}.json`, import.meta.url), JSON.stringify(out, null, 1));
 const csv = ['profile,code,title,votes,keep'];
 for (const it of items) for (const [c, v] of Object.entries(it.votes).sort((a, b) => b[1] - a[1])) csv.push([it.id, c, '"' + titleOf[c].replace(/"/g, "'") + '"', `${v}/${RUNS}`, it.truth.includes(c) ? 'Y' : 'N'].join(','));

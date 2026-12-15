@@ -1,0 +1,25 @@
+{
+ "ranAt": "2026-12-15T08:39:38.618Z",
+ "suites": {
+  "단위·API 테스트(node --test)": {
+   "pass": 48,
+   "fail": 0
+  },
+  "기능 점검 e2e(TALK·PICK·VIEW)": {
+   "pass": 25,
+   "fail": 0
+  },
+  "피드백·출처 e2e": {
+   "pass": 14,
+   "fail": 0
+  },
+  "관리자 대시보드 e2e": {
+   "pass": 10,
+   "fail": 0
+  }
+ },
+ "total": {
+  "pass": 97,
+  "fail": 0
+ }
+}

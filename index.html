@@ -905,6 +905,7 @@ details[open] .faq-arr{transform:rotate(180deg);}
 </style>
 <script src="/courses-2026.js"></script>
 <script src="/pick-engine.js"></script>
+<script src="/pick-r3.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -2148,7 +2149,7 @@ function ssupPickCards(courses, resEl, intro, pcts, note){
         +'<div style="display:flex;align-items:center;margin-bottom:3px;">'
           +'<div style="font-size:15px;font-weight:800;color:rgba(255,255,255,.7);letter-spacing:.5px;">PICK '+(i+1)+'</div>'+badgeHtml
           +'<div style="margin-left:auto;display:flex;align-items:center;gap:6px;">'
-            +'<span style="font-size:15px;font-weight:800;color:#fff;">'+CL('fit')+' '+pct+'%</span>'
+            +'<span style="font-size:15px;font-weight:800;color:#fff;">'+CL('fit')+' '+pct+(appLang==='ko'?'점':'/100')+'</span>'
             +'<span style="font-size:12px;color:rgba(255,255,255,.6);">'+c.code+'</span>'
           +'</div>'
         +'</div>'
@@ -2253,7 +2254,26 @@ function pickFromDB(tags, count){
   return result;
 }
 
-var ANNUAL_NOTE='※ 2026년 연간일정 기준 추천입니다. 태그는 과정명으로 자동 부여한 초안이며, 정확한 일정은 SSUP 홈페이지를 확인해주세요.';
+var ANNUAL_NOTE='※ 2026년 연간일정 기준 추천입니다. 태그는 과정명으로 자동 부여한 초안이며, 정확한 일정은 SSUP 홈페이지를 확인해주세요. 적합도는 입력 조건과의 일치 정도를 0~100으로 나타낸 점수이며, 확률이나 정확도가 아닙니다.';
+// R3 하이브리드(자연어 추천에 사용): S = α·태그 적합도 + β·수강이력 유사도 + γ·텍스트 적합도.
+// 가중치는 개발용 가상 학습자 50명에서 정해 고정한 값(신규 30명 독립 평가에 그대로 사용). 쓸 수 없는 요소는 빼고 나머지 가중치를 다시 나눈다.
+var R3_WEIGHTS={a:0.3,b:0.2,g:0.5};
+function r3Recommend(cond,text,history){
+  if(!window.SSUPPickR3)return SSUPPick.recommendByTags(SSUP_ANNUAL,{industry:cond.industry,jobs:cond.jobs});
+  var all=SSUPPickR3.recommendHybrid(SSUP_ANNUAL,{industry:cond.industry,jobs:cond.jobs,history:history||[],need:text},{n:30,weights:R3_WEIGHTS});
+  // 서비스 R1과 같은 방식으로 올해 남은 일정이 있는 과정을 먼저 보여 준다(순위는 유지).
+  var up=all.filter(function(x){return SSUPPick.nextSession(x.course);}),rest=all.filter(function(x){return !SSUPPick.nextSession(x.course);});
+  return up.concat(rest).slice(0,3).map(function(x){
+    var b=x.basis;b.words=SSUPPickR3.matchWords(text,x.course.title,b.terms);return {course:x.course,fit:x.fit,basis:b,matched:b.matchedTags.length?b.matchedTags:b.words.slice(0,4)};
+  });
+}
+function r3Reason(b){
+  var p=[];
+  if(b.matchedTags.length)p.push('직무 조건 일치: '+b.matchedTags.join(', '));
+  var w=b.words||b.terms;if(w.length)p.push('요청 문장과 겹치는 표현: '+w.slice(0,4).join(', '));
+  if(b.histTags&&b.histTags.length&&b.hist)p.push('수강이력과 비슷한 분야: '+b.histTags.join(', '));
+  return p.join(' · ');
+}
 
 
 // 추천 산출 근거 패널: 알고리즘이 실제로 계산한 값을 그대로 보여준다.
@@ -2273,6 +2293,20 @@ function basisHtml(x){
     rows+='<div>코사인 유사도 = (벡터·과정태그) ÷ (|벡터| × √태그수)<br>= '+b.dot+' ÷ ('+b.norm.toFixed(2)+' × √'+b.nTc+') = <b>'+b.cos.toFixed(2)+'</b></div>';
     rows+='<div style="color:var(--t2);margin-top:4px;">방식: 수강이력 기반(R2) — 유사도가 높은 순</div>';
   }
+  else if(b.method==='R3'){
+    var bar=function(lbl,v,w,col,note){
+      var on=v!==null&&v!==undefined;
+      return '<div style="margin:4px 0;"><div style="display:flex;justify-content:space-between;"><span>'+lbl+'</span><span style="color:var(--t2);">'+(on?'<b style="color:var(--t1);">'+Math.round(v*100)+'</b> × 가중치 '+w.toFixed(2)+' = '+(v*w*100).toFixed(1):'해당 없음 (가중치 0)')+'</span></div>'
+        +'<div style="height:8px;background:var(--border);border-radius:99px;overflow:hidden;"><div style="height:100%;width:'+(on?Math.round(v*100):0)+'%;background:'+col+';"></div></div>'
+        +(note?'<div style="color:var(--t2);font-size:14px;">'+note+'</div>':'')+'</div>';
+    };
+    rows+=bar('🏷️ 태그 적합도',b.tag,b.weights.a,'#4C6EF5',b.matchedTags.length?'일치: '+b.matchedTags.join(', '):'')
+      +bar('📚 수강이력 유사도',b.hist,b.weights.b,'#0CA678',b.hist?'비슷한 분야: '+b.histTags.join(', '):'수강이력 입력이 없어 이 요소는 빼고 계산')
+      +bar('📝 텍스트 적합도',b.text,b.weights.g,'#F59F00',(b.words||b.terms).length?'과정명과 겹치는 표현: '+(b.words||b.terms).slice(0,6).join(', '):'');
+    var tot=(b.weights.a*(b.tag||0)+b.weights.b*(b.hist||0)+b.weights.g*(b.text||0))*100;
+    rows+='<div style="margin-top:6px;">종합 점수 = α·태그 + β·이력 + γ·텍스트 = <b>'+tot.toFixed(1)+'</b> / 100</div>';
+    rows+='<div style="color:var(--t2);margin-top:4px;">방식: 하이브리드(R3) — 기본 가중치 α 0.3 · β 0.2 · γ 0.5, 없는 요소는 빼고 다시 나눔. 텍스트 적합도는 과정명만 비교(BM25).<br>점수는 후보 과정끼리 순위를 정하기 위한 값이며, 확률이나 정확도가 아닙니다.</div>';
+  }
   if(b.industryRule)rows+='<div style="color:var(--t2);margin-top:4px;">업종 규칙: '+b.industryRule+'</div>';
   return '<details style="margin:0 0 12px;"><summary style="cursor:pointer;font-size:16px;font-weight:700;color:var(--blue);">📐 추천 산출 근거 보기</summary><div style="margin-top:8px;padding:10px 12px;background:var(--surf);border:1px solid var(--border);border-radius:10px;font-size:15.5px;line-height:1.6;color:var(--t1);">'+rows+'<div style="color:var(--t2);margin-top:6px;">※ 과정 태그는 과정명에서 자동 부여한 초안이에요.</div></div></details>';
 }
@@ -2289,7 +2323,7 @@ function annualCards(items,resEl,extraHtml,matchLabel){
   var courses=items.map(function(x){
     var c=x.course,nx=SSUPPick.nextSession(c);
     return {code:c.code,title:c.title,days:c.days||Math.max(1,Math.ceil(c.hoursNum/8)),fee:'',tags:c.tags,
-      reason:(matchLabel||'일치 태그')+': '+x.matched.join(', '),
+      reason:x.basis&&x.basis.method==='R3'?r3Reason(x.basis):(matchLabel||'일치 태그')+': '+x.matched.join(', '),
       effect:'연수시간 '+c.hoursNum+'시간 · '+c.duration+' · 2026년 개강 '+SSUPPick.monthsLabel(c),
       apply:nx?nx.label:'올해 남은 일정 없음',badge:'',basisHtml:basisHtml(x)};
   });
@@ -2357,7 +2391,7 @@ function doNLPick(){
   var pending=nlExtract(input);
   ssupLoading(res,[CL('pickNlLoad1'),CL('pickLoad2'),CL('pickLoadDone')],1200,function(){
     pending.then(function(cond){
-      var items=SSUPPick.recommendByTags(SSUP_ANNUAL,{industry:cond.industry,jobs:cond.jobs});
+      var items=r3Recommend(cond,input);
       ssupTrackDetail(cond,items);
       annualCards(items,res,condBox('🔎 인식한 조건('+cond.source+') — 업종: <b>'+(cond.industry||'미지정')+'</b> · 직무: <b>'+(cond.jobs.join(', ')||'미지정')+'</b>'));
     });
@@ -2952,6 +2986,28 @@ function addSrc(afterEl,items,note){
   if(note){var n=document.createElement('span');n.textContent=note;d.appendChild(n);}
   afterEl.insertAdjacentElement('afterend',d);
 }
+// AI 처리정보 패널: 서버가 실제로 처리한 결과(분류·참조 근거·재확인·응답시간)만 표시한다. 모델의 내부 사고과정이나 지시문은 표시하지 않는다.
+function addTrace(afterEl,t){
+  if(!afterEl||!t)return;
+  var en=appLang&&appLang!=='ko';
+  var L=en?{title:'AI processing info',cat:'Question type',clsBy:'classified by',ai:'AI',kw:'keyword rule',route:'Knowledge used',branch:'Selected sections only',full:'Full guide',src:'Sources given to AI',none:'Basic guide',chk:'Evidence check',ok:'Answered from evidence',resc:'Re-checked with full guide, then answered',ref:'Not enough evidence → standard notice',oos:'Out of scope → standard notice (no AI answer)',time:'Response time',first:'first text',total:'total',server:'server',note:'Shows actual system processing only, not the AI\'s internal reasoning.'}
+    :{title:'AI 처리정보',cat:'질문 분류',clsBy:'분류 방식',ai:'AI 분류',kw:'키워드 규칙',route:'참조 지식',branch:'분야별 지식만 선별',full:'안내 자료 전체',src:'AI에 제공한 근거',none:'기본 안내',chk:'근거 확인',ok:'근거 안에서 답변',resc:'근거 부족 → 전체 자료로 재확인 후 답변',ref:'근거 부족 → 표준 안내(추측 답변 차단)',oos:'범위 밖 → 표준 안내(AI 답변 생성 안 함)',time:'응답시간',first:'첫 글자',total:'전체',server:'서버 처리',note:'실제 시스템 처리 결과만 표시하며, AI의 내부 사고과정은 표시하지 않습니다.'};
+  function sec(ms){return ms==null?'—':(ms/1000).toFixed(1)+(en?'s':'초');}
+  function row(k,v){return '<div style="display:flex;gap:8px;padding:3px 0;"><span style="flex:0 0 7.5em;color:var(--t2);">'+k+'</span><span style="flex:1;color:var(--t1);">'+v+'</span></div>';}
+  var esc=function(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var cats=t.cat&&t.cat!=='full'?t.cat.split(',').map(esc).join(' · '):'—';
+  var chk=t.oos?L.oos:t.refused?L.ref:t.rescued?L.resc:L.ok;
+  var srcs=t.sources&&t.sources.length?t.sources.map(function(x){return esc(x.n);}).join(', '):(t.oos?'—':(t.route==='full'?L.full:L.none));
+  var h=row(L.cat,'<b>'+cats+'</b>'+(t.cls?' <span style="color:var(--t2);">('+L.clsBy+': '+(t.cls==='llm'?L.ai:L.kw)+')</span>':''))
+    +(t.oos?'':row(L.route,t.route==='branch'?L.branch:L.full))
+    +row(L.src,srcs)
+    +row(L.chk,chk)
+    +row(L.time,L.first+' '+sec(t.firstMs)+' · '+L.total+' '+sec(t.totalMs)+(t.serverMs!=null?' <span style="color:var(--t2);">('+L.server+' '+sec(t.serverMs)+')</span>':''));
+  var d=document.createElement('details');d.className='ai-trace';
+  d.style.cssText='margin:4px 0 2px;font-size:14px;line-height:1.5;';
+  d.innerHTML='<summary style="cursor:pointer;color:var(--blue);font-weight:700;">⚙️ '+L.title+' <span style="font-weight:400;color:var(--t2);">· '+cats+' · '+sec(t.totalMs)+'</span></summary><div style="margin-top:6px;padding:8px 12px;background:var(--surf);border:1px solid var(--border);border-radius:10px;">'+h+'<div style="color:var(--t2);font-size:13px;margin-top:4px;">※ '+L.note+'</div></div>';
+  afterEl.insertAdjacentElement('afterend',d);
+}
 var _fbQ='',_fbCat='full',_fbCtx={};
 function ssupSendFb(p){try{fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),keepalive:true}).catch(function(){});}catch(x){}}
 var FB_REASONS=['부정확함','오래된 정보','질문과 무관','너무 길거나 어려움','기타'];
@@ -3198,12 +3254,12 @@ async function talkPick(t){
     summary='어떤 과정을 추천해 드릴지 알려 주세요 😊\n업종이나 담당 업무를 말씀해 주시면 2026년 연간일정에서 골라 드릴게요.\n\n예) "제조업 생산관리 담당인데 과정 추천해줘"\n예) "서비스업 영업팀장이 들을 만한 교육 추천해줘"';
     el.innerHTML=summary.replace(/\n/g,'<br>');
   }else{
-    var items=SSUPPick.recommendByTags(SSUP_ANNUAL,{industry:cond.industry,jobs:cond.jobs});
+    var items=r3Recommend(cond,t);
     ssupTrackDetail(cond,items);
     annualCards(items,el,condBox('🔎 인식한 조건 — 업종: <b>'+(cond.industry||'미지정')+'</b> · 직무: <b>'+(cond.jobs.join(', ')||'미지정')+'</b>'));
     summary='(과정 추천 결과: '+items.slice(0,3).map(function(x){return x.course.title;}).join(', ')+')';
   }
-  if(cond.industry||cond.jobs.length){addSrc(el,[{k:'일정',n:'2026 연간일정표'},{k:'규칙',n:'업종·직무 태그 매칭'}]);var _w=row.querySelector('.bwrap');_fbQ=t;_fbCat='pick';var _a=document.createElement('div');_a.innerHTML=msgActionsHtml(bid,false);while(_a.firstChild)_w.appendChild(_a.firstChild);}
+  if(cond.industry||cond.jobs.length){addSrc(el,[{k:'일정',n:'2026 연간일정표'},{k:'규칙',n:'하이브리드 추천(태그·문장 적합도)'}]);var _w=row.querySelector('.bwrap');_fbQ=t;_fbCat='pick';var _a=document.createElement('div');_a.innerHTML=msgActionsHtml(bid,false);while(_a.firstChild)_w.appendChild(_a.firstChild);}
   scr();
   return summary;
 }
@@ -3244,6 +3300,7 @@ async function send(){
   }
   // API 스트리밍
   try{
+    const _t0=performance.now();let _tFirst=null,_trace=null;
     const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:tWithLang,history:hist.slice(-10),simple:false})});
     if(!res.ok){rmT();addB(offlineAnswer(t)||NET_ERR_MSG[appLang]||NET_ERR_MSG.ko);return;}
     const wc=res.headers.get('X-Workflow-Category');
@@ -3267,7 +3324,7 @@ async function send(){
         if(!line.startsWith('data:'))continue;
         const d=line.slice(5).trim();
         if(d==='[DONE]')continue;
-        try{const j=JSON.parse(d);if(j.type==='wssup_meta'&&j.mode==='refusal'){_fbCat='refusal';_refused=true;}if(j.type==='content_block_delta'&&j.delta?.text){full+=j.delta.text;el.innerHTML=full.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');scr();}}catch(e){}
+        try{const j=JSON.parse(d);if(j.type==='wssup_meta'&&j.mode==='refusal'){_fbCat='refusal';_refused=true;}if(j.type==='wssup_trace'){_trace=j;}if(_tFirst===null&&j.type==='content_block_delta'&&j.delta?.text){_tFirst=performance.now()-_t0;}if(j.type==='content_block_delta'&&j.delta?.text){full+=j.delta.text;el.innerHTML=full.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');scr();}}catch(e){}
       }
     }
     const wrap=row.querySelector('.bwrap');
@@ -3278,6 +3335,13 @@ async function send(){
       else if(srcList&&!srcList.length&&wc&&wc!=='full')addSrc(el,[],'연수원 기본 안내');
       else if(wc==='full')addSrc(el,[],'연수원 안내 자료 전체 기준 (세부 출처는 특정되지 않아요)');
     }
+    try{
+      let _src=null;try{const xs=res.headers.get('X-Sources');if(xs!==null)_src=JSON.parse(decodeURIComponent(xs));}catch(e){}
+      const _cat=wc?(function(){try{return decodeURIComponent(wc);}catch(e){return wc;}})():'full';
+      const _oos=res.headers.get('X-Answer-Mode')==='refusal';
+      const _last=wrap.querySelector('.src-row')||el;
+      addTrace(_last,{cat:_cat,cls:res.headers.get('X-Classify-Source'),route:_trace?_trace.route:(_cat==='full'?'full':'branch'),sources:_src,oos:_oos,refused:_trace?_trace.refused:false,rescued:_trace?_trace.rescued:false,firstMs:_tFirst,totalMs:performance.now()-_t0,serverMs:_trace?_trace.serverMs:null});
+    }catch(e){}
     const ad=document.createElement('div');
     ad.innerHTML=msgActionsHtml(bid,true);
     while(ad.firstChild)wrap.appendChild(ad.firstChild);
