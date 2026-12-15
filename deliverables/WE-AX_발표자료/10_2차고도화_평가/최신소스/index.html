@@ -370,8 +370,17 @@ details[open] .faq-arr{transform:rotate(180deg);}
 .splash-btn:active{transform:scale(.98);}
 
 @media(max-width:599px){
-  .app{zoom:.88;}
+  /* 휴대폰: 화면 전체 축소(zoom) 대신 헤더만 촘촘하게 — zoom 은 높이가 88%만 차서 하단이 비고 브라우저마다 다르게 보임 */
+  .hdr{gap:6px;padding:8px 10px;}
+  .kosme{padding:4px 8px;}
+  .kosme span{font-size:15px;}
+  .help-btn-pill,.lang-btn{font-size:15px;padding:5px 9px;}
+  .live{display:none;}
+  .hdr-txt{display:none;}
 }
+@media(max-width:360px){.wf-dest-grid{grid-template-columns:minmax(0,1fr);}#help-btn{display:none;}}
+.wf-dest-btn>*{min-width:0;}
+@media(max-width:599px){.wf-dest-time{font-size:12px;padding:2px 6px;}.wf-dest-btn{padding:9px 9px;gap:6px;}.wf-dest-ico{font-size:21px;}}
 @media(max-width:480px){
   .splash-logo{font-size:58px;letter-spacing:-1px;}
   .help-btn-label,.lang-btn-label{display:none;}
@@ -749,7 +758,7 @@ details[open] .faq-arr{transform:rotate(180deg);}
 .campus-nav-ai{background:var(--surf);border-radius:14px;padding:12px;border:1px solid var(--border);}
 .campus-nav-ai-label{font-size:17px;font-weight:800;color:var(--t0);margin-bottom:8px;}
 .campus-nav-quick-label{font-size:16px;font-weight:700;color:var(--t2);margin-bottom:8px;}
-.wf-dest-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.wf-dest-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;}
 .ai-wf-result{background:var(--surf);border-radius:12px;padding:10px;border:1px solid var(--border);font-size:17px;line-height:1.7;}
 .campus-nav-side-col .wf-result{margin-top:0;}
 .campus-nav-map-col .bld-sheet{margin:8px 0 0;}
@@ -762,12 +771,12 @@ details[open] .faq-arr{transform:rotate(180deg);}
 }
 .wayfind-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:var(--sh);}
 .wf-input-row{display:flex;gap:8px;margin-top:8px;}
-.wf-input{flex:1;padding:10px 13px;border:1.5px solid var(--border);border-radius:12px;font-size:18px;font-family:inherit;outline:none;background:var(--surf);transition:border-color .2s;}
+.wf-input{flex:1;min-width:0;padding:10px 13px;border:1.5px solid var(--border);border-radius:12px;font-size:18px;font-family:inherit;outline:none;background:var(--surf);transition:border-color .2s;}
 .wf-input:focus{border-color:var(--teal);background:#fff;}
 .wf-btn{padding:10px 14px;background:var(--g-teal);color:#fff;border:none;border-radius:12px;font-size:18px;font-weight:700;cursor:pointer;flex-shrink:0;white-space:nowrap;}
 .wf-result{margin-top:4px;display:none;}
 /* 목적지 버튼 */
-.wf-dest-btn{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:var(--surf);border:1.5px solid var(--border);cursor:pointer;text-align:left;width:100%;transition:all .15s;}
+.wf-dest-btn{display:flex;align-items:center;gap:8px;min-width:0;padding:10px 12px;border-radius:14px;background:var(--surf);border:1.5px solid var(--border);cursor:pointer;text-align:left;width:100%;transition:all .15s;}
 .wf-dest-btn:hover,.wf-dest-btn.active{background:var(--blue-lt);border-color:rgba(76,110,245,.4);}
 .wf-dest-ico{font-size:25px;flex-shrink:0;}
 .wf-dest-name{font-size:17px;font-weight:800;color:var(--t0);word-break:keep-all;}
