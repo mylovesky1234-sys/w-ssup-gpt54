@@ -1,0 +1,15 @@
+.vercel
+vercel.env.local
+.env.local
+.env
+node_modules
+
+# 평가용 사진(개인정보 가능성)·모의 결과
+data/eval/view/*
+!data/eval/view/README.md
+!data/eval/view/labels.example.csv
+data/eval/*.mock.json
+data/eval/report.html
+data/eval/pick/*.mock*
+data/eval/*.mock.html
+data/eval/*.mock.md

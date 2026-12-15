@@ -1,0 +1,200 @@
+{
+ "ranAt": "2026-12-15T11:26:08.990Z",
+ "env": "로컬 서버(운영과 같은 코드) + 실제 AI 호출, 신고 메일 발송만 가로챔",
+ "seconds": 15,
+ "pass": 30,
+ "total": 31,
+ "rows": [
+  {
+   "area": "길찾기",
+   "name": "목적지 버튼 8개",
+   "result": "PASS",
+   "detail": "봉사관,교류동,인화1관,인화2관,실험동,실습동,대강당,운동장"
+  },
+  {
+   "area": "길찾기",
+   "name": "ko · 봉사관 경로 단계 표시",
+   "result": "PASS",
+   "detail": "3단계 · 🏛️ 정문 →봉사관 약 2분 · 약 130m 도보 🚶 정문 통과 후 중앙 도로 직진 약 80m · 오르막 없음 ⬆️ 원형 로터리 직전 — 정"
+  },
+  {
+   "area": "길찾기",
+   "name": "ko · 교류동 경로 단계 표시",
+   "result": "PASS",
+   "detail": "4단계 · 🍽️ 정문 →교류동 (식당) 약 3분 · 약 260m 도보 🚶 정문 통과 후 중앙 도로 직진 약 80m ↖️ 로터리에서 좌측 방향 도로 진입"
+  },
+  {
+   "area": "길찾기",
+   "name": "ko · 인화1관 경로 단계 표시",
+   "result": "PASS",
+   "detail": "5단계 · 🏠 정문 →인화1관 (기숙사) 약 4분 · 약 297m 도보 🚶 정문 통과 후 중앙 도로 직진 약 80m ↖️ 로터리에서 좌측 방향 도로 진"
+  },
+  {
+   "area": "길찾기",
+   "name": "ko · 인화2관 경로 단계 표시",
+   "result": "PASS",
+   "detail": "4단계 · 🏠 정문 →인화2관 (기숙사) 약 4분 · 약 322m 도보 🚶 정문 통과 후 중앙 도로 직진 약 80m ↖️ 로터리에서 좌측 방향 도로 진"
+  },
+  {
+   "area": "길찾기",
+   "name": "ko · 실험동 경로 단계 표시",
+   "result": "PASS",
+   "detail": "4단계 · 🔬 정문 →실험동 약 3분 · 약 235m 도보 🚶 정문 통과 후 중앙 도로 직진 약 80m ↖️ 로터리에서 좌측 방향 도로 진입 약 60m"
+  },
+  {
+   "area": "길찾기",
+   "name": "ko · 실습동 경로 단계 표시",
+   "result": "PASS",
+   "detail": "4단계 · 🏭 정문 →실습동 약 4분 · 약 265m 도보 🚶 정문 통과 후 중앙 도로 직진 약 80m ↖️ 로터리에서 좌측 방향 도로 진입 약 60m"
+  },
+  {
+   "area": "길찾기",
+   "name": "ko · 대강당 경로 단계 표시",
+   "result": "PASS",
+   "detail": "4단계 · 🏟️ 정문 →대강당 약 2분 · 약 125m 도보 🚶 정문 통과 후 중앙 도로 직진 약 80m ↗️ 로터리에서 우측 방향으로 진입 약 70m"
+  },
+  {
+   "area": "길찾기",
+   "name": "ko · 운동장 경로 단계 표시",
+   "result": "PASS",
+   "detail": "4단계 · ⚽ 정문 →운동장 약 1분 · 약 110m 도보 🚶 정문 통과 후 우측 외부 도로로 진입 약 80m · 건물 바깥 쪽 ↗️ 우측 도로 따라 계"
+  },
+  {
+   "area": "길찾기",
+   "name": "ko · 같은 건물 다시 누르면 닫힘",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "길찾기",
+   "name": "en · 봉사관 경로 단계 표시",
+   "result": "PASS",
+   "detail": "3단계 · 🏛️ Main Gate →Bongsa Hall ~2 min · ~130m Walking 🚶 Pass main gate and go strai"
+  },
+  {
+   "area": "길찾기",
+   "name": "en · 교류동 경로 단계 표시",
+   "result": "PASS",
+   "detail": "4단계 · 🍽️ Main Gate →Gyoryu Bldg (Cafeteria) ~3 min · ~260m Walking 🚶 Pass main gate "
+  },
+  {
+   "area": "길찾기",
+   "name": "en · 인화1관 경로 단계 표시",
+   "result": "PASS",
+   "detail": "5단계 · 🏠 Main Gate →Inhwa 1 Dorm ~4 min · ~297m Walking 🚶 Pass main gate and go strai"
+  },
+  {
+   "area": "길찾기",
+   "name": "en · 인화2관 경로 단계 표시",
+   "result": "PASS",
+   "detail": "4단계 · 🏠 Main Gate →Inhwa 2 Dorm ~4 min · ~322m Walking 🚶 Pass main gate and go strai"
+  },
+  {
+   "area": "길찾기",
+   "name": "en · 실험동 경로 단계 표시",
+   "result": "PASS",
+   "detail": "4단계 · 🔬 Main Gate →Lab Building ~3 min · ~235m Walking 🚶 Pass main gate and go strai"
+  },
+  {
+   "area": "길찾기",
+   "name": "en · 실습동 경로 단계 표시",
+   "result": "PASS",
+   "detail": "4단계 · 🏭 Main Gate →Training Building ~4 min · ~265m Walking 🚶 Pass main gate and go "
+  },
+  {
+   "area": "길찾기",
+   "name": "en · 대강당 경로 단계 표시",
+   "result": "PASS",
+   "detail": "4단계 · 🏟️ Main Gate →Grand Hall ~2 min · ~125m Walking 🚶 Pass main gate and go straig"
+  },
+  {
+   "area": "길찾기",
+   "name": "en · 운동장 경로 단계 표시",
+   "result": "PASS",
+   "detail": "4단계 · ⚽ Main Gate →Sports Field ~1 min · ~110m Walking 🚶 Pass main gate and take righ"
+  },
+  {
+   "area": "길찾기",
+   "name": "en · 같은 건물 다시 누르면 닫힘",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "길찾기",
+   "name": "경로 데이터가 없는 목적지 → 안내 문구",
+   "result": "PASS",
+   "detail": "경로 정보가 없습니다."
+  },
+  {
+   "area": "건물 검색",
+   "name": "\"대강당\" 입력 → AI 안내 문장 + 대강당 경로 강조",
+   "result": "PASS",
+   "detail": "✕ # 정문 → 대강당 도보 경로  정문에서 대강당까지 가는 길을 간단히 안내해드릴게요! 🚶  ## 단계별 경로  1. 정문 입장 정문으로 들어서면 정면에 봉사"
+  },
+  {
+   "area": "QR",
+   "name": "카메라 영상에서 QR 해독 → 인식 결과 표시",
+   "result": "PASS",
+   "detail": "✅ 인식 완료: https://w-ssup-gpt54.vercel.app/?bld=봉사관"
+  },
+  {
+   "area": "QR",
+   "name": "닫으면 카메라 스트림 종료",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "불편신고",
+   "name": "내용 없이 보내기 → 안내 문구, 전송 안 함",
+   "result": "PASS",
+   "detail": "⚠️ 불편 내용을 입력해주세요"
+  },
+  {
+   "area": "불편신고",
+   "name": "유형·내용이 그대로 전송",
+   "result": "PASS",
+   "detail": "{\"category\":\"🌡️ 냉난방\",\"message\":\"인화1관 302호 에어컨에서 물이 떨어져요\"}"
+  },
+  {
+   "area": "불편신고",
+   "name": "전송 후 입력창 초기화·완료 안내",
+   "result": "PASS",
+   "detail": "✅ 접수 완료! 담당자가 빠르게 확인할게요 😊"
+  },
+  {
+   "area": "사진 신고",
+   "name": "site_trash_bag.jpg → 유형 자동 선택(기대: 청소)",
+   "result": "PASS",
+   "detail": "선택=🧹 청소·위생 · 1441ms · 🤖 유형: 청소·위생  쓰레기통에서 나온 것으로 보이는 휴지, 종이, 테이프 등 여러 쓰레기가 바닥에 흩어져 있습니다. 연수"
+  },
+  {
+   "area": "사진 신고",
+   "name": "report_multitap.jpg → 유형 자동 선택(기대: 전기)",
+   "result": "PASS",
+   "detail": "선택=💡 전기·조명 · 1061ms · 🤖 유형: 전기·조명  멀티탭의 콘센트 부분에 먼지와 오염물이 심하게 쌓여 있습니다. 안전한 사용을 위해 청소 및 점검이 필"
+  },
+  {
+   "area": "사진 신고",
+   "name": "report_stairs.jpg → 유형 자동 선택(기대: 파손)",
+   "result": "FAIL",
+   "detail": "선택=🧹 청소·위생 · 1334ms · 🤖 유형: 청소·위생  외부 계단과 보도 블록 사이사이에 이끼와 잡초가 번성하여 미끄럽고 불결한 상태입니다. 정기적인 청소와"
+  },
+  {
+   "area": "사진 신고",
+   "name": "AI 자동 선택 후 사용자가 유형을 직접 변경 → 변경한 유형으로 전송",
+   "result": "PASS",
+   "detail": "AI 선택=🧹 청소·위생 → 변경=🚪 시설 파손 · 전송 유형=🚪 시설 파손"
+  },
+  {
+   "area": "공통",
+   "name": "페이지 오류 없음",
+   "result": "PASS",
+   "detail": ""
+  }
+ ],
+ "notes": [
+  "길찾기는 정문 기준 고정 경로 데이터(8개 건물)를 보여 주는 방식이며 최단경로 계산(그래프)은 없음",
+  "QR은 크롬 가짜 카메라 영상으로 검증(실제 휴대폰 카메라 검증은 별도)",
+  "카카오 지도·외부 CDN은 이 환경에서 차단되어 지도 그림은 검증하지 않음"
+ ]
+}

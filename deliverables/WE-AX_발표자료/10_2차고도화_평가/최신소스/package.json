@@ -1,0 +1,11 @@
+{
+  "name": "w-ssup-gpt54",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vercel/functions": "*"
+  },
+  "scripts": {
+    "test": "node --test tests/pick-engine.test.mjs tests/pick-r3.test.mjs tests/api.test.mjs tests/admin.test.mjs"
+  }
+}
