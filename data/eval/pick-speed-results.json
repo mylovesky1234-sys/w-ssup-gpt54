@@ -1,0 +1,42 @@
+{
+ "meta": {
+  "dataKind": "real-measured(로컬 연산)",
+  "ranAt": "2026-12-15T05:38:36.190Z",
+  "node": "v22.23.5",
+  "platform": "linux x64",
+  "cpu": "Intel(R) Xeon(R) Processor",
+  "profiles": 50,
+  "repeat": 200,
+  "k": 5,
+  "courses": 223,
+  "note": "추천 연산 시간만 측정(브라우저 렌더링 제외). fit 은 시스템이 화면에 보여주는 \"적합도\" 점수(R1=일치 태그 수/사용자 태그 수×100, R2=코사인×100)로, 정답 대비 정확도가 아님."
+ },
+ "R1": {
+  "time": {
+   "n": 10000,
+   "meanMs": 0.031979060199999985,
+   "p50Ms": 0.03136,
+   "p95Ms": 0.062253,
+   "maxMs": 1.798649
+  },
+  "fit": {
+   "meanTop5Fit": 100,
+   "items": 244,
+   "profilesWithLessThan5": 3
+  }
+ },
+ "R2": {
+  "time": {
+   "n": 10000,
+   "meanMs": 0.06416500269999988,
+   "p50Ms": 0.066877,
+   "p95Ms": 0.106207,
+   "maxMs": 0.775927
+  },
+  "fit": {
+   "meanTop5Fit": 88.09274193548387,
+   "items": 248,
+   "profilesWithLessThan5": 1
+  }
+ }
+}
