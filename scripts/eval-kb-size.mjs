@@ -24,7 +24,7 @@ const sys = {
   'F+L+D': () => `${SYSTEM_PROMPT}${L}${Dt}\n${TEMPLATE_RULES}`
 };
 const CFG = Object.keys(sys);
-const qs = JSON.parse(fs.readFileSync(new URL('../data/eval/talk-questions.json', import.meta.url), 'utf8')).questions.filter((q) => q.type === 'answer' && q.cat !== '과정·일정').slice(0, 20);
+const qs = JSON.parse(fs.readFileSync(new URL('../data/eval/talk-questions.json', import.meta.url), 'utf8')).questions.filter((q) => q.type === 'answer' && q.cat !== '과정·일정').slice(0, Number((process.argv.find((a) => a.startsWith('--n=')) || '--n=20').slice(4)));
 const rows = [];
 for (const [qi, q] of qs.entries()) {
   for (const cfg of CFG.map((_, i) => CFG[(i + qi) % CFG.length])) {
