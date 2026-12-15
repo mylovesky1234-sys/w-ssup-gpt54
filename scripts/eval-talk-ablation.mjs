@@ -21,6 +21,7 @@ if (SETS.includes('v1')) qs.push(...read('talk-questions.json').questions.map((q
 if (SETS.includes('v2')) qs.push(...read('talk-questions-v2.json').questions.map((q) => ({ ...q, src: 'v2' })));
 if (SETS.includes('ml')) qs.push(...read('talk-questions-ml.json').questions.map((q) => ({ ...q, src: 'ml' })));
 if (SETS.includes('kb')) qs.push(...read('talk-questions-kb.json').questions.map((q) => ({ ...q, src: 'kb' })));
+if (SETS.includes('vi')) qs.push(...read('talk-questions-vi.json').questions.map((q) => ({ ...q, src: 'vi' })));
 if (SETS.includes('zh')) qs.push(...read('talk-questions-zh.json').questions.map((q) => ({ ...q, src: 'zh' })));
 // --ids V29,M18 : 일부 문항만 / --key talk-key-update.json : 운영 지식 변경(12/15 사람 검수 반영)으로 정답이 바뀐 문항의 채점 기준 덮어쓰기(원본 문항 파일은 그대로 보존)
 if (typeof args.ids === 'string') { const want = new Set(args.ids.split(',')); qs = qs.filter((q) => want.has(q.id)); }
