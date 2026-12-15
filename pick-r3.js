@@ -56,7 +56,8 @@
   function candidates(courses, user, opts) {
     var ex = (opts && opts.exclude) || user.history || [];
     var exTitles = courses.filter(function (c) { return ex.indexOf(c.code) >= 0; }).map(function (c) { return c.title; });
-    return filterIndustry(courses, user.industry).filter(function (c) { return ex.indexOf(c.code) < 0 && exTitles.indexOf(c.title) < 0; });
+    var allow = opts && opts.allow; // 선택: 추천 후보 제한(예: 특화과정 제외). 수강이력·BM25 통계는 전체 과정 기준 유지
+    return filterIndustry(courses, user.industry).filter(function (c) { return ex.indexOf(c.code) < 0 && exTitles.indexOf(c.title) < 0 && (!allow || allow(c)); });
   }
 
   // 텍스트 비교군(BM25만)
