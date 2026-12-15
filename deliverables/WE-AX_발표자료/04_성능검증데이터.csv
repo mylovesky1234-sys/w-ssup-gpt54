@@ -66,6 +66,9 @@ VIEW,수정 후 장당 비용(추정),0.0020,USD,17,수정 전 0.0084,실측,202
 VIEW,새 사진 독립 확인 정확도,66.7,%,12,CI95 39.1–86.2 · 냉난방1/1 시설파손1/1 인터넷4/4 청소2/2 기타0/4,실측,2026-12-15,클라우드 컨테이너 실제 API,data/eval/view-results-holdout.json
 VIEW,새 사진 평균 분석시간,1272,ms,12,p90 1407ms,실측,2026-12-15,클라우드 컨테이너 실제 API,data/eval/view-results-holdout.json
 VIEW,수정 후 누적 정확도,51.7,%,29,CI95 34.4–68.6,실측,2026-12-15,클라우드 컨테이너 실제 API,view-results.json+view-results-holdout.json
+VIEW,2차 개선 전 새 사진 정확도,12.5,%,8,'기타' 0/6 · 수정 전 지시문,실측,2026-12-15,클라우드 컨테이너 실제 API,data/eval/view-results-holdout2-before.json
+VIEW,2차 개선 후 새 사진 정확도,87.5,%,8,CI95 52.9–97.8 · '기타' 6/6,실측,2026-12-15,클라우드 컨테이너 실제 API,data/eval/view-results-holdout2.json
+VIEW,2차 개선 후 3회 반복 정확도,79.2,%,24,CI95 59.5–90.8 · '기타' 16/18,실측,2026-12-15,클라우드 컨테이너 실제 API,data/eval/view-results-holdout2-repeat3.json
 VIEW,수정 후 누적 정확도('기타' 제외·보조지표),78.9,%,19,CI95 56.7–91.5 · '기타'는 0/10,실측,2026-12-15,클라우드 컨테이너 실제 API,view-results.json+view-results-holdout.json
 VIEW,신고 처리 프로세스 자동 테스트,통과,,,접수·마스킹·상태변경·삭제·메일·400/429/403,실측,2026-12-15,클라우드 컨테이너,tests/admin.test.mjs·api.test.mjs·e2e/audit.cjs
 전체,회귀 테스트 통과,93/93,건,93,단위·API 44 + e2e 49,실측,2026-12-15,클라우드 컨테이너 Node v22·Chromium,data/eval/regression-results.json
