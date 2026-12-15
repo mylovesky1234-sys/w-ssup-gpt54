@@ -3,6 +3,7 @@
 // 결과: data/eval/talk-results.json
 //  - 현재 저장소의 api/chat.js 를 그대로 불러 실행한다(코드 수정 없이 측정). 모델·프롬프트는 운영과 같다.
 //  - EVAL_MOCK=1 이면 가짜 응답으로 파이프라인만 점검하고 talk-results.mock.json 에 저장한다(실측 아님, 보고서에 반영 안 됨).
+import './load-env.mjs';
 import fs from 'node:fs';
 import { installMeter, ask, costUSD, wilson, mean, pctl, relChange, mcnemar } from './eval-lib.mjs';
 

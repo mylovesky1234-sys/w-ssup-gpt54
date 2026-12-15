@@ -10,7 +10,12 @@ cd 원하는폴더
 git clone https://github.com/mylovesky1234-sys/w-ssup-gpt54.git w-ssup-eval
 cd w-ssup-eval
 # 이미 받아 둔 폴더가 있으면: git checkout master ; git pull
-$env:ANTHROPIC_API_KEY="여기에_내_키"
+```
+
+**API 키는 한 번만 설정**: 프로젝트 폴더에 `.env` 파일을 만들고 한 줄 적어 두면 모든 평가 스크립트가 자동으로 읽어요(`.env` 는 git에 올라가지 않아요).
+```powershell
+Copy-Item .env.example .env
+notepad .env      # ANTHROPIC_API_KEY=sk-ant-... 로 고치고 저장
 ```
 
 ## 1. TALK — 100문항 (분기형 vs 지식 전체 주입)

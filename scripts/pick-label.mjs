@@ -3,6 +3,7 @@
 // 결과: data/eval/pick/truth.json (판정 원본·다수결) + data/eval/pick/truth-review.csv (사람 검수용, keep 열 수정 가능)
 // 독립성: 판정자에게는 학습자 프로필과 "과정명 목록"만 준다. 과정 태그·업종구분·추천 결과·추천 코드는 주지 않는다.
 // EVAL_MOCK=1 이면 무작위 가짜 판정으로 파이프라인만 점검한다(실측 아님, truth.mock.json 에 저장).
+import './load-env.mjs';
 import fs from 'node:fs';
 import vm from 'node:vm';
 

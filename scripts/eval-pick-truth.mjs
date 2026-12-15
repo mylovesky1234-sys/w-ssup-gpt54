@@ -3,6 +3,7 @@
 // 입력: data/eval/pick/profiles.json(가상 학습자 50명), data/eval/pick/truth-review.csv(정답, keep=Y) 또는 truth.json
 // 결과: data/eval/pick-truth-results.json
 // 동일 조건: 세 방식 모두 같은 프로필·같은 후보군(업종 규칙 적용 후, 이미 수강한 과정 제외)·같은 K로 평가한다.
+import './load-env.mjs';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => (x.startsWith('--') ? [...a, [x.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : true]] : a), []));

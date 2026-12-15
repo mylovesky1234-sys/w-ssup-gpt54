@@ -2,6 +2,7 @@
 // 사용: (PowerShell) $env:ANTHROPIC_API_KEY="..." ; node scripts/eval-view.mjs [--repeat 1]
 // 사진: data/eval/view/ (유형당 10장 내외 권장), 정답: data/eval/view/labels.csv (file,label)
 // 운영과 동일하게 측정: index.html 의 프롬프트·요청 형식(simple+image)·유형 자동선택 규칙(catMap)을 그대로 쓴다.
+import './load-env.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { installMeter, ask, costUSD, wilson, mean, pctl } from './eval-lib.mjs';
