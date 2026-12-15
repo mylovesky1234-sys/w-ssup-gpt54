@@ -1,8 +1,8 @@
 {
- "ranAt": "2026-12-15T05:38:41.630Z",
+ "ranAt": "2026-12-15T06:47:31.929Z",
  "suites": {
   "단위·API 테스트(node --test)": {
-   "pass": 43,
+   "pass": 44,
    "fail": 0
   },
   "기능 점검 e2e(TALK·PICK·VIEW)": {
@@ -19,7 +19,7 @@
   }
  },
  "total": {
-  "pass": 92,
+  "pass": 93,
   "fail": 0
  }
 }

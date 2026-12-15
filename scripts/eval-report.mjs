@@ -98,7 +98,7 @@ else {
   viewHtml += `<div class="two"><div><h4>유형별 정확도(재현율)</h4>${bars(view.perClass.map((c) => [`${c.label} (${c.correct}/${c.n})`, c.recall, C.d]))}<table><tr><th>유형</th><th>장</th><th>재현율</th><th>정밀도</th><th>F1</th></tr>${view.perClass.map((c) => `<tr><td>${esc(c.label)}</td><td>${c.n}</td><td>${pc(c.recall)}</td><td>${pc(c.precision)}</td><td>${pc(c.f1)}</td></tr>`).join('')}</table></div><div><h4>혼동행렬 (행=정답, 열=AI 분류)</h4>${matrixHtml(view.matrix)}</div></div>`;
   summary.push(`- VIEW 사진 ${view.meta.n}장 자동분류 정확도 ${pc(view.accuracy)} (Macro-F1 ${pc(view.macroF1)}), 평균 분석시간 ${nf(view.avgMs / 1000, 2)}초`);
   summary.push(`- VIEW 유형별: ${view.perClass.map((c) => `${c.label} ${c.correct}/${c.n}`).join(', ')}`);
-  lim.push('VIEW 정답은 사람이 사진을 보고 붙인 라벨이에요. 사진 수가 유형당 10장 내외라 유형별 정확도의 오차 범위가 커요.');
+  lim.push('VIEW 정답은 사람이 사진을 보고 붙인 라벨이에요. 사진 수가 적어(시범 규모) 유형별 정확도의 오차 범위가 커요.');
 }
 
 const env = `<table><tr><th>항목</th><th>내용</th></tr>

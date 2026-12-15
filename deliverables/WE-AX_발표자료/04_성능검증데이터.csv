@@ -56,10 +56,19 @@ PICK,Precision@5 (Random/R1/R2),7.0 / 48.4 / 43.6,%,50,R1 95% CI 40.0–56.8,실
 PICK,Recall@5 (Random/R1/R2),3.3 / 23.6 / 20.1,%,50,학습자당 정답 평균 10.9개,실측,2026-12-15,클라우드 컨테이너 Linux·Node v22,data/eval/pick-truth-results.json
 PICK,Precision@5 무작위 대비 배수(R1/R2),6.9 / 6.2,배,50,차이 CI가 0 미포함,실측 기반 계산,2026-12-15,클라우드 컨테이너 Linux·Node v22,data/eval/pick-truth-results.json
 PICK,정답 판정 일치도(Jaccard),88.2,%,50,3회 독립 판정 간,실측,2026-12-15,클라우드 컨테이너 Linux·Node v22,data/eval/pick/truth.json
-VIEW,Vision 자동분류 정확도,,%,60,6유형×10장,미실행,,사용자 PC 실제 API,node scripts/eval-view.mjs
-VIEW,유형별 정확도·혼동행렬·평균 분석시간,,,60,6유형,미실행,,사용자 PC 실제 API,node scripts/eval-view.mjs
+VIEW,수정 전 자동분류 정확도,23.5,%,17,현장 사진 17장(위험성평가 11+현장 6),실측,2026-12-15,클라우드 컨테이너 실제 API,data/eval/view-results-before-fix.json
+VIEW,수정 전 분류 거절(판별불가),11,건,17,TALK 지시문 적용 버그,실측,2026-12-15,클라우드 컨테이너 실제 API,data/eval/view-results-before-fix.json
+VIEW,수정 전 평균 분석시간,3360,ms,17,,실측,2026-12-15,클라우드 컨테이너 실제 API,data/eval/view-results-before-fix.json
+VIEW,수정 후 자동분류 정확도(같은 사진),41.2,%,17,CI95 21.6–64.0 · Macro-F1 38.3%,실측,2026-12-15,클라우드 컨테이너 실제 API,data/eval/view-results.json
+VIEW,수정 후 분류 거절,0,건,17,,실측,2026-12-15,클라우드 컨테이너 실제 API,data/eval/view-results.json
+VIEW,수정 후 평균 분석시간,1311,ms,17,p90 1555ms,실측,2026-12-15,클라우드 컨테이너 실제 API,data/eval/view-results.json
+VIEW,수정 후 장당 비용(추정),0.0020,USD,17,수정 전 0.0084,실측,2026-12-15,클라우드 컨테이너 실제 API,data/eval/view-results.json
+VIEW,새 사진 독립 확인 정확도,55.6,%,9,CI95 26.7–81.1 · 냉난방1/1 인터넷2/2 청소2/2 기타0/4,실측,2026-12-15,클라우드 컨테이너 실제 API,data/eval/view-results-holdout.json
+VIEW,새 사진 평균 분석시간,1277,ms,9,p90 1551ms,실측,2026-12-15,클라우드 컨테이너 실제 API,data/eval/view-results-holdout.json
+VIEW,수정 후 누적 정확도,46.2,%,26,CI95 28.8–64.5,실측,2026-12-15,클라우드 컨테이너 실제 API,view-results.json+view-results-holdout.json
+VIEW,수정 후 누적 정확도('기타' 제외·보조지표),75.0,%,16,CI95 50.5–89.8 · '기타'는 0/10,실측,2026-12-15,클라우드 컨테이너 실제 API,view-results.json+view-results-holdout.json
 VIEW,신고 처리 프로세스 자동 테스트,통과,,,접수·마스킹·상태변경·삭제·메일·400/429/403,실측,2026-12-15,클라우드 컨테이너,tests/admin.test.mjs·api.test.mjs·e2e/audit.cjs
-전체,회귀 테스트 통과,92/92,건,92,단위·API 43 + e2e 49,실측,2026-12-15,클라우드 컨테이너 Node v22·Chromium,data/eval/regression-results.json
+전체,회귀 테스트 통과,93/93,건,93,단위·API 44 + e2e 49,실측,2026-12-15,클라우드 컨테이너 Node v22·Chromium,data/eval/regression-results.json
 전체,개인정보 마스킹,10/10 (오탐 0/6),건,16,자체 작성 문장,실측,2026-12-14,클라우드 컨테이너,커밋 6c09ad3 offline-results.json
 데이터구축,TALK 평가 문항,100,문항,,개발셋 42 + 홀드아웃 58(거절형 16),데이터 구축,2026-12-15,,data/eval/talk-questions.json
 데이터구축,PICK 가상 학습자 프로필,50,명,,업종·직무·경력·요구·이력,데이터 구축,2026-12-15,,data/eval/pick/profiles.json

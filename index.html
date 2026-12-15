@@ -3370,7 +3370,7 @@ async function analyzeImg(input){
       while(true){const{done,value}=await reader2.read();if(done)break;const lines=dec.decode(value).split('\n');for(const line of lines){if(!line.startsWith('data:'))continue;const d=line.slice(5).trim();if(d==='[DONE]')continue;try{const j=JSON.parse(d);if(j.type==='content_block_delta'&&j.delta?.text){full+=j.delta.text;}}catch(e){}}}
       vr.innerHTML=`<div style="background:var(--c2);border-radius:10px;padding:10px 12px;font-size:18px;color:var(--t1);">🤖 ${full.replace(/\n/g,'<br>')}</div>`;
       var catMap=[['전기','조명'],['냉난방'],['파손'],['인터넷'],['청소','위생'],['기타']];
-      var matchIdx=catMap.findIndex(function(kws){return kws.some(function(k){return full.includes(k);});});
+      var _ty=(full.match(/유형\s*[:：]\s*([^\n]+)/)||[])[1]||full;var matchIdx=catMap.findIndex(function(kws){return kws.some(function(k){return _ty.includes(k);});});
       if(matchIdx>=0){
         var btns=document.querySelectorAll('.repty');
         if(btns[matchIdx])btns[matchIdx].click();

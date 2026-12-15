@@ -117,6 +117,14 @@ test('chat: 이미지 질문과 simple 호출은 분류를 거치지 않는다',
   assert.equal(calls.length, 1);
 });
 
+test('chat: 사진 분석은 TALK 지시문이 아닌 불편신고 전용 지시문을 쓴다', async () => {
+  calls = []; failClassify = false;
+  await chat(req('/api/chat', { message: '이 사진의 불편 신고 유형을 분류해주세요.', history: [], simple: true, image: { data: 'abc', media_type: 'image/png' } }));
+  assert.equal(calls.length, 1);
+  assert.match(calls[0].body.system, /시설 불편신고 접수 도우미/);
+  assert.match(calls[0].body.system, /거절하지 마세요/);
+});
+
 test('chat: message가 없으면 400, GET이면 405', async () => {
   assert.equal((await chat(req('/api/chat', {}))).status, 400);
   assert.equal((await chat(new Request('http://x/api/chat'))).status, 405);
