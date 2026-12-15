@@ -56,6 +56,44 @@ if mb and ma and da:
     table('표 T6. 다국어 수정 전후(D, 각 2회 반복, 95% CI)', ['평가셋', '지표', '수정 전', '수정 후'], rows,
           '독립 다국어 24문항은 수정 전에 작성·고정. 수정 전 160문항 값은 본 ablation(D)의 결과. 수정 후 남은 문제: 일부 식사시간 외국어 질문 거절, 중국어 반려동물 질문에 근거 없는 답(2/2), "감사합니다 영어로 번역" 요청에 번역 응답(범위 밖 기준 오답), 카드 할부 질문 1/2 근거 없는 답.', 'TALK')
 
+# ── 선택 실험: 3회 반복 일관성 ──
+r3 = opt('d-repeat3-results.json')
+if r3:
+    by = {}
+    for r in r3['rows']:
+        d = by.setdefault(r['id'], {'src': r['src'], 'kind': r['kind'], 'p': []}); d['p'].append(1 if r['pass'] else 0)
+    def cons(f):
+        q = [v for v in by.values() if f(v)]; c = [v for v in q if len(set(v['p'])) == 1]
+        runs = [x for v in q for x in v['p']]
+        return [len(q), f"{sum(runs)/len(runs)*100:.1f}%", f"{len(c)/len(q)*100:.1f}% ({len(c)}/{len(q)})", sum(1 for v in q if all(v['p'])), sum(1 for v in q if not any(v['p']))]
+    rows = [['전체 184', *cons(lambda v: True)], ['기존 100', *cons(lambda v: v['src'] == 'v1')], ['신규 60', *cons(lambda v: v['src'] == 'v2')], ['독립 다국어 24', *cons(lambda v: v['src'] == 'ml')]]
+    shaky = ' '.join(f"{k}({v['kind']}:{''.join(map(str, v['p']))})" for k, v in by.items() if len(set(v['p'])) > 1)
+    never = ' '.join(f"{k}({v['kind']})" for k, v in by.items() if not any(v['p']))
+    S3 = r3['summary']['D']
+    table('표 T7. 운영 방식(D) 3회 반복 일관성 (다국어 수정 후 코드)', ['문항군', '문항 수', '정답률(552회 실행 기준)', '3회 채점 일치', '항상 정답', '항상 오답'], rows,
+          f"전체 정답률(문항 평균, 95% CI) {CI(S3['accuracy'])} · 질문당 ${S3['avgCostUSD']:.5f} · 평균 {S3['avgMs']/1000:.2f}초 · p95 {S3['p95Ms']/1000:.2f}초 · 오류 {S3['errors']}건. 흔들린 문항: {shaky}. 항상 오답: {never}.", 'TALK')
+
+# ── 선택 실험: 지식 크기 ──
+kb = opt('kb-size-results.json')
+if kb:
+    KS = kb['summary']; base = KS['F']
+    table('표 T8. 지식 크기별 비용·지연·정확도(같은 모델·같은 질문, 스트리밍 없이 전체 응답 시간)', ['조건', '구성', '평균 입력토큰', '질문당 비용', 'F 대비 비용', '평균 응답', 'p50', 'p90', '정확도', '근거없음 응답'],
+          [[c, kb['meta']['configs'][c], round(v['avgTokIn']), f"${v['costUSD']:.5f}", f"{v['costUSD']/base['costUSD']*100:.0f}%", f"{v['avgMs']/1000:.2f}초", f"{v['p50Ms']/1000:.2f}초", f"{v['p90Ms']/1000:.2f}초", P(v['accuracy']), v['refusals']] for c, v in KS.items()],
+          kb['meta']['note'] + f" 문항 {len(kb['meta']['questions'])}개 × 1회.", 'TALK')
+
+# ── 선택 실험: R3 가중치 민감도 ──
+sv = opt('r3-sensitivity.json')
+if sv:
+    b = sv['bootstrapSelection']
+    table('표 P9. R3 가중치 민감도(AI 호출 없음)', ['분석', '결과'], [
+        ['선택 가중치(개발 50명 최적)', f"α={sv['meta']['chosen']['a']} β={sv['meta']['chosen']['b']} γ={sv['meta']['chosen']['g']} · 개발 {P(sv['chosen']['dev'])} · 독립 {P(sv['chosen']['test'])}"],
+        ['부트스트랩 1,000회 재선택 빈도 상위', ' · '.join(f"{t['w']} {P(t['share'])}" for t in b['top'][:4])],
+        ['재선택 가중치의 독립셋 NDCG@5 (5%·중앙·95%)', f"{P(b['chosenTestNdcg']['p5'])} · {P(b['chosenTestNdcg']['median'])} · {P(b['chosenTestNdcg']['p95'])}"],
+        ['이웃 가중치(각 ±0.1) 독립셋 범위', f"{P(min(x['test'] for x in sv['neighbors']))} ~ {P(max(x['test'] for x in sv['neighbors']))}"],
+        ['66개 중 R1(47.9%) 초과 비율', f"{P(sv['share']['beatR1'])} (텍스트 포함 가중치만 {P(sv['share']['beatR1_withText'])})"],
+        ['66개 중 BM25 초과 비율', P(sv['share']['beatBM25'])],
+        ['γ(텍스트 가중치)별 독립셋 평균', ' · '.join(f"{c['v']}:{P(c['testMean'])}" for c in sv['curves']['gamma'])]], '독립 30명 수치는 분석용이며 가중치 선택에는 사용하지 않음.', 'PICK')
+
 # ── PICK ──
 pk = rd('pick-v2-results.json'); E = pk['engine']; pm = pk['meta']
 md.append('\n## 2. PICK 비교 실험(엔진 단독 · End-to-End · R3)\n')
