@@ -40,6 +40,22 @@ table('표 T4. 구성요소별 효과(같은 문항끼리 짝지은 차이, 95% 
 cd = [[c, CI(S[c]['clsTop1']), CI(S[c]['clsTop2'])] for c in ['C', 'D']]
 table('표 T5. 질문 분류 정확도(분기형 C·D, 답변형 질문)', ['조건', '1순위 분야 일치', '2개 안에 포함'], cd, None, 'TALK')
 
+# ── 다국어 수정 전후 (D 운영 방식) ──
+def opt(f):
+    p = os.path.join(V2, f); return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else None
+mb, ma, da = opt('ml-before-results.json'), opt('ml-after-results.json'), opt('d-after-mlfix-results.json')
+if mb and ma and da:
+    md.append('\n### 다국어 잘못된 거절 수정(답변 규칙 \'한국어로 답변\' → 요청 언어 우선) 전후\n')
+    rows = []
+    for k, lab in [('accuracy', '전체'), ('general', '답변형'), ('refuseLenient', '근거없음형 안내(완화)'), ('falseRefusalRate', '잘못된 거절률')]:
+        rows.append(['독립 다국어 24문항 · D', lab, CI(mb['summary']['D'][k]), CI(ma['summary']['D'][k])])
+    for k, lab in [('accuracy', '전체'), ('accuracyV1', '기존 100'), ('accuracyV2', '신규 60'), ('general', '일반'), ('refuseLenient', '범위 밖(완화)'), ('refuseStrict', '범위 밖(엄격)'), ('falseRefusalRate', '잘못된 거절률')]:
+        rows.append(['기존 160문항 · D', lab, CI(S['D'][k]), CI(da['summary']['D'][k])])
+    rows.append(['기존 160문항 · D', '다국어 10문항', CI(S['D']['byKind']['다국어']), CI(da['summary']['D']['byKind']['다국어'])])
+    rows.append(['기존 160문항 · D', '질문당 비용·평균 응답', f"${S['D']['avgCostUSD']:.5f} · {S['D']['avgMs']/1000:.2f}초", f"${da['summary']['D']['avgCostUSD']:.5f} · {da['summary']['D']['avgMs']/1000:.2f}초"])
+    table('표 T6. 다국어 수정 전후(D, 각 2회 반복, 95% CI)', ['평가셋', '지표', '수정 전', '수정 후'], rows,
+          '독립 다국어 24문항은 수정 전에 작성·고정. 수정 전 160문항 값은 본 ablation(D)의 결과. 수정 후 남은 문제: 일부 식사시간 외국어 질문 거절, 중국어 반려동물 질문에 근거 없는 답(2/2), "감사합니다 영어로 번역" 요청에 번역 응답(범위 밖 기준 오답), 카드 할부 질문 1/2 근거 없는 답.', 'TALK')
+
 # ── PICK ──
 pk = rd('pick-v2-results.json'); E = pk['engine']; pm = pk['meta']
 md.append('\n## 2. PICK 비교 실험(엔진 단독 · End-to-End · R3)\n')

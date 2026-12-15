@@ -13,12 +13,13 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => (
 if (!process.env.ANTHROPIC_API_KEY) { console.error('ANTHROPIC_API_KEY 가 필요합니다.'); process.exit(1); }
 const REPEAT = Math.max(1, Number(args.repeat) || 2);
 const SETS = String(args.sets || 'v1,v2').split(',');
-const CFG = ['A', 'B', 'C', 'D'];
-const ORDERS = [['A', 'B', 'C', 'D'], ['B', 'C', 'D', 'A'], ['C', 'D', 'A', 'B'], ['D', 'A', 'B', 'C']];
+const CFG = String(args.cfgs || 'A,B,C,D').split(','); // 일부 조건만 실행 가능(예: --cfgs D)
+const ORDERS = CFG.map((_, i) => [...CFG.slice(i), ...CFG.slice(0, i)]); // 라틴 방격(조건 수만큼 순환)
 const read = (f) => JSON.parse(fs.readFileSync(new URL('../data/eval/' + f, import.meta.url), 'utf8'));
 let qs = [];
 if (SETS.includes('v1')) qs.push(...read('talk-questions.json').questions.map((q) => ({ ...q, src: 'v1', kind: q.type === 'refuse' ? '범위외' : q.cat === '과정·일정' ? '과정일정' : '일반' })));
 if (SETS.includes('v2')) qs.push(...read('talk-questions-v2.json').questions.map((q) => ({ ...q, src: 'v2' })));
+if (SETS.includes('ml')) qs.push(...read('talk-questions-ml.json').questions.map((q) => ({ ...q, src: 'ml' })));
 qs = qs.slice(0, Number(args.limit) || undefined);
 const isCourse = (q) => q.cat === '과정·일정' && q.type === 'answer';
 
@@ -61,7 +62,7 @@ let k = 0;
 for (let rep = 1; rep <= REPEAT; rep++) {
   for (let qi = 0; qi < qs.length; qi++) {
     const q = qs[qi];
-    for (const cfg of ORDERS[(qi + rep - 1) % 4]) {
+    for (const cfg of ORDERS[(qi + rep - 1) % ORDERS.length]) {
       const r = await run(cfg, q);
       const j = judge(q, r);
       const c = cfg === 'C' || cfg === 'D' ? judgeCls(q, r.category) : null;
@@ -118,7 +119,7 @@ function pairDiff(a, b, f = F.all, field = 'pass') { // 같은 문항끼리 짝�
   const d = ids.map((id) => ma.get(id) - mb.get(id)); return boot(d);
 }
 const compare = {};
-for (const [a, b, label] of [['B', 'A', '추측 방지 효과(B−A)'], ['C', 'B', '분기형 선별 효과(C−B)'], ['D', 'C', '재확인 효과(D−C)'], ['D', 'A', '전체 효과(D−A)']]) {
+for (const [a, b, label] of [['B', 'A', '추측 방지 효과(B−A)'], ['C', 'B', '분기형 선별 효과(C−B)'], ['D', 'C', '재확인 효과(D−C)'], ['D', 'A', '전체 효과(D−A)']].filter(([a, b]) => CFG.includes(a) && CFG.includes(b))) {
   compare[label] = { accuracy: pairDiff(a, b), general: pairDiff(a, b, F.general), refuse: pairDiff(a, b, F.refuse), v2: pairDiff(a, b, F.v2),
     tokInReduction: 1 - summary[a].avgTokIn / summary[b].avgTokIn, costReduction: 1 - summary[a].avgCostUSD / summary[b].avgCostUSD, latencyReduction: 1 - summary[a].avgMs / summary[b].avgMs };
 }
@@ -132,16 +133,17 @@ const out = {
     elapsedSec: Math.round((Date.now() - t0) / 1000) },
   summary, compare
 };
+const OUTP = typeof args.out === 'string' ? args.out.replace(/[^\w-]/g, '') : 'talk-ablation'; // 결과 파일 이름 앞부분
 const dir = new URL('../data/eval/v2/', import.meta.url); fs.mkdirSync(dir, { recursive: true });
-fs.writeFileSync(new URL('talk-ablation-results.json', dir), JSON.stringify({ ...out, rows }, null, 1));
+fs.writeFileSync(new URL(OUTP + '-results.json', dir), JSON.stringify({ ...out, rows }, null, 1));
 const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
 const cols = ['rep', 'cfg', 'id', 'src', 'kind', 'cat', 'type', 'q', 'pass', 'strict', 'falseRefusal', 'refusal', 'why', 'ms', 'firstMs', 'tokIn', 'tokOut', 'calls', 'category', 'clsSource', 'clsTop1', 'clsTop2', 'answer'];
-fs.writeFileSync(new URL('talk-ablation-rows.csv', dir), '﻿' + cols.join(',') + '\n' + rows.map((r) => cols.map((c) => esc(r[c])).join(',')).join('\n'));
+fs.writeFileSync(new URL(OUTP + '-rows.csv', dir), '﻿' + cols.join(',') + '\n' + rows.map((r) => cols.map((c) => esc(r[c])).join(',')).join('\n'));
 // 사람 검수용: 1회차 답변을 문항별로 나란히, 검수 칸은 비워 둠
 const rcols = ['id', 'src', 'kind', 'type', 'q', '정답 근거(필수 키워드)', ...CFG.flatMap((c) => [`${c}_자동채점`, `${c}_답변`, `${c}_사실관계(O/X)`, `${c}_완전성(1-3)`, `${c}_근거일치(O/X)`]), '검수 메모'];
 const rev = qs.map((q) => { const g = (c) => rows.find((r) => r.rep === 1 && r.cfg === c && r.id === q.id) || {};
   return [q.id, q.src, q.kind, q.type, q.q, (q.must || []).map((x) => x.join('|')).join(' / ') || (q.type === 'refuse' ? '근거 부족 안내가 정답' : ''), ...CFG.flatMap((c) => [g(c).pass ? 'O' : 'X', g(c).answer, '', '', '']), ''].map(esc).join(','); });
-fs.writeFileSync(new URL('talk-ablation-review.csv', dir), '﻿' + rcols.map(esc).join(',') + '\n' + rev.join('\n'));
+fs.writeFileSync(new URL(OUTP + '-review.csv', dir), '﻿' + rcols.map(esc).join(',') + '\n' + rev.join('\n'));
 const P = (x) => (x == null ? '—' : (x * 100).toFixed(1) + '%');
 console.log('\n방식 | 전체 | 일반 | 과정 | 범위외(완화/엄격) | 잘못된거절 | 입력토큰 | 호출 | 비용 | 평균ms | p95');
 for (const c of CFG) { const s = summary[c]; console.log(`${c} | ${P(s.accuracy.mean)} | ${P(s.general.mean)} | ${P(s.course.mean)} | ${P(s.refuseLenient.mean)}/${P(s.refuseStrict.mean)} | ${P(s.falseRefusalRate.mean)} | ${Math.round(s.avgTokIn)} | ${s.avgCalls.toFixed(2)} | $${s.avgCostUSD.toFixed(5)} | ${Math.round(s.avgMs)} | ${s.p95Ms}`); }
