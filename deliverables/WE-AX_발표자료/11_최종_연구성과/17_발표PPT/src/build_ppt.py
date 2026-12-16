@@ -264,7 +264,7 @@ for i, (n_, d_) in enumerate(STATS):
     card(sx, 134, sw_, 32, f'근거{i+1}')
     text(sx + 4, 136, sw_ - 8, 15, n_, size=32, font=F_BLK, color=NAVY, check=False, name=f'근거{i+1}-수치')
     text(sx + 4, 153, sw_ - 8, 9, d_, size=14, color=SUB, name=f'근거{i+1}-설명')
-text(LX, 168.5, LW, 5, '¹ 연수원 내부 자료(2026 사내 AX 챌린지 발표) — 집계 기준연도 확인 필요   ² 석사논문 4-1절 문의 이력(개인정보 가림, 평가에는 미사용)',
+text(LX, 168.5, LW, 5, '¹ 연수원 내부 자료(2026 사내 AX 챌린지 발표, 매년 약 3만 명 수준)   ² 석사논문 4-1절 문의 이력(개인정보 가림, 평가에는 미사용)',
      size=10.5, color=SUB, name='출처')
 RX = LX + LW + 8; RW = W - M - RX
 card(RX, 35, RW, 70, '연구목표-카드')
@@ -287,7 +287,7 @@ for i, (t_, who, col) in enumerate(FLOW):
     box(RX + 5, fy, 1.4, 8, fill=col, name=f'협력{i+1}-선')
     text(RX + 9, fy, RW - 36, 8, f'{i+1}  {t_}', size=15, font=F_SEMI, anchor='m', name=f'협력{i+1}')
     text(RX + RW - 27, fy, 20, 8, who, size=12, font=F_XB, color=col, align='r', anchor='m', check=False, name=f'협력{i+1}-주체')
-text(RX + 5, 161, RW - 10, 15, [[('지도교수 정기 연구지도 6회', {'font': F_XB, 'color': PICK})], [('2026.9.22~10.27 · Zoom · 논문 지도·기술 자문', {'size': 12, 'color': SUB})]],
+text(RX + 5, 161, RW - 10, 15, [[('지도교수 정기 연구지도 6회', {'font': F_XB, 'color': PICK})], [('Zoom · 논문 지도 · 알고리즘 기술 자문', {'size': 12, 'color': SUB})]],
      size=15, ls=1.1, name='산학협력-실적')
 notes(s, 40, '연수원은 연간 약 3만 명이 이용하는 현장입니다. 현장의 불편은 세 가지였습니다.\n'
       '반복되는 행정문의와 업무시간 외 공백, 외국인 연수생의 언어 장벽. 223개 과정 중 나에게 맞는 과정 찾기. 그리고 넓은 캠퍼스에서의 길찾기와 위험요인 신고입니다.\n'
