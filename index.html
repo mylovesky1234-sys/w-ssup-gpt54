@@ -3489,7 +3489,7 @@ async function send(){
     while(true){
       const{done,value}=await reader.read();
       if(done)break;
-      const lines=dec.decode(value).split('\n');
+      const lines=sseLines(dec,value);
       for(const line of lines){
         if(!line.startsWith('data:'))continue;
         const d=line.slice(5).trim();
@@ -3558,7 +3558,7 @@ async function doMsgAct(type,bid,btn){
     const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:pm,history:[],simple:true})});
     if(!res.ok)return;
     const reader=res.body.getReader();const dec=new TextDecoder();let full='';
-    while(true){const{done,value}=await reader.read();if(done)break;const lines=dec.decode(value).split('\n');for(const line of lines){if(!line.startsWith('data:'))continue;const d=line.slice(5).trim();if(d==='[DONE]')continue;try{const j=JSON.parse(d);if(j.type==='content_block_delta'&&j.delta?.text){full+=j.delta.text;el.innerHTML=full.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');scr();}}catch(e){}}}
+    while(true){const{done,value}=await reader.read();if(done)break;const lines=sseLines(dec,value);for(const line of lines){if(!line.startsWith('data:'))continue;const d=line.slice(5).trim();if(d==='[DONE]')continue;try{const j=JSON.parse(d);if(j.type==='content_block_delta'&&j.delta?.text){full+=j.delta.text;el.innerHTML=full.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');scr();}}catch(e){}}}
   }catch(e){
   }finally{
     el.dataset.busy='0';
@@ -3582,7 +3582,7 @@ async function doLang(lang,bid,btn){
     const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:`Translate to ${lname} (reply ONLY with the translation, no explanation):\n${orig}`,history:[],simple:true})});
     if(!res.ok)return;
     const reader=res.body.getReader();const dec=new TextDecoder();let full='';
-    while(true){const{done,value}=await reader.read();if(done)break;const lines=dec.decode(value).split('\n');for(const line of lines){if(!line.startsWith('data:'))continue;const d=line.slice(5).trim();if(d==='[DONE]')continue;try{const j=JSON.parse(d);if(j.type==='content_block_delta'&&j.delta?.text){full+=j.delta.text;el.innerHTML=full.replace(/\n/g,'<br>');scr();}}catch(e){}}}
+    while(true){const{done,value}=await reader.read();if(done)break;const lines=sseLines(dec,value);for(const line of lines){if(!line.startsWith('data:'))continue;const d=line.slice(5).trim();if(d==='[DONE]')continue;try{const j=JSON.parse(d);if(j.type==='content_block_delta'&&j.delta?.text){full+=j.delta.text;el.innerHTML=full.replace(/\n/g,'<br>');scr();}}catch(e){}}}
   }catch(e){
   }finally{
     el.dataset.busy='0';
@@ -3590,6 +3590,8 @@ async function doLang(lang,bid,btn){
   }
 }
 
+/* 스트리밍 응답이 조각나 도착해도 줄이 잘리지 않도록 남은 부분을 다음 조각과 합쳐 처리 */
+function sseLines(dec,value){dec._b=(dec._b||'')+dec.decode(value,{stream:true});var a=dec._b.split('\n');dec._b=a.pop();return a;}
 async function analyzeImg(input){
   if(!input.files||!input.files[0])return;
   const file=input.files[0];
@@ -3601,7 +3603,7 @@ async function analyzeImg(input){
     try{
       const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'이 이미지를 보고 불편 신고 유형을 분류해주세요. (전기·조명/냉난방/시설파손/인터넷/청소·위생/기타 중 하나) 그리고 문제 상황을 2줄로 설명해주세요.'+getLangPrompt(),history:[],simple:true,image:{data:b64,media_type:file.type}})});
       const reader2=res.body.getReader();const dec=new TextDecoder();let full='';
-      while(true){const{done,value}=await reader2.read();if(done)break;const lines=dec.decode(value).split('\n');for(const line of lines){if(!line.startsWith('data:'))continue;const d=line.slice(5).trim();if(d==='[DONE]')continue;try{const j=JSON.parse(d);if(j.type==='content_block_delta'&&j.delta?.text){full+=j.delta.text;}}catch(e){}}}
+      while(true){const{done,value}=await reader2.read();if(done)break;const lines=sseLines(dec,value);for(const line of lines){if(!line.startsWith('data:'))continue;const d=line.slice(5).trim();if(d==='[DONE]')continue;try{const j=JSON.parse(d);if(j.type==='content_block_delta'&&j.delta?.text){full+=j.delta.text;}}catch(e){}}}
       vr.innerHTML=`<div style="background:var(--c2);border-radius:10px;padding:10px 12px;font-size:18px;color:var(--t1);">🤖 ${full.replace(/\n/g,'<br>')}</div>`;
       var catMap=[['전기','조명'],['냉난방'],['파손'],['인터넷'],['청소','위생'],['기타']];
       var _ty=(full.match(/유형\s*[:：]\s*([^\n]+)/)||[])[1]||full;var matchIdx=catMap.findIndex(function(kws){return kws.some(function(k){return _ty.includes(k);});});
@@ -3874,7 +3876,7 @@ async function aiWayFind(){
     const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:prompt,history:[],simple:true})});
     const reader=r.body.getReader();const dec=new TextDecoder();let full='';
     while(true){const{done,value}=await reader.read();if(done)break;
-      dec.decode(value).split('\n').forEach(function(line){if(line.startsWith('data: ')){try{const j=JSON.parse(line.slice(6));if(j.type==='content_block_delta'&&j.delta&&j.delta.text){full+=j.delta.text;res.innerHTML=closeBtnHtml+'<div style="line-height:1.9;">'+full.replace(/\*\*/g,'').replace(/\n/g,'<br>')+'</div>';}}catch(e){}}});
+      sseLines(dec,value).forEach(function(line){if(line.startsWith('data: ')){try{const j=JSON.parse(line.slice(6));if(j.type==='content_block_delta'&&j.delta&&j.delta.text){full+=j.delta.text;res.innerHTML=closeBtnHtml+'<div style="line-height:1.9;">'+full.replace(/\*\*/g,'').replace(/\n/g,'<br>')+'</div>';}}catch(e){}}});
     }
     // 지도에서 관련 건물 핀 강조
     const known=Object.keys(ROUTE_DATA).find(k=>dest.includes(k)||k.includes(dest));
