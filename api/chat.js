@@ -266,6 +266,17 @@ function courseEvidence(message) {
 
 // ── 근거 부족 처리 + 출처 표시 ─────────────────────────────────────
 const NO_EVIDENCE = '[[근거없음]]';
+// 외국어 답변 중 모델이 표시를 번역해 내보내는 경우가 있어(예: 일본어 "[[近拠なし]]") 맨 앞의 짧은 [[...]] 표시는 모두 근거 없음으로 본다.
+// 'answer' = 일반 답변, 'marker' = 근거 없음 표시, 'wait' = 아직 판단할 글자가 부족함
+function markerState(t) {
+  if (!t) return 'wait';
+  if (t[0] !== '[') return 'answer';
+  if (t.length === 1) return 'wait';
+  if (t[1] !== '[') return 'answer';
+  const e = t.indexOf(']]');
+  if (e < 0) return t.length > 24 ? 'answer' : 'wait';
+  return e - 2 <= 12 ? 'marker' : 'answer';
+}
 const STANDARD_MSG = {
   ko: '죄송해요. 제가 가진 안내 자료에서는 이 질문의 정확한 답을 찾지 못했어요.\n잘못된 정보를 드리지 않기 위해 추측해서 답하지 않을게요.\n\n📞 담당 사무실: 봉사관 203호 031-490-1257\n☎️ 대표 전화: 031-490-1472\n🌐 ssup.kosmes.or.kr\n\n담당자에게 문의하시면 정확하게 안내받으실 수 있어요 😊',
   en: "Sorry, I couldn't find a reliable answer to this in my reference materials.\nTo avoid giving you wrong information, I won't guess.\n\n📞 Office (Bongsa Hall 203): 031-490-1257\n☎️ Main line: 031-490-1472\n🌐 ssup.kosmes.or.kr\n\nPlease contact the staff for an accurate answer 😊",
@@ -340,7 +351,7 @@ async function retryWithFullKnowledge(messages, _u, lang) {
     const j = await r.json();
     const text = (j.content || []).map((c) => c.text || '').join('').trim();
     const usage = { in: j.usage?.input_tokens || 0, out: j.usage?.output_tokens || 0 };
-    if (!text || text.startsWith(NO_EVIDENCE)) return { text: '', ...usage };
+    if (!text || markerState(text) === 'marker') return { text: '', ...usage };
     return { text, ...usage };
   } catch {
     return { text: '', in: 0, out: 0 };
@@ -661,9 +672,10 @@ export default async function handler(req) {
         if (decided) { if (!refused) ctrl.enqueue(chunk); return; }
         held.push(chunk);
         const t = text.trim();
-        if (t && !NO_EVIDENCE.startsWith(t.slice(0, NO_EVIDENCE.length))) {
+        const st = markerState(t);
+        if (st === 'answer') {
           decided = true; held.forEach((c) => ctrl.enqueue(c)); held.length = 0;       // 일반 답변
-        } else if (t.startsWith(NO_EVIDENCE)) {
+        } else if (st === 'marker') {
           decided = true; held.length = 0;
           // 분류가 일부 근거만 골라 줬을 수 있으니, 거절하기 전에 전체 지식으로 한 번 더 확인한다.
           const again = noRetry ? { text: '', in: 0, out: 0 } : await retryWithFullKnowledge(messages, clsUsage, lang);
