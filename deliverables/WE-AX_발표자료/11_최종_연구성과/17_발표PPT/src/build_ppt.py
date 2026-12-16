@@ -542,8 +542,10 @@ for i, (cno, ttl, col, key, cap, scope) in enumerate(CASES):
         chip(px_ + 1, py_ + 1, '개선 전', RED, size=11, name='CASE01-개선전표시')
         chip(px_ + bw_ + 3, py_ + 1, '개선 후', VIEW, size=11, name='CASE01-개선후표시')
     elif i == 1:
-        picture(os.path.join(A, 'field-robot.png'), px_, py_, pxw, PH6, name='CASE02-안내로봇')
-        chip(px_ + 1, py_ + 1, '교체 필요: 로봇 전체 모습', GOLD, size=10.5, color=NAVY, name='CASE02-교체필요')
+        import sys; sys.path.insert(0, HERE); from photo_fit import fit_blur
+        rp = fit_blur(os.path.join(A, 'field-robot-crop.jpg'), pxw / PH6, os.path.join(HERE, '_robot_fit_ppt.png'), inset=0, scale=1.0)
+        picture(rp, px_, py_, pxw, PH6, name='CASE02-안내로봇')
+        chip(px_ + 1, py_ + 1, '제조AI 교육센터 안내로봇', NAVY, size=10.5, name='CASE02-사진설명')
     else:
         box(px_, py_, pxw, PH6, fill='#F7F2FF', line=PICK, lw=0.4, r=2, dash=True, name='CASE03-사진자리')
         text(px_ + 3, py_, pxw - 6, PH6, [[('사진 삽입 위치', {'font': F_XB, 'size': 14, 'color': PICK})], 'AI 업무자동화 연수 현장'],

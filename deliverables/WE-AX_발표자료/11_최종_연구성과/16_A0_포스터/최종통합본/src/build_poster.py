@@ -670,8 +670,10 @@ for i, (cno, ttl, col, keynum, cap) in enumerate(CASES):
             chip(cx + cw3 * 0.56 + 3, yy_ + 1, k_, RED if k_ == '개선 전' else VIEW, size=17, name=f'CASE01-{k_}-표시')
         chip(cx + 1, py_ + 1, 'W-SSUP 사진 신고 화면(시연)', NAVY, size=17, name='CASE01-화면-표시')
     elif i == 1:
-        _, dpi = picture(os.path.join(A, 'field-robot.png'), cx, py_, cw3, PH_H, name='CASE02-사진-안내로봇'); DPI['CASE02 안내로봇'] = dpi
-        chip(cx + 1, py_ + 1, '교체 필요: 안내로봇 전체 모습 사진', GOLD, size=17, color=NAVY, name='CASE02-교체권장')
+        import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from photo_fit import fit_blur
+        rp = fit_blur(os.path.join(A, 'field-robot-crop.jpg'), cw3 / PH_H, os.path.join(os.path.dirname(os.path.abspath(__file__)), '_robot_fit_poster.png'), inset=0, scale=1.0)
+        _, dpi = picture(rp, cx, py_, cw3, PH_H, name='CASE02-사진-안내로봇'); DPI['CASE02 안내로봇'] = dpi
+        chip(cx + 1, py_ + 1, '제조AI 교육센터 안내로봇', NAVY, size=17, name='CASE02-사진설명')
     else:
         box(cx, py_, cw3, PH_H, fill='#F7F2FF', line=PICK, lw=0.6, r=2, dash=True, name='CASE03-사진자리')
         text(cx + 4, py_, cw3 - 8, PH_H, [[('사진 삽입 위치', {'font': F_XB, 'size': 22, 'color': PICK})], '실제 AI 업무자동화 연수 현장', '(강의 장면 · 실습 화면)'],
