@@ -23,13 +23,13 @@ b,strong{font-weight:700}
 .t{color:var(--talk)}.p{color:var(--pick)}.v{color:var(--view)}
 
 /* header */
-header{background:linear-gradient(120deg,#101A3D 0%,#1A2A5E 70%,#22357A 100%);color:#fff;padding:13mm 18mm 11mm;position:relative}
+header{background:linear-gradient(120deg,#101A3D 0%,#1A2A5E 70%,#22357A 100%);color:#fff;padding:9mm 18mm 9mm;position:relative}
 header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3.2mm;background:linear-gradient(90deg,var(--talk) 0 33.3%,var(--pick) 33.3% 66.6%,var(--view) 66.6%)}
 .hrow{display:grid;grid-template-columns:262mm 1fr 92mm;gap:14mm;align-items:start}
 .pill{display:inline-block;border:.6mm solid rgba(255,255,255,.7);border-radius:20mm;padding:1.2mm 6mm;font-size:5.4mm;font-weight:700;letter-spacing:.5mm}
-.logo{font-size:47mm;font-weight:900;letter-spacing:-1.5mm;line-height:1;margin:5mm 0 2mm}
+.logo{font-size:40mm;font-weight:900;letter-spacing:-1.5mm;line-height:1;margin:5mm 0 2mm}
 .logo-sub{font-size:5.6mm;color:#B9C4E6}
-.slogan{font-size:10mm;font-weight:800;line-height:1.3;margin-top:6mm}
+.slogan{font-size:10mm;font-weight:800;line-height:1.3;margin-top:4mm}
 .slogan span{color:var(--gold)}
 .title{font-size:15.5mm;font-weight:800;line-height:1.25;letter-spacing:-.3mm}
 .title em{font-style:normal;color:var(--gold)}
@@ -47,15 +47,15 @@ header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3.2mm;b
 .affil{position:absolute;right:18mm;top:5mm;font-size:4.6mm;color:#B9C4E6}
 
 /* key numbers */
-.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:6mm;padding:9mm 18mm 0}
-.kpi{background:#fff;border-radius:4mm;padding:5mm 6mm 5mm;border-top:2.2mm solid var(--c);box-shadow:0 .6mm 2mm rgba(20,33,74,.08)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:6mm;padding:3mm 18mm 0}
+.kpi{background:#fff;border-radius:4mm;padding:4mm 6mm 4mm;border-top:2.2mm solid var(--c);box-shadow:0 .6mm 2mm rgba(20,33,74,.08)}
 .kpi .lb{font-size:5.2mm;font-weight:700;color:var(--c)}
 .kpi .num{font-size:15mm;font-weight:900;letter-spacing:-.6mm;line-height:1.1;margin:1mm 0}
 .kpi .num small{font-size:8mm;font-weight:800}
 .kpi .cd{font-size:5.3mm;color:var(--sub);line-height:1.35}
 
 /* grid */
-main{flex:1;display:flex;flex-direction:column;gap:8mm;padding:8mm 18mm 0}
+main{flex:1;display:flex;flex-direction:column;gap:5mm;padding:4mm 18mm 0}
 .row{display:grid;gap:7mm}
 .card{background:#fff;border-radius:4mm;padding:6mm 7mm;box-shadow:0 .6mm 2mm rgba(20,33,74,.08);display:flex;flex-direction:column;min-width:0}
 h2{display:flex;align-items:center;gap:3.5mm;font-size:10mm;font-weight:800;letter-spacing:-.3mm;margin-bottom:4mm;line-height:1.15}
@@ -110,7 +110,7 @@ td:first-child{text-align:left;font-weight:700}
 .case .k{font-size:4.6mm;font-weight:800;color:var(--red)}
 .case h4{font-size:6.8mm;font-weight:800;line-height:1.25}
 .case p{font-size:5.6mm;line-height:1.35}
-.ba{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6mm}
+.ba{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6mm}
 .ba figure{position:relative}
 .ba img{width:100%;aspect-ratio:1.23;object-fit:cover;border-radius:1.6mm;display:block}
 .ba figcaption{position:absolute;left:1.5mm;bottom:1.5mm;font-size:4.4mm;font-weight:800;color:#fff;background:rgba(224,36,94,.92);border-radius:1mm;padding:0 1.4mm}
@@ -134,6 +134,15 @@ td:first-child{text-align:left;font-weight:700}
 .arr{display:flex;align-items:center;justify-content:center;text-align:center;font-size:4mm;font-weight:800;color:var(--sub);line-height:1.2}
 code{font-family:P,sans-serif;font-weight:800;background:#FFF1CC;border-radius:1mm;padding:0 1.2mm;color:#8A5A00}
 .try{display:flex;gap:6mm;align-items:center;margin:5mm 0;border:.6mm dashed #B9C4E6;border-radius:3mm;padding:4mm 5mm;font-size:6.2mm;line-height:1.4}.try img{width:42mm;flex:none}.try b{font-size:7.6mm}.try span{color:var(--sub);font-size:5.4mm}.try .url{font-weight:800;color:var(--talk);font-size:6.4mm;margin-top:1mm}
+.part{display:flex;align-items:baseline;gap:4mm;background:var(--navy);color:#fff;border-radius:3mm;padding:2mm 6mm;margin-top:2mm}
+.part .pn,.kpihead .pn{font-size:5.6mm;font-weight:900;color:var(--navy);background:var(--gold);border-radius:1.6mm;padding:.4mm 3mm;letter-spacing:.3mm;align-self:center}
+.part .pe{font-size:8.5mm;font-weight:900;letter-spacing:.5mm}
+.part .pk{font-size:7.6mm;font-weight:800}
+.part .pd{font-size:5.8mm;color:#C9D2EE}
+.part .ps{margin-left:auto;font-size:5.4mm;font-weight:700;color:var(--gold)}
+.kpihead{display:flex;align-items:baseline;gap:4mm;padding:5mm 18mm 0}
+.kpihead .pk{font-size:8mm;font-weight:800;color:var(--navy)}
+.kpihead .pd{font-size:5.2mm;color:var(--sub)}
 footer{margin-top:7mm;background:var(--navy);color:#C9D2EE;padding:5mm 18mm;font-size:5mm;line-height:1.4;display:flex;gap:10mm;align-items:center}
 footer b{color:#fff}
 </style>
@@ -168,6 +177,7 @@ footer b{color:#fff}
   </div>
 </header>
 
+<div class="kpihead"><span class="pn">KEY RESULTS</span><span class="pk">핵심 성과 5가지</span><span class="pd">모든 수치는 실험 조건과 함께 표기 · 유의 = 통계적으로 의미 있는 차이</span></div>
 <section class="kpis">
   <div class="kpi" style="--c:var(--talk)"><div class="lb">TALK · 범위 밖 질문 처리</div><div class="num">62.5→100<small>%</small></div><div class="cd">범위 밖 28문항×2회 기준<br>+37.5%p <b>유의</b></div></div>
   <div class="kpi" style="--c:var(--talk)"><div class="lb">TALK · 질문당 비용</div><div class="num">−50.5<small>%</small></div><div class="cd">한국어 160문항×2회<br>응답 3.03초 → 1.97초</div></div>
@@ -177,6 +187,7 @@ footer b{color:#fff}
 </section>
 
 <main>
+  <div class="part"><span class="pn">PART 1</span><span class="pe">WHY</span><span class="pk">문제와 해결 구조</span><span class="pd">현장의 어떤 문제를, 어떤 시스템으로 풀었나</span><span class="ps">01 · 02</span></div>
   <!-- row 1 -->
   <div class="row" style="grid-template-columns:410mm 1fr">
     <div class="card">
@@ -227,6 +238,7 @@ footer b{color:#fff}
     </div>
   </div>
 
+  <div class="part"><span class="pn">PART 2</span><span class="pe">HOW</span><span class="pk">핵심 기술과 실험 결과</span><span class="pd">두 엔진을 어떻게 만들고, 실험으로 얼마나 좋아졌나</span><span class="ps">03 TALK · 04 PICK</span></div>
   <!-- TALK -->
   <div class="card">
     <h2><span class="no">03</span><span class="tag t">TALK</span> 분기형 선별 + 재확인 — 측정으로 부작용을 찾고 고쳤다<span class="en">Ablation A·B·C·D</span></h2>
@@ -278,6 +290,7 @@ footer b{color:#fff}
     </div>
   </div>
 
+  <div class="part"><span class="pn">PART 3</span><span class="pe">PROOF</span><span class="pk">검증</span><span class="pd">다른 언어와 실제 기능에서도 제대로 동작하나</span><span class="ps">05 · 06</span></div>
   <!-- row multilingual + verification -->
   <div class="row" style="grid-template-columns:1fr 1fr">
     <div class="card">
@@ -301,8 +314,9 @@ footer b{color:#fff}
     </div>
   </div>
 
+  <div class="part"><span class="pn">PART 4</span><span class="pe">IMPACT</span><span class="pk">현장 성과와 의의</span><span class="pd">현장에서 무엇이 바뀌었고, 무엇이 남았나</span><span class="ps">07 · 08</span></div>
   <!-- field + limits -->
-  <div class="row" style="grid-template-columns:480mm 1fr;flex:1">
+  <div class="row lastrow" style="grid-template-columns:480mm 1fr;flex:1">
     <div class="card">
       <h2><span class="no">07</span>현장 적용<span class="en">Real-world Application</span></h2>
       <div class="field">
@@ -343,7 +357,6 @@ footer b{color:#fff}
         <div><h4>한계</h4><ul><li>평가용·가상 데이터</li><li>정답은 LLM 판정자</li><li>사람 검수 1인·소표본</li><li>길찾기는 고정 경로</li></ul></div>
         <div><h4>향후</h4><ul><li>실제 이용 로그로 효과 측정</li><li>실제 수강 이력으로 이력 요소 재검증</li><li>사람 정답셋 확대</li></ul></div>
       </div>
-      <div class="try"><img src="assets/qr-site.svg" alt=""><div><b>지금 바로 써보세요</b><br>휴대폰 카메라로 QR을 비추면 W-SSUP이 열려요.<br><span>TALK에 "셔틀버스 시간" 또는 다른 언어로 질문해 보세요.</span><div class="url">w-ssup-gpt54.vercel.app</div></div></div>
       <div class="quote">"AI를 활용하기 위해 문제를 찾은 것이 아니라,<br><span>실제 현장의 문제를 해결하기 위해 AI를 활용했습니다.</span>"</div>
     </div>
   </div>
