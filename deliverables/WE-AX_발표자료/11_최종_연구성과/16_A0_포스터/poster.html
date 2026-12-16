@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>W-SSUP A0 연구성과 포스터</title>
+<style>
+@font-face{font-family:P;src:url(fonts/Pretendard-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:P;src:url(fonts/Pretendard-Medium.woff2) format("woff2");font-weight:500}
+@font-face{font-family:P;src:url(fonts/Pretendard-SemiBold.woff2) format("woff2");font-weight:600}
+@font-face{font-family:P;src:url(fonts/Pretendard-Bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:P;src:url(fonts/Pretendard-ExtraBold.woff2) format("woff2");font-weight:800}
+@font-face{font-family:P;src:url(fonts/Pretendard-Black.woff2) format("woff2");font-weight:900}
+@page{size:841mm 1189mm;margin:0}
+:root{
+  --navy:#14214A;--navy2:#1E2F66;--ink:#1B2233;--sub:#5A6378;--line:#DDE2EE;--bg:#F3F5FA;
+  --talk:#2F6BFF;--talk-lt:#EAF0FF;--pick:#8B3DFF;--pick-lt:#F3EBFF;--view:#12A150;--view-lt:#E6F7EE;
+  --gold:#FFC94A;--red:#E0245E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:841mm;height:1189mm;background:var(--bg);color:var(--ink);font-family:P,sans-serif;font-size:6.2mm;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:841mm;height:1189mm;display:flex;flex-direction:column;overflow:hidden}
+b,strong{font-weight:700}
+.t{color:var(--talk)}.p{color:var(--pick)}.v{color:var(--view)}
+
+/* header */
+header{background:linear-gradient(120deg,#101A3D 0%,#1A2A5E 70%,#22357A 100%);color:#fff;padding:13mm 18mm 11mm;position:relative}
+header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3.2mm;background:linear-gradient(90deg,var(--talk) 0 33.3%,var(--pick) 33.3% 66.6%,var(--view) 66.6%)}
+.hrow{display:grid;grid-template-columns:262mm 1fr 92mm;gap:14mm;align-items:start}
+.pill{display:inline-block;border:.6mm solid rgba(255,255,255,.7);border-radius:20mm;padding:1.2mm 6mm;font-size:5.4mm;font-weight:700;letter-spacing:.5mm}
+.logo{font-size:47mm;font-weight:900;letter-spacing:-1.5mm;line-height:1;margin:5mm 0 2mm}
+.logo-sub{font-size:5.6mm;color:#B9C4E6}
+.slogan{font-size:10mm;font-weight:800;line-height:1.3;margin-top:6mm}
+.slogan span{color:var(--gold)}
+.title{font-size:15.5mm;font-weight:800;line-height:1.25;letter-spacing:-.3mm}
+.title em{font-style:normal;color:var(--gold)}
+.subtitle{font-size:8mm;font-weight:600;margin-top:4mm;color:#E1E7FA}
+.authors{font-size:6.6mm;margin-top:5mm;color:#C9D2EE}
+.authors b{color:#fff}
+.chips{display:flex;gap:4mm;margin-top:6mm;align-items:center;font-size:6.4mm;flex-wrap:wrap}
+.chip{border-radius:2.5mm;padding:1.2mm 4.5mm;font-weight:800;color:#fff}
+.chip.t{background:var(--talk)}.chip.p{background:var(--pick)}.chip.v{background:var(--view)}
+.chips .d{color:#D4DBF3;margin-right:3mm}
+.qr{background:#fff;border-radius:4mm;padding:4mm;text-align:center;color:var(--navy)}
+.qr img{width:100%;display:block}
+.qr div{font-size:5.6mm;font-weight:800;margin-top:2mm}
+.qr small{display:block;font-size:4.2mm;color:var(--view);font-weight:700}
+.affil{position:absolute;right:18mm;top:5mm;font-size:4.6mm;color:#B9C4E6}
+
+/* key numbers */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:6mm;padding:9mm 18mm 0}
+.kpi{background:#fff;border-radius:4mm;padding:5mm 6mm 5mm;border-top:2.2mm solid var(--c);box-shadow:0 .6mm 2mm rgba(20,33,74,.08)}
+.kpi .lb{font-size:5.2mm;font-weight:700;color:var(--c)}
+.kpi .num{font-size:15mm;font-weight:900;letter-spacing:-.6mm;line-height:1.1;margin:1mm 0}
+.kpi .num small{font-size:8mm;font-weight:800}
+.kpi .cd{font-size:5.3mm;color:var(--sub);line-height:1.35}
+
+/* grid */
+main{flex:1;display:flex;flex-direction:column;gap:8mm;padding:8mm 18mm 0}
+.row{display:grid;gap:7mm}
+.card{background:#fff;border-radius:4mm;padding:6mm 7mm;box-shadow:0 .6mm 2mm rgba(20,33,74,.08);display:flex;flex-direction:column;min-width:0}
+h2{display:flex;align-items:center;gap:3.5mm;font-size:10mm;font-weight:800;letter-spacing:-.3mm;margin-bottom:4mm;line-height:1.15}
+h2 .no{background:var(--navy);color:#fff;font-size:7mm;border-radius:2mm;padding:.6mm 3mm}
+h2 .en{font-size:5mm;font-weight:600;color:var(--sub);margin-left:auto}
+h3{font-size:7mm;font-weight:800;margin:3mm 0 2mm}
+.tag{display:inline-block;border-radius:1.6mm;padding:.2mm 2.6mm;color:#fff;font-weight:800;font-size:.85em;vertical-align:.3mm}
+.tag.t{background:var(--talk)}.tag.p{background:var(--pick)}.tag.v{background:var(--view)}
+ul{padding-left:6mm}li{margin:.8mm 0}
+.fig{width:100%;display:block;border-radius:2mm}
+.note{font-size:5mm;color:var(--sub);line-height:1.35}
+.sig{display:inline-block;background:#FFE9EF;color:var(--red);border-radius:1.4mm;padding:0 2mm;font-weight:800;font-size:.82em}
+.ns{display:inline-block;background:#EEF0F5;color:#5A6378;border-radius:1.4mm;padding:0 2mm;font-weight:800;font-size:.82em}
+
+/* problems */
+.probs{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.prob{border-radius:3mm;padding:4mm 4.5mm;background:var(--lt);border-left:2mm solid var(--c)}
+.prob h4{font-size:7.2mm;font-weight:800;color:var(--c);margin-bottom:1.5mm}
+.prob p{font-size:6mm;line-height:1.35}
+.goal{margin-top:4mm;background:var(--navy);color:#fff;border-radius:3mm;padding:4mm 5mm;font-size:6.2mm}
+.goal b{color:var(--gold)}
+
+/* flow */
+.flow{display:flex;flex-direction:column;gap:2.2mm}
+.step{display:flex;align-items:center;gap:3mm;border-radius:2.4mm;padding:3.4mm 4mm;font-size:6.4mm;font-weight:700;background:var(--talk-lt);border:.5mm solid #C9D7FF}
+.step .n{background:var(--talk);color:#fff;border-radius:50%;width:8mm;height:8mm;display:flex;align-items:center;justify-content:center;font-size:4.8mm;flex:none}
+.step.alt{background:#FFF6E0;border-color:#FFD98A}.step.alt .n{background:#F59F00}
+.step.fix{background:#E6F7EE;border-color:#A9E3C2}.step.fix .n{background:var(--view)}
+.step small{font-weight:500;color:var(--sub);margin-left:auto;font-size:4.6mm}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:4mm}
+.res div{background:var(--bg);border-radius:2.5mm;padding:3mm 4mm;font-size:5.4mm;line-height:1.3}
+.res b{display:block;font-size:9.5mm;font-weight:900;letter-spacing:-.4mm;color:var(--c,var(--ink))}
+
+.formula{background:var(--pick-lt);border:.6mm solid #DCC6FF;border-radius:3mm;padding:4mm 5mm;text-align:center}
+.formula .f{font-size:10.5mm;font-weight:800;color:#4B1D9A;letter-spacing:-.2mm}
+.formula .f sub{font-size:.55em}
+.formula .x{font-size:5.4mm;color:var(--sub);margin-top:1.5mm}
+
+table{width:100%;border-collapse:collapse;font-size:5.6mm}
+th{background:var(--navy);color:#fff;font-weight:700;padding:1.6mm 2mm}
+td{padding:1.4mm 2mm;border-bottom:.3mm solid var(--line);text-align:center}
+td:first-child{text-align:left;font-weight:700}
+.hl{color:var(--red);font-weight:800}
+
+.phones{display:flex;gap:4mm;justify-content:space-between}
+.phones img{width:31.5%;border-radius:3mm;border:.6mm solid var(--line)}
+.ph{display:flex;flex-direction:column;align-items:center;gap:1mm;width:31.5%;font-size:5.6mm;font-weight:700}
+.ph img{width:100%}
+
+.field{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:5mm}
+.case{border:.5mm solid var(--line);border-radius:3mm;padding:3.5mm 4mm;display:flex;flex-direction:column;gap:2mm}
+.case .k{font-size:4.6mm;font-weight:800;color:var(--red)}
+.case h4{font-size:6.8mm;font-weight:800;line-height:1.25}
+.case p{font-size:5.6mm;line-height:1.35}
+.ba{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6mm}
+.ba figure{position:relative}
+.ba img{width:100%;aspect-ratio:1.23;object-fit:cover;border-radius:1.6mm;display:block}
+.ba figcaption{position:absolute;left:1.5mm;bottom:1.5mm;font-size:4.4mm;font-weight:800;color:#fff;background:rgba(224,36,94,.92);border-radius:1mm;padding:0 1.4mm}
+.ba figure.a figcaption{background:rgba(18,161,80,.92)}
+.big{font-size:13mm;font-weight:900;letter-spacing:-.4mm;line-height:1.1}
+.robot{width:100%;flex:1;min-height:0;object-fit:cover;border-radius:2mm}
+.src{font-size:4.6mm;color:var(--sub)}
+
+.lim{display:grid;grid-template-columns:1fr 1fr;gap:5mm;font-size:6.8mm;background:var(--bg);border-radius:3mm;padding:4mm 5mm}
+.lim h4{font-size:7.2mm;font-weight:800;margin-bottom:1.5mm}
+.contrib{padding-left:8mm;font-size:6.8mm;margin-bottom:6mm}.contrib li{margin:2.4mm 0}
+.quote{margin-top:auto;background:var(--navy);color:#fff;border-radius:3mm;padding:6mm 6mm;font-size:7.6mm;font-weight:800;line-height:1.35}
+.quote span{color:var(--gold)}
+
+
+.arch{display:grid;grid-template-columns:1fr 13mm 1fr 13mm 1fr;align-items:stretch;flex:1}
+.layer{background:var(--bg);border-radius:3mm;padding:3mm;display:flex;flex-direction:column;gap:2mm}
+.lh{font-size:6.2mm;font-weight:800;color:var(--navy)}.lh small{display:block;font-size:4.2mm;font-weight:600;color:var(--sub)}
+.bx{background:#fff;border:.5mm solid #C9D3EE;border-radius:2mm;padding:2.2mm 2.8mm;font-size:5.1mm;line-height:1.35}
+.bx small{font-size:3.8mm;color:var(--sub)}.bx.sec{background:#FFF6E0;border-color:#FFD98A}
+.arr{display:flex;align-items:center;justify-content:center;text-align:center;font-size:4mm;font-weight:800;color:var(--sub);line-height:1.2}
+code{font-family:P,sans-serif;font-weight:800;background:#FFF1CC;border-radius:1mm;padding:0 1.2mm;color:#8A5A00}
+.try{display:flex;gap:6mm;align-items:center;margin:5mm 0;border:.6mm dashed #B9C4E6;border-radius:3mm;padding:4mm 5mm;font-size:6.2mm;line-height:1.4}.try img{width:42mm;flex:none}.try b{font-size:7.6mm}.try span{color:var(--sub);font-size:5.4mm}.try .url{font-weight:800;color:var(--talk);font-size:6.4mm;margin-top:1mm}
+footer{margin-top:7mm;background:var(--navy);color:#C9D2EE;padding:5mm 18mm;font-size:5mm;line-height:1.4;display:flex;gap:10mm;align-items:center}
+footer b{color:#fff}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="affil">인하대학교 공학대학원 인공지능융합전공</div>
+  <div class="hrow">
+    <div>
+      <span class="pill">2026 WE-AX CHALLENGE · 연구성과 포스터</span>
+      <div class="logo">W-SSUP</div>
+      <div class="logo-sub">What's up in SSUP? · 중소벤처기업연수원 AI 스마트비서</div>
+      <div class="slogan">고객의 목소리에서 시작된 AX,<br><span>측정하며 고친 현장 AI</span></div>
+    </div>
+    <div style="padding-top:2mm">
+      <div class="title">생성형 AI 기반 교육·연수 통합지원 서비스<br>「W-SSUP」 개발 — <em>측정 기반 고도화</em></div>
+      <div class="subtitle">질문 응답 · 맞춤형 과정 추천 · 시설 안내를 하나로 연결하는 6개 언어 AI 스마트비서</div>
+      <div class="authors">연구진 <b>박성수 · 최지훈</b> &nbsp;|&nbsp; 지도교수 <b>김도국</b> &nbsp;|&nbsp; 인하대학교 공학대학원 인공지능융합전공</div>
+      <div class="chips">
+        <span class="chip t">TALK</span><span class="d">지어내지 않는 질의응답</span>
+        <span class="chip p">PICK</span><span class="d">설명 가능한 과정 추천</span>
+        <span class="chip v">VIEW</span><span class="d">길찾기 · 사진 신고</span>
+      </div>
+    </div>
+    <div class="qr">
+      <img src="assets/qr-site.svg" alt="서비스 QR">
+      <div>서비스 바로 접속</div>
+      <small>● LIVE · w-ssup-gpt54.vercel.app</small>
+    </div>
+  </div>
+</header>
+
+<section class="kpis">
+  <div class="kpi" style="--c:var(--talk)"><div class="lb">TALK · 범위 밖 질문 처리</div><div class="num">62.5→100<small>%</small></div><div class="cd">범위 밖 28문항×2회 기준<br>+37.5%p <b>유의</b></div></div>
+  <div class="kpi" style="--c:var(--talk)"><div class="lb">TALK · 질문당 비용</div><div class="num">−50.5<small>%</small></div><div class="cd">한국어 160문항×2회<br>응답 3.03초 → 1.97초</div></div>
+  <div class="kpi" style="--c:var(--talk)"><div class="lb">TALK · 재확인 단계 효과</div><div class="num">+5.9<small>%p</small></div><div class="cd">선별만(C) 대비 정확도 <b>유의</b><br>95% CI [2.2, 10.0]</div></div>
+  <div class="kpi" style="--c:var(--pick)"><div class="lb">PICK · 추천 NDCG@5</div><div class="num">47.9→74.4<small>%</small></div><div class="cd">독립 30명(가상 프로필)<br>기존 태그 방식 대비 +26.5%p <b>유의</b></div></div>
+  <div class="kpi" style="--c:var(--view)"><div class="lb">다국어 · 정답률</div><div class="num">50.0→93.9<small>%</small></div><div class="cd">수정 전 고정한 24문항, 15회 반복<br>답변 언어 일치 85.0% → 99.6%</div></div>
+</section>
+
+<main>
+  <!-- row 1 -->
+  <div class="row" style="grid-template-columns:410mm 1fr">
+    <div class="card">
+      <h2><span class="no">01</span>연구배경 및 목표<span class="en">Background</span></h2>
+      <div style="display:grid;grid-template-columns:155mm 1fr;gap:5mm;flex:1">
+        <div style="display:flex;flex-direction:column;gap:3mm">
+          <div class="prob" style="--c:var(--talk);--lt:var(--talk-lt)"><h4>문제 1 · 반복 문의</h4><p>셔틀·식단·환급 등 같은 질문이 반복되고, 외국인 연수생은 언어 장벽</p></div>
+          <div class="prob" style="--c:var(--pick);--lt:var(--pick-lt)"><h4>문제 2 · 과정 선택</h4><p>연간 223개 과정 중 내 업종·직무에 맞는 과정을 찾기 어려움</p></div>
+          <div class="prob" style="--c:var(--view);--lt:var(--view-lt)"><h4>문제 3 · 현장 안내</h4><p>넓은 캠퍼스 길찾기, 불편·위험 신고 창구가 흩어져 있음</p></div>
+          <div class="goal" style="margin-top:auto">연구 목표<br>① <b>지어내지 않는</b> 저비용 질의응답<br>② <b>근거를 보여주는</b> 맞춤 과정 추천<br>③ <b>6개 언어·사진</b> 현장 안내</div>
+        </div>
+        <div class="phones">
+          <div class="ph"><img src="../09_PC_모바일_스크린샷/2차_PC_모바일_화면/모바일/iPhone13-talk.png"><span class="t">TALK</span></div>
+          <div class="ph"><img src="../09_PC_모바일_스크린샷/2차_PC_모바일_화면/모바일/iPhone13-pick.png"><span class="p">PICK</span></div>
+          <div class="ph"><img src="../09_PC_모바일_스크린샷/2차_PC_모바일_화면/모바일/iPhone13-view.png"><span class="v">VIEW</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2><span class="no">02</span>전체 시스템 구조<span class="en">System Architecture</span></h2>
+      <div class="arch">
+        <div class="layer"><div class="lh">① 사용자 브라우저<small>PC · 휴대폰 · 6개 언어</small></div>
+          <div class="bx">index.html 웹앱<br><span class="tag t">TALK</span> <span class="tag p">PICK</span> <span class="tag v">VIEW</span></div>
+          <div class="bx">추천 점수 계산 <small>(AI 호출 없음)</small><br>R1 태그 · R2 이력 · BM25 · <b>R3</b></div>
+          <div class="bx">음성 입력 · QR 해독 · 지도<br>관리자 대시보드</div>
+        </div>
+        <div class="arr">HTTPS<br>→</div>
+        <div class="layer"><div class="lh">② 서버 API<small>Vercel Functions</small></div>
+          <div class="bx"><b>/api/chat</b> 답변 · 분류 · 사진 유형</div>
+          <div class="bx"><b>/api/extract</b> 자연어 → 업종·직무</div>
+          <div class="bx"><b>/api/report · feedback · track</b><br>불편신고 · 답변 평가 · 통계</div>
+          <div class="bx sec">공통: 요청 제한 · 개인정보 마스킹 · 관리자 인증</div>
+        </div>
+        <div class="arr">서버만<br>→</div>
+        <div class="layer"><div class="lh">③ 외부 서비스<small>API 키는 서버에만</small></div>
+          <div class="bx"><b>Claude Haiku 4.5</b><br>분류 · 답변 · 이미지 · 조건 추출</div>
+          <div class="bx">기상청 날씨 API</div>
+          <div class="bx">Resend 메일 (신고 전달)</div>
+          <div class="bx">Upstash Redis<br>통계 · 피드백 · 신고</div>
+        </div>
+      </div>
+      <div class="res" style="grid-template-columns:repeat(3,1fr)">
+        <div style="--c:var(--talk)"><b>6개 언어</b>한·영·중·일·인니·베트남어 답변 + 음성 입력</div>
+        <div style="--c:var(--pick)"><b>223개 과정</b>2026 연간과정 데이터로 추천</div>
+        <div style="--c:var(--view)"><b>사진 신고</b>유형 자동 분류 + 사용자 수정, QR·길찾기</div>
+      </div>
+      <p class="note" style="margin-top:2.5mm">길찾기는 미리 그린 고정 경로 데이터, 음성은 입력(STT)만 지원.</p>
+    </div>
+  </div>
+
+  <!-- TALK -->
+  <div class="card">
+    <h2><span class="no">03</span><span class="tag t">TALK</span> 분기형 선별 + 재확인 — 측정으로 부작용을 찾고 고쳤다<span class="en">Ablation A·B·C·D</span></h2>
+    <div class="row" style="grid-template-columns:215mm 1fr 1fr;align-items:start">
+      <div>
+        <div class="flow">
+          <div class="step"><span class="n">1</span>질문 유형 분류<small>LLM</small></div>
+          <div class="step"><span class="n">2</span>필요한 지식만 선별해 답변 생성<small>비용 절감</small></div>
+          <div class="step alt"><span class="n">!</span>근거 없음 표시 <code>[[근거없음]]</code><small>추측 방지</small></div>
+          <div class="step fix"><span class="n">3</span>전체 지식으로 한 번 더 확인<small>재확인</small></div>
+          <div class="step"><span class="n">4</span>그래도 없으면 표준 문의 안내<small>지어내지 않음</small></div>
+        </div>
+        <div class="res" style="--c:var(--talk)">
+          <div><b>91.9→95.9%</b>전체 정확도 <span class="ns">유의차 없음</span><br>→ "정확도 저하 없이"</div>
+          <div><b>−50.5%</b>질문당 비용<br>$0.00748 → $0.00370</div>
+        </div>
+      </div>
+      <img class="fig" src="../08_발표용_그래프/G1_TALK_ABCD_정확도.png" alt="">
+      <img class="fig" src="../08_발표용_그래프/G3_TALK_재확인_기여도.png" alt="">
+    </div>
+  </div>
+
+  <!-- PICK -->
+  <div class="card">
+    <h2><span class="no">04</span><span class="tag p">PICK</span> 설명 가능한 R3 하이브리드 추천<span class="en">Hybrid Scoring · Component Ablation</span></h2>
+    <div class="row" style="grid-template-columns:240mm 1fr 1fr;align-items:start">
+      <div>
+        <div class="formula">
+          <div class="f">S = 0.3·S<sub>tag</sub> + 0.2·S<sub>hist</sub> + 0.5·S<sub>text</sub></div>
+          <div class="x">태그 일치 + 수강이력 유사도 + 요구 문장 BM25 · 이력이 없으면 나머지로 재정규화</div>
+        </div>
+        <ul style="margin-top:4mm;font-size:6mm">
+          <li>가중치는 <b>개발 50명</b>에서만 고르고 <b>독립 30명</b>에 고정해 평가</li>
+          <li>화면에 태그·이력·텍스트 점수 막대 표시 <span class="note">("확률 아님" 표기)</span></li>
+          <li>정답: LLM 판정자 3회 다수결, K=5</li>
+        </ul>
+        <table style="margin-top:3mm">
+          <tr><th>비교 (독립 30명)</th><th>NDCG@5 차이</th><th>판정</th></tr>
+          <tr><td>R3 vs 기존 태그(R1)</td><td class="hl">+26.5%p</td><td><span class="sig">유의</span></td></tr>
+          <tr><td>실제 흐름 (자연어→추출→추천)</td><td>37.0 → 76.3%</td><td>—</td></tr>
+          <tr><td>R3 vs 텍스트 검색(BM25)</td><td>+4.9%p</td><td><span class="ns">유의차 없음</span></td></tr>
+          <tr><td>텍스트 요소 제거</td><td class="hl">−13.8%p</td><td><span class="sig">유의</span></td></tr>
+          <tr><td>수강이력 요소 제거</td><td>+1.5%p</td><td><span class="ns">유의차 없음</span></td></tr>
+        </table>
+        <p class="note" style="margin-top:2mm">→ 향상의 주된 원천은 텍스트 요소. 이력 요소의 기여는 현재 데이터에서 확인되지 않음(음성 결과도 공개).</p>
+      </div>
+      <img class="fig" src="../08_발표용_그래프/G4_PICK_방식비교.png" alt="">
+      <img class="fig" src="../08_발표용_그래프/G5_R3_구성요소제거.png" alt="">
+    </div>
+  </div>
+
+  <!-- row multilingual + verification -->
+  <div class="row" style="grid-template-columns:1fr 1fr">
+    <div class="card">
+      <h2><span class="no">05</span>6개 언어 — 번역된 표시 버그 발견·수정<span class="en">Multilingual</span></h2>
+      <img class="fig" src="../08_발표용_그래프/S1_6개언어_병렬비교.png" alt="">
+      <ul style="margin-top:3mm;font-size:6mm">
+        <li>같은 20문항 × 6개 언어 × 3회: 일본어가 한국어보다 <b>−11.7%p 유의하게 낮음</b> 발견</li>
+        <li>원인: 내부 표시 <code>[[근거없음]]</code>이 일본어로 번역돼 재확인이 실행되지 않음 → 짧은 <code>[[…]]</code> 표시 모두 인식하도록 수정</li>
+        <li>수정 후 일본어 88.3% → 95.0%, 범위 밖 73.3% → 100%(5문항×3회), 다른 언어 저하 없음 <span class="note">(같은 문항 재측정)</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2><span class="no">06</span><span class="tag v">VIEW</span> 기능 검증 · 신뢰성<span class="en">Verification</span></h2>
+      <img class="fig" src="../08_발표용_그래프/S3_VIEW_회귀.png" alt="">
+      <div class="res" style="grid-template-columns:repeat(3,1fr)">
+        <div style="--c:var(--view)"><b>30/31</b>VIEW 기능 점검<br>길찾기 20/20, 사진 신고 3/4</div>
+        <div style="--c:var(--talk)"><b>93.5%</b>자동 채점–사람 채점 일치<br>(77개 답변, 채점자 1인)</div>
+        <div style="--c:var(--pick)"><b>60/60</b>휴대폰 6개 폭 × 10개 점검<br>PC 화면 변경 없음</div>
+      </div>
+      <p class="note" style="margin-top:3mm">사진 신고 1건(이끼 낀 계단)은 라벨이 애매한 사례로, 사용자가 유형을 직접 바꿔 전송 가능. 회귀 테스트 98/98(단위·API 49 + e2e 49).</p>
+    </div>
+  </div>
+
+  <!-- field + limits -->
+  <div class="row" style="grid-template-columns:480mm 1fr;flex:1">
+    <div class="card">
+      <h2><span class="no">07</span>현장 적용<span class="en">Real-world Application</span></h2>
+      <div class="field">
+        <div class="case">
+          <div class="k">CASE 01 · 현장 안전관리</div>
+          <h4>W-SSUP 활용 위험신고 캠페인</h4>
+          <div class="ba">
+            <figure><img src="assets/field-plug-before.png"><figcaption>BEFORE</figcaption></figure>
+            <figure class="a"><img src="assets/field-plug-after.png"><figcaption>AFTER</figcaption></figure>
+            <figure><img src="assets/field-stair-before.png"><figcaption>BEFORE</figcaption></figure>
+            <figure class="a"><img src="assets/field-stair-after.png"><figcaption>AFTER</figcaption></figure>
+          </div>
+          <p><span class="big">11건</span> 발굴 → <span class="big" style="color:var(--view)">11건</span> 개선</p>
+          <p class="src">캠페인 전체(온·오프라인) 기준, 연수원 내부 보고서</p>
+        </div>
+        <div class="case">
+          <div class="k">CASE 02 · 피지컬 AI</div>
+          <h4>안내로봇에 서비스 설계 모델 적용</h4>
+          <img class="robot" src="assets/field-robot.png">
+          <p>제조AI 교육센터 안내로봇에 W-SSUP 서비스 설계 모델 적용</p>
+        </div>
+        <div class="case">
+          <div class="k">CASE 03 · AI 인력양성</div>
+          <h4>AI 업무자동화 연수 개발사례 교육</h4>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6mm;background:var(--pick-lt);border-radius:2mm;text-align:center"><p><span class="big" style="font-size:22mm">6회</span><br>과정 운영</p><p><span class="big" style="font-size:22mm;color:var(--pick)">56명</span><br>수료</p></div>
+          <p class="src" style="margin-top:auto">해당 과정 수료 인원(W-SSUP 이용자 수 아님)</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2><span class="no">08</span>차별점 · 한계 · 향후<span class="en">Contribution</span></h2>
+      <ol class="contrib">
+        <li><b>측정하며 고친 개발</b> — 구성요소 제거 실험으로 부작용을 찾고 재확인 단계로 회복(+5.9%p 유의)</li>
+        <li><b>설명 가능한 추천</b> — 점수·가중치를 화면에 공개, 음성 결과(이력 요소)까지 그대로 보고</li>
+        <li><b>6개 언어 + 사진 현장 서비스</b> — 휴대폰·PC 모두 검증, 실서비스 운영 중</li>
+      </ol>
+      <div class="lim">
+        <div><h4>한계</h4><ul><li>평가용·가상 데이터</li><li>정답은 LLM 판정자</li><li>사람 검수 1인·소표본</li><li>길찾기는 고정 경로</li></ul></div>
+        <div><h4>향후</h4><ul><li>실제 이용 로그로 효과 측정</li><li>실제 수강 이력으로 이력 요소 재검증</li><li>사람 정답셋 확대</li></ul></div>
+      </div>
+      <div class="try"><img src="assets/qr-site.svg" alt=""><div><b>지금 바로 써보세요</b><br>휴대폰 카메라로 QR을 비추면 W-SSUP이 열려요.<br><span>TALK에 "셔틀버스 시간" 또는 다른 언어로 질문해 보세요.</span><div class="url">w-ssup-gpt54.vercel.app</div></div></div>
+      <div class="quote">"AI를 활용하기 위해 문제를 찾은 것이 아니라,<br><span>실제 현장의 문제를 해결하기 위해 AI를 활용했습니다.</span>"</div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div><b>통계</b> 문항(프로필) 단위 부트스트랩 2,000회 95% CI · <b>유의</b> = 짝 비교 CI가 0을 포함하지 않음 · <b>유의차 없음</b> ≠ 동등(동등성 검정 미실시)</div>
+  <div><b>데이터</b> 질문 세트·학습자 프로필은 평가용 가상 데이터 · 측정 2026-12-15~16 · 원자료·스크립트 공개(저장소 data/eval)</div>
+</footer>
+
+</div>
+</body>
+</html>
