@@ -127,9 +127,9 @@ td:first-child{text-align:left;font-weight:700}
 
 
 .arch{display:grid;grid-template-columns:1fr 13mm 1fr 13mm 1fr;align-items:stretch;flex:1}
-.layer{background:var(--bg);border-radius:3mm;padding:3mm;display:flex;flex-direction:column;gap:2mm}
+.layer{background:var(--bg);border-radius:3mm;padding:3.5mm;display:flex;flex-direction:column;gap:2.6mm;justify-content:space-between}
 .lh{font-size:6.2mm;font-weight:800;color:var(--navy)}.lh small{display:block;font-size:4.2mm;font-weight:600;color:var(--sub)}
-.bx{background:#fff;border:.5mm solid #C9D3EE;border-radius:2mm;padding:2.2mm 2.8mm;font-size:5.1mm;line-height:1.35}
+.bx{background:#fff;border:.5mm solid #C9D3EE;border-radius:2mm;padding:3mm 3mm;font-size:5.6mm;line-height:1.35}
 .bx small{font-size:3.8mm;color:var(--sub)}.bx.sec{background:#FFF6E0;border-color:#FFD98A}
 .arr{display:flex;align-items:center;justify-content:center;text-align:center;font-size:4mm;font-weight:800;color:var(--sub);line-height:1.2}
 code{font-family:P,sans-serif;font-weight:800;background:#FFF1CC;border-radius:1mm;padding:0 1.2mm;color:#8A5A00}
@@ -143,6 +143,38 @@ code{font-family:P,sans-serif;font-weight:800;background:#FFF1CC;border-radius:1
 .kpihead{display:flex;align-items:baseline;gap:4mm;padding:5mm 18mm 0}
 .kpihead .pk{font-size:8mm;font-weight:800;color:var(--navy)}
 .kpihead .pd{font-size:5.2mm;color:var(--sub)}
+
+.keymsg{margin-top:4mm;background:rgba(255,201,74,.14);border-left:2mm solid var(--gold);border-radius:1.5mm;padding:2mm 4mm;font-size:8mm;font-weight:700;color:#fff}
+.keymsg b{color:var(--gold);font-weight:900}
+.gloss{margin:4mm 18mm 0;background:#fff;border:.6mm dashed #B9C4E6;border-radius:3mm;padding:2.6mm 5mm;font-size:5.1mm;display:grid;grid-template-columns:auto 1fr 1fr;gap:1mm 6mm;align-items:baseline}
+.gloss>b{grid-row:span 2;font-size:6mm;color:var(--navy);align-self:center}
+.gloss i{font-style:normal;font-weight:800;color:var(--navy);background:var(--bg);border-radius:1mm;padding:0 1.6mm;margin-right:1.5mm}
+.cmp td{text-align:left;font-size:5.4mm;padding:1.8mm 2.5mm}.cmp td:nth-child(2){color:var(--sub)}.cmp td.up{color:var(--ink)}.cmp td.up b{color:var(--talk)}
+.cmp th{font-size:5.4mm;text-align:left;padding:2mm 2.5mm}.cmp th:last-child{background:var(--talk)}
+.legend{margin-top:3mm;font-size:5.2mm;color:var(--sub);background:var(--bg);border-radius:2mm;padding:2mm 3mm}
+.charts{display:grid;gap:6mm}.charts.c4{grid-template-columns:repeat(4,1fr)}.charts.c2{grid-template-columns:1fr 1fr}
+.chart h5{font-size:6.6mm;font-weight:800;margin-bottom:2.5mm}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:2.2mm 2.5mm;align-items:center;font-size:5.8mm}
+.bars span{font-weight:700;color:var(--sub)}
+.bars i{display:block;height:8.5mm;background:linear-gradient(90deg,#B8BFCD var(--w),#EEF0F5 var(--w));border-radius:1.2mm}
+.bars i.on.t{background:linear-gradient(90deg,var(--talk) var(--w),#EEF0F5 var(--w))}
+.bars i.on.p{background:linear-gradient(90deg,var(--pick) var(--w),#EEF0F5 var(--w))}
+.bars i.on.warn{background:linear-gradient(90deg,#F08A5D var(--w),#EEF0F5 var(--w))}
+.bars em{font-style:normal;font-weight:800;font-size:6mm}.bars em small{font-size:4.6mm;font-weight:700;color:var(--sub)}
+.cap{font-size:5.1mm;color:var(--sub);margin-top:2.5mm;line-height:1.4}.cap b{color:var(--ink)}
+.langs{display:flex;flex-direction:column;gap:2mm}
+.lg{display:grid;grid-template-columns:44mm 1fr 52mm;gap:3mm;align-items:center;font-size:5.8mm}
+.lg span{font-weight:700}.lg em{font-style:normal;font-weight:700;text-align:right}
+.lg i{display:block;height:11mm;border-radius:1.2mm;background:linear-gradient(#B8BFCD,#B8BFCD) left top/var(--b) 45% no-repeat,linear-gradient(var(--talk),var(--talk)) left bottom/var(--a) 45% no-repeat,#EEF0F5}
+.lg.hot span,.lg.hot em{color:var(--red)}
+.lgk{font-size:4.8mm;color:var(--sub);display:flex;align-items:center;gap:2mm;justify-content:flex-end}.lgk i{display:inline-block;width:6mm;height:3.5mm;border-radius:.8mm}.kb{background:#B8BFCD}.ka{background:var(--talk);margin-left:3mm}
+.checks{display:flex;flex-direction:column;gap:2.4mm}
+.checks div{display:grid;grid-template-columns:72mm 1fr 22mm;gap:3mm;align-items:center;font-size:5.8mm}
+.checks span{font-weight:700}.checks em{font-style:normal;font-weight:800;text-align:right}
+.checks i{display:block;height:8.5mm;border-radius:1.2mm;background:linear-gradient(90deg,var(--view) var(--w),#EEF0F5 var(--w))}
+.edu{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4mm;background:var(--pick-lt);border-radius:2mm;text-align:center}
+.edu .big{font-size:18mm}
+.scale{background:var(--view-lt);border-left:2mm solid var(--view);border-radius:2.5mm;padding:3.5mm 4.5mm;margin-bottom:4mm;font-size:5.8mm}.scale b{font-size:7mm;color:#0B7A3C}
 footer{margin-top:7mm;background:var(--navy);color:#C9D2EE;padding:5mm 18mm;font-size:5mm;line-height:1.4;display:flex;gap:10mm;align-items:center}
 footer b{color:#fff}
 </style>
@@ -162,6 +194,7 @@ footer b{color:#fff}
     <div style="padding-top:2mm">
       <div class="title">생성형 AI 기반 교육·연수 통합지원 서비스<br>「W-SSUP」 개발 — <em>측정 기반 고도화</em></div>
       <div class="subtitle">질문 응답 · 맞춤형 과정 추천 · 시설 안내를 하나로 연결하는 6개 언어 AI 스마트비서</div>
+      <div class="keymsg">모르면 <b>지어내지 않고</b>, 비용은 <b>절반으로</b>, 추천은 <b>근거를 보여주는</b> 연수원 AI 비서</div>
       <div class="authors">연구진 <b>박성수 · 최지훈</b> &nbsp;|&nbsp; 지도교수 <b>김도국</b> &nbsp;|&nbsp; 인하대학교 공학대학원 인공지능융합전공</div>
       <div class="chips">
         <span class="chip t">TALK</span><span class="d">지어내지 않는 질의응답</span>
@@ -186,139 +219,203 @@ footer b{color:#fff}
   <div class="kpi" style="--c:var(--view)"><div class="lb">다국어 · 정답률</div><div class="num">50.0→93.9<small>%</small></div><div class="cd">수정 전 고정한 24문항, 15회 반복<br>답변 언어 일치 85.0% → 99.6%</div></div>
 </section>
 
+<div class="gloss"><b>용어 풀이</b>
+  <span><i>범위 밖 질문</i> 연수원 자료에 답이 없는 질문 → 지어내지 않고 문의처 안내가 정답</span>
+  <span><i>NDCG@5</i> 추천 상위 5개가 학습자에게 얼마나 잘 맞고, 잘 맞는 과정이 위에 있는지(100% 만점)</span>
+  <span><i>BM25</i> 요구 문장과 과정 설명의 단어 일치 점수(검색엔진 방식)</span>
+  <span><i>유의</i> 우연으로 보기 어려운 차이(95% 신뢰구간이 0을 포함하지 않음)</span>
+</div>
+
 <main>
-  <div class="part"><span class="pn">PART 1</span><span class="pe">WHY</span><span class="pk">문제와 해결 구조</span><span class="pd">현장의 어떤 문제를, 어떤 시스템으로 풀었나</span><span class="ps">01 · 02</span></div>
-  <!-- row 1 -->
-  <div class="row" style="grid-template-columns:410mm 1fr">
+  <div class="part"><span class="pn">PART 1</span><span class="pe">WHY</span><span class="pk">문제와 해결 구조</span><span class="pd">현장의 어떤 문제를, 무엇을 바탕으로, 어떤 시스템으로 풀었나</span><span class="ps">01 · 02 · 03</span></div>
+  <div class="row" style="grid-template-columns:300mm 1fr">
     <div class="card">
       <h2><span class="no">01</span>연구배경 및 목표<span class="en">Background</span></h2>
-      <div style="display:grid;grid-template-columns:155mm 1fr;gap:5mm;flex:1">
-        <div style="display:flex;flex-direction:column;gap:3mm">
-          <div class="prob" style="--c:var(--talk);--lt:var(--talk-lt)"><h4>문제 1 · 반복 문의</h4><p>셔틀·식단·환급 등 같은 질문이 반복되고, 외국인 연수생은 언어 장벽</p></div>
-          <div class="prob" style="--c:var(--pick);--lt:var(--pick-lt)"><h4>문제 2 · 과정 선택</h4><p>연간 223개 과정 중 내 업종·직무에 맞는 과정을 찾기 어려움</p></div>
-          <div class="prob" style="--c:var(--view);--lt:var(--view-lt)"><h4>문제 3 · 현장 안내</h4><p>넓은 캠퍼스 길찾기, 불편·위험 신고 창구가 흩어져 있음</p></div>
-          <div class="goal" style="margin-top:auto">연구 목표<br>① <b>지어내지 않는</b> 저비용 질의응답<br>② <b>근거를 보여주는</b> 맞춤 과정 추천<br>③ <b>6개 언어·사진</b> 현장 안내</div>
-        </div>
-        <div class="phones">
-          <div class="ph"><img src="../09_PC_모바일_스크린샷/2차_PC_모바일_화면/모바일/iPhone13-talk.png"><span class="t">TALK</span></div>
-          <div class="ph"><img src="../09_PC_모바일_스크린샷/2차_PC_모바일_화면/모바일/iPhone13-pick.png"><span class="p">PICK</span></div>
-          <div class="ph"><img src="../09_PC_모바일_스크린샷/2차_PC_모바일_화면/모바일/iPhone13-view.png"><span class="v">VIEW</span></div>
-        </div>
+      <div style="display:flex;flex-direction:column;gap:3mm;flex:1">
+        <div class="prob" style="--c:var(--talk);--lt:var(--talk-lt)"><h4>문제 1 · 반복 문의</h4><p>셔틀·식단·환급 등 같은 질문이 반복, 외국인 연수생은 언어 장벽</p></div>
+        <div class="prob" style="--c:var(--pick);--lt:var(--pick-lt)"><h4>문제 2 · 과정 선택</h4><p>연간 223개 과정 중 내 업종·직무에 맞는 과정을 찾기 어려움</p></div>
+        <div class="prob" style="--c:var(--view);--lt:var(--view-lt)"><h4>문제 3 · 현장 안내</h4><p>넓은 캠퍼스 길찾기, 불편·위험 신고 창구가 흩어져 있음</p></div>
+        <div class="goal" style="margin-top:auto">연구 목표 &nbsp;① <b>지어내지 않는</b> 저비용 질의응답 &nbsp;② <b>근거를 보여주는</b> 맞춤 추천 &nbsp;③ <b>6개 언어·사진</b> 현장 안내</div>
       </div>
     </div>
     <div class="card">
-      <h2><span class="no">02</span>전체 시스템 구조<span class="en">System Architecture</span></h2>
+      <h2><span class="no">02</span>선행연구 대비 고도화<span class="en">Prior Work → W-SSUP</span></h2>
+      <table class="cmp">
+        <tr><th style="width:21%">구분</th><th style="width:33%">선행연구 (석사논문, 실험 시스템)</th><th>W-SSUP (현재 운영 서비스)</th></tr>
+        <tr><td>형태</td><td>실험 스크립트 (화면 없음)</td><td class="up">실제 웹 서비스 · PC·휴대폰 · 관리자 대시보드</td></tr>
+        <tr><td>기능</td><td>질의응답 + 과정추천</td><td class="up">TALK + PICK + <b>VIEW</b>(길찾기·QR·사진 신고)</td></tr>
+        <tr><td>질의응답</td><td>1개 분야 분류 + LLM 근거 검증</td><td class="up">최대 2개 분야 · 근거 없음 표시 → <b>전체 지식 재확인</b></td></tr>
+        <tr><td>과정추천</td><td>R1 태그 · R2 수강이력</td><td class="up">+ <b>R3 하이브리드</b>(텍스트 결합) · 점수 근거 화면 표시</td></tr>
+        <tr><td>언어·입력</td><td>한국어 텍스트</td><td class="up"><b>6개 언어</b> · 음성 입력 · 사진</td></tr>
+        <tr><td>운영</td><td>해당 없음</td><td class="up">피드백·미해결 질문·신고 처리 · 개인정보 마스킹</td></tr>
+      </table>
+      <p class="note" style="margin-top:2mm">선행연구: 박성수, 인하대 공학대학원 석사학위논문(2027.2 예정). 실험 조건이 달라 성능 수치는 직접 비교하지 않음.</p>
+    </div>
+  </div>
+  <div class="row" style="grid-template-columns:1fr 225mm">
+    <div class="card">
+      <h2><span class="no">03</span>전체 시스템 구조<span class="en">System Architecture</span></h2>
       <div class="arch">
         <div class="layer"><div class="lh">① 사용자 브라우저<small>PC · 휴대폰 · 6개 언어</small></div>
-          <div class="bx">index.html 웹앱<br><span class="tag t">TALK</span> <span class="tag p">PICK</span> <span class="tag v">VIEW</span></div>
-          <div class="bx">추천 점수 계산 <small>(AI 호출 없음)</small><br>R1 태그 · R2 이력 · BM25 · <b>R3</b></div>
-          <div class="bx">음성 입력 · QR 해독 · 지도<br>관리자 대시보드</div>
+          <div class="bx">웹앱 <span class="tag t">TALK</span> <span class="tag p">PICK</span> <span class="tag v">VIEW</span></div>
+          <div class="bx">추천 점수 계산 <small>(AI 호출 없음)</small> R1 · R2 · BM25 · <b>R3</b></div>
+          <div class="bx">음성 입력 · QR · 지도 · 관리자 화면</div>
         </div>
         <div class="arr">HTTPS<br>→</div>
         <div class="layer"><div class="lh">② 서버 API<small>Vercel Functions</small></div>
-          <div class="bx"><b>/api/chat</b> 답변 · 분류 · 사진 유형</div>
+          <div class="bx"><b>/api/chat</b> 분류 · 답변 · 사진 유형</div>
           <div class="bx"><b>/api/extract</b> 자연어 → 업종·직무</div>
-          <div class="bx"><b>/api/report · feedback · track</b><br>불편신고 · 답변 평가 · 통계</div>
-          <div class="bx sec">공통: 요청 제한 · 개인정보 마스킹 · 관리자 인증</div>
+          <div class="bx"><b>/api/report · feedback</b> 신고 · 평가</div>
+          <div class="bx sec">공통: 요청 제한 · 개인정보 마스킹 · 인증</div>
         </div>
         <div class="arr">서버만<br>→</div>
-        <div class="layer"><div class="lh">③ 외부 서비스<small>API 키는 서버에만</small></div>
-          <div class="bx"><b>Claude Haiku 4.5</b><br>분류 · 답변 · 이미지 · 조건 추출</div>
-          <div class="bx">기상청 날씨 API</div>
-          <div class="bx">Resend 메일 (신고 전달)</div>
-          <div class="bx">Upstash Redis<br>통계 · 피드백 · 신고</div>
+        <div class="layer"><div class="lh">③ 외부 서비스<small>API 키는 서버에만 보관</small></div>
+          <div class="bx"><b>Claude Haiku 4.5</b> 분류·답변·이미지·추출</div>
+          <div class="bx">기상청 날씨 · Resend 메일</div>
+          <div class="bx">Upstash Redis 통계·피드백·신고</div>
         </div>
-      </div>
-      <div class="res" style="grid-template-columns:repeat(3,1fr)">
-        <div style="--c:var(--talk)"><b>6개 언어</b>한·영·중·일·인니·베트남어 답변 + 음성 입력</div>
-        <div style="--c:var(--pick)"><b>223개 과정</b>2026 연간과정 데이터로 추천</div>
-        <div style="--c:var(--view)"><b>사진 신고</b>유형 자동 분류 + 사용자 수정, QR·길찾기</div>
       </div>
       <p class="note" style="margin-top:2.5mm">길찾기는 미리 그린 고정 경로 데이터, 음성은 입력(STT)만 지원.</p>
     </div>
+    <div class="card" style="padding-bottom:4mm">
+      <h2><span class="no">✓</span>실제 운영 화면<span class="en">Live</span></h2>
+      <div class="phones">
+        <div class="ph"><img src="../09_PC_모바일_스크린샷/2차_PC_모바일_화면/모바일/iPhone13-talk.png"><span class="t">TALK</span></div>
+        <div class="ph"><img src="../09_PC_모바일_스크린샷/2차_PC_모바일_화면/모바일/iPhone13-pick.png"><span class="p">PICK</span></div>
+        <div class="ph"><img src="../09_PC_모바일_스크린샷/2차_PC_모바일_화면/모바일/iPhone13-view.png"><span class="v">VIEW</span></div>
+      </div>
+    </div>
   </div>
 
-  <div class="part"><span class="pn">PART 2</span><span class="pe">HOW</span><span class="pk">핵심 기술과 실험 결과</span><span class="pd">두 엔진을 어떻게 만들고, 실험으로 얼마나 좋아졌나</span><span class="ps">03 TALK · 04 PICK</span></div>
-  <!-- TALK -->
+  <div class="part"><span class="pn">PART 2</span><span class="pe">HOW</span><span class="pk">핵심 기술과 실험 결과</span><span class="pd">두 엔진을 어떻게 만들고, 실험으로 얼마나 좋아졌나</span><span class="ps">04 TALK · 05 PICK</span></div>
   <div class="card">
-    <h2><span class="no">03</span><span class="tag t">TALK</span> 분기형 선별 + 재확인 — 측정으로 부작용을 찾고 고쳤다<span class="en">Ablation A·B·C·D</span></h2>
-    <div class="row" style="grid-template-columns:215mm 1fr 1fr;align-items:start">
+    <h2><span class="no">04</span><span class="tag t">TALK</span> 분기형 선별 + 재확인 — 측정으로 부작용을 찾고 고쳤다<span class="en">한국어 160문항 × 2회 · 비교실험 A·B·C·D</span></h2>
+    <div class="row" style="grid-template-columns:220mm 1fr;gap:9mm">
       <div>
         <div class="flow">
           <div class="step"><span class="n">1</span>질문 유형 분류<small>LLM</small></div>
-          <div class="step"><span class="n">2</span>필요한 지식만 선별해 답변 생성<small>비용 절감</small></div>
-          <div class="step alt"><span class="n">!</span>근거 없음 표시 <code>[[근거없음]]</code><small>추측 방지</small></div>
+          <div class="step"><span class="n">2</span>필요한 지식만 골라 답변<small>비용 절감</small></div>
+          <div class="step alt"><span class="n">!</span>답이 없으면 <code>[[근거없음]]</code> 표시<small>추측 방지</small></div>
           <div class="step fix"><span class="n">3</span>전체 지식으로 한 번 더 확인<small>재확인</small></div>
-          <div class="step"><span class="n">4</span>그래도 없으면 표준 문의 안내<small>지어내지 않음</small></div>
+          <div class="step"><span class="n">4</span>그래도 없으면 문의처 안내<small>지어내지 않음</small></div>
         </div>
-        <div class="res" style="--c:var(--talk)">
-          <div><b>91.9→95.9%</b>전체 정확도 <span class="ns">유의차 없음</span><br>→ "정확도 저하 없이"</div>
-          <div><b>−50.5%</b>질문당 비용<br>$0.00748 → $0.00370</div>
-        </div>
+        <div class="legend"><b>A</b> 전체 지식(기존) · <b>B</b> A+추측 방지 · <b>C</b> 선별만 · <b class="t">D</b> 선별+재확인(<b class="t">운영</b>)</div>
       </div>
-      <img class="fig" src="../08_발표용_그래프/G1_TALK_ABCD_정확도.png" alt="">
-      <img class="fig" src="../08_발표용_그래프/G3_TALK_재확인_기여도.png" alt="">
+      <div class="charts c4">
+        <div class="chart"><h5>전체 정확도</h5>
+          <div class="bars">
+            <span>A</span><i style="--w:91.9%"></i><em>91.9%</em>
+            <span>B</span><i style="--w:95.0%"></i><em>95.0%</em>
+            <span>C</span><i style="--w:90.0%"></i><em>90.0%</em>
+            <span>D</span><i class="on t" style="--w:95.9%"></i><em class="t">95.9%</em>
+          </div>
+          <p class="cap">A→D <span class="ns">유의차 없음</span> = 정확도 저하 없음<br>C→D 재확인 <b>+5.9%p</b> <span class="sig">유의</span></p></div>
+        <div class="chart"><h5>범위 밖 질문 처리</h5>
+          <div class="bars">
+            <span>A</span><i style="--w:62.5%"></i><em>62.5%</em>
+            <span>B</span><i style="--w:96.4%"></i><em>96.4%</em>
+            <span>C</span><i style="--w:100%"></i><em>100%</em>
+            <span>D</span><i class="on t" style="--w:100%"></i><em class="t">100%</em>
+          </div>
+          <p class="cap">범위 밖 28문항×2회 기준<br>A→D <b>+37.5%p</b> <span class="sig">유의</span></p></div>
+        <div class="chart"><h5>질문 1,000개당 비용</h5>
+          <div class="bars">
+            <span>A</span><i style="--w:100%"></i><em>$7.48</em>
+            <span>B</span><i style="--w:95.1%"></i><em>$7.11</em>
+            <span>C</span><i style="--w:30.9%"></i><em>$2.31</em>
+            <span>D</span><i class="on t" style="--w:49.5%"></i><em class="t">$3.70</em>
+          </div>
+          <p class="cap">A→D <b>−50.5%</b> · 응답 3.03초→1.97초<br>공개 단가 기준 추정</p></div>
+        <div class="chart"><h5>잘못된 거절 (부작용)</h5>
+          <div class="bars">
+            <span>A</span><i style="--w:0%"></i><em>0.0%</em>
+            <span>B</span><i style="--w:39.4%"></i><em>4.3%</em>
+            <span>C</span><i style="--w:100%"></i><em>10.9%</em>
+            <span>D</span><i class="on warn" style="--w:39.4%"></i><em>4.3%</em>
+          </div>
+          <p class="cap">선별만(C)의 부작용을 재확인이 절반 이하로 줄임 · 남은 과제로 공개</p></div>
+      </div>
     </div>
   </div>
 
-  <!-- PICK -->
   <div class="card">
-    <h2><span class="no">04</span><span class="tag p">PICK</span> 설명 가능한 R3 하이브리드 추천<span class="en">Hybrid Scoring · Component Ablation</span></h2>
-    <div class="row" style="grid-template-columns:240mm 1fr 1fr;align-items:start">
+    <h2><span class="no">05</span><span class="tag p">PICK</span> 설명 가능한 R3 하이브리드 추천<span class="en">독립 평가 30명(가상 프로필) · 상위 5개</span></h2>
+    <div class="row" style="grid-template-columns:220mm 1fr;gap:9mm">
       <div>
         <div class="formula">
           <div class="f">S = 0.3·S<sub>tag</sub> + 0.2·S<sub>hist</sub> + 0.5·S<sub>text</sub></div>
-          <div class="x">태그 일치 + 수강이력 유사도 + 요구 문장 BM25 · 이력이 없으면 나머지로 재정규화</div>
+          <div class="x">태그 일치 + 수강이력 유사도 + 요구 문장 BM25<br>이력이 없으면 나머지 두 점수로 재정규화</div>
         </div>
-        <ul style="margin-top:4mm;font-size:6mm">
-          <li>가중치는 <b>개발 50명</b>에서만 고르고 <b>독립 30명</b>에 고정해 평가</li>
-          <li>화면에 태그·이력·텍스트 점수 막대 표시 <span class="note">("확률 아님" 표기)</span></li>
-          <li>정답: LLM 판정자 3회 다수결, K=5</li>
+        <ul style="margin-top:3mm;font-size:5.8mm">
+          <li>가중치는 <b>개발 50명</b>에서만 고르고 <b>독립 30명</b>에 고정</li>
+          <li>세 점수를 화면에 막대로 공개 <span class="note">("확률 아님" 표기)</span></li>
+          <li>정답: AI 판정자 3회 다수결</li>
         </ul>
-        <table style="margin-top:3mm">
-          <tr><th>비교 (독립 30명)</th><th>NDCG@5 차이</th><th>판정</th></tr>
-          <tr><td>R3 vs 기존 태그(R1)</td><td class="hl">+26.5%p</td><td><span class="sig">유의</span></td></tr>
-          <tr><td>실제 흐름 (자연어→추출→추천)</td><td>37.0 → 76.3%</td><td>—</td></tr>
-          <tr><td>R3 vs 텍스트 검색(BM25)</td><td>+4.9%p</td><td><span class="ns">유의차 없음</span></td></tr>
-          <tr><td>텍스트 요소 제거</td><td class="hl">−13.8%p</td><td><span class="sig">유의</span></td></tr>
-          <tr><td>수강이력 요소 제거</td><td>+1.5%p</td><td><span class="ns">유의차 없음</span></td></tr>
-        </table>
-        <p class="note" style="margin-top:2mm">→ 향상의 주된 원천은 텍스트 요소. 이력 요소의 기여는 현재 데이터에서 확인되지 않음(음성 결과도 공개).</p>
       </div>
-      <img class="fig" src="../08_발표용_그래프/G4_PICK_방식비교.png" alt="">
-      <img class="fig" src="../08_발표용_그래프/G5_R3_구성요소제거.png" alt="">
+      <div class="charts c2">
+        <div class="chart"><h5>추천 방식 비교 · NDCG@5</h5>
+          <div class="bars">
+            <span>무작위</span><i style="--w:7.3%"></i><em>7.3%</em>
+            <span>R2 이력</span><i style="--w:24.2%"></i><em>24.2%</em>
+            <span>R1 태그(기존)</span><i style="--w:47.9%"></i><em>47.9%</em>
+            <span>BM25 텍스트</span><i style="--w:69.5%"></i><em>69.5%</em>
+            <span>R3 하이브리드</span><i class="on p" style="--w:74.4%"></i><em class="p">74.4%</em>
+          </div>
+          <p class="cap">R3 vs 기존 R1 <b>+26.5%p</b> <span class="sig">유의</span> · R3 vs BM25 +4.9%p <span class="ns">유의차 없음</span><br>실제 흐름(자연어→조건 추출→추천)에서도 37.0% → 76.3%</p></div>
+        <div class="chart"><h5>무엇이 효과를 냈나 · 요소 하나씩 빼기</h5>
+          <div class="bars">
+            <span>R3 전체</span><i class="on p" style="--w:74.4%"></i><em class="p">74.4%</em>
+            <span>태그 빼기</span><i style="--w:72.5%"></i><em>72.5% <small>−2.0 <span class="ns">차이 없음</span></small></em>
+            <span>이력 빼기</span><i style="--w:76.0%"></i><em>76.0% <small>+1.5 <span class="ns">차이 없음</span></small></em>
+            <span>텍스트 빼기</span><i class="on warn" style="--w:60.6%"></i><em>60.6% <small>−13.8 <span class="sig">유의</span></small></em>
+          </div>
+          <p class="cap">→ 향상의 주된 원천은 <b>텍스트 요소</b>. 이력 요소의 기여는 현재 데이터에서 확인되지 않음(그대로 공개)</p></div>
+      </div>
     </div>
   </div>
 
-  <div class="part"><span class="pn">PART 3</span><span class="pe">PROOF</span><span class="pk">검증</span><span class="pd">다른 언어와 실제 기능에서도 제대로 동작하나</span><span class="ps">05 · 06</span></div>
-  <!-- row multilingual + verification -->
+  <div class="part"><span class="pn">PART 3</span><span class="pe">PROOF</span><span class="pk">검증</span><span class="pd">다른 언어와 실제 기능에서도 제대로 동작하나</span><span class="ps">06 · 07</span></div>
   <div class="row" style="grid-template-columns:1fr 1fr">
     <div class="card">
-      <h2><span class="no">05</span>6개 언어 — 번역된 표시 버그 발견·수정<span class="en">Multilingual</span></h2>
-      <img class="fig" src="../08_발표용_그래프/S1_6개언어_병렬비교.png" alt="">
-      <ul style="margin-top:3mm;font-size:6mm">
-        <li>같은 20문항 × 6개 언어 × 3회: 일본어가 한국어보다 <b>−11.7%p 유의하게 낮음</b> 발견</li>
-        <li>원인: 내부 표시 <code>[[근거없음]]</code>이 일본어로 번역돼 재확인이 실행되지 않음 → 짧은 <code>[[…]]</code> 표시 모두 인식하도록 수정</li>
-        <li>수정 후 일본어 88.3% → 95.0%, 범위 밖 73.3% → 100%(5문항×3회), 다른 언어 저하 없음 <span class="note">(같은 문항 재측정)</span></li>
+      <h2><span class="no">06</span>6개 언어 — 숨은 버그를 찾아 고쳤다<span class="en">같은 20문항 × 6개 언어 × 3회</span></h2>
+      <div class="langs">
+        <div class="lg"><span>한국어</span><i style="--b:100%;--a:100%"></i><em>100 → 100%</em></div>
+        <div class="lg"><span>영어</span><i style="--b:100%;--a:100%"></i><em>100 → 100%</em></div>
+        <div class="lg"><span>중국어</span><i style="--b:95%;--a:95%"></i><em>95 → 95%</em></div>
+        <div class="lg hot"><span>일본어</span><i style="--b:88.3%;--a:95%"></i><em><b>88.3 → 95%</b></em></div>
+        <div class="lg"><span>인도네시아어</span><i style="--b:95%;--a:95%"></i><em>95 → 95%</em></div>
+        <div class="lg"><span>베트남어</span><i style="--b:100%;--a:100%"></i><em>100 → 100%</em></div>
+        <div class="lgk"><i class="kb"></i>수정 전 <i class="ka"></i>수정 후 (정답률)</div>
+      </div>
+      <ul style="margin-top:3mm;font-size:5.6mm">
+        <li><b>발견</b> 일본어만 한국어보다 −11.7%p <span class="sig">유의</span>하게 낮음</li>
+        <li><b>원인</b> 내부 표시 <code>[[근거없음]]</code>이 일본어로 번역돼 재확인이 실행되지 않음</li>
+        <li><b>수정</b> 짧은 <code>[[…]]</code> 표시를 모두 인식 → 범위 밖 73.3% → 100%, 다른 언어 저하 없음 <span class="note">(같은 문항 재측정)</span></li>
+        <li>별도 고정 24문항(15회 반복): 다국어 정답률 50.0% → 93.9%, 답변 언어 일치 85.0% → 99.6%</li>
       </ul>
     </div>
     <div class="card">
-      <h2><span class="no">06</span><span class="tag v">VIEW</span> 기능 검증 · 신뢰성<span class="en">Verification</span></h2>
-      <img class="fig" src="../08_발표용_그래프/S3_VIEW_회귀.png" alt="">
-      <div class="res" style="grid-template-columns:repeat(3,1fr)">
-        <div style="--c:var(--view)"><b>30/31</b>VIEW 기능 점검<br>길찾기 20/20, 사진 신고 3/4</div>
-        <div style="--c:var(--talk)"><b>93.5%</b>자동 채점–사람 채점 일치<br>(77개 답변, 채점자 1인)</div>
-        <div style="--c:var(--pick)"><b>60/60</b>휴대폰 6개 폭 × 10개 점검<br>PC 화면 변경 없음</div>
+      <h2><span class="no">07</span><span class="tag v">VIEW</span> 기능 검증 · 신뢰성<span class="en">Verification</span></h2>
+      <div class="checks">
+        <div><span>길찾기</span><i style="--w:100%"></i><em>20/20</em></div>
+        <div><span>QR · 건물 검색</span><i style="--w:100%"></i><em>3/3</em></div>
+        <div><span>불편신고</span><i style="--w:100%"></i><em>3/3</em></div>
+        <div><span>사진 신고 자동 분류</span><i style="--w:75%"></i><em>3/4</em></div>
+        <div><span>공통 화면</span><i style="--w:100%"></i><em>1/1</em></div>
       </div>
-      <p class="note" style="margin-top:3mm">사진 신고 1건(이끼 낀 계단)은 라벨이 애매한 사례로, 사용자가 유형을 직접 바꿔 전송 가능. 회귀 테스트 98/98(단위·API 49 + e2e 49).</p>
+      <div class="res" style="grid-template-columns:repeat(3,1fr);margin-top:4mm">
+        <div style="--c:var(--talk)"><b>98/98</b>자동 회귀 테스트<br>(단위·API 49 + 화면 49)</div>
+        <div style="--c:var(--pick)"><b>93.5%</b>자동 채점 = 사람 채점<br>(77개 답변, 채점자 1인)</div>
+        <div style="--c:var(--view)"><b>60/60</b>휴대폰 6개 폭 × 10개<br>점검, PC 화면 변경 없음</div>
+      </div>
+      <p class="note" style="margin-top:3mm">VIEW 기능 30/31 — 사진 신고 1건(이끼 낀 계단)은 라벨이 애매한 사례로, 사용자가 유형을 직접 바꿔 전송 가능.</p>
     </div>
   </div>
 
-  <div class="part"><span class="pn">PART 4</span><span class="pe">IMPACT</span><span class="pk">현장 성과와 의의</span><span class="pd">현장에서 무엇이 바뀌었고, 무엇이 남았나</span><span class="ps">07 · 08</span></div>
-  <!-- field + limits -->
-  <div class="row lastrow" style="grid-template-columns:480mm 1fr;flex:1">
+  <div class="part"><span class="pn">PART 4</span><span class="pe">IMPACT</span><span class="pk">현장 성과와 확산</span><span class="pd">현장에서 무엇이 바뀌었고, 어디로 넓힐 수 있나</span><span class="ps">08 · 09</span></div>
+  <div class="row lastrow" style="grid-template-columns:470mm 1fr;flex:1">
     <div class="card">
-      <h2><span class="no">07</span>현장 적용<span class="en">Real-world Application</span></h2>
+      <h2><span class="no">08</span>현장 적용<span class="en">연수원 내부 보고서 기준 · 평가와 별개</span></h2>
       <div class="field">
         <div class="case">
           <div class="k">CASE 01 · 현장 안전관리</div>
@@ -330,34 +427,33 @@ footer b{color:#fff}
             <figure class="a"><img src="assets/field-stair-after.png"><figcaption>AFTER</figcaption></figure>
           </div>
           <p><span class="big">11건</span> 발굴 → <span class="big" style="color:var(--view)">11건</span> 개선</p>
-          <p class="src">캠페인 전체(온·오프라인) 기준, 연수원 내부 보고서</p>
+          <p class="src">캠페인 전체(온·오프라인) 기준</p>
         </div>
         <div class="case">
           <div class="k">CASE 02 · 피지컬 AI</div>
           <h4>안내로봇에 서비스 설계 모델 적용</h4>
           <img class="robot" src="assets/field-robot.png">
-          <p>제조AI 교육센터 안내로봇에 W-SSUP 서비스 설계 모델 적용</p>
+          <p>제조AI 교육센터 안내로봇</p>
         </div>
         <div class="case">
           <div class="k">CASE 03 · AI 인력양성</div>
-          <h4>AI 업무자동화 연수 개발사례 교육</h4>
-          <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6mm;background:var(--pick-lt);border-radius:2mm;text-align:center"><p><span class="big" style="font-size:22mm">6회</span><br>과정 운영</p><p><span class="big" style="font-size:22mm;color:var(--pick)">56명</span><br>수료</p></div>
-          <p class="src" style="margin-top:auto">해당 과정 수료 인원(W-SSUP 이용자 수 아님)</p>
+          <h4>AI 업무자동화 연수 사례 교육</h4>
+          <div class="edu"><p><span class="big">6회</span> 운영</p><p><span class="big" style="color:var(--pick)">56명</span> 수료</p></div>
+          <p class="src">해당 과정 수료 인원(이용자 수 아님)</p>
         </div>
       </div>
     </div>
     <div class="card">
-      <h2><span class="no">08</span>차별점 · 한계 · 향후<span class="en">Contribution</span></h2>
-      <ol class="contrib">
-        <li><b>측정하며 고친 개발</b> — 구성요소 제거 실험으로 부작용을 찾고 재확인 단계로 회복(+5.9%p 유의)</li>
-        <li><b>설명 가능한 추천</b> — 점수·가중치를 화면에 공개, 음성 결과(이력 요소)까지 그대로 보고</li>
-        <li><b>6개 언어 + 사진 현장 서비스</b> — 휴대폰·PC 모두 검증, 실서비스 운영 중</li>
-      </ol>
-      <div class="lim">
-        <div><h4>한계</h4><ul><li>평가용·가상 데이터</li><li>정답은 LLM 판정자</li><li>사람 검수 1인·소표본</li><li>길찾기는 고정 경로</li></ul></div>
-        <div><h4>향후</h4><ul><li>실제 이용 로그로 효과 측정</li><li>실제 수강 이력으로 이력 요소 재검증</li><li>사람 정답셋 확대</li></ul></div>
+      <h2><span class="no">09</span>확산 가능성 · 한계<span class="en">Scale-up</span></h2>
+      <div class="scale">
+        <b>다른 기관으로 옮기기 쉬운 구조</b>
+        <p>지식 문서 · 과정 목록 · 시설 데이터를 바꾸면 같은 TALK·PICK·VIEW 구조를 그대로 쓸 수 있도록 데이터와 처리 로직을 분리 <span class="note">(설계 기준, 타 기관 적용은 아직 검증 전)</span></p>
       </div>
-      <div class="quote">"AI를 활용하기 위해 문제를 찾은 것이 아니라,<br><span>실제 현장의 문제를 해결하기 위해 AI를 활용했습니다.</span>"</div>
+      <div class="lim">
+        <div><h4>한계</h4><ul><li>평가용·가상 데이터</li><li>정답은 AI 판정자</li><li>사람 검수 1인·소표본</li></ul></div>
+        <div><h4>향후</h4><ul><li>실제 이용 기록으로 효과 측정</li><li>실제 수강 이력으로 재검증</li><li>사람 정답셋 확대</li></ul></div>
+      </div>
+      <div class="quote">"AI를 활용하기 위해 문제를 찾은 것이 아니라,<br><span>실제 현장의 문제를 해결하기 위해 AI를 활용했습니다."</span></div>
     </div>
   </div>
 </main>
