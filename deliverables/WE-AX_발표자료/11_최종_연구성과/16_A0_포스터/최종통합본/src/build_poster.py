@@ -256,12 +256,12 @@ def card(x, y, w, h, name, fill=WHITE, line=LINE):
     return box(x, y, w, h, fill=fill, line=line, lw=0.5, r=3, name=name)
 
 # ═════════════════════════ Ⅰ. 연구의 필요성 및 목적 ═════════════════════════
-y = KY + KH + 5
+y = KY + KH + 4
 y = section(y, 'Ⅰ', '연구의 필요성 및 목적', 'WHY') + 3
-I_H = 68
+I_H = 70
 lw_ = 470
 card(M, y, lw_, I_H, 'Ⅰ-연구배경-카드')
-yy = subhead(M + 6, y + 5, lw_ - 12, '연구 배경', note='연수생이 겪는 4가지 현장 문제')
+yy = subhead(M + 6, y + 4, lw_ - 12, '연구 배경', note='연수생이 겪는 4가지 현장 문제')
 PROB = [
     (TALK, TALK_LT, 'TALK', '반복 행정문의', '과거 문의 494건에서 반복 유형 20개 확인'),
     (PICK, PICK_LT, 'PICK', '과정 선택', '연간과정 223개 중 내 직무에 맞는 과정 찾기'),
@@ -270,12 +270,12 @@ PROB = [
 ]
 pw, ph = (lw_ - 12 - 5) / 2, 24
 for i, (col, lt, tag, t, d) in enumerate(PROB):
-    px, py = M + 6 + (i % 2) * (pw + 5), yy + 1 + (i // 2) * (ph + 4)
+    px, py = M + 6 + (i % 2) * (pw + 5), yy + (i // 2) * (ph + 3)
     box(px, py, pw, ph, fill=lt, r=2.5, name=f'Ⅰ-문제{i+1}-배경')
     box(px, py, 1.8, ph, fill=col, name=f'Ⅰ-문제{i+1}-선')
     cw_ = chip(px + 5, py + 3.2, tag, col, size=20, name=f'Ⅰ-문제{i+1}-태그')
     text(px + 5 + cw_ + 3, py + 1.6, pw - cw_ - 12, 12, t, size=26, font=F_XB, color=col, name=f'Ⅰ-문제{i+1}-제목')
-    text(px + 5, py + 13, pw - 9, 10, d, size=21, color=INK, ls=1.05, name=f'Ⅰ-문제{i+1}-설명')
+    text(px + 5, py + 12.5, pw - 9, 11, d, size=24, color=INK, ls=1.05, name=f'Ⅰ-문제{i+1}-설명')
 rx = M + lw_ + 7; rw = CW - lw_ - 7
 card(rx, y, rw, I_H, 'Ⅰ-연구목적-카드')
 yy = subhead(rx + 6, y + 5, rw - 12, '연구 목적')
@@ -289,7 +289,7 @@ for i, g in enumerate(GOALS):
     box(rx + 6, gy + 1, 8.5, 8.5, fill=NAVY, r=4.2, name=f'Ⅰ-목적{i+1}-번호배경')
     text(rx + 6, gy + 1, 8.5, 8.5, str(i + 1), size=20, font=F_XB, color=WHITE, align='c', anchor='m', check=False, name=f'Ⅰ-목적{i+1}-번호')
     text(rx + 18, gy, rw - 26, 12, [g], size=24, ls=1.08, name=f'Ⅰ-목적{i+1}')
-y += I_H + 5
+y += I_H + 4
 
 # ═════════════════════════ Ⅱ. 연구 내용 ═════════════════════════
 y = section(y, 'Ⅱ', '연구 내용', 'HOW') + 3
@@ -308,7 +308,7 @@ for i, (k, v, col) in enumerate(DATA):
     if k:
         box(M + 6, ry + 0.8, 17, 9.5, fill=col, r=1.5, name=f'Ⅱ-데이터{i+1}-구분배경')
         text(M + 6, ry + 0.8, 17, 9.5, k, size=20, font=F_XB, color=WHITE, align='c', anchor='m', check=False, name=f'Ⅱ-데이터{i+1}-구분')
-    text(M + 27, ry, dw - 33, 11, v, size=22, name=f'Ⅱ-데이터{i+1}')
+    text(M + 27, ry, dw - 33, 11, v, size=24, name=f'Ⅱ-데이터{i+1}')
 text(M + 6, y + RA_H - 10.5, dw - 12, 9, '※ 개인정보 보호를 위해 실제 이용자 문의·이력은 평가에 쓰지 않음', size=18, color=SUB, name='Ⅱ-데이터-주석')
 
 px = M + dw + 7; pw2 = CW - dw - 7
@@ -334,7 +334,7 @@ y += RA_H + 5
 
 # ── 분석·구현 방법
 MB_TOP = y
-MB_H = 196
+MB_H = 191
 card(M, y, CW, MB_H, 'Ⅱ-분석구현-카드')
 yy = subhead(M + 6, y + 5, CW - 12, '분석·구현 방법', note='시스템 구조와 핵심 알고리즘')
 # 시스템 구조(레인)
@@ -445,7 +445,7 @@ y = MB_TOP + MB_H + 5
 y = section(y, 'Ⅲ', '연구 결과', 'RESULTS') + 3
 R_TOP = y
 # ── TALK A·B·C·D
-T_H = 106
+T_H = 103
 card(M, y, CW, T_H, 'Ⅲ-TALK-카드')
 yy = subhead(M + 6, y + 5, CW - 12, '핵심 연구 결과 ①  TALK 비교실험(A·B·C·D)', col=TALK,
              note='평가용 가상 질문 160문항 × 2회')
@@ -493,8 +493,7 @@ STORY = [
     [('③ 기존(A) → 운영(D)', {'font': F_XB, 'color': GOLD}), (' 전체 정확도의 유의한 차이 없이 ', {}), ('비용 50.5% 절감', {'font': F_XB}),
      (', 범위 밖 +37.5%p(유의)', {})],
 ]
-for i, s in enumerate(STORY):
-    text(sx + 6, yy + 3 + i * 28, storyw - 12, 27, [s], size=21, color=WHITE, ls=1.08, name=f'TALK해석-{i+1}')
+text(sx + 6, yy + 2, storyw - 12, T_H - (yy - y) - 8, STORY, size=24, color=WHITE, ls=1.05, space_after=5, name='TALK해석')
 y += T_H + 5
 
 # ── PICK 비교 + 구성요소 제거
@@ -519,7 +518,7 @@ r3v, r1v, bmv = float(g4['R3']['ndcg5']) * 100, float(g4['R1']['ndcg5']) * 100, 
 text(M + 8, yy + 10 + 5 * 12 + 1, pw_l - 16, 22,
      [[('R3 vs R1(기존) ', {}), (f'+{r3v - r1v:.1f}%p 유의', {'font': F_XB, 'color': PICK}), ('  ·  R3 vs BM25 ', {}), (f'+{r3v - bmv:.1f}%p 유의차 없음', {'font': F_XB})],
       '검은 선: 95% 신뢰구간 · BM25보다 낫다고는 말할 수 없음'],
-     size=20, ls=1.08, name='PICK차트-해석')
+     size=24, ls=1.05, name='PICK차트-해석')
 # 구성요소 제거
 ax_ = M + pw_l + 7; aw = CW - pw_l - 7
 card(ax_, y, aw, P_H, 'Ⅲ-구성요소제거-카드')
@@ -545,7 +544,7 @@ for i, (lab, key) in enumerate(ABL):
 text(ax_ + 6, yy + 8 + 3 * 15 + 2, aw - 12, 24,
      [[('해석', {'font': F_XB, 'color': PICK}), ('  텍스트 요소의 기여는 통계적으로 유의, ', {}), ('태그·이력의 독립적인 기여는 확인되지 않음', {'font': F_XB})],
       '→ R3 효과의 핵심은 자연어 요구를 반영하는 텍스트 요소'],
-     size=21, ls=1.08, name='제거차트-해석')
+     size=24, ls=1.05, name='제거차트-해석')
 y += P_H + 5
 
 # ── 다국어 + 보조 검증
@@ -560,7 +559,7 @@ for i, (k, v) in enumerate(flow):
     fy3 = yy + i * 11.5
     box(M + 6, fy3 + 1.2, 16, 9.5, fill=TALK, r=1.5, name=f'다국어-{k}-배경')
     text(M + 6, fy3 + 1.2, 16, 9.5, k, size=19, font=F_XB, color=WHITE, align='c', anchor='m', check=False, name=f'다국어-{k}-라벨')
-    text(M + 25, fy3, lw2 - 34, 12, v, size=21, anchor='m', name=f'다국어-{k}')
+    text(M + 25, fy3, lw2 - 34, 12, v, size=24, anchor='m', name=f'다국어-{k}')
 ja = s1['ja']
 bb = yy + 35
 for i, (lab, b, a) in enumerate([('일본어 정답률', float(ja['acc_before']) * 100, float(ja['acc_after']) * 100),
@@ -584,11 +583,11 @@ for i, (num, t, sub_, col) in enumerate(TILES):
     box(tx2, ty2, tw2, th2, fill=BG, r=2, name=f'보조-{t}-배경')
     box(tx2, ty2, 1.6, th2, fill=col, name=f'보조-{t}-선')
     text(tx2 + 5, ty2, 64, th2, num, size=40, font=F_BLK, color=col, anchor='m', check=False, name=f'보조-{t}-수치')
-    text(tx2 + 70, ty2 + 2, tw2 - 72, th2 - 4, [[(t, {'font': F_XB})], [(sub_, {'size': 17, 'color': SUB})]], size=21, anchor='m', ls=1.05, name=f'보조-{t}-설명')
+    text(tx2 + 70, ty2 + 2, tw2 - 72, th2 - 4, [[(t, {'font': F_XB})], [(sub_, {'size': 20, 'color': SUB})]], size=24, anchor='m', ls=1.05, name=f'보조-{t}-설명')
 y += L_H + 5
 
 # ── 결과 해석 및 성과
-I2_H = 40
+I2_H = 44
 card(M, y, CW, I2_H, 'Ⅲ-결과해석-카드', fill='#FFFDF5', line=GOLD)
 yy = subhead(M + 6, y + 3, CW - 12, '결과 해석 및 성과', col=GOLD)
 INTERP = [(TALK, 'TALK', [('비용 절감 설계의 부작용(잘못된 거절)을 실험으로 찾고, ', {}), ('조건부 재확인', {'font': F_XB}), ('으로 보완', {})]),
@@ -598,7 +597,7 @@ iw = (CW - 12 - 2 * 6) / 3
 for i, (col, tag, runs) in enumerate(INTERP):
     ix = M + 6 + i * (iw + 6)
     cw_ = chip(ix, yy + 1.5, tag, col, size=19, name=f'해석{i+1}-태그')
-    text(ix + cw_ + 3, yy, iw - cw_ - 4, I2_H - (yy - y) - 3, [runs], size=22, ls=1.08, name=f'해석{i+1}')
+    text(ix + cw_ + 3, yy, iw - cw_ - 4, I2_H - (yy - y) - 3, [runs], size=24, ls=1.05, name=f'해석{i+1}')
 y += I2_H + 5
 
 # ═════════════════════════ Ⅳ. 논의 및 결론 ═════════════════════════
@@ -611,7 +610,7 @@ text(M + 6, y + 5, CON_W - 12, 13, '핵심 결론', size=34, font=F_XB, color=GO
 CONC = [[('측정하면 숨은 문제가 보인다', {'font': F_XB, 'color': WHITE})], [('잘못된 거절·일본어 오류를 실험으로 발견', {'size': 20})],
         [('고치고 다시 잰다', {'font': F_XB, 'color': WHITE})], [('수정 전에 고정한 독립 문항으로 재검증', {'size': 20})],
         [('현장 문제에서 출발', {'font': F_XB, 'color': WHITE})], [('운영 서비스로 배포·현장 캠페인에 활용', {'size': 20})],
-        [('선행연구를 넘어 확장', {'font': F_XB, 'color': WHITE})], [('실험 시스템 → 운영 서비스 · 재확인 · R3 · VIEW · 6개 언어', {'size': 20})]]
+        [('선행연구를 넘어 확장', {'font': F_XB, 'color': WHITE})], [('실험 시스템 → 운영 서비스 · 재확인 · R3 · VIEW · 6개 언어', {'size': 22})]]
 text(M + 6, y + 21, CON_W - 12, CASE_H - 25, CONC, size=24, color='#C9D2EE', ls=1.12, space_after=0, name='핵심결론-본문')
 
 cx0 = M + CON_W + 7; cwid = CW - CON_W - 7
@@ -646,21 +645,21 @@ for i, (cno, ttl, col, keynum, cap) in enumerate(CASES):
         text(cx + 4, py_, cw3 - 8, PH_H, [[('사진 삽입 예정', {'font': F_XB, 'size': 22, 'color': PICK})], 'AI 업무자동화 연수 현장', '(강의 장면 + 화면 속 W-SSUP 사례)'],
              size=18, color=SUB, align='c', anchor='m', ls=1.1, name='CASE03-사진자리-안내')
     text(cx, py_ + PH_H + 1, cw3, 12, keynum, size=30, font=F_BLK, color=col, name=f'{cno}-핵심수치')
-    text(cx, py_ + PH_H + 13, cw3, 9, cap, size=19, color=INK, ls=1.05, name=f'{cno}-설명')
-text(cx0 + 6, y + CASE_H - 10, cwid - 12, 8,
-     '기대효과(설계상·미측정): 반복 문의 응대 부담 완화 · 외국인 연수생 정보 접근성 향상 · 데이터 교체로 다른 기관 확장 가능',
-     size=18, font=F_SEMI, color=SUB, name='기대효과')
+    text(cx, py_ + PH_H + 13, cw3, 9, cap, size=20, color=INK, ls=1.05, name=f'{cno}-설명')
+text(cx0 + 6, y + CASE_H - 11, cwid - 12, 10,
+     [[('기대효과(설계상·미측정)  ', {'font': F_XB, 'color': VIEW}), ('반복 문의 부담 완화 · 외국인 정보 접근성 · 다른 기관 확장', {})]],
+     size=24, font=F_SEMI, color=INK, name='기대효과')
 y += CASE_H + 5
 
 # 한계 및 향후 과제 + 맺음말
-LM_H = 46
+LM_H = 50
 lmw = 500
 card(M, y, lmw, LM_H, 'Ⅳ-한계-카드')
 yy = subhead(M + 6, y + 4, lmw - 12, '한계 및 향후 과제', col=RED)
-LIMS = [[('한계 ', {'font': F_XB, 'color': RED}), ('평가용 가상 질문·학습자 · 추천 정답은 AI 판정자 · 사람 검수 1인 · 주요 수치는 운영 배포 전 평가 코드에서 측정', {})],
-        [('미측정 ', {'font': F_XB, 'color': RED}), ('실제 이용자의 문의 감소·만족도 변화 · 다른 기관 적용(설계상 가능성만)', {})],
-        [('향후 ', {'font': F_XB, 'color': VIEW}), ('실제 연수생 사용 평가 · 검수 인원 확대 · 음성 출력 등 기능 확장', {})]]
-text(M + 6, yy + 0.5, lmw - 12, LM_H - (yy - y) - 2, LIMS, size=20, ls=1.04, space_after=0, name='한계-본문')
+LIMS = [[('한계 ', {'font': F_XB, 'color': RED}), ('가상 질문·학습자 평가 · AI 판정자 · 사람 검수 1인 · 배포 전 코드로 측정', {})],
+        [('미측정 ', {'font': F_XB, 'color': RED}), ('실제 문의 감소·만족도 · 다른 기관 적용(설계상 가능성만)', {})],
+        [('향후 ', {'font': F_XB, 'color': VIEW}), ('실제 연수생 사용 평가 · 검수 인원 확대 · 음성 출력 추가', {})]]
+text(M + 6, yy + 0.5, lmw - 12, LM_H - (yy - y) - 2, LIMS, size=24, ls=1.0, space_after=0, name='한계-본문')
 qx = M + lmw + 7; qw = CW - lmw - 7
 box(qx, y, qw, LM_H, fill=NAVY, r=3, name='맺음말-배경')
 box(qx, y, 2.6, LM_H, fill=GOLD, name='맺음말-선')
