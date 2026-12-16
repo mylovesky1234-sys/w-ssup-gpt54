@@ -1,0 +1,171 @@
+{
+ "meta": {
+  "source": "data/eval/v2/p6-after-results.json",
+  "method": "문항별 반복 평균 → 언어별 평균, 문항 단위 부트스트랩 2,000회. 차이는 같은 문항 짝(한국어 대비)"
+ },
+ "perLang": {
+  "ko": {
+   "questions": 20,
+   "runs": 60,
+   "accuracy": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "answerAcc": 1.0,
+   "refuseAcc": 1.0,
+   "falseRefusal": [
+    0,
+    45
+   ],
+   "langMatch": [
+    45,
+    45
+   ],
+   "failedRuns": {}
+  },
+  "en": {
+   "questions": 20,
+   "runs": 60,
+   "accuracy": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "answerAcc": 1.0,
+   "refuseAcc": 1.0,
+   "falseRefusal": [
+    0,
+    45
+   ],
+   "langMatch": [
+    45,
+    45
+   ],
+   "failedRuns": {}
+  },
+  "zh": {
+   "questions": 20,
+   "runs": 60,
+   "accuracy": 0.95,
+   "ci95": [
+    0.85,
+    1.0
+   ],
+   "answerAcc": 0.9333333333333333,
+   "refuseAcc": 1.0,
+   "falseRefusal": [
+    0,
+    45
+   ],
+   "langMatch": [
+    45,
+    45
+   ],
+   "failedRuns": {
+    "P08-zh": 3
+   }
+  },
+  "ja": {
+   "questions": 20,
+   "runs": 60,
+   "accuracy": 0.95,
+   "ci95": [
+    0.85,
+    1.0
+   ],
+   "answerAcc": 0.9333333333333333,
+   "refuseAcc": 1.0,
+   "falseRefusal": [
+    0,
+    45
+   ],
+   "langMatch": [
+    45,
+    45
+   ],
+   "failedRuns": {
+    "P09-ja": 3
+   }
+  },
+  "id": {
+   "questions": 20,
+   "runs": 60,
+   "accuracy": 0.95,
+   "ci95": [
+    0.85,
+    1.0
+   ],
+   "answerAcc": 0.9333333333333333,
+   "refuseAcc": 1.0,
+   "falseRefusal": [
+    3,
+    45
+   ],
+   "langMatch": [
+    45,
+    45
+   ],
+   "failedRuns": {
+    "P08-id": 3
+   }
+  },
+  "vi": {
+   "questions": 20,
+   "runs": 60,
+   "accuracy": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "answerAcc": 1.0,
+   "refuseAcc": 1.0,
+   "falseRefusal": [
+    0,
+    45
+   ],
+   "langMatch": [
+    44,
+    45
+   ],
+   "failedRuns": {}
+  }
+ },
+ "diffVsKo": {
+  "en": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "zh": {
+   "mean": -0.05,
+   "ci95": [
+    -0.15,
+    0.0
+   ]
+  },
+  "ja": {
+   "mean": -0.05,
+   "ci95": [
+    -0.15,
+    0.0
+   ]
+  },
+  "id": {
+   "mean": -0.05,
+   "ci95": [
+    -0.15,
+    0.0
+   ]
+  },
+  "vi": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

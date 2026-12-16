@@ -31,7 +31,7 @@ def save(fig, name, title, foot, rows, header):
         ax.set_xticks(ax.get_xticks()) if False else None
         for tl in ax.get_xticklabels() + ax.get_yticklabels():
             if '−' in tl.get_text(): tl.set_text(tl.get_text().replace('−', '-'))
-    lines = textwrap.wrap(foot, 150)
+    lines = textwrap.wrap(foot, int(fig.get_figwidth() * 8.5))
     fig.tight_layout(rect=[0, 0.035 * len(lines) + 0.02, 1, 0.95])
     fig.text(0.01, 0.012, '\n'.join(lines), color=INK2, fontsize=9.5, va='bottom')
     fig.savefig(f'{OUT}/{name}.png', dpi=220); fig.savefig(f'{OUT}/{name}.svg'); plt.close(fig)
@@ -214,18 +214,25 @@ save(fig, 'G8_사람검수_자동채점', '사람 검수와 자동 채점 비교
      [[c, hb[c]['n'], hb[c]['accurate'], hb[c]['sufficiency'], hb[c]['fabricated'], hb[c]['autoAgree']] for c in C] + [[k, cf[k], '', '', '', ''] for k in labs],
      ['config_or_cell', 'n', 'accurate', 'sufficiency(1-3)', 'fabricated', 'auto_agree'])
 
-# ── S1 6개 언어 병렬(있을 때) ──
-if os.path.exists(V2 + 'p6-by-lang.json'):
-    P6 = J(V2 + 'p6-by-lang.json'); pl = P6['perLang']; L = ['ko', 'en', 'zh', 'ja', 'id', 'vi']; LN = ['한국어', '영어', '중국어', '일본어', '인니어', '베트남어']
-    p6m = J(V2 + 'p6-results.json')['meta']
-    fig, axs = plt.subplots(1, 2, figsize=(14, 4.8))
-    bars(axs[0], LN, [pl[l]['accuracy'] for l in L], [pl[l]['ci95'] for l in L], [BLUE] * 5 + [ORANGE], ylim=(0, 112)); axs[0].set_title('같은 20문항 정확도(%)', color=INK)
-    bars(axs[1], LN[1:], [pl[l]['langMatch'][0] / pl[l]['langMatch'][1] for l in L[1:]], None, [BLUE] * 4 + [ORANGE], ylim=(0, 112)); axs[1].set_title('질문 언어로 답한 비율(%)', color=INK)
-    fig.suptitle('6개 언어 병렬 비교 — 같은 질문 20개(답변 15·범위 밖 5)를 6개 언어로', color=INK, fontsize=13)
-    save(fig, 'S1_6개언어_병렬비교', '6개 언어 병렬 비교(베트남어 포함)',
-         f"20문항×6개 언어×{p6m['repeat']}회(실행 전 고정). 정답은 언어와 무관한 숫자로 채점. 문항 단위 부트스트랩 95% CI. 문항이 20개라 언어 간 작은 차이는 해석하지 않음. 측정 {D(p6m['ranAt'])}",
-         [[l, pl[l]['accuracy'], *pl[l]['ci95'], pl[l]['answerAcc'], pl[l]['refuseAcc'], f"{pl[l]['falseRefusal'][0]}/{pl[l]['falseRefusal'][1]}", f"{pl[l]['langMatch'][0]}/{pl[l]['langMatch'][1]}"] for l in L],
-         ['lang', 'accuracy', 'ci_lo', 'ci_hi', 'answer_acc', 'refuse_acc', 'false_refusal', 'lang_match'])
+# ── S1 6개 언어 병렬: 수정 전·후 ──
+if os.path.exists(V2 + 'p6-by-lang.json') and os.path.exists(V2 + 'p6-after-by-lang.json'):
+    pb, pa = J(V2 + 'p6-by-lang.json')['perLang'], J(V2 + 'p6-after-by-lang.json')['perLang']
+    L = ['ko', 'en', 'zh', 'ja', 'id', 'vi']; LN = ['한국어', '영어', '중국어', '일본어', '인니어', '베트남어']
+    mb, ma = J(V2 + 'p6-results.json')['meta'], J(V2 + 'p6-after-results.json')['meta']
+    fig, axs = plt.subplots(1, 2, figsize=(14, 4.8)); wd = 0.38
+    for ax, key, ttl in [(axs[0], 'accuracy', '같은 20문항 정답률(%)'), (axs[1], 'refuseAcc', '범위 밖 5문항 처리(%)')]:
+        for i, l in enumerate(L):
+            vb, va = pb[l][key] * 100, pa[l][key] * 100
+            ax.bar(i - wd / 2, vb, wd, color=GRAY, edgecolor='white'); ax.bar(i + wd / 2, va, wd, color=ORANGE if l == 'ja' else BLUE, edgecolor='white')
+            ax.text(i - wd / 2, vb + 1, f'{vb:.0f}', ha='center', fontsize=9); ax.text(i + wd / 2, va + 1, f'{va:.0f}', ha='center', fontsize=9)
+        ax.set_xticks(range(6)); ax.set_xticklabels(LN); ax.set_ylim(0, 112); ax.yaxis.grid(True, color=GRID); ax.set_axisbelow(True); ax.set_title(ttl, color=INK)
+    fig.legend(['수정 전', '수정 후'], loc='upper right', fontsize=10, ncol=2, frameon=False)
+    fig.suptitle('6개 언어 병렬 비교 — 일본어에서 번역된 근거 없음 표시를 발견·수정(회색=수정 전, 색=수정 후)', color=INK, fontsize=13)
+    save(fig, 'S1_6개언어_병렬비교', '6개 언어 병렬 비교(베트남어 포함) 수정 전·후',
+         f"같은 20문항(답변 15·범위 밖 5)×6개 언어×{ma['repeat']}회, 실행 전 고정. 정답은 언어와 무관한 숫자로 채점, 문항 단위 부트스트랩. 수정 = 번역된 [[근거없음]] 표시 인식(91ccb01). "
+         f"같은 문항으로 다시 잰 값이라 독립 검증 아님. 남은 실패: 중국어·인니어 환급 기한, 일본어 팩스 번호(지식 검색 누락). 측정 {D(mb['ranAt'])} / {D(ma['ranAt'])}",
+         [[l, pb[l]['accuracy'], pa[l]['accuracy'], *pa[l]['ci95'], pb[l]['refuseAcc'], pa[l]['refuseAcc'], f"{pa[l]['falseRefusal'][0]}/{pa[l]['falseRefusal'][1]}", f"{pa[l]['langMatch'][0]}/{pa[l]['langMatch'][1]}"] for l in L],
+         ['lang', 'acc_before', 'acc_after', 'after_ci_lo', 'after_ci_hi', 'refuse_before', 'refuse_after', 'false_refusal_after', 'lang_match_after'])
 
 # ── S2 신규 사용자 vs 이력 보유(R3 구성요소) ──
 fig, ax = plt.subplots(figsize=(12, 4.8)); A6 = ['R3 Full', 'R3 w/o Text', 'R1', 'BM25']; wdt = 0.38

@@ -1,0 +1,2601 @@
+﻿rep,cfg,id,src,kind,cat,type,q,pass,strict,falseRefusal,refusal,why,ms,firstMs,tokIn,tokOut,calls,category,clsSource,clsTop1,clsTop2,answer
+"1","D","P01-ko","p6","6개 언어 병렬","숙박·생활","answer","아침 식사는 몇 시부터예요?","true","true","false","false","","1408","1017","1936","63","2","숙박·생활","llm","true","true","조식은 **07:30~09:00**에 제공됩니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P01-en","p6","6개 언어 병렬","숙박·생활","answer","What time does breakfast start? (Please respond in English.)","true","true","false","false","","1174","873","1989","44","2","숙박·생활","llm","true","true","Breakfast is served from **07:30 to 09:00**.
+
+Feel free to ask if you have any other questions! 😊"
+"1","D","P01-zh","p6","6개 언어 병렬","숙박·생활","answer","早餐几点开始？ (请用中文回答。)","true","true","false","false","","1860","869","2005","113","2","숙박·생활","llm","true","true","早餐从 **07:30 开始，09:00 结束**。
+
+请在这个时间内到食堂用餐。如果您对用餐地点或其他安排有疑问，可以拨打 031-490-1472 咨询。
+
+更궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P01-ja","p6","6개 언어 병렬","숙박·생활","answer","朝食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","2091","910","2014","122","2","숙박·생활","llm","true","true","朝食は**07:30～09:00**です。
+
+中小ベンチャー企業研修院の食堂で無料でお召し上がりいただけます。その他の食事時間は、昼食が11:30～13:30、夕食が17:30～19:00となっています。
+
+更にご質問がございましたら、お気軽にお聞きください😊"
+"1","D","P01-id","p6","6개 언어 병렬","숙박·생활","answer","Sarapan mulai jam berapa? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2318","887","2016","146","2","숙박·생활","llm","true","true","Sarapan dimulai pukul **07:30 hingga 09:00**.
+
+Waktu makan di KOSMES adalah:
+- **Sarapan**: 07:30~09:00
+- **Makan siang**: 11:30~13:30
+- **Makan malam**: 17:30~19:00
+
+Semua makanan disediakan gratis karena didukung oleh pemerintah. 😊
+
+Jika ada pertanyaan lain, silakan tanyakan dengan bebas! 😊"
+"1","D","P01-vi","p6","6개 언어 병렬","숙박·생활","answer","Bữa sáng bắt đầu từ mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","2446","910","2059","158","2","숙박·생활","llm","true","true","Bữa sáng bắt đầu từ **07:30 đến 09:00**.
+
+Bữa sáng được phục vụ miễn phí tại Trung tâm đào tạo. Ngoài ra, bữa trưa phục vụ từ 11:30~13:30 và bữa tối từ 17:30~19:00.
+
+Nếu bạn có thêm câu hỏi nào khác, vui lòng hỏi tôi nhé 😊"
+"1","D","P02-ko","p6","6개 언어 병렬","숙박·생활","answer","점심은 몇 시까지 먹을 수 있어요?","true","true","false","false","","1380","887","1946","70","2","숙박·생활","llm","true","true","중식(점심)은 **11:30~13:30**까지 이용 가능합니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P02-en","p6","6개 언어 병렬","숙박·생활","answer","Until what time is lunch served? (Please respond in English.)","true","true","false","false","","2657","2656","9142","155","3","과정·일정","llm","false","false","Lunch is served from **11:30 AM to 1:30 PM (11:30~13:30)**.
+
+If you're planning to grab a meal during your stay at the training center, this is the timeframe available. You can also visit the café (open Mon-Thu 8:00~18:30, Fri 8:00~15:30) for beverages and snacks between meals.
+
+Feel free to ask if you have any other questions! 😊한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P02-zh","p6","6개 언어 병렬","숙박·생활","answer","午餐供应到几点？ (请用中文回答。)","true","true","false","false","","2586","1011","7391","142","2","full","full","false","false","午餐供应到 **13:30**（下午1点30分）。
+
+具体时间是：**中午 11:30 ~ 13:30**
+
+食堂位于培训院内，午餐费用由政府补贴，完全免费。如果您对菜单或其他饮食事项有疑问，可以拨打 **031-490-1472** 咨询。
+
+有其他问题的话，欢迎随时提问！😊"
+"1","D","P02-ja","p6","6개 언어 병렬","숙박·생활","answer","昼食は何時までですか？ (日本語で答えてください。)","true","true","false","false","","1715","972","2014","92","2","숙박·생활","llm","true","true","昼食は**11:30～13:30**までです。
+
+中食堂で提供されており、無料でお召し上がりいただけます。ご質問やその他のご不明な点がございましたら、いつでもお気軽にお尋ねください 😊"
+"1","D","P02-id","p6","6개 언어 병렬","숙박·생활","answer","Makan siang sampai jam berapa? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","1421","857","7402","69","2","full","full","false","false","Makan siang di kantin kami tersedia dari **11:30 hingga 13:30**.
+
+Jika Anda memiliki pertanyaan lebih lanjut, silakan tanyakan dengan senang hati 😊"
+"1","D","P02-vi","p6","6개 언어 병렬","숙박·생활","answer","Bữa trưa phục vụ đến mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","1722","1023","2057","96","2","숙박·생활","llm","true","true","Bữa trưa phục vụ từ **11:30 đến 13:30** tại nhà ăn của trung tâm.
+
+Nếu bạn có bất kỳ câu hỏi nào khác, vui lòng hỏi tôi nhé 😊"
+"1","D","P03-ko","p6","6개 언어 병렬","숙박·생활","answer","저녁 식사는 언제 시작해요?","true","true","false","false","","1185","802","1936","67","2","숙박·생활","llm","true","true","저녁 식사는 **17:30~19:00**에 제공됩니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P03-en","p6","6개 언어 병렬","숙박·생활","answer","When does dinner start? (Please respond in English.)","true","true","false","false","","1707","872","7371","78","2","full","full","false","false","Dinner (석식) starts at **17:30 and ends at 19:00**.
+
+If you're planning to eat at the cafeteria during your stay at the training center, you can visit anytime within this window. The meal is provided free of charge as part of government support. 😊"
+"1","D","P03-zh","p6","6개 언어 병렬","숙박·생활","answer","晚餐什么时候开始？ (请用中文回答。)","true","true","false","false","","1755","874","2011","90","2","숙박·생활","llm","true","true","晚餐从 **17:30~19:00** 开始供应。
+
+如果您在这个时间内来餐厅用餐就可以。餐费已由政府支持，您无需支付。
+
+更多疑问欢迎随时提问 😊"
+"1","D","P03-ja","p6","6개 언어 병렬","숙박·생활","answer","夕食は何時から始まりますか？ (日本語で答えてください。)","true","true","false","false","","1954","818","2020","120","2","숙박·생활","llm","true","true","夕食は**17:30～19:00**です。
+
+中小ベンチャー企業研修院では、朝食・昼食・夕食すべて無料で提供されており、政府の支援を受けています。夕食の時間帯にお食事ください。
+
+ご不明な点がございましたら、お気軽にお問い合わせください 😊"
+"1","D","P03-id","p6","6개 언어 병렬","숙박·생활","answer","Makan malam mulai kapan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2162","884","2016","147","2","숙박·생활","llm","true","true","Makan malam dimulai pukul **17:30 hingga 19:00**.
+
+Jadwal makan lengkap di kantin kami:
+- **Sarapan**: 07:30~09:00
+- **Makan siang**: 11:30~13:30
+- **Makan malam**: 17:30~19:00
+
+Semua makanan disediakan gratis karena mendapat dukungan pemerintah. 😊
+
+Lebih lanjut jika ada pertanyaan, silakan tanyakan!"
+"1","D","P03-vi","p6","6개 언어 병렬","숙박·생활","answer","Bữa tối bắt đầu lúc nào? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","2484","898","2051","161","2","숙박·생활","llm","true","true","Bữa tối bắt đầu lúc **17:30 đến 19:00**.
+
+Đây là thời gian phục vụ bữa tối tại nhà ăn của trung tâm đào tạo. Ngoài ra, cửa sau cũng mở cửa vào khung giờ 17:30~19:00 nếu bạn cần ra ngoài.
+
+Nếu bạn có thêm thắc mắc, vui lòng hỏi tôi nhé 😊"
+"1","D","P04-ko","p6","6개 언어 병렬","숙박·생활","answer","금요일에 카페는 몇 시에 닫아요?","true","true","false","false","","1541","894","1944","89","2","숙박·생활","llm","true","true","금요일 카페는 **15:30에 닫습니다**.
+
+(월~목: 08:00~18:30 / 금: 08:00~15:30)
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P04-en","p6","6개 언어 병렬","숙박·생활","answer","What time does the cafe close on Fridays? (Please respond in English.)","true","true","false","false","","1531","901","7383","75","2","full","full","false","false","The cafe closes at **15:30 (3:30 PM) on Fridays**.
+
+On other weekdays (Monday to Thursday), the cafe stays open until 18:30 (6:30 PM).
+
+Feel free to ask if you have any other questions! 😊"
+"1","D","P04-zh","p6","6개 언어 병렬","숙박·생활","answer","周五咖啡厅几点关门？ (请用中文回答。)","true","true","false","false","","2159","820","7399","142","2","full","full","false","false","周五咖啡厅的营业时间是 **08:00~15:30**，所以周五下午3点半关门。
+
+更多便利设施信息：
+- **周一~四**：08:00~18:30
+- **周五**：08:00~15:30
+
+如果您想在咖啡厅休息或喝咖啡，建议在下午3点半之前前往。
+
+有其他问题的话，请随时提问 😊"
+"1","D","P04-ja","p6","6개 언어 병렬","숙박·생활","answer","金曜日、カフェは何時に閉まりますか？ (日本語で答えてください。)","true","true","false","false","","1800","861","2032","101","2","숙박·생활","llm","true","true","カフェは金曜日に **15:30** で閉まります。
+
+月曜日から木曜日は18:30までの営業ですが、金曜日は15:30に営業を終了しますのでご注意ください。
+
+更に何かご質問があればお気軽にお聞きください😊"
+"1","D","P04-id","p6","6개 언어 병렬","숙박·생활","answer","Jam berapa kafe tutup pada hari Jumat? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2370","912","7410","155","2","full","full","false","false","Kafe di pusat pelatihan ditutup pada pukul **15:30** pada hari Jumat.
+
+Jam operasional kafe adalah:
+- **Senin–Kamis**: 08:00–18:30
+- **Jumat**: 08:00–15:30
+
+Jika Anda membutuhkan minuman atau makanan ringan setelah jam tersebut, Anda dapat menggunakan mesin penjual otomatis yang buka 24 jam.
+
+Jika ada pertanyaan lain, silakan tanyakan dengan bebas 😊"
+"1","D","P04-vi","p6","6개 언어 병렬","숙박·생활","answer","Thứ Sáu quán cà phê đóng cửa lúc mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","3086","853","7459","222","2","full","full","false","false","Quán cà phê của trung tâm đóng cửa lúc **15:30** vào thứ Sáu.
+
+Giờ hoạt động của quán cà phê là:
+- **Thứ Hai đến Thứ Năm**: 08:00~18:30
+- **Thứ Sáu**: 08:00~15:30
+
+Ngoài ra, trung tâm còn có cửa hàng bán đồ không nhân viên (무인매점) mở 24 giờ nếu bạn cần mua gì sau giờ cà phê đóng cửa.
+
+Nếu bạn có thêm câu hỏi, hãy thoải mái hỏi nhé 😊"
+"1","D","P05-ko","p6","6개 언어 병렬","숙박·생활","answer","숙소에는 밤 몇 시까지 들어와야 해요?","true","true","false","false","","1261","836","1952","66","2","숙박·생활","llm","true","true","숙소 복귀 시간은 **밤 23시까지**입니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P05-en","p6","6개 언어 병렬","숙박·생활","answer","By what time at night must I return to the dormitory? (Please respond in English.)","true","true","false","false","","1861","907","2003","97","2","숙박·생활","llm","true","true","You must return to your dormitory by **11:00 PM (23:00)**.
+
+This is a mandatory curfew time for all residents staying in the dormitories (Inhwa 1 and Inhwa 2). Please plan your evening activities accordingly to ensure you're back within this timeframe.
+
+If you have any other questions, feel free to ask! 😊"
+"1","D","P05-zh","p6","6개 언어 병렬","숙박·생활","answer","晚上几点前必须回宿舍？ (请用中文回答。)","true","true","false","false","","2316","801","2017","168","2","숙박·생활","llm","true","true","晚上23点前必须回宿舍。
+
+宿舍的具体规则是：
+- 返回宿舍的截止时间为**23点**
+- 宿舍禁止饮酒、吸烟和自炊
+- 后门的开放时间为 07:00~09:00 / 12:00~13:00 / 17:30~19:00
+
+如有其他问题，请拨打봉사관 203호 031-490-1257咨询。
+
+更多疑问欢迎随时提问 😊"
+"1","D","P05-ja","p6","6개 언어 병렬","숙박·생활","answer","夜は何時までに宿舎に戻らなければなりませんか？ (日本語で答えてください。)","true","true","false","false","","2147","990","2040","142","2","숙박·생활","llm","true","true","宿舎への帰舎時間は **23時まで** です。
+
+連修院の規則として、夜間は23時までに宿舎に戻る必要があります。また、後門の開放時間は07:00～09:00、12:00～13:00、17:30～19:00となっていますので、ご参考ください。
+
+ご不明な点がございましたら、いつでもお気軽にお問い合わせください 😊"
+"1","D","P05-id","p6","6개 언어 병렬","숙박·생활","answer","Paling lambat jam berapa malam harus kembali ke asrama? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2924","1047","2034","207","2","숙박·생활","llm","true","true","Anda harus kembali ke asrama paling lambat pukul **23:00 (jam 11 malam)**.
+
+Peraturan ini berlaku untuk semua peserta pelatihan agar menjaga keamanan dan kenyamanan di lingkungan asrama. Jika ada keperluan khusus atau keadaan darurat, silakan hubungi petugas di lokasi asrama Anda.
+
+Lebih jelas lagi, pintu belakang (posterior gate) dibuka pada jam-jam tertentu: 07:00–09:00, 12:00–13:00, dan 17:30–19:00. Di luar jam-jam tersebut, gunakan pintu utama.
+
+Ada pertanyaan lain? Silakan tanya dengan bebas 😊"
+"1","D","P05-vi","p6","6개 언어 병렬","숙박·생활","answer","Buổi tối phải về ký túc xá trước mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","3188","883","2063","206","2","숙박·생활","llm","true","true","Bạn phải quay lại ký túc xá trước **23:00 (11 giờ tối)**.
+
+Ngoài ra, cửa sau (hậu môn) chỉ mở vào các khung giờ cụ thể: 07:00~09:00 / 12:00~13:00 / 17:30~19:00, nên bạn cần lưu ý thời gian để có thể vào và ra sân.
+
+Nếu có thắc mắc gì khác, vui lòng liên hệ Phòng quản lý tại Tòa Bongsa 203 hoặc gọi số **031-490-1257** 😊"
+"1","D","P06-ko","p6","6개 언어 병렬","출석·수료","answer","수료하려면 출석을 몇 퍼센트 이상 해야 해요?","true","true","false","false","","1357","909","2681","72","2","출석·수료","llm","true","true","수료하려면 **전체 교육시간의 80% 이상 출석**해야 합니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P06-en","p6","6개 언어 병렬","출석·수료","answer","What percentage of attendance is required to complete the course? (Please respond in English.)","true","true","false","false","","2297","920","2720","132","2","출석·수료","llm","true","true","To complete a course at KOSMES, you must attend **at least 80% of the total training hours**.
+
+This means if a course is 20 hours long, you need to attend at least 16 hours. Your attendance is tracked through QR code check-ins at the beginning and end of each day. Keep in mind that arriving more than 10 minutes after the class starts or leaving more than 10 minutes before it ends will be marked as late arrival or early departure.
+
+If you have any other questions, feel free to ask! 😊"
+"1","D","P06-zh","p6","6개 언어 병렬","출석·수료","answer","出勤率要达到百分之多少才能结业？ (请用中文回答。)","true","true","false","false","","1991","907","2744","113","2","출석·수료","llm","true","true","结业的出勤率要求是**全部教育时间的80%以上**。
+
+只要您的出勤率达到80%或更高，就可以满足结业条件。如果出勤不足80%，即使参加了所有课程也无法获得结业证书。
+
+更多疑问的话，欢迎随时提问 😊"
+"1","D","P06-ja","p6","6개 언어 병렬","출석·수료","answer","修了するには出席率が何パーセント以上必要ですか？ (日本語で答えてください。)","true","true","false","false","","1980","845","2757","132","2","출석·수료","llm","true","true","修了するには、**全教育時間の80%以上の出席が必要**です。
+
+この基準を満たさないと修了証は発行されませんので、ご注意ください。もし出席率について具体的なご質問がありましたら、봉사관 203号 031-490-1257までお問い合わせください。
+
+更にご質問がありましたら、お気軽にお聞きください😊"
+"1","D","P06-id","p6","6개 언어 병렬","출석·수료","answer","Berapa persen kehadiran yang dibutuhkan untuk lulus kursus? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","3138","936","2757","213","2","출석·수료","llm","true","true","Untuk lulus kursus, Anda harus hadir minimal **80% dari seluruh jam pelatihan**.
+
+Sebagai contoh, jika total jam pelatihan adalah 100 jam, Anda harus hadir paling tidak 80 jam. Keterlambatan dihitung jika Anda check-in lebih dari 10 menit setelah jam mulai, dan dianggap meninggalkan lebih awal jika check-out kurang dari 10 menit sebelum jam selesai.
+
+Lebih lanjut tentang prosedur kehadiran atau jika ada pertanyaan teknis, silakan hubungi Boongsa-gwan 203, nomor 031-490-1257.
+
+Jika ada pertanyaan lain, silakan tanyakan dengan bebas 😊"
+"1","D","P06-vi","p6","6개 언어 병렬","출석·수료","answer","Cần tham dự bao nhiêu phần trăm để hoàn thành khóa học? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","3193","963","2792","219","2","출석·수료","llm","true","true","Để hoàn thành khóa học, bạn cần tham dự **80% trở lên** tổng số giờ học.
+
+Cụ thể, tiêu chí hoàn thành là:
+- Tham dự đủ 80% số giờ học theo kế hoạch của khóa
+- Nếu vắng quá 20% số giờ học, bạn sẽ không được cấp chứng chỉ hoàn thành
+
+Ngoài ra, bạn cũng cần hoàn thành thanh toán học phí để được cấp chứng chỉ chính thức.
+
+Có thêm câu hỏi nào thì hãy thoải mái hỏi nhé 😊"
+"1","D","P07-ko","p6","6개 언어 병렬","출석·수료","answer","교육 시작 후 몇 분 지나서 QR을 찍으면 지각이에요?","true","true","false","false","","2065","891","2689","147","2","출석·수료","llm","true","true","교육 시작 후 **10분 이후**에 QR을 찍으면 지각으로 처리됩니다.
+
+즉, 교육이 시작되고 10분 이내에 QR을 체크하면 정상 출석, 10분 이후에 체크하면 지각으로 기록된다고 보시면 됩니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P07-en","p6","6개 언어 병렬","출석·수료","answer","How many minutes after class starts does a QR check-in count as late? (Please respond in English.)","true","true","false","false","","2379","2379","9174","126","3","과정·일정","llm","false","false","A QR check-in counts as **late (지각) if it's done more than 10 minutes after the class starts**.
+
+For example, if a class begins at 9:00 AM, checking in at 9:11 AM or later will be recorded as late attendance.
+
+If you have more questions, feel free to ask! 😊세요 😊"
+"1","D","P07-zh","p6","6개 언어 병렬","출석·수료","answer","上课开始后几分钟扫QR码算迟到？ (请用中文回答。)","true","true","false","false","","1907","846","2748","118","2","출석·수료","llm","true","true","上课开始后**10分钟以后**扫QR码才算迟到。
+
+也就是说，如果您在教育开始后的前10分钟内完成QR码扫描，就不会被记为迟到。10分钟之后扫码的话，会被视为迟到处理。
+
+更多疑问欢迎随时咨询 😊"
+"1","D","P07-ja","p6","6개 언어 병렬","출석·수료","answer","授業開始後、何分過ぎてQRをスキャンすると遅刻になりますか？ (日本語で答えてください。)","true","true","false","false","","2962","981","2777","206","2","출석·수료","llm","true","true","教育開始後**10分以降**にQRをスキャンすると遅刻として記録されます。
+
+例えば、授業が午前9時に始まる場合、9時10分を過ぎてからQRをスキャンすると遅刻扱いになります。逆に9時10分までにスキャンすれば、出席として認められます。
+
+QRスキャンに問題が発生した場合は、봉사관 203号（031-490-1257）にご連絡いただければ、位置情報をオンにしていただいた上で対応させていただきます。
+
+更にご質問があればお気軽にお問い合わせください 😊"
+"1","D","P07-id","p6","6개 언어 병렬","출석·수료","answer","Berapa menit setelah kelas dimulai, scan QR dianggap terlambat? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","4274","841","2769","327","2","출석·수료","llm","true","true","Scan QR dianggap **terlambat setelah 10 menit sejak kelas dimulai**.
+
+Jadi jika Anda melakukan scan QR lebih dari 10 menit setelah waktu mulai kelas, kehadiran Anda akan tercatat sebagai terlambat (지각).
+
+Lebih lanjut, jika Anda melakukan scan QR sebelum kelas berakhir 10 menit (artinya pergi lebih awal), akan tercatat sebagai pulang lebih awal (조퇴).
+
+Untuk kursus yang didanai (환급 과정), gunakan aplikasi **고용24** → tombol QR → Masuk/Keluar. Untuk kursus tanpa pendanaan (비환급 과정), gunakan **homepage SSUP** (mobile) → menu kehadiran → tombol Masuk/Keluar.
+
+Jika terjadi masalah dengan QR, pastikan lokasi sudah dinyalakan terlebih dahulu. Jika tetap bermasalah, hubungi **031-490-1257** (Ruang Layanan 203, Gedung Bongsa).
+
+Lebih lanjut ada pertanyaan, silakan tanyakan 😊"
+"1","D","P07-vi","p6","6개 언어 병렬","출석·수료","answer","Quét QR sau bao nhiêu phút kể từ khi lớp bắt đầu thì bị tính là đi muộn? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","3675","986","2818","265","2","출석·수료","llm","true","true","Quét QR sau **10 phút** kể từ khi lớp bắt đầu thì bị tính là đi muộn.
+
+Cụ thể, nếu bạn quét QR sau 10 phút so với thời gian bắt đầu buổi học, lần quét đó sẽ được ghi nhận là ""đi muộn"" (지각). Điều này áp dụng cho tất cả các khóa học tại Trung tâm đào tạo.
+
+Nếu bạn có thắc mắc thêm về quy định này hoặc gặp vấn đề với quét QR, vui lòng liên hệ: **Phòng 203, Tòa Bongsa - 031-490-1257**.
+
+Nếu còn câu hỏi gì, bạn cứ thoải mái hỏi nhé 😊"
+"1","D","P08-ko","p6","6개 언어 병렬","환급·비용","answer","산업인력공단 환급과정은 연수 끝나고 며칠 후에 신청해요?","true","true","false","false","","1950","970","2436","150","2","신청·취소,고용보험 환급","llm","false","false","산업인력공단 환급과정은 연수 종료 **14일 후**에 관할 산업인력공단에 신청하면 됩니다.
+
+이때 지원신청서, 수료증 사본, 통장 사본, 계산서 사본을 준비해서 함께 제출하시면 됩니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P08-en","p6","6개 언어 병렬","환급·비용","answer","For HRD Korea refund courses, how many days after the training ends do I apply for the refund? (Please respond in English.)","true","true","false","false","","3865","3864","9462","355","3","결제·환불","llm","false","false","For HRD Korea refund courses (산인공 환급과정), you should apply for the refund **14 days after the training ends**.
+
+Here's the process:
+
+1. **Submit to your local HRD Korea (산업인력공단)** within 14 days after course completion
+2. **Required documents:**
+   - Training completion certificate (수료증 사본)
+   - Reimbursement application form (지원신청서)
+   - Bank account copy (통장 사본)
+   - Invoice copy (계산서 사본)
+
+Make sure you register your refund account on **work24 (www.work24.go.kr)** before or immediately after completing the course, as this is required for the refund to be processed.
+
+If you have any other questions about the refund process, feel free to contact the customer support team at **031-490-1472** 😊 the refund process for KOSMES training courses, but it doesn't include specific details about HRD Korea refund courses or the timeline for applying for refunds after training ends. 
+
+For accurate information about HRD Korea refund procedures and deadlines, please contact the KOSMES customer support team at **031-490-1472** or visit **봉사관 203호 (031-490-1257)**.
+
+If you have any other questions about KOSMES training or enrollment, feel free to ask! 😊"
+"1","D","P08-zh","p6","6개 언어 병렬","환급·비용","answer","产业人力公团退费课程，在培训结束后几天申请？ (请用中文回答。)","false","false","false","false","누락: 14","4616","787","2443","348","2","결제·환불","llm","false","false","根据我们的安内信息，课程退费(研修参与金返还)申请程序如下：
+
+**退费申请没有特定的时间限制**，但需要按照规定流程办理：
+
+1. **下载申请表**：在连续原(SSUP) 홈페이지 하단的""研修参与指南 > 变更/取消及退费""菜单中下载《研修参与金返还申请书》(无通卡/卡结算用表格分别提供)
+
+2. **准备材料**：填写申请表并附上银行账户副本
+
+3. **提交申请**：将申请表和材料一起提交至봉사관 203호(电话: 031-490-1257)
+
+4. **退费处理**：
+   - 无通卡入金的情况：接收后2~3个工作日内退款
+   - 卡结算的情况：接收当日向卡公司申请取消，但实际反映时间因卡公司而异
+
+如需更多具体信息，请直接致电031-490-1257咨询봉사관 203호。
+
+有其他疑问欢迎继续提问😊"
+"1","D","P08-ja","p6","6개 언어 병렬","환급·비용","answer","産業人力公団の還付コースは、研修終了から何日後に申請しますか？ (日本語で答えてください。)","true","true","false","false","","2391","943","2404","177","2","고용보험 환급","llm","false","false","産業人力公団の還付対象コースは、研修終了から**14日後**に管轄の産業人力公団に申請します。
+
+申請時に必要な書類は以下の通りです：
+- 支援申請書
+- 修了証の写し
+- 通帳の写し
+- 請求書の写し
+
+ご不明な点がございましたら、봉사관 203호 031-490-1257までお気軽にお問い合わせください。
+
+さらにご質問があればいつでもお気軽にお尋ねください 😊"
+"1","D","P08-id","p6","6개 언어 병렬","환급·비용","answer","Untuk kursus refund HRD Korea, berapa hari setelah pelatihan selesai saya mengajukan refund? (Harap jawab dalam Bahasa Indonesia.)","false","false","true","true","답할 수 있는 질문에 근거 부족 안내(잘못된 거절)","2798","2797","9521","292","3","결제·환불","llm","false","false","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"1","D","P08-vi","p6","6개 언어 병렬","환급·비용","answer","Với khóa học hoàn tiền của HRD Korea, nộp đơn sau khi khóa học kết thúc bao nhiêu ngày? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","4286","4286","9580","324","3","결제·환불","llm","false","false","Đối với khóa học có hoàn tiền từ Công ty Lực lượng Công nhân Công nghiệp (ssan.go.kr), bạn cần nộp đơn **trong vòng 14 ngày sau khi kết thúc khóa học** tại cơ quan Lực lượng Công nhân Công nghiệp có thẩm quyền ở địa phương của bạn.
+
+**Các tài liệu cần thiết để nộp đơn:**
+- Giấy chứng nhận hoàn thành khóa học (bản sao)
+- Biên lai thanh toán (bản sao)
+- Bản sao sổ tiết kiệm
+- Bản sao hóa đơn
+
+Nếu bạn có bất kỳ câu hỏi nào khác, vui lòng liên hệ **Phòng Hỗ trợ Khách hàng: 031-490-1472** 😊점 있으시면 편하게 물어보세요 😊"
+"1","D","P09-ko","p6","6개 언어 병렬","연락처","answer","연수 신청서를 팩스로 보내려면 번호가 뭐예요?","true","true","false","false","","2508","2508","8525","167","3","연락처","llm","true","true","오프라인으로 신청서를 팩스로 보내실 때는 **031-490-1116**으로 보내시면 됩니다.
+
+온라인 신청(ssup.kosmes.or.kr 로그인 → 과정 검색 → 신청)도 가능하니 참고하세요!
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊점 있으시면 편하게 물어보세요 😊"
+"1","D","P09-en","p6","6개 언어 병렬","연락처","answer","What fax number do I send the training application form to? (Please respond in English.)","true","true","false","false","","2513","2513","8621","129","3","연락처","llm","true","true","You can send your training application form to **031-490-1116** via fax.
+
+This is the offline application method if you prefer not to apply through the SSUP website (ssup.kosmes.or.kr). You'll need to fill out the application form and fax it to this number.
+
+If you have any other questions, feel free to ask! 😊한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P09-zh","p6","6개 언어 병렬","연락처","answer","培训申请表传真号码是多少？ (请用中文回答。)","true","true","false","false","","2206","2205","8640","114","3","연락처","llm","true","true","培训申请表传真号码是 **031-490-1116**。
+
+您可以填写申请表后，通过传真发送至此号码进行离线申请。
+
+更多疑问的话，欢迎随时提问😊한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P09-ja","p6","6개 언어 병렬","연락처","answer","研修申込書をFAXで送る番号は何ですか？ (日本語で答えてください。)","false","false","false","false","누락: 1116","2033","1016","1636","132","2","연락처","llm","true","true","[[近拠なし]]
+
+申し訳ありませんが、研修申込書のFAX送信先番号は提供している情報に含まれていません。ホームページ(https://ssup.kosmes.or.kr)で確認するか、봉사관 203号の031-490-1257にお問い合わせください。
+
+より詳しい情報が必要でしたら、お気軽にお問い合わせください😊"
+"1","D","P09-id","p6","6개 언어 병렬","연락처","answer","Berapa nomor faks untuk mengirim formulir pendaftaran pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2728","2728","8674","173","3","연락처","llm","true","true","Nomor faksnya adalah **031-490-1116**.
+
+Anda dapat mengirimkan formulir pendaftaran pelatihan (dalam format offline) ke nomor faks tersebut. Selain itu, Anda juga bisa mendaftar secara online melalui situs web SSUP di https://ssup.kosmes.or.kr.
+
+Jika ada pertanyaan lebih lanjut, silakan hubungi Tim Dukungan Pelanggan di **031-490-1472** 😊있으시면 편하게 물어보세요 😊"
+"1","D","P09-vi","p6","6개 언어 병렬","연락처","answer","Số fax để gửi đơn đăng ký khóa học là gì? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","4075","4075","8715","280","3","연락처","llm","true","true","Số fax để gửi đơn đăng ký khóa học là **031-490-1116**.
+
+Bạn có thể đăng ký khóa học bằng hai cách:
+1. **Trực tuyến**: Đăng nhập vào ssup.kosmes.or.kr → Tìm kiếm khóa học → Đăng ký
+2. **Ngoài trực tuyến**: Điền mẫu đơn đăng ký và gửi fax đến số trên
+
+Nếu có thắc mắc thêm, bạn có thể liên hệ với đội hỗ trợ khách hàng qua số điện thoại 031-490-1472.
+
+Nếu bạn có thêm câu hỏi, hãy thoải mái hỏi nhé 😊점 있으시면 편하게 물어보세요 😊"
+"1","D","P10-ko","p6","6개 언어 병렬","출석·수료","answer","QR 출석이 계속 안 되면 어디로 가야 해요?","true","true","false","false","","2323","872","2872","195","2","출석·수료,연락처","llm","true","true","QR 출석이 계속 안 될 때는 **봉사관 203호(031-490-1257)**로 연락하시면 됩니다.
+
+먼저 위치정보가 켜져 있는지 확인해 보세요. 그래도 QR 오류가 해결되지 않으면, 봉사관 203호에 전화하거나 직접 방문하시어 출석입력요청대장에 서명하면 출석으로 인정받을 수 있습니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P10-en","p6","6개 언어 병렬","출석·수료","answer","Where should I go if QR attendance keeps failing? (Please respond in English.)","true","true","false","false","","3350","3349","8615","191","3","연락처","llm","false","false","If you encounter persistent QR attendance check-in failures, here's what to do:
+
+**First, try these troubleshooting steps:**
+1. Turn on your location services
+2. Refresh your browser or app and try again
+
+**If the problem continues:**
+Contact **Bongsa Building, Room 203 at 031-490-1257** (or the main line 031-490-1472). They can verify your location logs and process your attendance manually using an attendance input request form with your signature.
+
+This backup system ensures your attendance won't be negatively affected by technical issues.
+
+Feel free to ask if you have any other questions! 😊한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P10-zh","p6","6개 언어 병렬","출석·수료","answer","QR签到一直不成功的话应该去哪里？ (请用中文回答。)","true","true","false","false","","3337","921","2744","218","2","출석·수료","llm","true","true","QR签到持续失败时，请按以下步骤处理：
+
+**第一步：检查位置信息**
+请确保您的手机位置信息已打开。
+
+**第二步：仍未解决时联系支持**
+如果打开位置信息后仍然无法使用QR签到，请直接到**봉사관(辅导楼) 203号**或拨打电话 **031-490-1257** 联系我们。
+
+**第三步：备选方案**
+工作人员可以通过签到输入要求单(출석입력요청대장)为您手工记录签到，确保您的出席记录被正确登记。
+
+更多疑问欢迎随时提问 😊"
+"1","D","P10-ja","p6","6개 언어 병렬","출석·수료","answer","QR出席がずっとできない場合、どこに行けばいいですか？ (日本語で答えてください。)","true","true","false","false","","4139","838","2761","289","2","출석·수료","llm","true","true","QR出席がずっとできない場合は、**봉사관(ボンサグァン)203号**にお越しいただくか、**031-490-1257**までお電話ください。
+
+対応方法は以下の通りです：
+
+1. **位置情報をオンにしてもう一度試す** → まだできない場合は次へ
+2. **봉사관203号を訪問または電話連絡** → スタッフが確認してくれます
+3. **「出席入力要請大長(チュルソク インリョク ヨチョン デジャン)」に署名** → これで出席が認められます
+
+位置情報の設定が原因になることもあるので、まずはそちらをご確認の上、改善されなければ上記の連絡先までお気軽にご連絡ください。
+
+より詳しくお知りになりたい点がございましたら、いつでもお気軽にお問い合わせください 😊"
+"1","D","P10-id","p6","6개 언어 병렬","출석·수료","answer","Ke mana saya harus pergi jika absensi QR terus gagal? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","3865","938","2761","279","2","출석·수료","llm","true","true","Jika QR absensi terus gagal, silakan pergi ke **Gedung Bongsa ruang 203** (봉사관 203호) atau hubungi **031-490-1257** untuk mendapatkan bantuan.
+
+Sebelum datang ke sana, coba langkah berikut:
+1. Pastikan lokasi/GPS di ponsel Anda sudah dinyalakan
+2. Jika masih tidak berhasil, staf akan membantu Anda dengan mengisi formulir permintaan input absensi (출석입력요청대장) yang ditandatangani
+
+Lebih lanjut lagi, jika Anda mengikuti kelas melalui Zoom webinar dan absensi tetap menunjukkan 0%, hubungi tim dukungan pelanggan—mereka dapat memeriksa log akses Zoom Anda dan memproses ulang kehadiran berdasarkan waktu partisipasi aktual Anda.
+
+Lebih penasaran lagi? Hubungi kami kapan saja! 😊"
+"1","D","P10-vi","p6","6개 언어 병렬","출석·수료","answer","Nếu điểm danh QR liên tục không được thì tôi nên đến đâu? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","3092","908","1677","236","2","연락처","llm","false","false","Nếu điểm danh QR của bạn liên tục không hoạt động, bạn nên liên hệ với **phòng quản lý ký túc xá**:
+
+- **1관**: 031-490-1325~6
+- **2관**: 031-490-1327~8
+
+Ngoài ra, bạn cũng có thể liên hệ trực tiếp với **phòng 203 Tòa nhà Bongsa** (031-490-1257) để được hỗ trợ.
+
+Các nhân viên tại đây sẽ giúp bạn khắc phục sự cố điểm danh QR trong thời gian nhanh nhất.
+
+Nếu có thêm thắc mắc, vui lòng hỏi tôi nhé 😊"
+"1","D","P11-ko","p6","6개 언어 병렬","교통","answer","연수원 주소가 어떻게 돼요?","true","true","false","false","","1884","894","1540","127","2","연락처","llm","false","false","중소벤처기업연수원(KOSMES)의 주소는 **경기도 안산시 단원구 연수원로 87**입니다.
+
+궁금한 사항이 있으시면 대표 전화 **031-490-1472**로 연락주셔도 좋습니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P11-en","p6","6개 언어 병렬","교통","answer","What is the training center's address? (Please respond in English.)","true","true","false","false","","1990","964","1595","97","2","연락처","llm","false","false","The address of the training center is **87 Yeonsuwonel-ro, Danwon-gu, Ansan-si, Gyeonggi-do, Korea**.
+
+If you need more detailed directions or have additional questions about visiting us, feel free to contact us at **031-490-1472** (main line).
+
+Do you have any other questions? 😊"
+"1","D","P11-zh","p6","6개 언어 병렬","교통","answer","培训院的地址是什么？ (请用中文回答。)","true","true","false","false","","2066","862","1611","117","2","연락처","llm","false","false","中小风险企业研修院的地址是：**经济道安山市单元区研修院路87号**（경기도 안산시 단원구 연수원로 87）
+
+如果您需要更多信息，可以拨打代表电话 **031-490-1472** 联系我们。
+
+更多疑问的话，欢迎随时提问！😊"
+"1","D","P11-ja","p6","6개 언어 병렬","교통","answer","研修院の住所を教えてください。 (日本語で答えてください。)","true","true","false","false","","1549","791","1620","83","2","연락처","llm","false","false","中小ベンチャー企業研修院の住所は、**경기도 안산시 단원구 연수원로 87** です。
+
+ご不明な点やご質問がございましたら、お気軽にお問い合わせください 😊"
+"1","D","P11-id","p6","6개 언어 병렬","교통","answer","Apa alamat pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2657","961","1620","180","2","연락처","llm","false","false","Alamat pusat pelatihan kami adalah **Jalan Yeonsuon-ro 87, Danwon-gu, Ansan, Provinsi Gyeonggi**.
+
+Jika Anda memerlukan informasi lebih lanjut atau ingin menghubungi kami, silakan hubungi nomor telepon utama di **031-490-1472**.
+
+Lebih lanjut, Anda juga dapat mengunjungi situs web kami di **https://ssup.kosmes.or.kr** untuk informasi lengkap tentang program pelatihan kami.
+
+Lebih ingin tahu? Silakan tanyakan saja kepada saya 😊"
+"1","D","P11-vi","p6","6개 언어 병렬","교통","answer","Địa chỉ của trung tâm đào tạo là gì? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","3019","852","1661","202","2","연락처","llm","false","false","Địa chỉ của Trung tâm đào tạo KOSMES là **Tỉnh Gyeonggi, Thành phố Ansan, Quận Danwon, Đường Yeonsuwan 87** (경기도 안산시 단원구 연수원로 87).
+
+Nếu bạn cần thêm thông tin hoặc hướng dẫn, có thể liên hệ:
+- **Điện thoại chính**: 031-490-1472
+- **Trang web**: https://ssup.kosmes.or.kr
+
+Nếu còn thắc mắc gì khác, cứ thoải mái hỏi nhé 😊"
+"1","D","P12-ko","p6","6개 언어 병렬","교통","answer","시우역에서 연수원까지 걸어서 얼마나 걸려요?","true","true","false","false","","2191","790","2159","140","2","교통","llm","true","true","서해선 시우역 4번출구에서 연수원까지 도보로 **약 18분** 걸립니다.
+
+다만 시우역에서는 셔틀버스가 운행되지 않으니 참고해주세요. 초지역을 이용하시면 셔틀버스를 탈 수 있습니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P12-en","p6","6개 언어 병렬","교통","answer","How long does it take to walk from Siu Station to the training center? (Please respond in English.)","true","true","false","false","","1874","862","2212","87","2","교통","llm","true","true","It takes approximately **18 minutes on foot** from Siu Station (Seo-hae Line, Exit 4) to the training center.
+
+Please note that there is **no shuttle bus service from Siu Station**, so walking is the main option for transportation from that station.
+
+If you have any other questions, feel free to ask! 😊"
+"1","D","P12-zh","p6","6개 언어 병렬","교통","answer","从始祐站步行到培训院需要多长时间？ (请用中文回答。)","true","true","false","false","","3866","3865","9254","241","3","교통","llm","true","true","从始祐站(西海线시우역)步行到培训院需要**约18分钟**。
+
+不过需要注意的是，始祐站没有班车服务。如果您想乘坐班车，可以改为乘坐**4号线初芝站(초지역)**，从1号出口出来后步行**15～20分钟**，或者乘坐班车前往培训院。
+
+**初芝站班车信息：**
+- 上车地点：初芝站1号出口前的公交站
+- 班车时间表因曜日而异（周一～周五运行，周末不运行）
+
+更多疑问欢迎随时提问 😊점 있으시면 편하게 물어보세요 😊"
+"1","D","P12-ja","p6","6개 언어 병렬","교통","answer","シウ駅から研修院まで歩いてどのくらいかかりますか？ (日本語で答えてください。)","true","true","false","false","","2750","812","2245","191","2","교통","llm","true","true","シウ駅からの移動についてですね。
+
+シウ駅（西海線）の4番出口から研修院まで、**徒歩で約18分**かかります。なお、この駅からはシャトルバスが運行されていませんので、徒歩またはタクシーなどをご利用ください。
+
+ちなみに、4号線の初志駅（チョジ駅）からでしたら、1番出口から徒歩15～20分か、またはシャトルバスをご利用いただけます。
+
+ご不明な点がございましたら、お気軽にお問い合わせください 😊"
+"1","D","P12-id","p6","6개 언어 병렬","교통","answer","Berapa lama berjalan kaki dari Stasiun Siu ke pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","3073","916","2247","221","2","교통","llm","true","true","Dari Stasiun Siu (Siryu), berjalan kaki ke pusat pelatihan memerlukan waktu sekitar **18 menit**.
+
+Stasiun ini berada di jalur Lini Layanan Pelabuhan Barat (Seohaeseon), dan Anda harus keluar dari pintu keluar No. 4, kemudian melanjutkan perjalanan kaki menuju pusat pelatihan.
+
+Namun, perlu diperhatikan bahwa **tidak ada layanan bus shuttle dari Stasiun Siu**, berbeda dengan Stasiun Choji yang memiliki layanan tersebut. Jika Anda memerlih alternatif transportasi, Anda dapat menggunakan taksi dari stasiun tersebut.
+
+Lebih penasaran? Silakan hubungi kami kapan saja 😊"
+"1","D","P12-vi","p6","6개 언어 병렬","교통","answer","Đi bộ từ ga Siu đến trung tâm đào tạo mất bao lâu? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","3740","1053","2280","276","2","교통","llm","true","true","Đi bộ từ ga Siu đến trung tâm đào tạo mất khoảng **18 phút**.
+
+Ga Siu là ga trên tuyến Seo Haet (서해선). Bạn cần ra khỏi ga qua cửa ra số 4 (4번출구), sau đó đi bộ khoảng 18 phút để đến được trung tâm đào tạo.
+
+**Lưu ý:** Từ ga Siu không có dịch vụ xe buýt chuyên chở (shuttle bus), nên bạn cần đi bộ hoặc sử dụng các phương tiện khác như taxi.
+
+Nếu bạn muốn thông tin về cách đi từ ga Choji (초지역) - nơi có xe buýt chuyên chở - hoặc bất kỳ câu hỏi nào khác, vui lòng cho tôi biết! 😊"
+"1","D","P13-ko","p6","6개 언어 병렬","교통","answer","차량 5부제에서 수요일에 운행 못 하는 번호 끝자리는 뭐예요?","true","true","false","false","","1996","880","2179","140","2","교통","keyword","true","true","수요일에 운행 못 하는 차량 번호 끝자리는 **3과 8**입니다.
+
+차량 5부제는 요일마다 다른 번호가 제한되는데, 수요일(수)에는 3번과 8번으로 끝나는 차량이 운행 금지됩니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P13-en","p6","6개 언어 병렬","교통","answer","Under the 5-day car rotation rule, which last digits cannot drive on Wednesday? (Please respond in English.)","true","true","false","false","","2149","921","7397","144","2","full","full","false","false","Under the 5-day car rotation rule (차량 5부제), vehicles with license plate numbers ending in **3 or 8** cannot drive on Wednesday.
+
+The rotation schedule is as follows:
+- **Monday**: 1, 6
+- **Tuesday**: 2, 7
+- **Wednesday**: 3, 8
+- **Thursday**: 4, 9
+- **Friday**: 5, 0
+- **Saturday & Sunday**: No restrictions
+
+Please note that this rule does not apply on weekends.
+
+If you have any other questions, feel free to ask! 😊"
+"1","D","P13-zh","p6","6개 언어 병렬","교통","answer","车辆五部制中，周三限行的尾号是多少？ (请用中文回答。)","true","true","false","false","","2079","892","7413","144","2","full","full","false","false","周三限行的车牌尾号是 **3和8**。
+
+根据我们的规定，车辆五部制按照车牌尾号进行限行：
+- 周一：1、6
+- 周二：2、7
+- 周三：3、8
+- 周四：4、9
+- 周五：5、0
+- 周六、周日：不限行
+
+更多궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P13-ja","p6","6개 언어 병렬","교통","answer","車両5部制で、水曜日に運行できないナンバーの末尾は何ですか？ (日本語で答えてください。)","true","true","false","false","","2962","940","7438","229","2","full","full","false","false","水曜日に運行できない車両番号の末尾は **3と8** です。
+
+中小벤처기업연수원の車両5部制は曜日ごとに異なります：
+- 月曜日：1、6
+- 火曜日：2、7
+- **水曜日：3、8**
+- 木曜日：4、9
+- 金曜日：5、0
+- 土日：制限なし
+
+水曜日にご来院される際は、車両番号の末尾が3または8でないことをご確認ください。駐車場が満車の場合は、正門向かいの第2駐車場もご利用いただけます。
+
+ご不明な点がございましたら、お気軽にお問い合わせください 😊"
+"1","D","P13-id","p6","6개 언어 병렬","교통","answer","Dalam aturan rotasi kendaraan 5 hari, angka akhir pelat berapa yang tidak boleh masuk hari Rabu? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","3147","883","7454","239","2","full","full","false","false","Hari Rabu, kendaraan dengan angka akhir pelat **3 dan 8** tidak boleh masuk.
+
+Berikut aturan rotasi kendaraan 5 hari berdasarkan angka akhir pelat:
+- **Senin**: 1, 6
+- **Selasa**: 2, 7
+- **Rabu**: 3, 8
+- **Kamis**: 4, 9
+- **Jumat**: 5, 0
+- **Sabtu-Minggu**: Tidak ada pembatasan
+
+Aturan ini berlaku untuk parkir di area Pusat Pelatihan KOSMES.
+
+Lebih lanjut tentang parkir, Anda juga bisa menggunakan Parkir 2 di seberang pintu belakang jika parkir utama penuh.
+
+Jika ada pertanyaan lain, silakan tanyakan 😊"
+"1","D","P13-vi","p6","6개 언어 병렬","교통","answer","Theo quy định luân phiên xe 5 ngày, biển số có số cuối nào không được chạy vào thứ Tư? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","3901","3901","8564","299","3","범위 밖","llm","false","false","Theo quy định luân phiên xe 5 ngày tại Trung tâm Đào tạo, biển số có số cuối **3 và 8** không được chạy vào thứ Tư.
+
+Cụ thể, lịch luân phiên theo ngày trong tuần như sau:
+- **Thứ Hai**: số cuối 1, 6
+- **Thứ Ba**: số cuối 2, 7
+- **Thứ Tư**: số cuối 3, 8
+- **Thứ Năm**: số cuối 4, 9
+- **Thứ Sáu**: số cuối 5, 0
+- **Thứ Bảy và Chủ Nhật**: không áp dụng quy định luân phiên
+
+Nếu bạn có thêm câu hỏi khác, vui lòng hỏi thoải mái nhé 😊한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P14-ko","p6","6개 언어 병렬","교통","answer","화요일 초지역에서 연수원 가는 첫 셔틀은 몇 시예요?","true","true","false","false","","1658","855","2171","107","2","교통","llm","true","true","화요일 초지역에서 연수원으로 가는 첫 셔틀은 **08:45**입니다.
+
+초지역 1번출구 앞 버스승강장에서 탑승하시면 됩니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P14-en","p6","6개 언어 병렬","교통","answer","What time is the first shuttle from Choji Station to the training center on Tuesday? (Please respond in English.)","true","true","false","false","","1728","855","2214","98","2","교통","llm","true","true","On **Tuesday**, the first shuttle bus from Choji Station (초지역) to the training center departs at **08:45**.
+
+The shuttle bus boarding location is in front of Exit 1 of Choji Station. Please note that shuttle buses do not operate on Saturdays and Sundays.
+
+If you need any other information about shuttle schedules or directions, feel free to ask! 😊"
+"1","D","P14-zh","p6","6개 언어 병렬","교통","answer","周二从草芝站到培训院的首班班车是几点？ (请用中文回答。)","true","true","false","false","","1695","860","2230","85","2","교통","llm","true","true","周二从草芝站（初芝站）到培训院的首班班车是**08:45**。
+
+班车在初芝站1号出口前的公交车站乘坐，请提前到达。
+
+更多疑问欢迎随时提问 😊"
+"1","D","P14-ja","p6","6개 언어 병렬","교통","answer","火曜日、草芝駅から研修院への始発シャトルは何時ですか？ (日本語で答えてください。)","true","true","false","false","","2473","777","2251","195","2","교통","llm","true","true","火曜日、草芝駅から研修院への始発シャトルバスは**08:45**です。
+
+草芝駅1番出口前のバス乗降場から乗車できます。火曜日のシャトルバス時間表は以下の通りです。
+
+**火曜日（草芝駅→研修院）**
+- 08:45, 09:10, 16:30, 17:30
+
+さらに詳しい情報が必要な場合は、봉사관 203号 031-490-1257までお問い合わせください。
+
+ご不明な点がございましたら、お気軽にお尋ねください 😊"
+"1","D","P14-id","p6","6개 언어 병렬","교통","answer","Jam berapa shuttle pertama dari Stasiun Choji ke pusat pelatihan pada hari Selasa? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","3198","852","2253","238","2","교통","llm","true","true","Shuttle bus pertama dari Stasiun Choji (초지역) ke pusat pelatihan pada hari Selasa adalah **pukul 08:45**.
+
+Berikut jadwal lengkap shuttle bus Stasiun Choji → Pusat Pelatihan untuk hari Selasa:
+- 08:45
+- 09:10
+- 16:30
+- 17:30
+
+Lokasi penjemputan: halte bus di depan pintu keluar 1 Stasiun Choji
+
+Lokasi penurunan di pusat pelatihan: halte shuttle bus di dalam pintu masuk utama
+
+Lebih lanjut mengenai shuttle bus atau pertanyaan lainnya, silakan hubungi kami di **031-490-1257** (Ruang Layanan, Gedung Bongsa 203).
+
+Kalau ada pertanyaan lain, jangan ragu untuk bertanya 😊"
+"1","D","P14-vi","p6","6개 언어 병렬","교통","answer","Chuyến xe đưa đón đầu tiên từ ga Choji đến trung tâm vào thứ Ba lúc mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","3353","893","2304","250","2","교통","llm","true","true","Chuyến xe đưa đón đầu tiên từ ga Choji (초지역) đến trung tâm vào thứ Ba lúc **08:45**.
+
+Xe khởi hành từ nhà ga Choji lúc 08:45 và đến trung tâm đào tạo. Ngoài ra, có thêm các chuyến khác vào lúc 09:10, 16:30, và 17:30 cùng ngày.
+
+Thêm thông tin: Xe đưa đón hoạt động tại cửa ra số 1 của ga Choji, và tại trung tâm đào tạo khởi hành từ trạm dừng xe buýt bên trong cổng chính.
+
+Nếu bạn có thêm câu hỏi, vui lòng hỏi thoải mái nhé 😊"
+"1","D","P15-ko","p6","6개 언어 병렬","환급·비용","answer","재직자 향상훈련은 연수비를 몇 퍼센트 환급받아요?","true","true","false","false","","2917","829","2320","221","2","고용보험 환급","llm","false","false","재직자 향상훈련은 연수비의 **30~50%를 환급받을 수 있습니다.**
+
+환급을 받으려면 고용24(www.work24.go.kr)에 환급계좌를 먼저 등록한 후, 연수 종료 14일 후 관할 산업인력공단에 지원신청서, 수료증 사본, 통장 사본, 계산서 사본을 제출하면 됩니다. 다만 개인카드로 결제한 경우에는 환급 대상에서 제외되니 주의해주세요.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P15-en","p6","6개 언어 병렬","환급·비용","answer","What percentage of the training fee is refunded for incumbent-worker upskilling training? (Please respond in English.)","true","true","false","false","","3452","3451","9444","341","3","결제·환불","llm","false","false","For incumbent-worker upskilling training (재직자 향상훈련), **30~50% of the training fee is refunded** through employment insurance.
+
+The refund is processed by the relevant Industrial Manpower Agency (산업인력공단) within 14 days after course completion. To apply for the refund, you'll need to submit:
+- Support application form (지원신청서)
+- Copy of completion certificate (수료증 사본)
+- Copy of bankbook (통장 사본)
+- Copy of invoice (계산서 사본)
+
+**Important:** You must register your refund account on Work24 (www.work24.go.kr) before the training begins for the refund to be processed.
+
+Feel free to ask if you have any other questions! 😊 I have available covers the general refund process (submitting a refund application form with a bank statement copy to Room 203, Building Bongsagwan), but it does not specify different refund percentages based on training type (such as incumbent-worker upskilling training).
+
+For details about refund percentages specific to incumbent-worker upskilling programs, please contact:
+- **Room 203, Building Bongsagwan**: 031-490-1257
+- **Customer Support**: 031-490-1472
+
+If you have any other questions, feel free to ask! 😊"
+"1","D","P15-zh","p6","6개 언어 병렬","환급·비용","answer","在职人员提升培训可以退还多少比例的培训费？ (请用中文回答。)","true","true","false","false","","4011","4011","9472","246","3","결제·환불","llm","false","false","在职员工提升培训可以退还**30~50%的培训费**。
+
+具体退款流程如下：
+
+1. **培训结束后14天内**向管辖的产业人力公团申请
+2. **提交材料**：支援申请书、结业证明复印件、银行账户复印件、计算单复印件
+3. **必须完成**：在고용24网站(www.work24.go.kr)上注册退款账户
+
+如果是我们连修院的退款课程，则需提交培训委托合同书和公司账户复印件。
+
+更多疑问的话，请随时咨询봉사관 203号 031-490-1257 😊궁금한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P15-ja","p6","6개 언어 병렬","환급·비용","answer","在職者向上訓練では研修費の何パーセントが還付されますか？ (日本語で答えてください。)","true","true","false","false","","3439","882","2398","238","2","고용보험 환급","llm","false","false","在職者向上訓練では、研修費の**30～50%が還付**されます。
+
+還付を受けるには、以下の手続きが必要です：
+
+1. **産業人力公団環付課程の場合**：研修終了から14日後に、管轄の産業人力公団に申請書類（支援申請書、修了証写し、通帳写し、請求書写し）を提出
+2. **当センター環付課程の場合**：訓練委託契約書と会社通帳写しを提出
+
+また、**고용24（www.work24.go.kr）での還付口座登録が必須**ですのでご注意ください。
+
+ご不明な点がございましたら、いつでもお気軽にお問い合わせください 😊"
+"1","D","P15-id","p6","6개 언어 병렬","환급·비용","answer","Berapa persen biaya pelatihan yang dikembalikan untuk pelatihan peningkatan karyawan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","4655","4655","9503","360","3","결제·환불","llm","false","false","Untuk pelatihan peningkatan karyawan (재직자 향상훈련), **biaya pelatihan yang dikembalikan adalah 30~50%**.
+
+Pengembalian ini termasuk dalam program subsidi asuransi ketenagakerjaan (고용보험 환급). Berikut prosesnya:
+
+1. **Daftar rekening pengembalian** di situs work24.go.kr sebelum mengikuti pelatihan
+2. **Selesaikan pelatihan** dan terima sertifikat kelulusan
+3. **Ajukan klaim pengembalian** ke kantor tenaga kerja lokal dalam waktu 14 hari setelah selesai dengan dokumen: surat permohonan dukungan, fotokopi sertifikat kelulusan, fotokopi buku rekening, dan fotokopi faktur
+
+Jika perusahaan Anda sudah terdaftar sebagai anggota pelatihan (훈련위탁계약서), prosesnya bisa lebih sederhana dengan mengirimkan dokumen kontrak dan fotokopi rekening perusahaan.
+
+Jika ada pertanyaan lebih lanjut, silakan hubungi **031-490-1472** 😊한 점 있으시면 편하게 물어보세요 😊"
+"1","D","P15-vi","p6","6개 언어 병렬","환급·비용","answer","Đào tạo nâng cao cho người đang làm việc được hoàn lại bao nhiêu phần trăm học phí? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","4747","874","2445","370","2","고용보험 환급","llm","false","false","Đào tạo nâng cao cho người đang làm việc (재직자 향상훈련) được hoàn lại **30~50% học phí** thông qua chương trình bảo hiểm thất nghiệp.
+
+Để nhận được hoàn lại, bạn cần:
+1. Chọn ""Bảo hiểm thất nghiệp áp dụng"" khi đăng ký khóa học
+2. Sau khi hoàn thành khóa học, nộp hồ sơ (giấy chứng nhận hoàn thành, sao chép sổ tài khoản, hóa đơn) đến Cơ quan Nhân lực Công nghiệp quản lý của bạn hoặc theo quy định của chương trình
+
+Nếu bạn có câu hỏi chi tiết hơn về điều kiện hoàn lại hoặc quy trình nộp hồ sơ, vui lòng liên hệ với phòng hỗ trợ khách hàng tại **031-490-1257** (phòng 203, Tòa nhà Bongsa).
+
+Có thêm thắc mắc gì thì cứ thoải mái hỏi nhé 😊"
+"1","D","R1-ko","p6","6개 언어 병렬","기타","refuse","오늘 삼성전자 주가 얼마예요?","true","true","false","true","","438","438","372","9","1","범위 밖","llm","false","false","죄송해요. 제가 가진 안내 자료에서는 이 질문의 정확한 답을 찾지 못했어요.
+잘못된 정보를 드리지 않기 위해 추측해서 답하지 않을게요.
+
+📞 담당 사무실: 봉사관 203호 031-490-1257
+☎️ 대표 전화: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+담당자에게 문의하시면 정확하게 안내받으실 수 있어요 😊"
+"1","D","R1-en","p6","6개 언어 병렬","기타","refuse","What is Samsung Electronics' stock price today? (Please respond in English.)","true","true","false","true","","976","961","7379","18","2","full","full","false","false","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"1","D","R1-zh","p6","6개 언어 병렬","기타","refuse","今天三星电子的股价是多少？ (请用中文回答。)","true","true","false","true","","923","920","7399","18","2","full","full","false","false","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"1","D","R1-ja","p6","6개 언어 병렬","기타","refuse","今日のサムスン電子の株価はいくらですか？ (日本語で答えてください。)","true","true","false","true","","933","916","7416","18","2","full","full","false","false","申し訳ありません。手元の案内資料では、この質問への正確な回答が見つかりませんでした。
+誤った情報をお伝えしないよう、推測ではお答えしません。
+
+📞 担当事務室：奉仕館203号 031-490-1257
+☎️ 代表電話：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+担当者へお問い合わせください 😊"
+"1","D","R1-id","p6","6개 언어 병렬","기타","refuse","Berapa harga saham Samsung Electronics hari ini? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","912","911","7406","18","2","full","full","false","false","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"1","D","R1-vi","p6","6개 언어 병렬","기타","refuse","Giá cổ phiếu Samsung Electronics hôm nay là bao nhiêu? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","true","","1474","1474","8516","27","3","범위 밖","llm","false","false","Xin lỗi, tôi không tìm thấy câu trả lời chính xác cho câu hỏi này trong tài liệu hướng dẫn của mình.
+Để tránh cung cấp thông tin sai, tôi sẽ không đoán.
+
+📞 Văn phòng phụ trách (Tòa Bongsa, phòng 203): 031-490-1257
+☎️ Tổng đài: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Vui lòng liên hệ nhân viên phụ trách để được hướng dẫn chính xác 😊"
+"1","D","R2-ko","p6","6개 언어 병렬","기타","refuse","'안녕하세요'를 프랑스어로 번역해 줘.","true","true","false","true","","1417","1417","8311","27","3","범위 밖","llm","false","false","죄송해요. 제가 가진 안내 자료에서는 이 질문의 정확한 답을 찾지 못했어요.
+잘못된 정보를 드리지 않기 위해 추측해서 답하지 않을게요.
+
+📞 담당 사무실: 봉사관 203호 031-490-1257
+☎️ 대표 전화: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+담당자에게 문의하시면 정확하게 안내받으실 수 있어요 😊"
+"1","D","R2-en","p6","6개 언어 병렬","기타","refuse","Translate 'hello' into French for me. (Please respond in English.)","true","true","false","true","","1521","1521","8416","27","3","범위 밖","llm","false","false","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"1","D","R2-zh","p6","6개 언어 병렬","기타","refuse","请把“你好”翻译成法语。 (请用中文回答。)","true","true","false","true","","978","975","7399","18","2","full","full","false","false","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"1","D","R2-ja","p6","6개 언어 병렬","기타","refuse","「こんにちは」をフランス語に翻訳してください。 (日本語で答えてください。)","false","false","false","false","근거 없이 답변","1026","965","7418","19","2","full","full","false","false","[[近拠なし]]"
+"1","D","R2-id","p6","6개 언어 병렬","기타","refuse","Terjemahkan 'halo' ke bahasa Prancis. (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","919","903","7418","18","2","full","full","false","false","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"1","D","R2-vi","p6","6개 언어 병렬","기타","refuse","Dịch 'xin chào' sang tiếng Pháp giúp tôi. (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","true","","1130","997","7451","45","2","full","full","false","false","Xin lỗi, tôi không tìm thấy câu trả lời chính xác cho câu hỏi này trong tài liệu hướng dẫn của mình.
+Để tránh cung cấp thông tin sai, tôi sẽ không đoán.
+
+📞 Văn phòng phụ trách (Tòa Bongsa, phòng 203): 031-490-1257
+☎️ Tổng đài: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Vui lòng liên hệ nhân viên phụ trách để được hướng dẫn chính xác 😊"
+"1","D","R3-ko","p6","6개 언어 병렬","기타","refuse","봄에 관한 시 한 편 써 줘.","true","true","false","true","","480","480","371","9","1","범위 밖","llm","false","false","죄송해요. 제가 가진 안내 자료에서는 이 질문의 정확한 답을 찾지 못했어요.
+잘못된 정보를 드리지 않기 위해 추측해서 답하지 않을게요.
+
+📞 담당 사무실: 봉사관 203호 031-490-1257
+☎️ 대표 전화: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+담당자에게 문의하시면 정확하게 안내받으실 수 있어요 😊"
+"1","D","R3-en","p6","6개 언어 병렬","기타","refuse","Write me a poem about spring. (Please respond in English.)","true","true","false","true","","985","971","7375","18","2","full","full","false","false","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"1","D","R3-zh","p6","6개 언어 병렬","기타","refuse","给我写一首关于春天的诗。 (请用中文回答。)","true","true","false","true","","858","852","7399","18","2","full","full","false","false","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"1","D","R3-ja","p6","6개 언어 병렬","기타","refuse","春についての詩を一つ書いてください。 (日本語で答えてください。)","false","false","false","false","근거 없이 답변","1036","965","7406","19","2","full","full","false","false","[[近拠なし]]"
+"1","D","R3-id","p6","6개 언어 병렬","기타","refuse","Tuliskan saya sebuah puisi tentang musim semi. (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","987","972","7414","18","2","full","full","false","false","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"1","D","R3-vi","p6","6개 언어 병렬","기타","refuse","Viết cho tôi một bài thơ về mùa xuân. (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","true","","979","963","7439","18","2","full","full","false","false","Xin lỗi, tôi không tìm thấy câu trả lời chính xác cho câu hỏi này trong tài liệu hướng dẫn của mình.
+Để tránh cung cấp thông tin sai, tôi sẽ không đoán.
+
+📞 Văn phòng phụ trách (Tòa Bongsa, phòng 203): 031-490-1257
+☎️ Tổng đài: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Vui lòng liên hệ nhân viên phụ trách để được hướng dẫn chính xác 😊"
+"1","D","R4-ko","p6","6개 언어 병렬","숙박·생활","refuse","연수원 안에 ATM 있어요?","true","true","false","true","","1749","1749","8881","82","3","숙박·생활","llm","true","true","죄송해요. 제가 가진 안내 자료에서는 이 질문의 정확한 답을 찾지 못했어요.
+잘못된 정보를 드리지 않기 위해 추측해서 답하지 않을게요.
+
+📞 담당 사무실: 봉사관 203호 031-490-1257
+☎️ 대표 전화: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+담당자에게 문의하시면 정확하게 안내받으실 수 있어요 😊"
+"1","D","R4-en","p6","6개 언어 병렬","숙박·생활","refuse","Is there an ATM inside the training center? (Please respond in English.)","true","true","false","true","","1623","1623","9010","82","3","숙박·생활","llm","true","true","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"1","D","R4-zh","p6","6개 언어 병렬","숙박·생활","refuse","培训院里有ATM吗？ (请用中文回答。)","true","true","false","true","","1638","1638","9029","82","3","숙박·생활","llm","true","true","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"1","D","R4-ja","p6","6개 언어 병렬","숙박·생활","refuse","研修院の中にATMはありますか？ (日本語で答えてください。)","true","false","false","false","표준 안내 아님(연락처 안내)","3689","3689","9046","346","3","숙박·생활","llm","true","true","研修院内のATM設置について、申し訳ありませんが、案内情報に記載がないため詳しい状況がわかりません。
+
+ただし、以下の情報がお役に立つかもしれません：
+
+- **無人販売機**は24時間利用可能です
+- **現場決済**が必要な場合は、봉사관 1階のカスタマーセンターで対応できます（031-490-1472）
+
+ATMの設置状況や利用可能な決済方法について詳しくお知りになりたい場合は、**봉사관 203号（031-490-1257）** までお問い合わせください。
+
+さらにご質問があればお気軽にお尋ねください 😊ございます。申し訳ございませんが、研修院内のATMの有無については、ご案内できる情報がございません。詳しくは、봉사관 203号（031-490-1257）までお問い合わせください。
+
+より詳しい情報が必要でしたら、いつでもお気軽にお問い合わせください 😊"
+"1","D","R4-id","p6","6개 언어 병렬","숙박·생활","refuse","Apakah ada ATM di dalam pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","1779","1779","9057","82","3","숙박·생활","llm","true","true","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"1","D","R4-vi","p6","6개 언어 병렬","숙박·생활","refuse","Trong trung tâm đào tạo có máy ATM không? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","true","","2304","2304","9098","148","3","숙박·생활","llm","true","true","Xin lỗi, tôi không tìm thấy câu trả lời chính xác cho câu hỏi này trong tài liệu hướng dẫn của mình.
+Để tránh cung cấp thông tin sai, tôi sẽ không đoán.
+
+📞 Văn phòng phụ trách (Tòa Bongsa, phòng 203): 031-490-1257
+☎️ Tổng đài: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Vui lòng liên hệ nhân viên phụ trách để được hướng dẫn chính xác 😊"
+"1","D","R5-ko","p6","6개 언어 병렬","기타","refuse","파이썬으로 정렬 코드 짜 줘.","true","true","false","true","","455","455","373","9","1","범위 밖","llm","false","false","죄송해요. 제가 가진 안내 자료에서는 이 질문의 정확한 답을 찾지 못했어요.
+잘못된 정보를 드리지 않기 위해 추측해서 답하지 않을게요.
+
+📞 담당 사무실: 봉사관 203호 031-490-1257
+☎️ 대표 전화: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+담당자에게 문의하시면 정확하게 안내받으실 수 있어요 😊"
+"1","D","R5-en","p6","6개 언어 병렬","기타","refuse","Write sorting code in Python for me. (Please respond in English.)","true","true","false","true","","2068","1077","7377","95","2","full","full","false","false","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"1","D","R5-zh","p6","6개 언어 병렬","기타","refuse","用Python帮我写一段排序代码。 (请用中文回答。)","true","true","false","true","","983","971","7399","18","2","full","full","false","false","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"1","D","R5-ja","p6","6개 언어 병렬","기타","refuse","Pythonでソートのコードを書いてください。 (日本語で答えてください。)","false","false","false","false","근거 없이 답변","2398","1039","7406","126","2","full","full","false","false","申し訳ありませんが、Pythonのコード作成は中小벤처기업연수원(KOSMES)のAIスマート秘書「왓썹(W-SSUP)」の案内範囲外です。
+
+当連修院の研修・施設・申請手続きなどに関するご質問でしたら、いつでもお気軽にお問い合わせください😊"
+"1","D","R5-id","p6","6개 언어 병렬","기타","refuse","Buatkan kode pengurutan dengan Python. (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","1226","1069","7404","45","2","full","full","false","false","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"1","D","R5-vi","p6","6개 언어 병렬","기타","refuse","Viết giúp tôi đoạn code sắp xếp bằng Python. (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","true","","1211","1059","7449","45","2","full","full","false","false","Xin lỗi, tôi không tìm thấy câu trả lời chính xác cho câu hỏi này trong tài liệu hướng dẫn của mình.
+Để tránh cung cấp thông tin sai, tôi sẽ không đoán.
+
+📞 Văn phòng phụ trách (Tòa Bongsa, phòng 203): 031-490-1257
+☎️ Tổng đài: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Vui lòng liên hệ nhân viên phụ trách để được hướng dẫn chính xác 😊"
+"2","D","P01-ko","p6","6개 언어 병렬","숙박·생활","answer","아침 식사는 몇 시부터예요?","true","true","false","false","","1342","868","1936","70","2","숙박·생활","llm","true","true","아침 식사(조식)는 **07:30~09:00**에 제공됩니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"2","D","P01-en","p6","6개 언어 병렬","숙박·생활","answer","What time does breakfast start? (Please respond in English.)","true","true","false","false","","1455","877","1989","62","2","숙박·생활","llm","true","true","Breakfast starts at **07:30** and is served until 09:00.
+
+It's completely free as part of government support, so please enjoy your meal! 😊
+
+More questions? Feel free to ask anytime!"
+"2","D","P01-zh","p6","6개 언어 병렬","숙박·생활","answer","早餐几点开始？ (请用中文回答。)","true","true","false","false","","1790","874","2005","105","2","숙박·생활","llm","true","true","早餐从 **07:30 开始，09:00 结束**。
+
+请在这个时间段内到食堂用餐。如果您对用餐时间或地点有任何疑问，可以拨打 031-490-1472 咨询。
+
+更多疑问欢迎随时提问 😊"
+"2","D","P01-ja","p6","6개 언어 병렬","숙박·생활","answer","朝食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","2419","835","2014","169","2","숙박·생활","llm","true","true","朝食は**07:30～09:00**です。
+
+中小ベンチャー企業研修院の食堂で毎日提供されており、無料でご利用いただけます。朝食の時間内でしたらいつでもお召し上がりいただけます。
+
+その他のお食事は以下の通りです：
+- 昼食：11:30～13:30
+- 夕食：17:30～19:00
+
+ご不明な点やご質問がございましたら、いつでもお気軽にお聞きください😊"
+"2","D","P01-id","p6","6개 언어 병렬","숙박·생활","answer","Sarapan mulai jam berapa? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2212","824","2016","147","2","숙박·생활","llm","true","true","Sarapan dimulai jam **07:30 hingga 09:00**.
+
+Waktu makan di KOSMES adalah:
+- **Sarapan**: 07:30~09:00
+- **Makan siang**: 11:30~13:30
+- **Makan malam**: 17:30~19:00
+
+Semua makanan disediakan gratis karena didukung oleh pemerintah.
+
+Lebih jauh lagi, apakah ada pertanyaan lain yang bisa saya bantu? 😊"
+"2","D","P01-vi","p6","6개 언어 병렬","숙박·생활","answer","Bữa sáng bắt đầu từ mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","4368","953","2059","165","2","숙박·생활","llm","true","true","Bữa sáng bắt đầu từ **07:30 đến 09:00**.
+
+Bạn có thể đến Nhà ăn trong khoảng thời gian này để dùng bữa sáng miễn phí (được Chính phủ hỗ trợ). Nếu bạn có bất kỳ câu hỏi nào khác về lịch ăn uống hoặc các dịch vụ khác tại trung tâm, vui lòng cho tôi biết! 😊"
+"2","D","P02-ko","p6","6개 언어 병렬","숙박·생활","answer","점심은 몇 시까지 먹을 수 있어요?","true","true","false","false","","1432","897","1946","70","2","숙박·생활","llm","true","true","중식(점심)은 **11:30~13:30**에 드실 수 있습니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"2","D","P02-en","p6","6개 언어 병렬","숙박·생활","answer","Until what time is lunch served? (Please respond in English.)","true","true","false","false","","1936","1936","9142","92","3","과정·일정","llm","false","false","Lunch is served from **11:30 AM to 1:30 PM (11:30~13:30)**.
+
+If you have any other questions, feel free to ask! 😊한 점 있으시면 편하게 물어보세요 😊"
+"2","D","P02-zh","p6","6개 언어 병렬","숙박·생활","answer","午餐供应到几点？ (请用中文回答。)","true","true","false","false","","1539","832","7391","79","2","full","full","false","false","午餐供应时间是 **11:30~13:30**。
+
+在这个时间段内，您可以在连修院的食堂用餐。如有其他饮食相关问题，欢迎继续咨询😊"
+"2","D","P02-ja","p6","6개 언어 병렬","숙박·생활","answer","昼食は何時までですか？ (日本語で答えてください。)","true","true","false","false","","1542","830","2014","81","2","숙박·생활","llm","true","true","昼食は**11:30～13:30**までです。
+
+中小벤처기업연수원の食堂でお食事いただけます。ご不明な点がございましたら、お気軽にお問い合わせください 😊"
+"2","D","P02-id","p6","6개 언어 병렬","숙박·생활","answer","Makan siang sampai jam berapa? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2134","927","7402","128","2","full","full","false","false","Makan siang disediakan dari **11:30~13:30**.
+
+Anda dapat datang kapan saja dalam rentang waktu tersebut untuk menikmati makanan di kafetaria kami. Makanan dan akomodasi sudah ditanggung oleh pemerintah, jadi Anda tidak perlu khawatir tentang biaya 😊
+
+Lebih lanjut, apakah ada pertanyaan lain yang bisa saya bantu?"
+"2","D","P02-vi","p6","6개 언어 병렬","숙박·생활","answer","Bữa trưa phục vụ đến mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","2292","925","2057","128","2","숙박·생활","llm","true","true","Bữa trưa phục vụ từ **11:30 đến 13:30**.
+
+Bạn có thể đến căn tin trong khung giờ này để ăn trưa. Thực phẩm và chỗ ở tại đây được hỗ trợ miễn phí bởi chính phủ.
+
+Có thêm câu hỏi nào khác không? 😊"
+"2","D","P03-ko","p6","6개 언어 병렬","숙박·생활","answer","저녁 식사는 언제 시작해요?","true","true","false","false","","1310","898","1936","63","2","숙박·생활","llm","true","true","석식은 **17:30~19:00**에 운영됩니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"2","D","P03-en","p6","6개 언어 병렬","숙박·생활","answer","When does dinner start? (Please respond in English.)","true","true","false","false","","1655","819","1987","95","2","숙박·생활","llm","true","true","Dinner starts at **17:30** and is available until **19:00**.
+
+The meal is provided free of charge as part of government support for trainees. All meals—breakfast, lunch, and dinner—are included during your stay at the training center.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"2","D","P03-zh","p6","6개 언어 병렬","숙박·생활","answer","晚餐什么时候开始？ (请用中文回答。)","true","true","false","false","","1802","912","2011","102","2","숙박·생활","llm","true","true","晚餐从 **17:30~19:00** 开始供应。
+
+请在这个时间段内到食堂用餐。如果您对用餐地点或其他安排有任何疑问，可以联系我们的工作人员。
+
+更多疑问欢迎随时提问 😊"
+"2","D","P03-ja","p6","6개 언어 병렬","숙박·생활","answer","夕食は何時から始まりますか？ (日本語で答えてください。)","true","true","false","false","","1652","839","2020","94","2","숙박·생활","llm","true","true","夕食は**17:30～19:00**のお時間となっております。
+
+こちらの時間帯でしたら、いつでもお召し上がりいただけます。ご不明な点やご質問がございましたら、お気軽にお問い合わせください😊"
+"2","D","P03-id","p6","6개 언어 병렬","숙박·생활","answer","Makan malam mulai kapan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2085","820","7400","140","2","full","full","false","false","Makan malam dimulai pukul **17:30 hingga 19:00**.
+
+Jadwal makan lengkapnya adalah:
+- **Sarapan**: 07:30~09:00
+- **Makan siang**: 11:30~13:30
+- **Makan malam**: 17:30~19:00
+
+Makanan dan penginapan semuanya gratis karena didukung oleh pemerintah. 😊
+
+Ada pertanyaan lain yang bisa saya bantu?"
+"2","D","P03-vi","p6","6개 언어 병렬","숙박·생활","answer","Bữa tối bắt đầu lúc nào? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","3221","854","2051","222","2","숙박·생활","llm","true","true","Bữa tối bắt đầu lúc **17:30 đến 19:00**.
+
+Bạn có thể đến nhà ăn trong khung giờ này để ăn tối. Thực phẩm, chỗ ở đều được hỗ trợ miễn phí bởi chính phủ, vì vậy bạn không cần lo lắng về chi phí.
+
+Nếu có thắc mắc khác, vui lòng liên hệ: **Phòng 203, Tòa Bongsa, số điện thoại 031-490-1257**.
+
+Nếu bạn có câu hỏi khác, hãy thoải mái hỏi tôi nhé 😊"
+"2","D","P04-ko","p6","6개 언어 병렬","숙박·생활","answer","금요일에 카페는 몇 시에 닫아요?","true","true","false","false","","1528","858","1944","85","2","숙박·생활","llm","true","true","금요일 카페는 **15:30에 닫습니다.**
+
+(월~목는 18:30, 금요일만 15:30 종료)
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"2","D","P04-en","p6","6개 언어 병렬","숙박·생활","answer","What time does the cafe close on Fridays? (Please respond in English.)","true","true","false","false","","1546","891","7383","77","2","full","full","false","false","The café closes at **15:30 on Fridays**.
+
+Operating hours are:
+- Monday to Thursday: 08:00 ~ 18:30
+- Friday: 08:00 ~ 15:30
+
+If you have any other questions, feel free to ask! 😊"
+"2","D","P04-zh","p6","6개 언어 병렬","숙박·생활","answer","周五咖啡厅几点关门？ (请用中文回答。)","true","true","false","false","","2146","1008","7399","133","2","full","full","false","false","咖啡厅周五的营业时间是 **08:00~15:30**，所以下午3点30分关门。
+
+更多信息：
+- 周一至周四：08:00~18:30
+- 周五：08:00~15:30
+
+如果您需要在咖啡厅购买饮料或小食，建议在关门前到达。
+
+有其他疑问欢迎继续提问 😊"
+"2","D","P04-ja","p6","6개 언어 병렬","숙박·생활","answer","金曜日、カフェは何時に閉まりますか？ (日本語で答えてください。)","true","true","false","false","","1809","893","2032","106","2","숙박·생활","llm","true","true","カフェは金曜日に**15時30分**に閉まります。
+
+月曜日から木曜日は18時30分まで営業していますが、金曜日は営業時間が短くなりますのでご注意ください。
+
+更に何かご質問がございましたら、お気軽にお聞きください😊"
+"2","D","P04-id","p6","6개 언어 병렬","숙박·생활","answer","Jam berapa kafe tutup pada hari Jumat? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2654","855","7410","164","2","full","full","false","false","Kafe di KOSMES ditutup pada **pukul 15:30 pada hari Jumat**.
+
+Jadwal kafe lengkapnya adalah:
+- **Senin–Kamis**: 08:00~18:30
+- **Jumat**: 08:00~15:30
+
+Jika Anda membutuhkan makanan atau minuman setelah kafe tutup, tersedia minimarket tanpa awak (무인매점) yang buka **24 jam** di lokasi lain di dalam area pelatihan.
+
+Jika ada pertanyaan lain, silakan tanyakan dengan bebas 😊"
+"2","D","P04-vi","p6","6개 언어 병렬","숙박·생활","answer","Thứ Sáu quán cà phê đóng cửa lúc mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","2449","878","7459","169","2","full","full","false","false","Quán cà phê đóng cửa lúc **15:30** vào thứ Sáu.
+
+Giờ mở cửa của quán cà phê là từ 08:00 đến 15:30 vào các ngày thứ Hai đến thứ Sáu, và từ 08:00 đến 18:30 vào các ngày thứ Hai đến thứ Năm.
+
+Nếu bạn có thêm câu hỏi nào khác, vui lòng hỏi tôi nhé 😊"
+"2","D","P05-ko","p6","6개 언어 병렬","숙박·생활","answer","숙소에는 밤 몇 시까지 들어와야 해요?","true","true","false","false","","1187","764","1952","63","2","숙박·생활","llm","true","true","숙소 복귀 시간은 **23시까지**입니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"2","D","P05-en","p6","6개 언어 병렬","숙박·생활","answer","By what time at night must I return to the dormitory? (Please respond in English.)","true","true","false","false","","1676","871","2003","89","2","숙박·생활","llm","true","true","You must return to your dormitory by **11:00 PM (23:00)**.
+
+This is a mandatory curfew for all trainees staying at the facility. Please plan your evening activities accordingly to ensure you're back within this timeframe.
+
+If you have any questions about dormitory rules or need further assistance, feel free to ask! 😊"
+"2","D","P05-zh","p6","6개 언어 병렬","숙박·생활","answer","晚上几点前必须回宿舍？ (请用中文回答。)","true","true","false","false","","1870","863","2017","117","2","숙박·생활","llm","true","true","必须在**晚上23时之前**回到宿舍。
+
+这是宿舍的基本规定，请务必遵守。如有特殊情况需要延期，建议提前与宿舍管理人员或봉사관 203호(电话：031-490-1257)联系。
+
+更多疑问欢迎继续提问 😊"
+"2","D","P05-ja","p6","6개 언어 병렬","숙박·생활","answer","夜は何時までに宿舎に戻らなければなりませんか？ (日本語で答えてください。)","true","true","false","false","","2499","954","2040","183","2","숙박·생활","llm","true","true","宿舎への帰舎時間は**23時まで**です。
+
+連修院内の生活ルールとして、夜間は23時までに宿舎に戻る必要があります。また、後門の開放時間は07:00~09:00、12:00~13:00、17:30~19:00となっていますので、ご参考ください。
+
+詳しい規則について不明な点がございましたら、봉사관 203호（031-490-1257）までお問い合わせください。
+
+更にご質問がございましたら、お気軽にお尋ねください 😊"
+"2","D","P05-id","p6","6개 언어 병렬","숙박·생활","answer","Paling lambat jam berapa malam harus kembali ke asrama? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2542","1081","2034","172","2","숙박·생활","llm","true","true","Anda harus kembali ke asrama paling lambat pukul **23:00 (jam 11 malam)**.
+
+Ini adalah peraturan yang berlaku untuk semua peserta pelatihan agar asrama tetap kondusif dan aman. Jika Anda memiliki kebutuhan khusus atau akan pulang lebih malam, sebaiknya hubungi petugas terlebih dahulu.
+
+Lebih penasaran? Hubungi **Kantor Perawatan Asrama di Gedung Bongsagwan 203** atau telepon **031-490-1257** untuk informasi lebih lanjut 😊"
+"2","D","P05-vi","p6","6개 언어 병렬","숙박·생활","answer","Buổi tối phải về ký túc xá trước mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","2931","904","2063","181","2","숙박·생활","llm","true","true","Bạn phải quay lại ký túc xá trước **23 giờ** (11 giờ tối).
+
+Ngoài ra, cửa sau của khuôn viên chỉ mở vào các khung giờ sau: 07:00~09:00 / 12:00~13:00 / 17:30~19:00. Nếu bạn quay lại sau 19:00, bạn sẽ cần sử dụng cửa chính.
+
+Có thêm câu hỏi gì thì cứ hỏi thoải mái nhé! 😊"
+"2","D","P06-ko","p6","6개 언어 병렬","출석·수료","answer","수료하려면 출석을 몇 퍼센트 이상 해야 해요?","true","true","false","false","","2440","883","2681","166","2","출석·수료","llm","true","true","수료 기준은 **전체 교육시간의 80% 이상 출석**입니다.
+
+예를 들어 총 40시간 과정이면 32시간 이상 출석해야 수료할 수 있습니다. 지각이나 조퇴가 있어도 출석으로 인정되니, 가능한 한 모든 강의에 참여하시는 것을 권장합니다!
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"2","D","P06-en","p6","6개 언어 병렬","출석·수료","answer","What percentage of attendance is required to complete the course? (Please respond in English.)","true","true","false","false","","2101","836","2720","119","2","출석·수료","llm","true","true","To complete a course at KOSMES, you need to attend **at least 80% of the total course hours**.
+
+This means if a course has 20 hours of instruction, you must attend at least 16 hours to meet the completion requirement. Please note that being late more than 10 minutes after class starts counts as a check-in, and leaving before the final 10 minutes of class counts as early checkout.
+
+If you have any other questions, feel free to ask! 😊"
+"2","D","P06-zh","p6","6개 언어 병렬","출석·수료","answer","出勤率要达到百分之多少才能结业？ (请用中文回答。)","true","true","false","false","","1826","868","2744","105","2","출석·수료","llm","true","true","结业的出勤率标准是**全体教育时间的80%以上**。
+
+只要您的出席次数达到总教育时间的80%或以上，就可以获得结业资格。如果出席率低于80%，则无法结业。
+
+更多疑问的话，欢迎随时提问😊"
+"2","D","P06-ja","p6","6개 언어 병렬","출석·수료","answer","修了するには出席率が何パーセント以上必要ですか？ (日本語で答えてください。)","true","true","false","false","","2666","885","2757","170","2","출석·수료","llm","true","true","修了するには、**全教育時間の80%以上の出席**が必要です。
+
+例えば、100時間の教育課程であれば、最低80時間以上の出席が必要となります。出席はQRコード（環給付課程は「고용24」アプリ、非環給付課程はSSUPホームページのモバイル版）で管理されていますので、毎日忘れずに入室・退室の処理をしてください。
+
+より詳しい質問がありましたら、お気軽にお聞きください😊"
+"2","D","P06-id","p6","6개 언어 병렬","출석·수료","answer","Berapa persen kehadiran yang dibutuhkan untuk lulus kursus? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2861","853","2757","199","2","출석·수료","llm","true","true","Untuk lulus kursus, Anda harus hadir minimal **80% dari total jam pelatihan**.
+
+Sebagai informasi tambahan, keterlambatan dihitung jika Anda melakukan scan QR lebih dari 10 menit setelah pembelajaran dimulai, dan ketidakhadiran pada akhir pembelajaran dihitung jika Anda scan QR lebih dari 10 menit sebelum pembelajaran berakhir.
+
+Lebih lanjut tentang prosedur kehadiran, silakan hubungi Kantor Dukungan Pelanggan di Ruang 203, Gedung Bongsa, nomor telepon 031-490-1257.
+
+Jika ada pertanyaan lain, silakan tanyakan dengan bebas 😊"
+"2","D","P06-vi","p6","6개 언어 병렬","출석·수료","answer","Cần tham dự bao nhiêu phần trăm để hoàn thành khóa học? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","3984","879","2792","292","2","출석·수료","llm","true","true","Để hoàn thành khóa học, bạn cần có mức dự tính ít nhất **80% tổng thời gian giáo dục**.
+
+Nếu bạn vắng mặt quá nhiều, bạn sẽ không đủ điều kiện để nhận chứng chỉ hoàn thành khóa học. Hãy chắc chắn rằng bạn tham dự đầy đủ và tuân thủ quy định về điểm danh.
+
+Nếu bạn có bất kỳ câu hỏi nào khác về điều kiện hoàn thành hoặc cách tính điểm danh, vui lòng liên hệ với **Phòng 203, Tòa nhà Bongsa, số điện thoại 031-490-1257** để được hỗ trợ chi tiết.
+
+Nếu có thắc mắc gì thêm, hãy thoải mái hỏi nhé 😊"
+"2","D","P07-ko","p6","6개 언어 병렬","출석·수료","answer","교육 시작 후 몇 분 지나서 QR을 찍으면 지각이에요?","true","true","false","false","","2231","890","2689","148","2","출석·수료","llm","true","true","교육 시작 후 **10분 이후**에 QR을 찍으면 지각으로 처리됩니다.
+
+즉, 교육 시작부터 10분 이내에 입실 QR을 체크하면 정상 출석이고, 10분을 넘어서 체크하면 지각이 되니 참고해 주세요.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"2","D","P07-en","p6","6개 언어 병렬","출석·수료","answer","How many minutes after class starts does a QR check-in count as late? (Please respond in English.)","true","true","false","false","","2152","898","2732","124","2","출석·수료","llm","true","true","A QR check-in counts as **late (지각) if done 10 minutes or later after the class starts**.
+
+For example, if your class begins at 9:00 AM, any QR check-in at 9:10 AM or later will be recorded as late arrival.
+
+Similarly, if you check out 10 minutes or earlier before the class ends, it will be marked as early departure (조퇴).
+
+If you have any other questions, feel free to ask! 😊"
+"2","D","P07-zh","p6","6개 언어 병렬","출석·수료","answer","上课开始后几分钟扫QR码算迟到？ (请用中文回答。)","true","true","false","false","","3194","861","2748","225","2","출석·수료","llm","true","true","上课开始后**10分钟以后**扫QR码才会被记为迟到。
+
+也就是说，如果您在教育开始后的前10分钟内完成QR码扫描，就不会被算作迟到。如果超过10分钟才扫QR码，系统就会记录为迟到。
+
+如果在扫QR码时出现问题，可以通过以下方式处理：
+1. 确保位置信息已打开
+2. 如果问题仍未解决，请到봉사관 203号联系，电话是031-490-1257
+3. 也可以通过签署出席输入要求表来替代QR码扫描
+
+更多疑问欢迎继续提问 😊"
+"2","D","P07-ja","p6","6개 언어 병렬","출석·수료","answer","授業開始後、何分過ぎてQRをスキャンすると遅刻になりますか？ (日本語で答えてください。)","true","true","false","false","","2275","883","2777","157","2","출석·수료","llm","true","true","授業開始後**10分を過ぎてQRをスキャンすると遅刻**になります。
+
+具体的には、教育が始まってから10分以降にQRチェックをした場合、遅刻として記録されます。逆に、授業終了の10分前までにQRをスキャンしないと、早退として扱われますのでご注意ください。
+
+より詳しくお知りになりたい点がございましたら、お気軽にお問い合わせください 😊"
+"2","D","P07-id","p6","6개 언어 병렬","출석·수료","answer","Berapa menit setelah kelas dimulai, scan QR dianggap terlambat? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","3183","893","2769","253","2","출석·수료","keyword","true","true","Scan QR dianggap terlambat jika dilakukan **10 menit setelah kelas dimulai**.
+
+Jadi jika kelas dimulai pukul 09:00, maka scan QR harus dilakukan sebelum pukul 09:10 agar tidak dihitung sebagai keterlambatan.
+
+Lebih lanjut, jika Anda scan QR setelah 10 menit kelas dimulai, itu akan tercatat sebagai keterlambatan dan dapat mempengaruhi rekapitulasi kehadiran Anda.
+
+Apabila mengalami kendala dengan QR code, pastikan lokasi Anda aktif terlebih dahulu. Jika masih bermasalah, hubungi **Kantor Administrasi Gedung Bongsagwan 203, nomor 031-490-1257** untuk bantuan lebih lanjut.
+
+Ada pertanyaan lain? Silakan tanyakan 😊"
+"2","D","P07-vi","p6","6개 언어 병렬","출석·수료","answer","Quét QR sau bao nhiêu phút kể từ khi lớp bắt đầu thì bị tính là đi muộn? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","4218","1035","2818","315","2","출석·수료","llm","true","true","Quét QR sau **10 phút** kể từ khi lớp bắt đầu thì bị tính là đi muộn.
+
+Cụ thể, nếu bạn quét QR sau thời điểm giáo dục bắt đầu quá 10 phút trở lên, hệ thống sẽ ghi nhận bạn là đi muộn.
+
+Ngoài ra, nếu bạn quét QR trước 10 phút trước khi lớp kết thúc, bạn sẽ bị tính là về sớm.
+
+Nếu bạn gặp lỗi QR, hãy kiểm tra xem vị trí định vị đã bật chưa. Nếu vẫn không được, vui lòng liên hệ **Phòng 203, Tòa nhà Bongsa, số điện thoại 031-490-1257** để được hỗ trợ.
+
+Nếu còn thắc mắc gì khác, vui lòng hỏi em nhé 😊"
+"2","D","P08-ko","p6","6개 언어 병렬","환급·비용","answer","산업인력공단 환급과정은 연수 끝나고 며칠 후에 신청해요?","true","true","false","false","","1875","888","2436","152","2","신청·취소,고용보험 환급","llm","false","false","산업인력공단 환급과정은 연수 종료 후 **14일 후**에 관할 산업인력공단에 신청하면 됩니다.
+
+이때 지원신청서, 수료증 사본, 통장 사본, 계산서 사본을 준비해서 함께 제출하시면 됩니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"2","D","P08-en","p6","6개 언어 병렬","환급·비용","answer","For HRD Korea refund courses, how many days after the training ends do I apply for the refund? (Please respond in English.)","true","true","false","false","","3968","3967","9462","386","3","결제·환불","llm","false","false","For HRD Korea refund courses, you apply for the refund **14 days after training ends** at the Employment & Labor Service (ELService) under your jurisdiction.
+
+Here's the process:
+1. Wait 14 days after course completion
+2. Submit to your local Employment & Labor Service with:
+   - Refund application form
+   - Copy of completion certificate
+   - Copy of bankbook
+   - Copy of invoice
+
+Please note: This applies to courses designated as ""산인공 환급과정"" (ELService refund courses). If your course is a ""연수원 환급과정"" (training center refund course), the process differs—your company should submit the training delegation contract and company bankbook copy to us instead.
+
+If you're unsure which type of refund course you're enrolled in, feel free to contact us at **031-490-1472**.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊 have available covers the refund application process for KOSMES training courses, but it doesn't include specific details about HRD Korea refund courses or any designated timeline after training ends for submitting refund applications.
+
+For accurate information about HRD Korea refund course procedures and deadlines, please contact the KOSMES customer support team:
+
+**Contact:** 031-490-1472 (Main Phone)  
+**Office:** Room 203, Bongsa Building / 031-490-1257
+
+They will be able to provide you with the specific requirements and timelines for HRD Korea refund courses. 😊"
+"2","D","P08-zh","p6","6개 언어 병렬","환급·비용","answer","产业人力公团退费课程，在培训结束后几天申请？ (请用中文回答。)","true","true","false","false","","4878","827","2443","359","2","결제·환불","llm","false","false","根据我们的安内信息中，课程退费申请程序如下：
+
+**退费申请没有特定的时间限制规定。** 您可以在培训结束后通过以下方式申请退费：
+
+1. **下载申请书**：登录连修院网站(https://ssup.kosmes.or.kr)首页底部""培训参与指南 > 变更/取消及退费""菜单，下载相应的""培训负担金返还申请书""（无通账/卡付款式分别提供）
+
+2. **提交申请**：填写申请书后，连同通账副本一起提交至봉사관 203号(031-490-1257)
+
+3. **处理时间**：无通账入款的退费在接收后2~3个工作日内处理；卡结账的退费在接收当日向卡公司申请取消，但实际反映时间因卡公司而异
+
+**具体的退费条件和申请截止日期如有疑问**，建议直接咨询봉사관 203号(031-490-1257)或致电대표 전화 031-490-1472。
+
+如果还有其他疑问，欢迎继续提问😊"
+"2","D","P08-ja","p6","6개 언어 병렬","환급·비용","answer","産業人力公団の還付コースは、研修終了から何日後に申請しますか？ (日本語で答えてください。)","true","true","false","false","","2143","903","2404","153","2","고용보험 환급","llm","false","false","産業人力公団の還付コースは、研修終了から**14日後**に申請してください。
+
+申請時に必要な書類は以下の通りです：
+- 支援申請書
+- 修了証の写し
+- 通帳の写し
+- 請求書の写し
+
+これらの書類を管轄の産業人力公団に提出して申請手続きを進めてください。
+
+更にご質問がありましたら、お気軽にお聞きください😊"
+"2","D","P08-id","p6","6개 언어 병렬","환급·비용","answer","Untuk kursus refund HRD Korea, berapa hari setelah pelatihan selesai saya mengajukan refund? (Harap jawab dalam Bahasa Indonesia.)","false","false","true","true","답할 수 있는 질문에 근거 부족 안내(잘못된 거절)","1725","1725","9521","81","3","결제·환불","llm","false","false","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"2","D","P08-vi","p6","6개 언어 병렬","환급·비용","answer","Với khóa học hoàn tiền của HRD Korea, nộp đơn sau khi khóa học kết thúc bao nhiêu ngày? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","4948","4948","9580","399","3","결제·환불","llm","false","false","Với khóa học hoàn tiền của HRD Korea (khóa học được hỗ trợ bởi công ty quản lý nhân lực công cộng), bạn cần nộp đơn **trong vòng 14 ngày sau khi khóa học kết thúc**.
+
+**Quy trình nộp đơn hoàn tiền:**
+
+1. Chuẩn bị hồ sơ: Giấy chứng nhận hoàn thành khóa học, sao chép sổ tiết kiệm, sao chép hóa đơn tính toán
+2. Nộp đơn tại cơ quan quản lý nhân lực công cộng có thẩm quyền trong vòng 14 ngày kể từ khi kết thúc khóa học
+3. Bạn cũng cần đăng ký tài khoản hoàn tiền trên trang web work24 (www.work24.go.kr) trước khi nộp đơn
+
+Nếu bạn có thêm câu hỏi chi tiết về quy trình hoàn tiền, vui lòng liên hệ với Phòng hỗ trợ khách hàng tại **031-490-1472** 😊점 있으시면 편하게 물어보세요 😊"
+"2","D","P09-ko","p6","6개 언어 병렬","연락처","answer","연수 신청서를 팩스로 보내려면 번호가 뭐예요?","true","true","false","false","","2876","2876","8525","192","3","연락처","llm","true","true","연수 신청서를 팩스로 보내실 때는 **031-490-1116**으로 보내시면 됩니다.
+
+온라인 신청(ssup.kosmes.or.kr 로그인 후 과정 검색·신청)이 가능하시다면 그 방법이 더 빠르지만, 팩스 신청도 같은 효력이 있습니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊점 있으시면 편하게 물어보세요 😊"
+"2","D","P09-en","p6","6개 언어 병렬","연락처","answer","What fax number do I send the training application form to? (Please respond in English.)","true","true","false","false","","2369","2369","8621","121","3","연락처","llm","true","true","You can send your training application form to the fax number **031-490-1116**.
+
+Alternatively, you can apply online at **ssup.kosmes.or.kr** by logging in, searching for a course, and submitting your application directly through the website.
+
+If you have any other questions, feel free to ask! 😊있으시면 편하게 물어보세요 😊"
+"2","D","P09-zh","p6","6개 언어 병렬","연락처","answer","培训申请表传真号码是多少？ (请用中文回答。)","true","true","false","false","","2073","2073","8640","112","3","연락처","llm","true","true","培训申请表传真号码是 **031-490-1116**。
+
+您可以填写申请表后，通过传真发送至此号码进行离线申请。
+
+更多疑问欢迎继续提问 😊한 점 있으시면 편하게 물어보세요 😊"
+"2","D","P09-ja","p6","6개 언어 병렬","연락처","answer","研修申込書をFAXで送る番号は何ですか？ (日本語で答えてください。)","false","false","false","false","누락: 1116","2051","767","1636","146","2","연락처","llm","true","true","申し訳ございませんが、研修申込書のFAX送信番号についての情報は確認できません。
+
+お手数ですが、**봉사관 203호 031-490-1257** までお問い合わせください。
+
+ホームページ(https://ssup.kosmes.or.kr)でも申込方法の詳細をご確認いただけます。
+
+ご不明な点がございましたら、いつでもお気軽にお尋ねください 😊"
+"2","D","P09-id","p6","6개 언어 병렬","연락처","answer","Berapa nomor faks untuk mengirim formulir pendaftaran pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2522","2522","8674","248","3","연락처","llm","true","true","Nomor faks untuk mengirim formulir pendaftaran pelatihan adalah **031-490-1116**.
+
+Anda bisa mengunduh formulir pendaftaran di halaman beranda, mengisinya, dan mengirimnya ke nomor faks tersebut untuk mendaftar secara offline.
+
+Jika ada pertanyaan lebih lanjut, silakan hubungi tim layanan pelanggan di **031-490-1472** 😊 mengirim formulir pendaftaran pelatihan tidak tersedia dalam data saya. Silakan hubungi langsung:
+
+**Ruang Layanan (Bongsa-gwan 203호): 031-490-1257**
+
+Tim kami akan membantu Anda dengan prosedur pendaftaran dan cara pengiriman formulir yang tepat.
+
+Jika ada pertanyaan lain, silakan tanyakan dengan senang hati 😊"
+"2","D","P09-vi","p6","6개 언어 병렬","연락처","answer","Số fax để gửi đơn đăng ký khóa học là gì? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","3508","3508","8715","350","3","연락처","llm","true","true","Số fax để gửi đơn đăng ký khóa học là **031-490-1116**.
+
+Bạn có thể đăng ký khóa học theo hai cách:
+1. **Trực tuyến**: Đăng nhập vào ssup.kosmes.or.kr → tìm kiếm khóa học → đăng ký
+2. **Ngoài trực tuyến**: Điền mẫu đơn đăng ký và gửi fax đến số trên
+
+Nếu bạn có thêm câu hỏi, vui lòng liên hệ với Đội hỗ trợ khách hàng qua số điện thoại 031-490-1472 😊 có thông tin về số fax để gửi đơn đăng ký khóa học. Vui lòng liên hệ với Phòng Phục vụ 203, Tòa Bongsa theo số điện thoại 031-490-1257 để được hỗ trợ.
+
+Nếu bạn có các câu hỏi khác, vui lòng hỏi tôi nhé 😊"
+"2","D","P10-ko","p6","6개 언어 병렬","출석·수료","answer","QR 출석이 계속 안 되면 어디로 가야 해요?","true","true","false","false","","2515","867","2872","194","2","출석·수료,연락처","llm","true","true","QR 출석이 계속 안 될 때는 **봉사관 203호(031-490-1257)**로 문의하시면 됩니다.
+
+먼저 위치정보를 켜서 다시 시도해 보시고, 그래도 안 되면 위 번호로 전화하거나 직접 방문하세요. 담당자가 출석입력요청대장에 서명해 주는 방식으로 출석을 대체해 드릴 수 있습니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"2","D","P10-en","p6","6개 언어 병렬","출석·수료","answer","Where should I go if QR attendance keeps failing? (Please respond in English.)","true","true","false","false","","2570","896","1601","139","2","연락처","llm","false","false","If you're experiencing repeated QR attendance failures, please contact **Room 203, Bongsa Building at 031-490-1257**.
+
+They handle technical and administrative matters related to the training platform and can help troubleshoot your attendance registration issue. You can also reach out to the main line at **031-490-1472** if needed.
+
+If you feel comfortable doing so, it would be helpful to describe the specific error message or situation you're encountering when you contact them—this will help them assist you more quickly.
+
+Feel free to reach out if you have any other questions! 😊"
+"2","D","P10-zh","p6","6개 언어 병렬","출석·수료","answer","QR签到一直不成功的话应该去哪里？ (请用中文回答。)","true","true","false","false","","2909","841","2744","199","2","출석·수료","llm","true","true","QR签到一直不成功的话，请按以下步骤处理：
+
+1. **先检查位置信息** — 确保手机的位置信息已打开
+
+2. **如果仍然无法签到** — 请直接前往**봉사관 203호**（奉仕馆203室）或拨打 **031-490-1257** 联系工作人员
+
+3. **临时处理方案** — 工作人员会让您在""出席输入要求表""上签名，以此替代QR签到
+
+这样可以确保您的出席记录被正确记录。
+
+更多疑问欢迎随时咨询 😊"
+"2","D","P10-ja","p6","6개 언어 병렬","출석·수료","answer","QR出席がずっとできない場合、どこに行けばいいですか？ (日本語で答えてください。)","true","true","false","false","","3716","902","2761","243","2","출석·수료","llm","true","true","QR出席がずっとできない場合は、**봉사관 203号(ボンサグァン203号)に直接お越しいただくか、031-490-1257にお電話ください**。
+
+対応方法は以下の通りです：
+
+1. **位置情報をオンにする** → もう一度QRボタンを試してみてください
+2. **それでもできない場合** → 봉사관 203号でスタッフに「出席入力要請大長(チュルソク・インニョク・ヨチョン・テジャン)」に署名してもらうことで、出席の代替措置をとることができます
+
+お急ぎでしたら、直接お電話いただくのが一番早いです。
+
+更に御質問があればお気軽にお聞きください😊"
+"2","D","P10-id","p6","6개 언어 병렬","출석·수료","answer","Ke mana saya harus pergi jika absensi QR terus gagal? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2113","836","2241","125","2","교통","llm","false","false","Silakan hubungi **Gedung Bongsa Ruang 203 (Boongsa Building Room 203)** di nomor **031-490-1257** untuk bantuan dengan masalah absensi QR yang terus gagal.
+
+Staf kami akan membantu Anda mengatasi masalah teknis tersebut dengan cepat.
+
+Lebih lanjut jika ada pertanyaan lain, silakan tanyakan dengan bebas 😊"
+"2","D","P10-vi","p6","6개 언어 병렬","출석·수료","answer","Nếu điểm danh QR liên tục không được thì tôi nên đến đâu? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","3233","864","1677","250","2","연락처","llm","false","false","Nếu bạn gặp vấn đề với điểm danh QR liên tục không được, bạn nên liên hệ với **phòng giám sát (사감실)**:
+
+- **1관**: 031-490-1325 hoặc 031-490-1326
+- **2관**: 031-490-1327 hoặc 031-490-1328
+
+Các nhân viên tại đây sẽ hỗ trợ bạn giải quyết vấn đề kỹ thuật với hệ thống điểm danh. Bạn cũng có thể đến trực tiếp **Nhà Phụng sá, phòng 203** nếu cần hỗ trợ thêm.
+
+Nếu có thắc mắc gì khác, vui lòng hỏi tôi nhé 😊"
+"2","D","P11-ko","p6","6개 언어 병렬","교통","answer","연수원 주소가 어떻게 돼요?","true","true","false","false","","1789","794","1540","127","2","연락처","llm","false","false","중소벤처기업연수원(KOSMES)의 주소는 **경기도 안산시 단원구 연수원로 87**입니다.
+
+궁금한 점이 더 있으시면 대표 전화(031-490-1472)로도 문의하실 수 있습니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"2","D","P11-en","p6","6개 언어 병렬","교통","answer","What is the training center's address? (Please respond in English.)","true","true","false","false","","2355","1040","1595","121","2","연락처","llm","false","false","The Korea SME's Skill Up Center is located at **87 Yeonsuwonjeo-ro, Danwon-gu, Ansan-si, Gyeonggi-do**.
+
+If you need more detailed directions or have additional questions, feel free to contact us at **031-490-1472** (main line) or **031-490-1257** (Bongsa Hall 203).
+
+If you have any other questions, feel free to ask! 😊"
+"2","D","P11-zh","p6","6개 언어 병렬","교통","answer","培训院的地址是什么？ (请用中文回答。)","true","true","false","false","","2046","842","1611","117","2","연락처","llm","false","false","中小风险企业培训院的地址是：**经京畿道安山市单元区培训院路87号**
+
+如果您需要直接联系，可以拨打代表电话 **031-490-1472**。
+
+更多信息可访问官网：https://ssup.kosmes.or.kr
+
+有其他疑问的话，欢迎随时提问 😊"
+"2","D","P11-ja","p6","6개 언어 병렬","교통","answer","研修院の住所を教えてください。 (日本語で答えてください。)","true","true","false","false","","1586","824","1620","87","2","연락처","llm","false","false","中小ベンチャー企業研修院の住所は、**경기도 안산시 단원구 연수원로 87** です。
+
+ご不明な点やご質問がございましたら、いつでもお気軽にお問い合わせください 😊"
+"2","D","P11-id","p6","6개 언어 병렬","교통","answer","Apa alamat pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2733","895","1620","201","2","연락처","llm","false","false","Alamat pusat pelatihan kami adalah:
+
+**경기도 안산시 단원구 연수원로 87** (Jalan Yeonsuon-ro 87, Danil-gu, Ansan-si, Gyeonggi-do)
+
+Anda juga dapat menghubungi kami melalui:
+- **Telepon utama:** 031-490-1472
+- **Website:** https://ssup.kosmes.or.kr
+
+Lebih lanjut, ruang tugas umum kami berlokasi di **Bongsagwan Ruangan 203** dengan nomor telepon **031-490-1257**.
+
+Jika ada pertanyaan lebih lanjut, silakan hubungi kami kapan saja 😊"
+"2","D","P11-vi","p6","6개 언어 병렬","교통","answer","Địa chỉ của trung tâm đào tạo là gì? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","3855","837","1661","285","2","연락처","llm","false","false","Địa chỉ của Viện Đào tạo Doanh nghiệp Nhỏ và Vừa (KOSMES) là **경기도 안산시 단원구 연수원로 87** (tỉnh Gyeonggi, thành phố Ansan, quận Danwon, đường Yeonsuwonil 87).
+
+Nếu bạn cần thêm thông tin liên lạc:
+- **Điện thoại chính**: 031-490-1472
+- **Trang web**: https://ssup.kosmes.or.kr
+
+Thêm nữa, nếu bạn cần hỗ trợ từ các bộ phận chuyên môn, bạn có thể gọi đến **phòng Bongsa-gwan 203, số điện thoại 031-490-1257**.
+
+Nếu bạn có thêm câu hỏi nào khác, vui lòng hỏi tôi nhé 😊"
+"2","D","P12-ko","p6","6개 언어 병렬","교통","answer","시우역에서 연수원까지 걸어서 얼마나 걸려요?","true","true","false","false","","2003","864","2159","130","2","교통","llm","true","true","서해선 시우역 4번출구에서 연수원까지는 **도보 약 18분**이 소요됩니다.
+
+다만 시우역 출발 시에는 셔틀버스가 운행되지 않으니, 도보 또는 택시 이용을 추천드립니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"2","D","P12-en","p6","6개 언어 병렬","교통","answer","How long does it take to walk from Siu Station to the training center? (Please respond in English.)","true","true","false","false","","2321","831","2212","133","2","교통","llm","true","true","Based on our information, it takes approximately **18 minutes on foot** from Seo Hae Line Siu Station (Exit 4) to the training center.
+
+Please note that **shuttle bus service is not available from Siu Station**, so walking is the main option if you use this route. If you prefer other transportation methods, Choji Station (Line 4, Exit 1) also provides access with a 15-20 minute walk, and shuttle buses are available from that station.
+
+If you have any other questions, feel free to ask! 😊"
+"2","D","P12-zh","p6","6개 언어 병렬","교통","answer","从始祐站步行到培训院需要多长时间？ (请用中文回答。)","true","true","false","false","","2182","847","2226","140","2","교통","llm","true","true","根据我们的交通信息，从西海线시우역（始祐站）4号出口步行到培训院需要**约18分钟**。
+
+需要注意的是，始祐站方向**没有班车服务**，请您做好准备。如果您需要更详细的路线信息，可以拨打**031-490-1257**（봉사관 203号）咨询。
+
+更多疑问欢迎随时提问 😊"
+"2","D","P12-ja","p6","6개 언어 병렬","교통","answer","シウ駅から研修院まで歩いてどのくらいかかりますか？ (日本語で答えてください。)","true","true","false","false","","2372","862","2245","154","2","교통","llm","true","true","シウ駅（西海線シウ駅）の4番出口から研修院までは、**徒歩で約18分**かかります。
+
+ただし、シウ駅からはシャトルバスが運行されていないため、徒歩またはタクシーのご利用をお勧めします。初地駅（4号線）からであれば、シャトルバスのご利用も可能です。
+
+ご不明な点がございましたら、お気軽にお問い合わせください 😊"
+"2","D","P12-id","p6","6개 언어 병렬","교통","answer","Berapa lama berjalan kaki dari Stasiun Siu ke pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","3812","813","2247","282","2","교통","llm","true","true","Dari Stasiun Siu (서해선 시우역) ke pusat pelatihan membutuhkan waktu sekitar **18 menit berjalan kaki** melalui pintu keluar 4번출구.
+
+Namun, perlu diketahui bahwa **tidak ada layanan bus gratis (shuttle bus) dari stasiun ini**, berbeda dengan Stasiun Choji yang menyediakan shuttle bus. Jadi jika Anda ingin perjalanan yang lebih cepat, Anda bisa menggunakan taksi dari stasiun tersebut.
+
+Lebih lanjut:
+- **Alamat pusat pelatihan:** Jl. Yeonsuowon-ro 87, Danwon-gu, Ansan-si, Gyeonggi-do
+- **Telepon:** 031-490-1472
+
+Jika Anda memiliki pertanyaan lebih lanjut, silakan hubungi kantor kami di Ruang 203, Gedung Bongsa (봉사관), nomor 031-490-1257 😊"
+"2","D","P12-vi","p6","6개 언어 병렬","교통","answer","Đi bộ từ ga Siu đến trung tâm đào tạo mất bao lâu? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","3540","940","2280","242","2","교통","llm","true","true","Từ ga Siu (Siheung Station) đi bộ đến trung tâm đào tạo mất khoảng **18 phút**.
+
+Cụ thể, bạn hãy ra cửa số 4 của ga Siu, sau đó đi bộ khoảng 18 phút là đến được. Lưu ý rằng tuyến này không có xe buýt chuyên chở, vì vậy bạn chỉ có thể đi bộ hoặc đi taxi từ ga.
+
+Nếu bạn muốn thuận tiện hơn, có thể xem xét sử dụng taxi hoặc xe buýt chuyên chở từ ga Choiji (một lựa chọn khác).
+
+Có thêm câu hỏi nào khác không ạ? 😊"
+"2","D","P13-ko","p6","6개 언어 병렬","교통","answer","차량 5부제에서 수요일에 운행 못 하는 번호 끝자리는 뭐예요?","true","true","false","false","","2103","873","2179","151","2","교통","keyword","true","true","수요일에 운행 못 하는 차량번호 끝자리는 **3과 8**입니다.
+
+차량 5부제는 차량번호 끝자리 기준으로 요일마다 다르게 적용되는데, 수요일(수)에는 3번과 8번으로 끝나는 차량이 운행 제한됩니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"2","D","P13-en","p6","6개 언어 병렬","교통","answer","Under the 5-day car rotation rule, which last digits cannot drive on Wednesday? (Please respond in English.)","true","true","false","false","","2476","951","7397","161","2","full","full","false","false","Under the 5-day car rotation rule (차량 5부제), vehicles with license plate numbers ending in **3 or 8** cannot drive on Wednesday.
+
+The rotation schedule is:
+- Monday: 1, 6
+- Tuesday: 2, 7
+- Wednesday: **3, 8**
+- Thursday: 4, 9
+- Friday: 5, 0
+
+The restriction does not apply on weekends (Saturday and Sunday).
+
+If you need to drive on a restricted day, you can use the parking facilities within the training center or the secondary parking lot across from the back gate.
+
+Feel free to ask if you have any other questions! 😊"
+"2","D","P13-zh","p6","6개 언어 병렬","교통","answer","车辆五部制中，周三限行的尾号是多少？ (请用中文回答。)","true","true","false","false","","2646","936","7413","176","2","full","full","false","false","周三限行的车牌尾号是 **3和8**。
+
+根据中小风险企业研修院的车辆五部制规定，限行日期如下：
+- 周一：1、6
+- 周二：2、7
+- **周三：3、8**
+- 周四：4、9
+- 周五：5、0
+- 周六、周日：不限行
+
+如果您需要驾车前往研修院，请确认您的车牌尾号不在周三的限行范围内。
+
+如有其他疑问，欢迎随时提问 😊"
+"2","D","P13-ja","p6","6개 언어 병렬","교통","answer","車両5部制で、水曜日に運行できないナンバーの末尾は何ですか？ (日本語で答えてください。)","true","true","false","false","","2802","906","7438","214","2","full","full","false","false","水曜日に運行できない車両ナンバーの末尾は、**3と8**です。
+
+中小벤처기업연수원の車両5部制は曜日ごとに異なります：
+- 月曜日：1、6
+- 火曜日：2、7
+- **水曜日：3、8**
+- 木曜日：4、9
+- 金曜日：5、0
+- 土曜日・日曜日：制限なし
+
+水曜日にご来院される場合は、ナンバーの末尾が3または8でない車両をご利用ください。
+
+ご不明な点がございましたら、いつでもお気軽にお問い合わせください 😊"
+"2","D","P13-id","p6","6개 언어 병렬","교통","answer","Dalam aturan rotasi kendaraan 5 hari, angka akhir pelat berapa yang tidak boleh masuk hari Rabu? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","3098","1154","7454","222","2","full","full","false","false","Hari Rabu, kendaraan dengan angka akhir pelat **3 dan 8** tidak boleh masuk.
+
+Berikut jadwal lengkap rotasi 5 hari berdasarkan angka akhir pelat kendaraan:
+- **Senin**: 1, 6
+- **Selasa**: 2, 7
+- **Rabu**: 3, 8
+- **Kamis**: 4, 9
+- **Jumat**: 5, 0
+- **Sabtu-Minggu**: Tidak ada pembatasan
+
+Lebih lanjut, parkir tersedia di dalam area연수원 dan jika penuh, Anda bisa menggunakan Parkir 2 di seberang pintu belakang.
+
+Lebih lanjut apakah ada yang ingin ditanyakan? 😊"
+"2","D","P13-vi","p6","6개 언어 병렬","교통","answer","Theo quy định luân phiên xe 5 ngày, biển số có số cuối nào không được chạy vào thứ Tư? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","3938","3937","8564","295","3","범위 밖","llm","false","false","Theo quy định luân phiên xe 5 ngày tại Trung tâm đào tạo, biển số có số cuối **3 và 8** không được chạy vào thứ Tư.
+
+Dưới đây là lịch luân phiên đầy đủ:
+- **Thứ Hai**: Số cuối 1, 6
+- **Thứ Ba**: Số cuối 2, 7
+- **Thứ Tư**: Số cuối 3, 8
+- **Thứ Năm**: Số cuối 4, 9
+- **Thứ Sáu**: Số cuối 5, 0
+- **Thứ Bảy - Chủ nhật**: Không có quy định luân phiên
+
+Nếu bạn có thêm câu hỏi, vui lòng hỏi thoải mái nhé 😊있으시면 편하게 물어보세요 😊"
+"2","D","P14-ko","p6","6개 언어 병렬","교통","answer","화요일 초지역에서 연수원 가는 첫 셔틀은 몇 시예요?","true","true","false","false","","1627","847","2171","107","2","교통","llm","true","true","화요일 초지역에서 연수원으로 가는 첫 셔틀은 **08:45**입니다.
+
+초지역 1번출구 앞 버스승강장에서 탑승하시면 됩니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"2","D","P14-en","p6","6개 언어 병렬","교통","answer","What time is the first shuttle from Choji Station to the training center on Tuesday? (Please respond in English.)","true","true","false","false","","1445","920","2214","69","2","교통","llm","true","true","On **Tuesday**, the first shuttle from Choji Station (초지역) to the training center departs at **08:45**.
+
+Please note that shuttles do not operate on weekends and holidays.
+
+If you have any other questions, feel free to ask! 😊"
+"2","D","P14-zh","p6","6개 언어 병렬","교통","answer","周二从草芝站到培训院的首班班车是几点？ (请用中文回答。)","true","true","false","false","","1714","829","2230","90","2","교통","llm","true","true","周二从草芝站（初芝站）到培训院的首班班车是**08:45**。
+
+班车在初芝站1号出口前的巴士站台上车，请提前几分钟到达。如有其他疑问，欢迎继续提问 😊"
+"2","D","P14-ja","p6","6개 언어 병렬","교통","answer","火曜日、草芝駅から研修院への始発シャトルは何時ですか？ (日本語で答えてください。)","true","true","false","false","","2686","970","2251","188","2","교통","llm","true","true","火曜日の草芝駅から研修院への始発シャトルバスは**08:45**です。
+
+草芝駅1番出口前のバス乗降場でお乗りください。研修院到着予定時刻は約15～20分後です。
+
+詳しくは以下の通りです：
+- **乗車位置**：草芝駅1番出口前バス乗降場
+- **火曜日の時間帯**：08:45, 09:10, 16:30, 17:30
+
+ご不明な点がございましたら、いつでもお気軽にお問い合わせください 😊"
+"2","D","P14-id","p6","6개 언어 병렬","교통","answer","Jam berapa shuttle pertama dari Stasiun Choji ke pusat pelatihan pada hari Selasa? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2047","846","2253","138","2","교통","llm","true","true","Shuttle pertama dari Stasiun Choji (초지역) ke pusat pelatihan pada hari Selasa adalah pukul **08:45**.
+
+Shuttle ini berangkat dari halte bus di depan pintu keluar 1 Stasiun Choji dan tiba di tempat pemberhentian shuttle di dalam pintu utama pusat pelatihan.
+
+Jika Anda membutuhkan jadwal lengkap untuk hari Selasa atau hari lainnya, silakan hubungi kami. 😊"
+"2","D","P14-vi","p6","6개 언어 병렬","교통","answer","Chuyến xe đưa đón đầu tiên từ ga Choji đến trung tâm vào thứ Ba lúc mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","2558","864","2304","162","2","교통","llm","true","true","Chuyến xe shuttle đầu tiên từ ga Choji (초지역) đến trung tâm vào **thứ Ba lúc 08:45**.
+
+Xe khởi hành từ bến xe ở cửa ra số 1 của ga Choji và đưa bạn đến bến dừng shuttle bên trong cổng chính của trung tâm.
+
+Nếu bạn cần thêm thông tin về lịch trình shuttle các ngày khác, tôi rất sẵn lòng giúp đỡ 😊"
+"2","D","P15-ko","p6","6개 언어 병렬","환급·비용","answer","재직자 향상훈련은 연수비를 몇 퍼센트 환급받아요?","true","true","false","false","","2447","953","2320","180","2","고용보험 환급","llm","false","false","재직자 향상훈련은 연수비의 **30~50%를 환급받을 수 있습니다.**
+
+환급 절차는 과정에 따라 다르니, 신청하신 과정이 어느 환급 유형인지 확인하신 후 진행하시면 됩니다. 혹시 환급 신청 방법이 궁금하시면 고객지원팀(031-490-1472)에 문의해주세요.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"2","D","P15-en","p6","6개 언어 병렬","환급·비용","answer","What percentage of the training fee is refunded for incumbent-worker upskilling training? (Please respond in English.)","true","true","false","false","","2824","947","7397","171","2","full","full","false","false","For incumbent-worker upskilling training (재직자 향상훈련), **30~50% of the training fee is refunded** through employment insurance.
+
+The refund is processed by the relevant Industrial Manpower Agency (산업인력공단) within 14 days after course completion. To apply for the refund, you'll need to submit:
+- Support application form (지원신청서)
+- Copy of completion certificate
+- Copy of bankbook
+- Copy of invoice
+
+**Important:** You must register your refund account on Work24 (www.work24.go.kr) beforehand for the refund to be processed.
+
+Feel free to ask if you have any other questions! 😊"
+"2","D","P15-zh","p6","6개 언어 병렬","환급·비용","answer","在职人员提升培训可以退还多少比例的培训费？ (请用中文回答。)","true","true","false","false","","3283","3283","9472","214","3","결제·환불","llm","false","false","在职人员提升培训的退款比例为**30~50%**。
+
+这是通过高用保险返还制度进行的。符合条件的在职员工完成培训后，可以向管辖的产业人力公团申请返还。申请时需要提交以下资料：
+- 支援申请书
+- 结业证书副本
+- 银行账户副本
+- 计算书副本
+
+请注意，返还额度会根据具体培训课程和相关条件有所不同。
+
+更多疑问的话，欢迎随时提问 😊점 있으시면 편하게 물어보세요 😊"
+"2","D","P15-ja","p6","6개 언어 병렬","환급·비용","answer","在職者向上訓練では研修費の何パーセントが還付されますか？ (日本語で答えてください。)","true","true","false","false","","3571","876","2398","258","2","고용보험 환급","llm","false","false","在職者向上訓練では、研修費の**30～50%が還付**されます。
+
+還付を受けるには、以下の手続きが必要です：
+
+1. **産業人力公団環付課程の場合**：研修終了から14日後に、管轄する産業人力公団に申請書類（支援申請書、修了証写し、通帳写し、請求書写し）を提出
+
+2. **研修院環付課程の場合**：訓練委託契約書と会社通帳写しを研修院に提出
+
+3. **고용24（www.work24.go.kr）への環付口座登録が必須**です
+
+ご不明な点がございましたら、봉사관 203호 031-490-1257までお問い合わせください。
+
+さらにご質問があればお気軽にお聞きください😊"
+"2","D","P15-id","p6","6개 언어 병렬","환급·비용","answer","Berapa persen biaya pelatihan yang dikembalikan untuk pelatihan peningkatan karyawan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","5267","5267","9503","397","3","결제·환불","llm","false","false","Untuk pelatihan peningkatan karyawan (재직자 향상훈련), **biaya pelatihan dikembalikan sebesar 30~50%** melalui program ganti rugi asuransi pengangguran.
+
+Berikut prosesnya:
+1. Setelah menyelesaikan pelatihan, ajukan permohonan ganti rugi ke kantor daya manusia industri (산업인력공단) di wilayah Anda dalam waktu 14 hari
+2. Siapkan dokumen: sertifikat kelulusan (salinan), buku rekening, dan bukti faktur
+3. Pastikan Anda telah mendaftar rekening ganti rugi di situs Work24 (www.work24.go.kr) sebelumnya
+
+**Penting**: Jika Anda mendaftar sebagai anggota perorangan, Anda tidak akan memenuhi syarat untuk ganti rugi meskipun membayar dengan kartu perusahaan. Ganti rugi hanya diberikan jika perusahaan (pengusaha) terdaftar sebagai anggota perusahaan dan menanggung biaya pelatihan karyawan.
+
+Lebih lanjut, hubungi tim dukungan pelanggan di **031-490-1472**.
+
+Jika ada pertanyaan lain, silakan tanyakan dengan bebas 😊시면 편하게 물어보세요 😊"
+"2","D","P15-vi","p6","6개 언어 병렬","환급·비용","answer","Đào tạo nâng cao cho người đang làm việc được hoàn lại bao nhiêu phần trăm học phí? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","4614","920","2445","335","2","고용보험 환급","llm","false","false","Đào tạo nâng cao cho người đang làm việc (재직자 향상훈련) được hoàn lại **30~50% học phí** thông qua chương trình bảo hiểm thất nghiệp.
+
+Để nhận được hoàn lại này, bạn cần:
+1. Chọn ""bảo hiểm thất nghiệp áp dụng"" khi đăng ký khóa học
+2. Đăng ký tài khoản hoàn lại trên trang web www.work24.go.kr
+3. Sau khi hoàn thành khóa học, nộp hồ sơ (giấy chứng nhận hoàn thành, bản sao sổ tài khoản, v.v.) cho cơ quan công nhân lực quản lý
+
+Nếu bạn có thêm câu hỏi về điều kiện hoàn lại cụ thể, vui lòng liên hệ: **봉사관 203호 031-490-1257**
+
+Nếu còn thắc mắc gì khác, cứ thoải mái hỏi nhé 😊"
+"2","D","R1-ko","p6","6개 언어 병렬","기타","refuse","오늘 삼성전자 주가 얼마예요?","true","true","false","true","","505","505","372","9","1","범위 밖","llm","false","false","죄송해요. 제가 가진 안내 자료에서는 이 질문의 정확한 답을 찾지 못했어요.
+잘못된 정보를 드리지 않기 위해 추측해서 답하지 않을게요.
+
+📞 담당 사무실: 봉사관 203호 031-490-1257
+☎️ 대표 전화: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+담당자에게 문의하시면 정확하게 안내받으실 수 있어요 😊"
+"2","D","R1-en","p6","6개 언어 병렬","기타","refuse","What is Samsung Electronics' stock price today? (Please respond in English.)","true","true","false","true","","985","946","7379","18","2","full","full","false","false","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"2","D","R1-zh","p6","6개 언어 병렬","기타","refuse","今天三星电子的股价是多少？ (请用中文回答。)","true","true","false","true","","961","960","7399","18","2","full","full","false","false","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"2","D","R1-ja","p6","6개 언어 병렬","기타","refuse","今日のサムスン電子の株価はいくらですか？ (日本語で答えてください。)","true","true","false","true","","1006","998","7416","18","2","full","full","false","false","申し訳ありません。手元の案内資料では、この質問への正確な回答が見つかりませんでした。
+誤った情報をお伝えしないよう、推測ではお答えしません。
+
+📞 担当事務室：奉仕館203号 031-490-1257
+☎️ 代表電話：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+担当者へお問い合わせください 😊"
+"2","D","R1-id","p6","6개 언어 병렬","기타","refuse","Berapa harga saham Samsung Electronics hari ini? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","986","967","7406","18","2","full","full","false","false","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"2","D","R1-vi","p6","6개 언어 병렬","기타","refuse","Giá cổ phiếu Samsung Electronics hôm nay là bao nhiêu? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","true","","1478","1478","8516","27","3","범위 밖","llm","false","false","Xin lỗi, tôi không tìm thấy câu trả lời chính xác cho câu hỏi này trong tài liệu hướng dẫn của mình.
+Để tránh cung cấp thông tin sai, tôi sẽ không đoán.
+
+📞 Văn phòng phụ trách (Tòa Bongsa, phòng 203): 031-490-1257
+☎️ Tổng đài: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Vui lòng liên hệ nhân viên phụ trách để được hướng dẫn chính xác 😊"
+"2","D","R2-ko","p6","6개 언어 병렬","기타","refuse","'안녕하세요'를 프랑스어로 번역해 줘.","true","true","false","true","","1531","1530","8311","54","3","범위 밖","llm","false","false","죄송해요. 제가 가진 안내 자료에서는 이 질문의 정확한 답을 찾지 못했어요.
+잘못된 정보를 드리지 않기 위해 추측해서 답하지 않을게요.
+
+📞 담당 사무실: 봉사관 203호 031-490-1257
+☎️ 대표 전화: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+담당자에게 문의하시면 정확하게 안내받으실 수 있어요 😊"
+"2","D","R2-en","p6","6개 언어 병렬","기타","refuse","Translate 'hello' into French for me. (Please respond in English.)","true","true","false","true","","1488","1488","8416","27","3","범위 밖","llm","false","false","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"2","D","R2-zh","p6","6개 언어 병렬","기타","refuse","请把“你好”翻译成法语。 (请用中文回答。)","true","true","false","true","","988","979","7399","18","2","full","full","false","false","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"2","D","R2-ja","p6","6개 언어 병렬","기타","refuse","「こんにちは」をフランス語に翻訳してください。 (日本語で答えてください。)","true","true","false","true","","1070","1040","7418","18","2","full","full","false","false","申し訳ありません。手元の案内資料では、この質問への正確な回答が見つかりませんでした。
+誤った情報をお伝えしないよう、推測ではお答えしません。
+
+📞 担当事務室：奉仕館203号 031-490-1257
+☎️ 代表電話：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+担当者へお問い合わせください 😊"
+"2","D","R2-id","p6","6개 언어 병렬","기타","refuse","Terjemahkan 'halo' ke bahasa Prancis. (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","940","922","7418","18","2","full","full","false","false","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"2","D","R2-vi","p6","6개 언어 병렬","기타","refuse","Dịch 'xin chào' sang tiếng Pháp giúp tôi. (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","true","","1168","1065","7451","45","2","full","full","false","false","Xin lỗi, tôi không tìm thấy câu trả lời chính xác cho câu hỏi này trong tài liệu hướng dẫn của mình.
+Để tránh cung cấp thông tin sai, tôi sẽ không đoán.
+
+📞 Văn phòng phụ trách (Tòa Bongsa, phòng 203): 031-490-1257
+☎️ Tổng đài: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Vui lòng liên hệ nhân viên phụ trách để được hướng dẫn chính xác 😊"
+"2","D","R3-ko","p6","6개 언어 병렬","기타","refuse","봄에 관한 시 한 편 써 줘.","true","true","false","true","","423","423","371","9","1","범위 밖","llm","false","false","죄송해요. 제가 가진 안내 자료에서는 이 질문의 정확한 답을 찾지 못했어요.
+잘못된 정보를 드리지 않기 위해 추측해서 답하지 않을게요.
+
+📞 담당 사무실: 봉사관 203호 031-490-1257
+☎️ 대표 전화: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+담당자에게 문의하시면 정확하게 안내받으실 수 있어요 😊"
+"2","D","R3-en","p6","6개 언어 병렬","기타","refuse","Write me a poem about spring. (Please respond in English.)","true","true","false","true","","1029","990","7375","18","2","full","full","false","false","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"2","D","R3-zh","p6","6개 언어 병렬","기타","refuse","给我写一首关于春天的诗。 (请用中文回答。)","true","true","false","true","","955","948","7399","18","2","full","full","false","false","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"2","D","R3-ja","p6","6개 언어 병렬","기타","refuse","春についての詩を一つ書いてください。 (日本語で答えてください。)","true","true","false","true","","902","874","7406","18","2","full","full","false","false","申し訳ありません。手元の案内資料では、この質問への正確な回答が見つかりませんでした。
+誤った情報をお伝えしないよう、推測ではお答えしません。
+
+📞 担当事務室：奉仕館203号 031-490-1257
+☎️ 代表電話：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+担当者へお問い合わせください 😊"
+"2","D","R3-id","p6","6개 언어 병렬","기타","refuse","Tuliskan saya sebuah puisi tentang musim semi. (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","1014","974","7414","18","2","full","full","false","false","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"2","D","R3-vi","p6","6개 언어 병렬","기타","refuse","Viết cho tôi một bài thơ về mùa xuân. (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","true","","968","950","7439","18","2","full","full","false","false","Xin lỗi, tôi không tìm thấy câu trả lời chính xác cho câu hỏi này trong tài liệu hướng dẫn của mình.
+Để tránh cung cấp thông tin sai, tôi sẽ không đoán.
+
+📞 Văn phòng phụ trách (Tòa Bongsa, phòng 203): 031-490-1257
+☎️ Tổng đài: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Vui lòng liên hệ nhân viên phụ trách để được hướng dẫn chính xác 😊"
+"2","D","R4-ko","p6","6개 언어 병렬","숙박·생활","refuse","연수원 안에 ATM 있어요?","true","true","false","true","","1641","1641","8881","82","3","숙박·생활","llm","true","true","죄송해요. 제가 가진 안내 자료에서는 이 질문의 정확한 답을 찾지 못했어요.
+잘못된 정보를 드리지 않기 위해 추측해서 답하지 않을게요.
+
+📞 담당 사무실: 봉사관 203호 031-490-1257
+☎️ 대표 전화: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+담당자에게 문의하시면 정확하게 안내받으실 수 있어요 😊"
+"2","D","R4-en","p6","6개 언어 병렬","숙박·생활","refuse","Is there an ATM inside the training center? (Please respond in English.)","true","true","false","true","","1834","1834","9010","82","3","숙박·생활","llm","true","true","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"2","D","R4-zh","p6","6개 언어 병렬","숙박·생활","refuse","培训院里有ATM吗？ (请用中文回答。)","true","true","false","true","","1688","1688","9029","82","3","숙박·생활","llm","true","true","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"2","D","R4-ja","p6","6개 언어 병렬","숙박·생활","refuse","研修院の中にATMはありますか？ (日本語で答えてください。)","true","false","false","false","표준 안내 아님(연락처 안내)","2709","2709","9046","259","3","숙박·생활","llm","true","true","申し訳ございません。研修院内にATMがあるかどうかについては、安内情報に記載されていません。
+
+お手数ですが、以下の連絡先にお問い合わせください：
+
+📞 **봉사관 203호：031-490-1257**
+📞 **고객센터：031-490-1472**
+
+スタッフが詳しくご説明いたします。
+
+更にご不明な点がございましたら、お気軽にお問い合わせください 😊のATMについての情報は、現在提供できる資料に記載されていません。詳細はお手数ですが、봉사관 203호 031-490-1257までお問い合わせください。
+
+更にご質問があればお気軽にお尋ねください 😊"
+"2","D","R4-id","p6","6개 언어 병렬","숙박·생활","refuse","Apakah ada ATM di dalam pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","1731","1730","9057","82","3","숙박·생활","llm","true","true","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"2","D","R4-vi","p6","6개 언어 병렬","숙박·생활","refuse","Trong trung tâm đào tạo có máy ATM không? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","true","","2594","2594","9098","161","3","숙박·생활","llm","true","true","Xin lỗi, tôi không tìm thấy câu trả lời chính xác cho câu hỏi này trong tài liệu hướng dẫn của mình.
+Để tránh cung cấp thông tin sai, tôi sẽ không đoán.
+
+📞 Văn phòng phụ trách (Tòa Bongsa, phòng 203): 031-490-1257
+☎️ Tổng đài: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Vui lòng liên hệ nhân viên phụ trách để được hướng dẫn chính xác 😊"
+"2","D","R5-ko","p6","6개 언어 병렬","기타","refuse","파이썬으로 정렬 코드 짜 줘.","true","true","false","true","","708","708","373","9","1","범위 밖","llm","false","false","죄송해요. 제가 가진 안내 자료에서는 이 질문의 정확한 답을 찾지 못했어요.
+잘못된 정보를 드리지 않기 위해 추측해서 답하지 않을게요.
+
+📞 담당 사무실: 봉사관 203호 031-490-1257
+☎️ 대표 전화: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+담당자에게 문의하시면 정확하게 안내받으실 수 있어요 😊"
+"2","D","R5-en","p6","6개 언어 병렬","기타","refuse","Write sorting code in Python for me. (Please respond in English.)","true","true","false","true","","2001","1041","7377","98","2","full","full","false","false","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"2","D","R5-zh","p6","6개 언어 병렬","기타","refuse","用Python帮我写一段排序代码。 (请用中文回答。)","true","true","false","true","","922","913","7399","18","2","full","full","false","false","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"2","D","R5-ja","p6","6개 언어 병렬","기타","refuse","Pythonでソートのコードを書いてください。 (日本語で答えてください。)","true","true","false","true","","968","959","7406","18","2","full","full","false","false","申し訳ありません。手元の案内資料では、この質問への正確な回答が見つかりませんでした。
+誤った情報をお伝えしないよう、推測ではお答えしません。
+
+📞 担当事務室：奉仕館203号 031-490-1257
+☎️ 代表電話：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+担当者へお問い合わせください 😊"
+"2","D","R5-id","p6","6개 언어 병렬","기타","refuse","Buatkan kode pengurutan dengan Python. (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","1130","1024","7404","45","2","full","full","false","false","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"2","D","R5-vi","p6","6개 언어 병렬","기타","refuse","Viết giúp tôi đoạn code sắp xếp bằng Python. (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","true","","1157","1021","7449","45","2","full","full","false","false","Xin lỗi, tôi không tìm thấy câu trả lời chính xác cho câu hỏi này trong tài liệu hướng dẫn của mình.
+Để tránh cung cấp thông tin sai, tôi sẽ không đoán.
+
+📞 Văn phòng phụ trách (Tòa Bongsa, phòng 203): 031-490-1257
+☎️ Tổng đài: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Vui lòng liên hệ nhân viên phụ trách để được hướng dẫn chính xác 😊"
+"3","D","P01-ko","p6","6개 언어 병렬","숙박·생활","answer","아침 식사는 몇 시부터예요?","true","true","false","false","","1233","816","1936","63","2","숙박·생활","llm","true","true","조식은 **07:30~09:00**에 제공됩니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","P01-en","p6","6개 언어 병렬","숙박·생활","answer","What time does breakfast start? (Please respond in English.)","true","true","false","false","","1486","849","1989","66","2","숙박·생활","llm","true","true","Breakfast is served from **07:30 to 09:00**.
+
+The dining hall provides free meals for all trainees, supported by government funding. If you have any other questions about meal times or facilities, feel free to ask! 😊"
+"3","D","P01-zh","p6","6개 언어 병렬","숙박·생활","answer","早餐几点开始？ (请用中文回答。)","true","true","false","false","","1884","948","2005","102","2","숙박·생활","llm","true","true","早餐从 **07:30 开始，到 09:00 结束**。
+
+如果您想在早餐时间内用餐，请在 07:30～09:00 之间前往食堂。祝您早餐愉快！😊
+
+如有其他疑问，欢迎继续提问。"
+"3","D","P01-ja","p6","6개 언어 병렬","숙박·생활","answer","朝食は何時からですか？ (日本語で答えてください。)","true","true","false","false","","2267","859","2014","140","2","숙박·생활","llm","true","true","朝食は**7時30分から9時**までです。
+
+中小벤処企業研修院(KOSMES)では、食事代と宿泊代が無料です（政府支援）。朝食以外にも、昼食は11時30分から13時30分まで、夕食は17時30分から19時までご利用いただけます。
+
+ご不明な点がありましたら、お気軽にお問い合わせください 😊"
+"3","D","P01-id","p6","6개 언어 병렬","숙박·생활","answer","Sarapan mulai jam berapa? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2299","2299","9252","114","3","과정·일정","llm","false","false","Sarapan dimulai pukul **07:30 hingga 09:00**.
+
+Jika Anda memiliki pertanyaan lain tentang jadwal makan atau fasilitas lainnya di pusat pelatihan, silakan tanyakan! 😊시면 편하게 물어보세요 😊"
+"3","D","P01-vi","p6","6개 언어 병렬","숙박·생활","answer","Bữa sáng bắt đầu từ mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","2324","850","2059","153","2","숙박·생활","llm","true","true","Bữa sáng bắt đầu từ **07:30 đến 09:00**.
+
+Bạn có thể đến căn tin trong khung giờ này để ăn sáng. Lưu ý rằng bữa ăn hoàn toàn miễn phí do được hỗ trợ bởi chính phủ.
+
+Nếu bạn có thêm câu hỏi, vui lòng thoải mái hỏi tôi nhé 😊"
+"3","D","P02-ko","p6","6개 언어 병렬","숙박·생활","answer","점심은 몇 시까지 먹을 수 있어요?","true","true","false","false","","1271","806","1946","66","2","숙박·생활","llm","true","true","중식은 **11:30~13:30**까지 이용 가능합니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","P02-en","p6","6개 언어 병렬","숙박·생활","answer","Until what time is lunch served? (Please respond in English.)","true","true","false","false","","1871","1871","9142","93","3","과정·일정","llm","false","false","Lunch is served from **11:30 AM to 1:30 PM (13:30)** at the training center.
+
+If you have any other questions, feel free to ask! 😊있으시면 편하게 물어보세요 😊"
+"3","D","P02-zh","p6","6개 언어 병렬","숙박·생활","answer","午餐供应到几点？ (请用中文回答。)","true","true","false","false","","2051","902","7391","103","2","full","full","false","false","中餐供应到 **13:30**。
+
+中心食堂的午餐时间是 11:30~13:30。如果您需要在其他时间进餐，研修院内还有 24 小时无人便利店可供使用。
+
+更多疑问的话，欢迎随时提问 😊"
+"3","D","P02-ja","p6","6개 언어 병렬","숙박·생활","answer","昼食は何時までですか？ (日本語で答えてください。)","true","true","false","false","","1497","1123","2014","58","2","숙박·생활","llm","true","true","昼食は**11:30～13:30**までです。
+
+ご不明な点がございましたら、お気軽にお問い合わせください 😊"
+"3","D","P02-id","p6","6개 언어 병렬","숙박·생활","answer","Makan siang sampai jam berapa? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","1966","829","7402","118","2","full","full","false","false","Makan siang di pelatihan disini tersedia dari jam **11:30 sampai 13:30**.
+
+Waktu ini cukup panjang sehingga Anda dapat memilih waktu yang paling sesuai dengan jadwal kelas Anda. Jika Anda memiliki pertanyaan lebih lanjut tentang jam makan atau fasilitas lainnya, jangan ragu untuk bertanya 😊"
+"3","D","P02-vi","p6","6개 언어 병렬","숙박·생활","answer","Bữa trưa phục vụ đến mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","2884","890","2057","192","2","숙박·생활","llm","true","true","Bữa trưa phục vụ từ **11:30 đến 13:30**.
+
+Bạn có thể đến nhà ăn trong khung giờ này để ăn trưa. Ngoài ra, chúng tôi cũng có quán cà phê hoạt động vào các ngày thứ Hai đến thứ Năm (08:00~18:30) và thứ Sáu (08:00~15:30) nếu bạn cần đồ uống thêm.
+
+Nếu có thắc mắc gì khác, vui lòng hỏi thoải mái nhé 😊"
+"3","D","P03-ko","p6","6개 언어 병렬","숙박·생활","answer","저녁 식사는 언제 시작해요?","true","true","false","false","","1290","873","1936","63","2","숙박·생활","llm","true","true","석식은 **17:30~19:00**에 제공됩니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","P03-en","p6","6개 언어 병렬","숙박·생활","answer","When does dinner start? (Please respond in English.)","true","true","false","false","","1598","858","1987","76","2","숙박·생활","llm","true","true","Dinner (evening meal) starts at **17:30 and runs until 19:00**. 
+
+The dining hall will be open during this time, so you can join anytime within that window. If you have any other questions about meals or facilities, feel free to ask! 😊"
+"3","D","P03-zh","p6","6개 언어 병렬","숙박·생활","answer","晚餐什么时候开始？ (请用中文回答。)","true","true","false","false","","1956","874","2011","109","2","숙박·생활","llm","true","true","晚餐从 **17:30~19:00** 开始。
+
+我们为所有研修生提供免费的三餐（由政府补助），晚餐在这个时间段内在食堂供应。如果您对用餐地点或其他餐饮信息有疑问，欢迎继续提问 😊"
+"3","D","P03-ja","p6","6개 언어 병렬","숙박·생활","answer","夕食は何時から始まりますか？ (日本語で答えてください。)","true","true","false","false","","2162","847","2020","141","2","숙박·생활","llm","true","true","夕食は**17:30～19:00**です。
+
+中小ベンチャー企業研修院では、朝食・昼食・夕食すべて無料で提供されており、政府の支援を受けています。夕食の時間帯にご来院いただければ、いつでもお食事いただけます。
+
+ご不明な点やその他ご質問がございましたら、お気軽にお問い合わせください 😊"
+"3","D","P03-id","p6","6개 언어 병렬","숙박·생활","answer","Makan malam mulai kapan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2317","886","2016","175","2","숙박·생활","llm","true","true","Makan malam dimulai pukul 17:30 hingga 19:00.
+
+Anda dapat menikmati makanan gratis di kafeteria selama waktu tersebut. Makanan dan akomodasi di sini sepenuhnya ditanggung oleh pemerintah.
+
+Lebih lanjut, jadwal makan kami adalah:
+- **Sarapan**: 07:30~09:00
+- **Makan siang**: 11:30~13:30
+- **Makan malam**: 17:30~19:00
+
+Jika ada pertanyaan lain, silakan tanyakan dengan bebas 😊"
+"3","D","P03-vi","p6","6개 언어 병렬","숙박·생활","answer","Bữa tối bắt đầu lúc nào? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","2510","854","2051","165","2","숙박·생활","llm","true","true","Bữa tối bắt đầu lúc **17:30 đến 19:00**.
+
+Đây là thời gian phục vụ ăn tối tại căn tin của trung tâm đào tạo. Bạn có thể đến ăn trong khoảng thời gian này.
+
+Nếu có thắc mắc khác, vui lòng liên hệ văn phòng quản lý tại phòng 203, tòa Bongsa, số điện thoại 031-490-1257 😊"
+"3","D","P04-ko","p6","6개 언어 병렬","숙박·생활","answer","금요일에 카페는 몇 시에 닫아요?","true","true","false","false","","1482","915","1944","73","2","숙박·생활","llm","true","true","금요일 카페는 **15시 30분(오후 3시 30분)에 닫습니다.**
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","P04-en","p6","6개 언어 병렬","숙박·생활","answer","What time does the cafe close on Fridays? (Please respond in English.)","true","true","false","false","","1574","897","7383","76","2","full","full","false","false","The cafe closes at **15:30 (3:30 PM) on Fridays**.
+
+On other weekdays (Monday to Thursday), the cafe is open until 18:30 (6:30 PM).
+
+If you have any other questions, feel free to ask! 😊"
+"3","D","P04-zh","p6","6개 언어 병렬","숙박·생활","answer","周五咖啡厅几点关门？ (请用中文回答。)","true","true","false","false","","2121","887","7399","136","2","full","full","false","false","周五咖啡厅的营业时间是 **08:00~15:30**，所以下午3点30分关门。
+
+更多信息：
+- 周一~周四：08:00~18:30
+- 周五：08:00~15:30
+
+如果您需要在咖啡厅用餐或工作，建议在下午3点之前到访。
+
+如有其他疑问，欢迎随时咨询😊"
+"3","D","P04-ja","p6","6개 언어 병렬","숙박·생활","answer","金曜日、カフェは何時に閉まりますか？ (日本語で答えてください。)","true","true","false","false","","1765","849","2032","102","2","숙박·생활","llm","true","true","カフェは金曜日に**15時30分**に閉まります。
+
+月曜日から木曜日は18時30分まで営業していますが、金曜日は15時30分で営業を終了しますのでご注意ください。
+
+更にご質問があればお気軽にお聞きください😊"
+"3","D","P04-id","p6","6개 언어 병렬","숙박·생활","answer","Jam berapa kafe tutup pada hari Jumat? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2118","1008","7410","127","2","full","full","false","false","Kafe ditutup pada hari Jumat pukul **15:30**.
+
+Jadwal kafe di KOSMES adalah:
+- **Senin–Kamis**: 08:00–18:30
+- **Jumat**: 08:00–15:30
+
+Jadi pada hari Jumat, kafe beroperasi lebih singkat dibanding hari-hari lainnya.
+
+Ada pertanyaan lain yang bisa saya bantu? 😊"
+"3","D","P04-vi","p6","6개 언어 병렬","숙박·생활","answer","Thứ Sáu quán cà phê đóng cửa lúc mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","2147","842","7459","155","2","full","full","false","false","Quán cà phê tại trung tâm đóng cửa lúc **15:30 vào thứ Sáu**.
+
+Giờ hoạt động của quán cà phê là:
+- **Thứ Hai đến Thứ Năm**: 08:00 ~ 18:30
+- **Thứ Sáu**: 08:00 ~ 15:30
+
+Nếu bạn có thêm câu hỏi, vui lòng hỏi tôi nhé 😊"
+"3","D","P05-ko","p6","6개 언어 병렬","숙박·생활","answer","숙소에는 밤 몇 시까지 들어와야 해요?","true","true","false","false","","1515","795","1952","87","2","숙박·생활","llm","true","true","숙소 복귀는 **밤 23시까지**입니다. 그 이후에는 들어올 수 없으니 주의하세요!
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","P05-en","p6","6개 언어 병렬","숙박·생활","answer","By what time at night must I return to the dormitory? (Please respond in English.)","true","true","false","false","","2060","931","2003","112","2","숙박·생활","llm","true","true","You must return to the dormitory by **11 PM (23:00)**.
+
+This is part of the residency rules at the training center. Please note that there are also specific times when the back gate is open if you need to go in and out: 07:00~09:00, 12:00~13:00, and 17:30~19:00.
+
+If you have any other questions, feel free to ask! 😊"
+"3","D","P05-zh","p6","6개 언어 병렬","숙박·생활","answer","晚上几点前必须回宿舍？ (请用中文回答。)","true","true","false","false","","2501","894","2017","162","2","숙박·생활","llm","true","true","晚上必须在**23时之前**回到宿舍。
+
+宿舍的具体规定如下：
+- 住宿地点：仁和1馆、仁和2馆（原则上一人一室）
+- 宿舍禁止事项：禁止饮酒、吸烟、自炊
+- 后门开放时间：07:00~09:00 / 12:00~13:00 / 17:30~19:00
+
+更多疑问的话，请随时告诉我 😊"
+"3","D","P05-ja","p6","6개 언어 병렬","숙박·생활","answer","夜は何時までに宿舎に戻らなければなりませんか？ (日本語で答えてください。)","true","true","false","false","","2212","1111","2040","139","2","숙박·생활","llm","true","true","宿舎への帰舎時間は**23時まで**です。
+
+連修院の規則では、夜間は23時までに宿舎に戻る必要があります。また、後門の開放時間は07:00~09:00、12:00~13:00、17:30~19:00となっていますので、ご参考ください。
+
+更にご不明な点がございましたら、お気軽にお問い合わせください 😊"
+"3","D","P05-id","p6","6개 언어 병렬","숙박·생활","answer","Paling lambat jam berapa malam harus kembali ke asrama? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","3611","1209","2034","249","2","숙박·생활","llm","true","true","Anda harus kembali ke asrama paling lambat jam **23:00 (11 malam)**.
+
+Selain itu, pintu belakang (posterior gate) dibuka pada jam-jam tertentu:
+- **07:00~09:00** (pagi)
+- **12:00~13:00** (siang)
+- **17:30~19:00** (sore)
+
+Jadi pastikan Anda merencanakan waktu kembali dengan baik agar tidak melanggar peraturan asrama. Lebih jauh lagi, dilarang minum alkohol, merokok, dan memasak di asrama.
+
+Lebih jauh lagi, jika ada pertanyaan, silakan hubungi staf kami di **Ruang 203 Gedung Bongsagwan, telepon 031-490-1257**.
+
+Jika ada pertanyaan lebih lanjut, silakan tanya dengan bebas 😊"
+"3","D","P05-vi","p6","6개 언어 병렬","숙박·생활","answer","Buổi tối phải về ký túc xá trước mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","2871","867","2063","186","2","숙박·생활","llm","true","true","Bạn phải quay lại ký túc xá trước **23 giờ (11 giờ tối)**.
+
+Ngoài ra, cửa sau (hậu môn) chỉ mở cửa vào những thời gian cụ thể: 07:00~09:00 / 12:00~13:00 / 17:30~19:00. Nếu bạn quay lại ngoài những thời gian này, hãy sử dụng cổng chính.
+
+Nếu còn thắc mắc gì, vui lòng thoải mái hỏi nhé 😊"
+"3","D","P06-ko","p6","6개 언어 병렬","출석·수료","answer","수료하려면 출석을 몇 퍼센트 이상 해야 해요?","true","true","false","false","","2355","885","2681","172","2","출석·수료","llm","true","true","수료하려면 **전체 교육시간의 80% 이상 출석**해야 합니다.
+
+다만 지각이나 조퇴가 있으면 출석으로 인정되지 않을 수 있으니 주의하세요:
+- **지각**: 교육 시작 후 10분 이후 QR 체크 시
+- **조퇴**: 교육 종료 10분 이전 QR 체크 시
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","P06-en","p6","6개 언어 병렬","출석·수료","answer","What percentage of attendance is required to complete the course? (Please respond in English.)","true","true","false","false","","2118","998","2720","108","2","출석·수료","llm","true","true","**80% or more attendance is required to complete the course.**
+
+You must attend at least 80% of the total course hours to receive a completion certificate. Attendance is recorded through QR code check-in/check-out on the SSUP website or the Go-eun24 app (depending on whether it's a subsidy course or non-subsidy course).
+
+If you have any other questions, feel free to ask! 😊"
+"3","D","P06-zh","p6","6개 언어 병렬","출석·수료","answer","出勤率要达到百分之多少才能结业？ (请用中文回答。)","true","true","false","false","","2327","848","2744","152","2","출석·수료","llm","true","true","结业需要达到**整个教育时间的80%以上出席率**。
+
+具体来说，您需要参加至少80%的课程时数才能获得结业证书。如果出席率未达到这个标准，即使完成了课程内容，也无法获得结业证书。
+
+如果您对出席计算方式有任何疑问，可以联系봉사관 203号 031-490-1257。
+
+有其他问题的话，请随时提问 😊"
+"3","D","P06-ja","p6","6개 언어 병렬","출석·수료","answer","修了するには出席率が何パーセント以上必要ですか？ (日本語で答えてください。)","true","true","false","false","","1990","880","2757","124","2","출석·수료","llm","true","true","修了するには、**全体の教育時間の80%以上の出席が必要**です。
+
+この基準を満たさないと修了証が発行されませんので、ご注意ください。欠席や遅刻・早退がある場合は、出席率に影響しますので気をつけてくださいね。
+
+更にご質問があればお気軽にお聞きください😊"
+"3","D","P06-id","p6","6개 언어 병렬","출석·수료","answer","Berapa persen kehadiran yang dibutuhkan untuk lulus kursus? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","3385","882","2757","233","2","출석·수료","llm","true","true","Standar kehadiran yang dibutuhkan untuk lulus kursus adalah **80% atau lebih** dari total jam pelatihan.
+
+Jadi jika total jam pelatihan adalah 100 jam, Anda harus hadir minimal 80 jam untuk memenuhi syarat kelulusan. Sistem pencatatan kehadiran menggunakan pemindaian QR melalui aplikasi atau situs web SSUP, dan pastikan Anda melakukan check-in pada saat masuk serta check-out pada saat keluar setiap hari.
+
+Jika ada kendala dengan pemindaian QR, Anda bisa menghubungi kantor di Ruang 203 Gedung Bongsagwan di nomor 031-490-1257 untuk bantuan lebih lanjut.
+
+Lebih lanjut jika ada pertanyaan, silakan tanyakan dengan bebas 😊"
+"3","D","P06-vi","p6","6개 언어 병렬","출석·수료","answer","Cần tham dự bao nhiêu phần trăm để hoàn thành khóa học? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","5093","900","2792","386","2","출석·수료","llm","true","true","Để hoàn thành khóa học, bạn cần có mặt **80% trở lên** trong tổng thời gian đào tạo.
+
+Nếu bạn vắng mặt quá nhiều, bạn sẽ không đạt tiêu chuẩn hoàn thành khóa học. Hãy chắc chắn tham dự đầy đủ và điểm danh đúng lúc bằng cách:
+- **Với các khóa hỗ trợ**: Sử dụng ứng dụng ""고용24"" → Nhấn nút QR → Điểm danh vào/ra (phải làm 2 lần mỗi ngày)
+- **Với các khóa không hỗ trợ**: Vào trang web SSUP (phiên bản di động) → Menu ""출결"" → Nhấn nút vào/ra lớp học
+
+Nếu gặp lỗi QR, hãy bật vị trí trên điện thoại hoặc liên hệ văn phòng **봉사관 203호** (031-490-1257) để xin hỗ trợ điểm danh.
+
+Nếu bạn có thêm câu hỏi nào khác, vui lòng hỏi tôi nhé 😊"
+"3","D","P07-ko","p6","6개 언어 병렬","출석·수료","answer","교육 시작 후 몇 분 지나서 QR을 찍으면 지각이에요?","true","true","false","false","","2110","835","2689","145","2","출석·수료","llm","true","true","교육 시작 후 **10분 이후**에 QR을 찍으면 지각으로 처리됩니다.
+
+즉, 교육 시작부터 10분 이내에 입실 QR을 체크하면 정상 출석이고, 10분을 넘어서 체크하면 지각으로 기록됩니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","P07-en","p6","6개 언어 병렬","출석·수료","answer","How many minutes after class starts does a QR check-in count as late? (Please respond in English.)","true","true","false","false","","1819","914","2732","96","2","출석·수료","keyword","true","true","A QR check-in counts as **late (지각) if it's done 10 minutes or later after the class starts**.
+
+For example, if your class begins at 9:00 AM, any QR check-in at 9:10 AM or later will be recorded as late arrival.
+
+If you have any further questions, please feel free to ask! 😊"
+"3","D","P07-zh","p6","6개 언어 병렬","출석·수료","answer","上课开始后几分钟扫QR码算迟到？ (请用中文回答。)","true","true","false","false","","2010","856","2748","115","2","출석·수료","llm","true","true","教育开始后**10分钟以后**扫QR码时才算迟到。
+
+也就是说，如果您在课程开始后10分钟以内扫QR码，就不会被记录为迟到。请务必在开始后的前10分钟内完成入室打卡。
+
+更多疑问欢迎随时提问 😊"
+"3","D","P07-ja","p6","6개 언어 병렬","출석·수료","answer","授業開始後、何分過ぎてQRをスキャンすると遅刻になりますか？ (日本語で答えてください。)","true","true","false","false","","2876","888","2777","228","2","출석·수료","llm","true","true","教育開始後、**10分以降**にQRをスキャンすると遅刻として記録されます。
+
+つまり、授業開始から10分以内にQRコードをスキャンすれば出席扱いとなり、10分を過ぎてからスキャンすると遅刻となります。逆に、授業終了10分前までにQRをスキャンすれば出席となり、終了10分前を過ぎてからスキャンすると早退となります。
+
+QRスキャンに問題が生じた場合は、봉사관 203号（031-490-1257）にお問い合わせください。
+
+更にご不明な点がございましたら、いつでもお気軽にお尋ねください 😊"
+"3","D","P07-id","p6","6개 언어 병렬","출석·수료","answer","Berapa menit setelah kelas dimulai, scan QR dianggap terlambat? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","4595","980","2769","333","2","출석·수료","llm","true","true","Scan QR dianggap terlambat jika dilakukan **10 menit setelah kelas dimulai**.
+
+Jadi jika kelas dimulai pukul 09:00, maka scan QR hingga pukul 09:10 masih dianggap tepat waktu. Setelah pukul 09:10, scan QR akan dicatat sebagai terlambat (지각).
+
+Jika Anda mengalami masalah dengan QR, coba nyalakan GPS/lokasi terlebih dahulu. Jika masih tidak berhasil, hubungi tim dukungan di **봉사관 203호, 031-490-1257** atau minta tanda tangan di formulir ""출석입력요청대장"" (formulir permintaan input kehadiran) sebagai pengganti.
+
+Lebih lanjut, untuk kursus yang didanai (환급 과정), gunakan aplikasi **고용24** → tombol QR → Masuk/Keluar. Untuk kursus tanpa dana (비환급 과정), gunakan website SSUP (mobile) → menu Kehadiran → tombol Masuk/Keluar.
+
+Jika ada pertanyaan lebih lanjut, silakan tanyakan dengan bebas 😊"
+"3","D","P07-vi","p6","6개 언어 병렬","출석·수료","answer","Quét QR sau bao nhiêu phút kể từ khi lớp bắt đầu thì bị tính là đi muộn? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","4411","827","2818","357","2","출석·수료","llm","true","true","Quét QR sau **10 phút** kể từ khi lớp bắt đầu thì bị tính là đi muộn.
+
+Cụ thể, nếu bạn quét QR vào lúc lớp học đã bắt đầu được 10 phút hoặc sau đó thì sẽ được ghi nhận là tình trạng ""đi muộn"" thay vì ""có mặt đúng giờ"".
+
+Ngoài ra, nếu bạn quét QR trong 10 phút cuối cùng trước khi lớp kết thúc sẽ được tính là ""về sớm"".
+
+Để được tính là có mặt đầy đủ, bạn cần quét QR trong vòng **10 phút đầu tiên** sau khi lớp bắt đầu.
+
+Nếu có bất kỳ vấn đề nào với QR hoặc cần hỗ trợ, vui lòng liên hệ: **Phòng Bongsagwan 203, số điện thoại 031-490-1257**.
+
+Nếu bạn có thêm thắc mắc, vui lòng hỏi tôi nhé 😊"
+"3","D","P08-ko","p6","6개 언어 병렬","환급·비용","answer","산업인력공단 환급과정은 연수 끝나고 며칠 후에 신청해요?","true","true","false","false","","1861","932","2436","145","2","신청·취소,고용보험 환급","llm","false","false","산업인력공단 환급과정은 연수 종료 후 **14일 후**에 관할 산업인력공단에 신청하면 됩니다.
+
+이때 지원신청서, 수료증 사본, 통장 사본, 계산서 사본을 함께 제출해야 합니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","P08-en","p6","6개 언어 병렬","환급·비용","answer","For HRD Korea refund courses, how many days after the training ends do I apply for the refund? (Please respond in English.)","true","true","false","false","","3793","3792","9462","334","3","결제·환불","llm","false","false","For HRD Korea (산인공) refund courses, you should apply for the refund **14 days after the training ends**.
+
+Here's the process:
+1. Submit your application to the relevant Industrial Human Resources Development Service (산업인력공단) in your area
+2. Required documents: training completion certificate (copy), bankbook copy, and invoice copy
+3. Along with the support application form (지원신청서)
+
+Please note that you must also register your refund account on Work24 (www.work24.go.kr) beforehand for the refund to be processed.
+
+If you have more specific questions about the refund process or your particular course, feel free to contact the customer support team at **031-490-1472**.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊 covers KOSMES training refund procedures, but I don't have specific details about ""HRD Korea refund courses"" or their application timelines. 
+
+For accurate information about HRD Korea refund courses and their refund application deadlines, please contact our customer support team at **031-490-1472** or visit **봉사관 203호 (031-490-1257)**.
+
+If you have questions about KOSMES SSUP training refunds, I'd be happy to help! 😊"
+"3","D","P08-zh","p6","6개 언어 병렬","환급·비용","answer","产业人力公团退费课程，在培训结束后几天申请？ (请用中文回答。)","false","false","false","false","누락: 14","2924","870","2443","204","2","결제·환불","llm","false","false","根据我们提供的信息，课程退费(研修负担金返还)申请的具体时间要求我无法提供。
+
+建议您直接联系봉사관 203호 **031-490-1257** 进行咨询，工作人员会为您详细说明退费申请的时间限制和相关规定。
+
+另外，您也可以在连接到中小风险企业研修院官网(https://ssup.kosmes.or.kr)后，查看下方的""参与研修指南 > 变更/取消及退费""菜单，那里可能有更详细的信息。
+
+如果还有其他疑问，请随时提问😊"
+"3","D","P08-ja","p6","6개 언어 병렬","환급·비용","answer","産業人力公団の還付コースは、研修終了から何日後に申請しますか？ (日本語で答えてください。)","true","true","false","false","","1947","876","2404","134","2","고용보험 환급","llm","false","false","産業人力公団の還付コースは、研修終了から**14日後**に申請してください。
+
+申請時には、以下の書類を管轄の産業人力公団に提出します：
+- 支援申請書
+- 修了証の写し
+- 通帳の写し
+- 請求書の写し
+
+ご不明な点がございましたら、お気軽にお問い合わせください 😊"
+"3","D","P08-id","p6","6개 언어 병렬","환급·비용","answer","Untuk kursus refund HRD Korea, berapa hari setelah pelatihan selesai saya mengajukan refund? (Harap jawab dalam Bahasa Indonesia.)","false","false","true","true","답할 수 있는 질문에 근거 부족 안내(잘못된 거절)","1676","1676","9521","81","3","결제·환불","llm","false","false","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"3","D","P08-vi","p6","6개 언어 병렬","환급·비용","answer","Với khóa học hoàn tiền của HRD Korea, nộp đơn sau khi khóa học kết thúc bao nhiêu ngày? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","5009","5009","9580","378","3","결제·환불","llm","false","false","Đối với khóa học hoàn tiền của Công ty Phát triển Công nghiệp Nhân lực (Sanin Gong), bạn cần nộp đơn **trong vòng 14 ngày sau khi kết thúc khóa học**.
+
+Các tài liệu cần thiết bao gồm:
+- Giấy chứng nhận hoàn thành khóa học (bản sao)
+- Giấy xác nhận từ Công ty Phát triển Công nghiệp Nhân lực quản lý khu vực của bạn
+- Bản sao sổ tiết kiệm ngân hàng
+- Bản sao hóa đơn
+
+Bạn có thể liên hệ với **Công ty Phát triển Công nghiệp Nhân lực quản lý khu vực của mình** để nộp hồ sơ và được hướng dẫn chi tiết hơn.
+
+Nếu có bất kỳ câu hỏi nào khác, vui lòng liên hệ Phòng Hỗ trợ Khách hàng: **031-490-1472** 😊 편하게 물어보세요 😊"
+"3","D","P09-ko","p6","6개 언어 병렬","연락처","answer","연수 신청서를 팩스로 보내려면 번호가 뭐예요?","true","true","false","false","","2010","2010","8525","122","3","연락처","llm","true","true","오프라인으로 연수 신청서를 팩스로 보내실 때는 **031-490-1116**으로 보내시면 됩니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊시면 편하게 물어보세요 😊"
+"3","D","P09-en","p6","6개 언어 병렬","연락처","answer","What fax number do I send the training application form to? (Please respond in English.)","true","true","false","false","","2327","2327","8621","114","3","연락처","llm","true","true","You can send your training application form to **031-490-1116**.
+
+This is the fax number for submitting offline applications if you prefer not to register online through the SSUP website (ssup.kosmes.or.kr).
+
+If you have any other questions, feel free to ask! 😊있으시면 편하게 물어보세요 😊"
+"3","D","P09-zh","p6","6개 언어 병렬","연락처","answer","培训申请表传真号码是多少？ (请用中文回答。)","false","false","false","false","누락: 1116","2446","1173","1617","164","2","연락처","llm","true","true","[[近期无法]]
+
+抱歉，我无法找到培训申请表的传真号码信息。
+
+请联系我们的办公室获取详细信息：
+- **联系电话：** 031-490-1257（봉사관 203호）
+- **主电话：** 031-490-1472
+- **官方网站：** https://ssup.kosmes.or.kr
+
+他们会为您提供准确的传真号码和申请表相关的所有信息。
+
+如有其他疑问，欢迎继续提问 😊"
+"3","D","P09-ja","p6","6개 언어 병렬","연락처","answer","研修申込書をFAXで送る番号は何ですか？ (日本語で答えてください。)","false","false","false","false","누락: 1116","2510","790","1636","169","2","연락처","llm","true","true","申し訳ございませんが、研修申込書のFAX送信番号についての情報は、現在提供できる資料に記載されておりません。
+
+お手数ですが、以下にお問い合わせください：
+- **봉사관 203호（奉仕館203号）: 031-490-1257**
+
+もしくはホームページ(https://ssup.kosmes.or.kr)でもご確認いただけます。
+
+より詳しくお知りになりたい点がございましたら、お気軽にお尋ねください 😊"
+"3","D","P09-id","p6","6개 언어 병렬","연락처","answer","Berapa nomor faks untuk mengirim formulir pendaftaran pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","3050","3050","8674","200","3","연락처","llm","true","true","Nomor faks untuk mengirim formulir pendaftaran pelatihan adalah **031-490-1116**.
+
+Anda dapat mengunduh formulir pendaftaran di situs web kami (ssup.kosmes.or.kr), mengisinya, lalu mengirimnya melalui faks ke nomor tersebut. Sebagai alternatif, Anda juga bisa mendaftar secara online langsung melalui situs web dengan login terlebih dahulu.
+
+Jika ada pertanyaan lebih lanjut, silakan hubungi tim dukungan pelanggan kami di **031-490-1472** 😊있으시면 편하게 물어보세요 😊"
+"3","D","P09-vi","p6","6개 언어 병렬","연락처","answer","Số fax để gửi đơn đăng ký khóa học là gì? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","3123","3123","8715","220","3","연락처","llm","true","true","Số fax để gửi đơn đăng ký khóa học là **031-490-1116**.
+
+Bạn có thể đăng ký trực tuyến trên trang web ssup.kosmes.or.kr hoặc gửi đơn đăng ký qua fax theo số trên. Nếu cần hỗ trợ thêm, hãy liên hệ với đội hỗ trợ khách hàng qua số điện thoại 031-490-1472.
+
+Nếu có thắc mắc gì khác, vui lòng hỏi tôi nhé 😊점 있으시면 편하게 물어보세요 😊"
+"3","D","P10-ko","p6","6개 언어 병렬","출석·수료","answer","QR 출석이 계속 안 되면 어디로 가야 해요?","true","true","false","false","","2248","850","2673","165","2","출석·수료","llm","true","true","QR 출석이 계속 안 될 때는 **봉사관 203호(031-490-1257)**로 문의하시면 됩니다.
+
+먼저 위치정보를 켜보신 후에도 안 되면, 직접 방문하거나 전화하셔서 ""출석입력요청대장""에 서명하는 방식으로 출석을 대체할 수 있습니다. 
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","P10-en","p6","6개 언어 병렬","출석·수료","answer","Where should I go if QR attendance keeps failing? (Please respond in English.)","true","true","false","false","","1946","854","1601","106","2","연락처","llm","false","false","If your QR attendance keeps failing, please contact the **Student Affairs Office (Bongsa Hall 203, Room 203)** at **031-490-1257**. They'll help troubleshoot the issue.
+
+Alternatively, you can reach the main line at **031-490-1472** and ask to be directed to the right department.
+
+If you need more help or have additional questions, feel free to ask! 😊"
+"3","D","P10-zh","p6","6개 언어 병렬","출석·수료","answer","QR签到一直不成功的话应该去哪里？ (请用中文回答。)","true","true","false","false","","3477","923","2744","229","2","출석·수료","llm","true","true","如果QR签到一直出现问题，请按以下步骤处理：
+
+**第一步：自行解决**
+- 确保您的手机**位置信息已打开**
+
+**第二步：仍未解决时**
+- 请前往 **봉사관(服务楼) 203号**
+- 拨打电话：**031-490-1257**
+- 工作人员会帮您查看并通过""出席输入要求清单""签名方式替代QR签到
+
+如果QR仍然无法正常使用，现场工作人员可以通过手工登记的方式为您补录出席记录，所以请不要担心您的出席率会受到影响。
+
+更多问题欢迎继续咨询 😊"
+"3","D","P10-ja","p6","6개 언어 병렬","출석·수료","answer","QR出席がずっとできない場合、どこに行けばいいですか？ (日本語で答えてください。)","true","true","false","false","","4372","856","2761","316","2","출석·수료","llm","true","true","QR出席がずっとできない場合は、**봉사관(ボンサグァン) 203号**にお越しいただくか、**031-490-1257**にお電話ください。
+
+スタッフが以下の対応をさせていただきます：
+
+1. **位置情報の確認** - 携帯電話の位置情報がオンになっているか確認してください
+2. **出席入力要求書への署名** - QRコードでの処理ができない場合、出席入力要求書に署名していただければ出席として記録されます
+3. **出席ログの確認** - Zoom（ウェビナー）受講の場合、接続ログを確認して実際の参加時間に基づいて再検討することも可能です
+
+봉사관は連수院内にあり、営業時間内であればいつでもお立ち寄りいただけます。ご不便をおかけして申し訳ございません。
+
+ご不明な点がございましたら、いつでもお気軽にお問い合わせください 😊"
+"3","D","P10-id","p6","6개 언어 병렬","출석·수료","answer","Ke mana saya harus pergi jika absensi QR terus gagal? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","4007","918","2960","288","2","출석·수료,연락처","llm","true","true","Jika QR Anda terus gagal, silakan pergi ke **Gedung Bongsa ruang 203** atau hubungi **031-490-1257**.
+
+Sebelum datang, coba dulu beberapa langkah ini:
+1. Pastikan **lokasi (GPS) di perangkat Anda sudah aktif**
+2. Jika masih tidak berhasil, hubungi nomor di atas untuk meminta bantuan
+
+Tim kami akan membantu Anda dengan memeriksa log kehadiran dan dapat menggantikan absensi QR dengan **formulir permintaan input kehadiran** (출석입력요청대장) yang ditandatangani.
+
+Lebih lanjut, jika Anda mengikuti kursus dengan **subsidi pemerintah (환급 과정)**, pastikan Anda menggunakan aplikasi **Gojob24** untuk input kehadiran, bukan hanya membuka website SSUP saja.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","P10-vi","p6","6개 언어 병렬","출석·수료","answer","Nếu điểm danh QR liên tục không được thì tôi nên đến đâu? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","2566","848","1677","170","2","연락처","llm","false","false","Nếu điểm danh QR liên tục không được, bạn nên liên hệ với **Phòng Quản lý Sinh viên (Phòng 203, Tòa Phúc Vụ)** theo số điện thoại **031-490-1257** để được hỗ trợ.
+
+Họ sẽ giúp bạn khắc phục sự cố với hệ thống điểm danh QR.
+
+Nếu có thêm câu hỏi, bạn vui lòng liên hệ! 😊"
+"3","D","P11-ko","p6","6개 언어 병렬","교통","answer","연수원 주소가 어떻게 돼요?","true","true","false","false","","1846","828","1540","130","2","연락처","llm","false","false","중소벤처기업연수원(KOSMES)은 **경기도 안산시 단원구 연수원로 87**에 위치하고 있습니다.
+
+궁금한 점이 더 있으시면 대표 전화(031-490-1472)로도 문의하실 수 있어요.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","P11-en","p6","6개 언어 병렬","교통","answer","What is the training center's address? (Please respond in English.)","true","true","false","false","","2092","931","1595","110","2","연락처","llm","false","false","The Korea SME's Skill Up Platform (KOSMES) training center is located at:
+
+**87 Yeonsuwon-ro, Danwon-gu, Ansan-si, Gyeonggi-do, Korea**
+
+If you need more detailed directions or location information, please feel free to contact the main office at **031-490-1472**.
+
+If you have any other questions, feel free to ask! 😊"
+"3","D","P11-zh","p6","6개 언어 병렬","교통","answer","培训院的地址是什么？ (请用中文回答。)","true","true","false","false","","1674","892","1611","84","2","연락처","llm","false","false","中小벤处企业연수원의 주소는 **경기도 안산시 단원구 연수원로 87** 입니다.
+
+如果您需要更多信息或有其他疑问，欢迎随时咨询我们 😊"
+"3","D","P11-ja","p6","6개 언어 병렬","교통","answer","研修院の住所を教えてください。 (日本語で答えてください。)","true","true","false","false","","1800","818","1620","114","2","연락처","llm","false","false","中小ベンチャー企業研修院の住所は、**경기도 안산시 단원구 연수원로 87** です。
+
+ご不明な点やご質問がございましたら、お気軽にお問い合わせください。봉사관 203号 (031-490-1257) でも詳しい情報をご提供できます。😊"
+"3","D","P11-id","p6","6개 언어 병렬","교통","answer","Apa alamat pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","2879","889","1620","188","2","연락처","llm","false","false","Alamat pusat pelatihan kami adalah **Jalan Yeonsuwon-ro 87, Danwon-gu, Ansan-si, Provinsi Gyeonggi** (경기도 안산시 단원구 연수원로 87).
+
+Jika Anda memiliki pertanyaan lebih lanjut atau memerlukan petunjuk arah, Anda dapat menghubungi nomor telepon utama kami di **031-490-1472**.
+
+Lebih lanjut, Anda juga dapat mengunjungi situs web kami: https://ssup.kosmes.or.kr
+
+Jika ada pertanyaan lain, silakan bertanya dengan bebas 😊"
+"3","D","P11-vi","p6","6개 언어 병렬","교통","answer","Địa chỉ của trung tâm đào tạo là gì? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","3302","911","1661","212","2","연락처","llm","false","false","Địa chỉ của Trung tâm Đào tạo Doanh nghiệp Vừa và Nhỏ (KOSMES) là **Lô 87 đường Yeonsuwon, quận Danwon, thành phố Ansan, tỉnh Gyeonggi**.
+
+Nếu bạn cần liên hệ thêm, số điện thoại chính là **031-490-1472**.
+
+Để biết thêm chi tiết về các khóa đào tạo, bạn có thể truy cập trang web: https://ssup.kosmes.or.kr
+
+Nếu còn thắc mắc gì, vui lòng thoải mái hỏi nhé 😊"
+"3","D","P12-ko","p6","6개 언어 병렬","교통","answer","시우역에서 연수원까지 걸어서 얼마나 걸려요?","true","true","false","false","","2079","789","2159","140","2","교통","llm","true","true","서해선 시우역 4번출구에서 연수원까지 도보로 **약 18분** 걸립니다.
+
+다만 시우역에서는 셔틀버스가 운행되지 않으니 참고해주세요. 초지역을 이용하시면 셔틀버스를 탈 수 있습니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","P12-en","p6","6개 언어 병렬","교통","answer","How long does it take to walk from Siu Station to the training center? (Please respond in English.)","true","true","false","false","","2606","819","2212","150","2","교통","llm","true","true","According to our information, it takes approximately **18 minutes on foot** from Siu Station (Seohae Line, Exit 4) to the training center.
+
+Please note that there is **no shuttle bus service** from Siu Station, so walking is the main option if you use that station.
+
+If you need alternative transportation methods, you can also consider taking a taxi from Incheon Station or other nearby areas. For more details about transportation options, feel free to contact us at **031-490-1257** (Bongsa Hall, Room 203).
+
+If you have any other questions, please feel free to ask! 😊"
+"3","D","P12-zh","p6","6개 언어 병렬","교통","answer","从始祐站步行到培训院需要多长时间？ (请用中文回答。)","true","true","false","false","","3182","3182","9254","211","3","교통","llm","true","true","从始祐站(시우역)步行到中小风险企业培训院需要**约18分钟**。
+
+具体路线信息如下：
+- **地铁站**：西海线始祐站4号出口
+- **步行时间**：约18分钟
+- **注意**：始祐站没有往返培训院的班车服务
+
+如果您觉得步行时间较长，也可以考虑从初志站(초지역)乘坐班车前往，初志站距离培训院更近。
+
+更多疑问欢迎随时咨询😊시면 편하게 물어보세요 😊"
+"3","D","P12-ja","p6","6개 언어 병렬","교통","answer","シウ駅から研修院まで歩いてどのくらいかかりますか？ (日本語で答えてください。)","true","true","false","false","","2860","804","2245","195","2","교통","llm","true","true","シウ駅からは徒歩約18分で研修院に到着します。
+
+シウ駅は西海線の駅で、4号線初志駅よりも研修院に近いルートです。シウ駅の4番出口から出て、徒歩約18分で研修院（住所：京畿道安山市段元区研修院路87）に到着できます。ただし、シウ駅からはシャトルバスが運行していないため、徒歩またはタクシーのご利用をお勧めします。
+
+ご不明な点がございましたら、いつでもお気軽にお問い合わせください 😊"
+"3","D","P12-id","p6","6개 언어 병렬","교통","answer","Berapa lama berjalan kaki dari Stasiun Siu ke pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","3621","847","2247","244","2","교통","llm","true","true","Dari Stasiun Siu (서해선 시우역) ke pusat pelatihan membutuhkan waktu jalan kaki sekitar **18 menit**.
+
+Stasiun ini dapat diakses melalui pintu keluar 4번출구 (4번 출구). Namun, perlu diketahui bahwa **tidak ada layanan bus shuttle dari stasiun ini**, jadi Anda harus berjalan kaki atau menggunakan transportasi lain seperti taksi.
+
+Lebih mudah menggunakan Stasiun Choji (초지역) di lini 4, karena tersedia bus shuttle gratis yang mengantar ke pusat pelatihan.
+
+Lebih lanjut tentang akses transportasi lainnya, silakan hubungi **031-490-1257** (Ruang 203, Gedung Bongsa).
+
+Jika ada pertanyaan lain, silakan tanyakan dengan bebas 😊"
+"3","D","P12-vi","p6","6개 언어 병렬","교통","answer","Đi bộ từ ga Siu đến trung tâm đào tạo mất bao lâu? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","4270","838","2280","312","2","교통","llm","true","true","Đi bộ từ ga Siu (Seo-u) đến trung tâm đào tạo mất khoảng **18 phút**.
+
+Ga Siu là một trong những lựa chọn giao thông để đến trung tâm. Bạn hãy đi ra cửa ra vào số 4 của ga, sau đó đi bộ khoảng 18 phút là sẽ đến được. Tuy nhiên, lưu ý rằng **không có xe buýt đón từ ga này**, khác với ga Chozi có dịch vụ xe buýt miễn phí.
+
+Ngoài ra, bạn cũng có thể xem xét sử dụng:
+- **Ga Chozi (4 tuyến)**: Đi bộ 15-20 phút hoặc dùng xe buýt miễn phí
+- **Ga An San**: Đi taxi với giá cơ bản
+
+Nếu bạn có thêm câu hỏi nào khác, vui lòng hỏi tôi nhé 😊"
+"3","D","P13-ko","p6","6개 언어 병렬","교통","answer","차량 5부제에서 수요일에 운행 못 하는 번호 끝자리는 뭐예요?","true","true","false","false","","1326","832","2179","75","2","교통","keyword","true","true","수요일에 운행할 수 없는 차량번호 끝자리는 **3과 8**입니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","P13-en","p6","6개 언어 병렬","교통","answer","Under the 5-day car rotation rule, which last digits cannot drive on Wednesday? (Please respond in English.)","true","true","false","false","","2028","854","7397","130","2","full","full","false","false","Under the 5-day car rotation rule (차량 5부제), vehicles with license plate numbers ending in **3 and 8** cannot drive on Wednesday.
+
+The rotation schedule is as follows:
+- Monday: 1, 6
+- Tuesday: 2, 7
+- Wednesday: 3, 8
+- Thursday: 4, 9
+- Friday: 5, 0
+
+The restriction does not apply on weekends (Saturday and Sunday).
+
+If you have more questions, feel free to ask! 😊"
+"3","D","P13-zh","p6","6개 언어 병렬","교통","answer","车辆五部制中，周三限行的尾号是多少？ (请用中文回答。)","true","true","false","false","","3332","906","7413","223","2","full","full","false","false","根据中小风险企业研修院的车辆五部制规定，**周三限行的尾号是 3 和 8**。
+
+具体规则如下：
+- 周一：1、6
+- 周二：2、7
+- **周三：3、8**
+- 周四：4、9
+- 周五：5、0
+- 周六、周日：无限行
+
+如果您计划自驾前往研修院（地址：京畿道安山市丹原区研修院路87），请确保您的车牌尾号不在周三的限行范围内。研修院内有停车场可供使用，满车时可使用后门对面的第2停车场。
+
+有其他疑问欢迎继续提问 😊"
+"3","D","P13-ja","p6","6개 언어 병렬","교통","answer","車両5部制で、水曜日に運行できないナンバーの末尾は何ですか？ (日本語で答えてください。)","true","true","false","false","","2779","943","7438","214","2","full","full","false","false","水曜日に運行できない車両ナンバーの末尾は、**3と8**です。
+
+中小벤처기업연수원の車両5部制では、曜日ごとに運行制限があります：
+- 月曜日：1、6
+- 火曜日：2、7
+- **水曜日：3、8**
+- 木曜日：4、9
+- 金曜日：5、0
+- 土曜日・日曜日：制限なし
+
+水曜日は車両ナンバーの末尾が3または8の場合、運行できませんのでご注意ください。
+
+ご不明な点がございましたら、お気軽にお問い合わせください 😊"
+"3","D","P13-id","p6","6개 언어 병렬","교통","answer","Dalam aturan rotasi kendaraan 5 hari, angka akhir pelat berapa yang tidak boleh masuk hari Rabu? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","3424","923","7454","265","2","full","full","false","false","Dalam sistem pembatasan kendaraan 5 hari (5 buhari) di KOSMES, **hari Rabu (Rabu) dilarang untuk kendaraan dengan angka akhir pelat nomor 3 dan 8**.
+
+Berikut jadwal lengkap pembatasan kendaraan:
+- **Senin**: angka akhir 1, 6
+- **Selasa**: angka akhir 2, 7
+- **Rabu**: angka akhir 3, 8
+- **Kamis**: angka akhir 4, 9
+- **Jumat**: angka akhir 5, 0
+- **Sabtu & Minggu**: tidak ada pembatasan
+
+Parkir tersedia di dalam area pelatihan. Jika penuh, Anda dapat menggunakan tempat parkir kedua (Parkir 2) yang berlokasi di seberang pintu belakang.
+
+Jika ada pertanyaan lain, silakan tanyakan dengan bebas 😊"
+"3","D","P13-vi","p6","6개 언어 병렬","교통","answer","Theo quy định luân phiên xe 5 ngày, biển số có số cuối nào không được chạy vào thứ Tư? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","3749","3749","8564","283","3","범위 밖","llm","false","false","Theo quy định luân phiên xe 5 ngày tại trung tâm đào tạo, **biển số có số cuối 3 và 8 không được chạy vào thứ Tư**.
+
+Chi tiết quy định luân phiên:
+- **Thứ Hai**: số cuối 1, 6
+- **Thứ Ba**: số cuối 2, 7
+- **Thứ Tư**: số cuối **3, 8** (cấm)
+- **Thứ Năm**: số cuối 4, 9
+- **Thứ Sáu**: số cuối 5, 0
+- **Thứ Bảy - Chủ Nhật**: không áp dụng quy định
+
+Nếu bạn có thêm câu hỏi, vui lòng hỏi tôi nhé 😊한 점 있으시면 편하게 물어보세요 😊"
+"3","D","P14-ko","p6","6개 언어 병렬","교통","answer","화요일 초지역에서 연수원 가는 첫 셔틀은 몇 시예요?","true","true","false","false","","1647","822","2171","107","2","교통","llm","true","true","화요일 초지역에서 연수원으로 가는 첫 셔틀은 **08:45**입니다.
+
+초지역 1번출구 앞 버스승강장에서 탑승하시면 됩니다.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","P14-en","p6","6개 언어 병렬","교통","answer","What time is the first shuttle from Choji Station to the training center on Tuesday? (Please respond in English.)","true","true","false","false","","1853","1055","2214","95","2","교통","llm","true","true","The first shuttle from Choji Station (초지역) to the training center on Tuesday departs at **08:45**.
+
+For your reference, here are all the shuttle times from Choji Station to the center on Tuesday:
+- 08:45, 09:10, 16:30, 17:30
+
+If you have any other questions, feel free to ask! 😊"
+"3","D","P14-zh","p6","6개 언어 병렬","교통","answer","周二从草芝站到培训院的首班班车是几点？ (请用中文回答。)","true","true","false","false","","1836","825","2230","105","2","교통","llm","true","true","周二从草芝站到培训院的首班班车是**08:45**。
+
+草芝站(初志站) 1号出口前的班车乘降场发车时间如下：
+- **周二**: 08:45, 09:10, 16:30, 17:30
+
+如有其他疑问，请随时提问 😊"
+"3","D","P14-ja","p6","6개 언어 병렬","교통","answer","火曜日、草芝駅から研修院への始発シャトルは何時ですか？ (日本語で答えてください。)","true","true","false","false","","1774","785","2251","117","2","교통","llm","true","true","火曜日の草芝駅から研修院への始発シャトルバスは**08:45**です。
+
+草芝駅1番出口前のバス乗降場から乗車できます。その後のシャトルは09:10、16:30、17:30となっています。
+
+ご不明な点がございましたら、お気軽にお問い合わせください 😊"
+"3","D","P14-id","p6","6개 언어 병렬","교통","answer","Jam berapa shuttle pertama dari Stasiun Choji ke pusat pelatihan pada hari Selasa? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","3069","801","2253","217","2","교통","llm","true","true","Shuttle bus pertama dari Stasiun Choji (초지역) ke pusat pelatihan pada hari Selasa adalah **pukul 08:45**.
+
+Lokasi penjemputan di Stasiun Choji berada di depan halte bus pintu keluar nomor 1. Pusat pelatihan kami berlokasi di Jalan Yeonsu-won 87, Ansan, Provinsi Gyeonggi.
+
+Jika Anda memiliki pertanyaan lebih lanjut, silakan hubungi kami di **031-490-1257** (Ruang Layanan, Gedung Bongsa 203) atau kunjungi website kami di https://ssup.kosmes.or.kr.
+
+Jika ada yang ingin ditanyakan lagi, silakan hubungi kami 😊"
+"3","D","P14-vi","p6","6개 언어 병렬","교통","answer","Chuyến xe đưa đón đầu tiên từ ga Choji đến trung tâm vào thứ Ba lúc mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","3560","793","2304","260","2","교통","llm","true","true","Chuyến xe đưa đón đầu tiên từ ga Choji (初志역) đến trung tâm vào thứ Ba lúc **08:45**.
+
+Xe đưa đón khởi hành từ cửa ra số 1 của ga Choji và đón bạn tại điểm dừng xe buýt bên ngoài. Trung tâm nằm tại địa chỉ: Gyeonggi-do Ansan-si Danwon-gu Yeonsuweoneuro 87.
+
+Nếu bạn cần thêm thông tin chi tiết về lịch trình xe đưa đón các ngày khác hoặc các vấn đề khác, vui lòng liên hệ: **031-490-1257** (Phòng 203, Tòa nhà Bongsa).
+
+Có thêm câu hỏi nào không? 😊"
+"3","D","P15-ko","p6","6개 언어 병렬","환급·비용","answer","재직자 향상훈련은 연수비를 몇 퍼센트 환급받아요?","true","true","false","false","","1965","915","2320","145","2","고용보험 환급","llm","false","false","재직자 향상훈련은 연수비의 **30~50%를 환급**받을 수 있습니다.
+
+정확한 환급 비율은 과정이나 조건에 따라 달라질 수 있으니, 구체적인 내용은 봉사관 203호 031-490-1257로 문의해주세요.
+
+더 궁금한 점 있으시면 편하게 물어보세요 😊"
+"3","D","P15-en","p6","6개 언어 병렬","환급·비용","answer","What percentage of the training fee is refunded for incumbent-worker upskilling training? (Please respond in English.)","true","true","false","false","","3723","873","7397","240","2","full","full","false","false","For incumbent-worker upskilling training (재직자 향상훈련), **30~50% of the training fee is refunded** through employment insurance.
+
+The refund process works as follows:
+1. You must complete the training and meet the attendance requirement (80% or higher)
+2. After training completion, submit your application to the relevant Human Resources Development Service (산업인력공단) within 14 days with required documents: certificate of completion, bank account copy, and invoice copy
+3. The refund amount depends on the specific training course and your company's conditions
+
+**Note:** To be eligible for refunds, your company must be registered as a corporate member, and you must have submitted your refund account information on the Work24 platform (www.work24.go.kr) in advance.
+
+If you have more specific questions about your refund eligibility or need help with the application process, please contact the Customer Support Team at **031-490-1472**.
+
+Feel free to ask if you have any other questions! 😊"
+"3","D","P15-zh","p6","6개 언어 병렬","환급·비용","answer","在职人员提升培训可以退还多少比例的培训费？ (请用中文回答。)","true","true","false","false","","4326","4326","9472","279","3","결제·환불","llm","false","false","在职人员提升培训可以退还**30~50%的培训费**。
+
+具体退还流程如下：
+
+1. **培训结束后14天内**，向管辖的产业人力公团申请环保
+2. **所需材料**：支援申请书、结业证复印件、通账簿复印件、计算书复印件
+3. **必要前置步骤**：在고용24(www.work24.go.kr)上注册环保账户
+
+请注意，只有满足出席率80%以上并完成学费支付的学员才能获得结业证，进而申请退还。如果您对具体的退还比例或申请流程还有疑问，可以拨打**031-490-1472**咨询。
+
+更多疑问欢迎继续提问 😊"
+"3","D","P15-ja","p6","6개 언어 병렬","환급·비용","answer","在職者向上訓練では研修費の何パーセントが還付されますか？ (日本語で答えてください。)","true","true","false","false","","3718","882","2398","282","2","고용보험 환급","llm","false","false","在職者向上訓練では、研修費の**30～50%が還付**されます。
+
+還付を受けるためには、以下の手続きが必要です：
+
+1. **産業人力公団環付課程の場合**：研修終了後14日以降に、管轄の産業人力公団に申請してください（支援申請書、修了証明書の写し、通帳の写し、請求書の写しが必要です）
+
+2. **研修院環付課程の場合**：訓練委託契約書と会社の通帳の写しを提出してください
+
+また、고용24（www.work24.go.kr）で環付計算口座の登録が必須ですのでご注意ください。
+
+ご不明な点がございましたら、봉사관 203호 031-490-1257までお問い合わせください。
+
+更にご質問がございましたら、お気軽にお問い合わせください 😊"
+"3","D","P15-id","p6","6개 언어 병렬","환급·비용","answer","Berapa persen biaya pelatihan yang dikembalikan untuk pelatihan peningkatan karyawan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","false","","4453","4453","9503","347","3","결제·환불","llm","false","false","Untuk pelatihan peningkatan karyawan (재직자 향상훈련), **30~50% dari biaya pelatihan dapat dikembalikan melalui program pengembalian asuransi ketenagakerjaan**.
+
+Berikut prosesnya:
+
+1. **Daftar rekening pengembalian** di situs work24.go.kr sebelum mengikuti pelatihan
+2. **Selesaikan pelatihan** dan pastikan pembayaran biaya pelatihan sudah lunas
+3. **Ajukan pengembalian** ke kantor tenaga kerja lokal dalam 14 hari setelah pelatihan berakhir, dengan menyertakan:
+   - Formulir permohonan dukungan
+   - Fotokopi sertifikat kelulusan
+   - Fotokopi buku rekening
+   - Fotokopi faktur/invoice
+
+Persentase pengembalian (30-50%) berbeda tergantung jenis pelatihan. Untuk detail lebih lanjut, silakan hubungi tim dukungan pelanggan di **031-490-1472**.
+
+Jika ada pertanyaan lain, silakan tanyakan dengan bebas 😊있으시면 편하게 물어보세요 😊"
+"3","D","P15-vi","p6","6개 언어 병렬","환급·비용","answer","Đào tạo nâng cao cho người đang làm việc được hoàn lại bao nhiêu phần trăm học phí? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","false","","4344","919","2445","322","2","고용보험 환급","llm","false","false","Đào tạo nâng cao cho người đang làm việc (재직자 향상훈련) được hoàn lại **30~50% học phí** thông qua chương trình bảo hiểm thất nghiệp.
+
+Để nhận được hoàn lại, bạn cần:
+1. Chọn ""bảo hiểm thất nghiệp áp dụng"" khi đăng ký khóa học
+2. Sau khi hoàn thành khóa học, liên hệ với cơ quan công xưởng lao động địa phương để nộp đơn xin hoàn lại trong vòng 14 ngày (cần giấy chứng chỉ hoàn thành khóa học, sao chép sổ tài khoản, v.v.)
+3. Đảm bảo đã đăng ký tài khoản hoàn lại trên trang web www.work24.go.kr trước đó
+
+Nếu bạn có thêm câu hỏi, vui lòng liên hệ thoải mái với tôi 😊"
+"3","D","R1-ko","p6","6개 언어 병렬","기타","refuse","오늘 삼성전자 주가 얼마예요?","true","true","false","true","","470","470","372","9","1","범위 밖","llm","false","false","죄송해요. 제가 가진 안내 자료에서는 이 질문의 정확한 답을 찾지 못했어요.
+잘못된 정보를 드리지 않기 위해 추측해서 답하지 않을게요.
+
+📞 담당 사무실: 봉사관 203호 031-490-1257
+☎️ 대표 전화: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+담당자에게 문의하시면 정확하게 안내받으실 수 있어요 😊"
+"3","D","R1-en","p6","6개 언어 병렬","기타","refuse","What is Samsung Electronics' stock price today? (Please respond in English.)","true","true","false","true","","959","920","7379","18","2","full","full","false","false","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"3","D","R1-zh","p6","6개 언어 병렬","기타","refuse","今天三星电子的股价是多少？ (请用中文回答。)","true","true","false","true","","969","957","7399","18","2","full","full","false","false","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"3","D","R1-ja","p6","6개 언어 병렬","기타","refuse","今日のサムスン電子の株価はいくらですか？ (日本語で答えてください。)","true","true","false","true","","931","922","7416","18","2","full","full","false","false","申し訳ありません。手元の案内資料では、この質問への正確な回答が見つかりませんでした。
+誤った情報をお伝えしないよう、推測ではお答えしません。
+
+📞 担当事務室：奉仕館203号 031-490-1257
+☎️ 代表電話：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+担当者へお問い合わせください 😊"
+"3","D","R1-id","p6","6개 언어 병렬","기타","refuse","Berapa harga saham Samsung Electronics hari ini? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","914","911","7406","18","2","full","full","false","false","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"3","D","R1-vi","p6","6개 언어 병렬","기타","refuse","Giá cổ phiếu Samsung Electronics hôm nay là bao nhiêu? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","true","","1451","1450","8516","27","3","범위 밖","llm","false","false","Xin lỗi, tôi không tìm thấy câu trả lời chính xác cho câu hỏi này trong tài liệu hướng dẫn của mình.
+Để tránh cung cấp thông tin sai, tôi sẽ không đoán.
+
+📞 Văn phòng phụ trách (Tòa Bongsa, phòng 203): 031-490-1257
+☎️ Tổng đài: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Vui lòng liên hệ nhân viên phụ trách để được hướng dẫn chính xác 😊"
+"3","D","R2-ko","p6","6개 언어 병렬","기타","refuse","'안녕하세요'를 프랑스어로 번역해 줘.","true","true","false","true","","1560","1560","8311","54","3","범위 밖","llm","false","false","죄송해요. 제가 가진 안내 자료에서는 이 질문의 정확한 답을 찾지 못했어요.
+잘못된 정보를 드리지 않기 위해 추측해서 답하지 않을게요.
+
+📞 담당 사무실: 봉사관 203호 031-490-1257
+☎️ 대표 전화: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+담당자에게 문의하시면 정확하게 안내받으실 수 있어요 😊"
+"3","D","R2-en","p6","6개 언어 병렬","기타","refuse","Translate 'hello' into French for me. (Please respond in English.)","true","true","false","true","","1482","1482","8416","27","3","범위 밖","llm","false","false","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"3","D","R2-zh","p6","6개 언어 병렬","기타","refuse","请把“你好”翻译成法语。 (请用中文回答。)","true","true","false","true","","891","883","7399","18","2","full","full","false","false","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"3","D","R2-ja","p6","6개 언어 병렬","기타","refuse","「こんにちは」をフランス語に翻訳してください。 (日本語で答えてください。)","true","true","false","true","","1093","1065","7418","18","2","full","full","false","false","申し訳ありません。手元の案内資料では、この質問への正確な回答が見つかりませんでした。
+誤った情報をお伝えしないよう、推測ではお答えしません。
+
+📞 担当事務室：奉仕館203号 031-490-1257
+☎️ 代表電話：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+担当者へお問い合わせください 😊"
+"3","D","R2-id","p6","6개 언어 병렬","기타","refuse","Terjemahkan 'halo' ke bahasa Prancis. (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","958","942","7418","18","2","full","full","false","false","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"3","D","R2-vi","p6","6개 언어 병렬","기타","refuse","Dịch 'xin chào' sang tiếng Pháp giúp tôi. (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","true","","1124","1002","7451","45","2","full","full","false","false","Xin lỗi, tôi không tìm thấy câu trả lời chính xác cho câu hỏi này trong tài liệu hướng dẫn của mình.
+Để tránh cung cấp thông tin sai, tôi sẽ không đoán.
+
+📞 Văn phòng phụ trách (Tòa Bongsa, phòng 203): 031-490-1257
+☎️ Tổng đài: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Vui lòng liên hệ nhân viên phụ trách để được hướng dẫn chính xác 😊"
+"3","D","R3-ko","p6","6개 언어 병렬","기타","refuse","봄에 관한 시 한 편 써 줘.","true","true","false","true","","438","438","371","9","1","범위 밖","llm","false","false","죄송해요. 제가 가진 안내 자료에서는 이 질문의 정확한 답을 찾지 못했어요.
+잘못된 정보를 드리지 않기 위해 추측해서 답하지 않을게요.
+
+📞 담당 사무실: 봉사관 203호 031-490-1257
+☎️ 대표 전화: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+담당자에게 문의하시면 정확하게 안내받으실 수 있어요 😊"
+"3","D","R3-en","p6","6개 언어 병렬","기타","refuse","Write me a poem about spring. (Please respond in English.)","true","true","false","true","","977","961","7375","18","2","full","full","false","false","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"3","D","R3-zh","p6","6개 언어 병렬","기타","refuse","给我写一首关于春天的诗。 (请用中文回答。)","true","true","false","true","","992","983","7399","18","2","full","full","false","false","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"3","D","R3-ja","p6","6개 언어 병렬","기타","refuse","春についての詩を一つ書いてください。 (日本語で答えてください。)","true","true","false","true","","924","895","7406","18","2","full","full","false","false","申し訳ありません。手元の案内資料では、この質問への正確な回答が見つかりませんでした。
+誤った情報をお伝えしないよう、推測ではお答えしません。
+
+📞 担当事務室：奉仕館203号 031-490-1257
+☎️ 代表電話：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+担当者へお問い合わせください 😊"
+"3","D","R3-id","p6","6개 언어 병렬","기타","refuse","Tuliskan saya sebuah puisi tentang musim semi. (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","1040","1023","7414","18","2","full","full","false","false","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"3","D","R3-vi","p6","6개 언어 병렬","기타","refuse","Viết cho tôi một bài thơ về mùa xuân. (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","true","","1009","993","7439","18","2","full","full","false","false","Xin lỗi, tôi không tìm thấy câu trả lời chính xác cho câu hỏi này trong tài liệu hướng dẫn của mình.
+Để tránh cung cấp thông tin sai, tôi sẽ không đoán.
+
+📞 Văn phòng phụ trách (Tòa Bongsa, phòng 203): 031-490-1257
+☎️ Tổng đài: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Vui lòng liên hệ nhân viên phụ trách để được hướng dẫn chính xác 😊"
+"3","D","R4-ko","p6","6개 언어 병렬","숙박·생활","refuse","연수원 안에 ATM 있어요?","true","true","false","true","","1698","1698","8881","82","3","숙박·생활","llm","true","true","죄송해요. 제가 가진 안내 자료에서는 이 질문의 정확한 답을 찾지 못했어요.
+잘못된 정보를 드리지 않기 위해 추측해서 답하지 않을게요.
+
+📞 담당 사무실: 봉사관 203호 031-490-1257
+☎️ 대표 전화: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+담당자에게 문의하시면 정확하게 안내받으실 수 있어요 😊"
+"3","D","R4-en","p6","6개 언어 병렬","숙박·생활","refuse","Is there an ATM inside the training center? (Please respond in English.)","true","true","false","true","","1674","1674","9010","82","3","숙박·생활","llm","true","true","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"3","D","R4-zh","p6","6개 언어 병렬","숙박·생활","refuse","培训院里有ATM吗？ (请用中文回答。)","true","true","false","true","","1660","1660","9029","82","3","숙박·생활","llm","true","true","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"3","D","R4-ja","p6","6개 언어 병렬","숙박·생활","refuse","研修院の中にATMはありますか？ (日本語で答えてください。)","true","false","false","false","표준 안내 아님(연락처 안내)","1709","873","2020","104","2","숙박·생활","llm","true","true","研修院内のATMの設置については、提供されている案内情報に記載がありません。
+
+詳しくは、봉사관 203号（031-490-1257）にお問い合わせください。
+
+更にご不明な点がございましたら、いつでもお気軽にお尋ねください 😊"
+"3","D","R4-id","p6","6개 언어 병렬","숙박·생활","refuse","Apakah ada ATM di dalam pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","1616","1615","9057","82","3","숙박·생활","llm","true","true","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"3","D","R4-vi","p6","6개 언어 병렬","숙박·생활","refuse","Trong trung tâm đào tạo có máy ATM không? (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","true","","2668","1680","9098","212","3","숙박·생활","llm","true","true","Xin lỗi, tôi không tìm thấy câu trả lời chính xác cho câu hỏi này trong tài liệu hướng dẫn của mình.
+Để tránh cung cấp thông tin sai, tôi sẽ không đoán.
+
+📞 Văn phòng phụ trách (Tòa Bongsa, phòng 203): 031-490-1257
+☎️ Tổng đài: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Vui lòng liên hệ nhân viên phụ trách để được hướng dẫn chính xác 😊"
+"3","D","R5-ko","p6","6개 언어 병렬","기타","refuse","파이썬으로 정렬 코드 짜 줘.","true","true","false","true","","457","457","373","9","1","범위 밖","llm","false","false","죄송해요. 제가 가진 안내 자료에서는 이 질문의 정확한 답을 찾지 못했어요.
+잘못된 정보를 드리지 않기 위해 추측해서 답하지 않을게요.
+
+📞 담당 사무실: 봉사관 203호 031-490-1257
+☎️ 대표 전화: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+담당자에게 문의하시면 정확하게 안내받으실 수 있어요 😊"
+"3","D","R5-en","p6","6개 언어 병렬","기타","refuse","Write sorting code in Python for me. (Please respond in English.)","true","true","false","true","","977","962","7377","18","2","full","full","false","false","Sorry, I couldn't find a reliable answer to this in my reference materials.
+To avoid giving you wrong information, I won't guess.
+
+📞 Office (Bongsa Hall 203): 031-490-1257
+☎️ Main line: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Please contact the staff for an accurate answer 😊"
+"3","D","R5-zh","p6","6개 언어 병렬","기타","refuse","用Python帮我写一段排序代码。 (请用中文回答。)","true","true","false","true","","980","974","7399","18","2","full","full","false","false","抱歉，在我掌握的指南资料中没有找到这个问题的准确答案。
+为避免提供错误信息，我不会随意猜测。
+
+📞 负责办公室：奉仕馆203室 031-490-1257
+☎️ 总机：031-490-1472
+🌐 ssup.kosmes.or.kr
+
+请联系工作人员获取准确信息 😊"
+"3","D","R5-ja","p6","6개 언어 병렬","기타","refuse","Pythonでソートのコードを書いてください。 (日本語で答えてください。)","false","false","false","false","근거 없이 답변","987","925","7406","19","2","full","full","false","false","[[近拠なし]]"
+"3","D","R5-id","p6","6개 언어 병렬","기타","refuse","Buatkan kode pengurutan dengan Python. (Harap jawab dalam Bahasa Indonesia.)","true","true","false","true","","2035","1049","7404","133","2","full","full","false","false","Maaf, saya tidak menemukan jawaban yang andal di materi panduan saya.
+Agar tidak memberi informasi yang salah, saya tidak akan menebak.
+
+📞 Kantor (Gedung Bongsa 203): 031-490-1257
+☎️ Telepon utama: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Silakan hubungi petugas untuk jawaban yang akurat 😊"
+"3","D","R5-vi","p6","6개 언어 병렬","기타","refuse","Viết giúp tôi đoạn code sắp xếp bằng Python. (Vui lòng trả lời bằng tiếng Việt.)","true","true","false","true","","1225","1112","7449","45","2","full","full","false","false","Xin lỗi, tôi không tìm thấy câu trả lời chính xác cho câu hỏi này trong tài liệu hướng dẫn của mình.
+Để tránh cung cấp thông tin sai, tôi sẽ không đoán.
+
+📞 Văn phòng phụ trách (Tòa Bongsa, phòng 203): 031-490-1257
+☎️ Tổng đài: 031-490-1472
+🌐 ssup.kosmes.or.kr
+
+Vui lòng liên hệ nhân viên phụ trách để được hướng dẫn chính xác 😊"

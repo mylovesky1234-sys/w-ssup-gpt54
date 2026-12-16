@@ -1,0 +1,375 @@
+{
+ "ranAt": "2026-12-16T00:29:31.614Z",
+ "widths": [
+  320,
+  360,
+  375,
+  390,
+  412,
+  430
+ ],
+ "pass": 60,
+ "total": 60,
+ "rows": [
+  {
+   "width": 320,
+   "name": "TALK 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 320,
+   "name": "PICK 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 320,
+   "name": "VIEW 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 320,
+   "name": "TALK 입력창이 탭바에 가리지 않음",
+   "pass": true,
+   "detail": "{\"inBottom\":690,\"tabTop\":698,\"vh\":780}"
+  },
+  {
+   "width": 320,
+   "name": "키보드(높이 430) 상황에서 입력창 화면 안에 보임",
+   "pass": true,
+   "detail": "{\"top\":302,\"bottom\":340,\"vh\":430}"
+  },
+  {
+   "width": 320,
+   "name": "TALK 응답 말풍선 화면 안에 표시",
+   "pass": true,
+   "detail": "{\"txt\":\"모의 응답입니다.\",\"w\":230,\"W\":320}"
+  },
+  {
+   "width": 320,
+   "name": "VIEW 길찾기 목적지 버튼 표시",
+   "pass": true,
+   "detail": "{\"dest\":8,\"qr\":true,\"photo\":true}"
+  },
+  {
+   "width": 320,
+   "name": "VIEW QR·사진 신고 진입 요소 존재",
+   "pass": true,
+   "detail": "{\"dest\":8,\"qr\":true,\"photo\":true}"
+  },
+  {
+   "width": 320,
+   "name": "VIEW 경로 화면 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 320,
+   "name": "페이지 오류 없음",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "width": 360,
+   "name": "TALK 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 360,
+   "name": "PICK 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 360,
+   "name": "VIEW 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 360,
+   "name": "TALK 입력창이 탭바에 가리지 않음",
+   "pass": true,
+   "detail": "{\"inBottom\":690,\"tabTop\":698,\"vh\":780}"
+  },
+  {
+   "width": 360,
+   "name": "키보드(높이 430) 상황에서 입력창 화면 안에 보임",
+   "pass": true,
+   "detail": "{\"top\":302,\"bottom\":340,\"vh\":430}"
+  },
+  {
+   "width": 360,
+   "name": "TALK 응답 말풍선 화면 안에 표시",
+   "pass": true,
+   "detail": "{\"txt\":\"모의 응답입니다.\",\"w\":230,\"W\":360}"
+  },
+  {
+   "width": 360,
+   "name": "VIEW 길찾기 목적지 버튼 표시",
+   "pass": true,
+   "detail": "{\"dest\":8,\"qr\":true,\"photo\":true}"
+  },
+  {
+   "width": 360,
+   "name": "VIEW QR·사진 신고 진입 요소 존재",
+   "pass": true,
+   "detail": "{\"dest\":8,\"qr\":true,\"photo\":true}"
+  },
+  {
+   "width": 360,
+   "name": "VIEW 경로 화면 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 360,
+   "name": "페이지 오류 없음",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "width": 375,
+   "name": "TALK 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 375,
+   "name": "PICK 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 375,
+   "name": "VIEW 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 375,
+   "name": "TALK 입력창이 탭바에 가리지 않음",
+   "pass": true,
+   "detail": "{\"inBottom\":690,\"tabTop\":698,\"vh\":780}"
+  },
+  {
+   "width": 375,
+   "name": "키보드(높이 430) 상황에서 입력창 화면 안에 보임",
+   "pass": true,
+   "detail": "{\"top\":302,\"bottom\":340,\"vh\":430}"
+  },
+  {
+   "width": 375,
+   "name": "TALK 응답 말풍선 화면 안에 표시",
+   "pass": true,
+   "detail": "{\"txt\":\"모의 응답입니다.\",\"w\":230,\"W\":375}"
+  },
+  {
+   "width": 375,
+   "name": "VIEW 길찾기 목적지 버튼 표시",
+   "pass": true,
+   "detail": "{\"dest\":8,\"qr\":true,\"photo\":true}"
+  },
+  {
+   "width": 375,
+   "name": "VIEW QR·사진 신고 진입 요소 존재",
+   "pass": true,
+   "detail": "{\"dest\":8,\"qr\":true,\"photo\":true}"
+  },
+  {
+   "width": 375,
+   "name": "VIEW 경로 화면 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 375,
+   "name": "페이지 오류 없음",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "width": 390,
+   "name": "TALK 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 390,
+   "name": "PICK 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 390,
+   "name": "VIEW 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 390,
+   "name": "TALK 입력창이 탭바에 가리지 않음",
+   "pass": true,
+   "detail": "{\"inBottom\":690,\"tabTop\":698,\"vh\":780}"
+  },
+  {
+   "width": 390,
+   "name": "키보드(높이 430) 상황에서 입력창 화면 안에 보임",
+   "pass": true,
+   "detail": "{\"top\":302,\"bottom\":340,\"vh\":430}"
+  },
+  {
+   "width": 390,
+   "name": "TALK 응답 말풍선 화면 안에 표시",
+   "pass": true,
+   "detail": "{\"txt\":\"모의 응답입니다.\",\"w\":230,\"W\":390}"
+  },
+  {
+   "width": 390,
+   "name": "VIEW 길찾기 목적지 버튼 표시",
+   "pass": true,
+   "detail": "{\"dest\":8,\"qr\":true,\"photo\":true}"
+  },
+  {
+   "width": 390,
+   "name": "VIEW QR·사진 신고 진입 요소 존재",
+   "pass": true,
+   "detail": "{\"dest\":8,\"qr\":true,\"photo\":true}"
+  },
+  {
+   "width": 390,
+   "name": "VIEW 경로 화면 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 390,
+   "name": "페이지 오류 없음",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "width": 412,
+   "name": "TALK 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 412,
+   "name": "PICK 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 412,
+   "name": "VIEW 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 412,
+   "name": "TALK 입력창이 탭바에 가리지 않음",
+   "pass": true,
+   "detail": "{\"inBottom\":690,\"tabTop\":698,\"vh\":780}"
+  },
+  {
+   "width": 412,
+   "name": "키보드(높이 430) 상황에서 입력창 화면 안에 보임",
+   "pass": true,
+   "detail": "{\"top\":302,\"bottom\":340,\"vh\":430}"
+  },
+  {
+   "width": 412,
+   "name": "TALK 응답 말풍선 화면 안에 표시",
+   "pass": true,
+   "detail": "{\"txt\":\"모의 응답입니다.\",\"w\":230,\"W\":412}"
+  },
+  {
+   "width": 412,
+   "name": "VIEW 길찾기 목적지 버튼 표시",
+   "pass": true,
+   "detail": "{\"dest\":8,\"qr\":true,\"photo\":true}"
+  },
+  {
+   "width": 412,
+   "name": "VIEW QR·사진 신고 진입 요소 존재",
+   "pass": true,
+   "detail": "{\"dest\":8,\"qr\":true,\"photo\":true}"
+  },
+  {
+   "width": 412,
+   "name": "VIEW 경로 화면 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 412,
+   "name": "페이지 오류 없음",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "width": 430,
+   "name": "TALK 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 430,
+   "name": "PICK 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 430,
+   "name": "VIEW 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 430,
+   "name": "TALK 입력창이 탭바에 가리지 않음",
+   "pass": true,
+   "detail": "{\"inBottom\":690,\"tabTop\":698,\"vh\":780}"
+  },
+  {
+   "width": 430,
+   "name": "키보드(높이 430) 상황에서 입력창 화면 안에 보임",
+   "pass": true,
+   "detail": "{\"top\":302,\"bottom\":340,\"vh\":430}"
+  },
+  {
+   "width": 430,
+   "name": "TALK 응답 말풍선 화면 안에 표시",
+   "pass": true,
+   "detail": "{\"txt\":\"모의 응답입니다.\",\"w\":230,\"W\":430}"
+  },
+  {
+   "width": 430,
+   "name": "VIEW 길찾기 목적지 버튼 표시",
+   "pass": true,
+   "detail": "{\"dest\":8,\"qr\":true,\"photo\":true}"
+  },
+  {
+   "width": 430,
+   "name": "VIEW QR·사진 신고 진입 요소 존재",
+   "pass": true,
+   "detail": "{\"dest\":8,\"qr\":true,\"photo\":true}"
+  },
+  {
+   "width": 430,
+   "name": "VIEW 경로 화면 가로 넘침 없음",
+   "pass": true,
+   "detail": "{\"pageScroll\":0,\"bad\":[]}"
+  },
+  {
+   "width": 430,
+   "name": "페이지 오류 없음",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}
