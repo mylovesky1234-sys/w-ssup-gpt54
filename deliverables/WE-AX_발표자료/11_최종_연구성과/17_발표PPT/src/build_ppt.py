@@ -287,7 +287,7 @@ for i, (t_, who, col) in enumerate(FLOW):
     box(RX + 5, fy, 1.4, 8, fill=col, name=f'협력{i+1}-선')
     text(RX + 9, fy, RW - 36, 8, f'{i+1}  {t_}', size=15, font=F_SEMI, anchor='m', name=f'협력{i+1}')
     text(RX + RW - 27, fy, 20, 8, who, size=12, font=F_XB, color=col, align='r', anchor='m', check=False, name=f'협력{i+1}-주체')
-text(RX + 5, 161, RW - 10, 15, [[('지도교수 정기 연구지도 6회', {'font': F_XB, 'color': PICK})], [('Zoom · 논문 지도 · 알고리즘 기술 자문', {'size': 12, 'color': SUB})]],
+text(RX + 5, 161, RW - 10, 15, [[('지도교수 정기 연구지도 6회', {'font': F_XB, 'color': PICK})], [('2026.9.22~11월 · Zoom · 논문 지도·기술 자문', {'size': 12, 'color': SUB})]],
      size=15, ls=1.1, name='산학협력-실적')
 notes(s, 40, '연수원은 연간 약 3만 명이 이용하는 현장입니다. 현장의 불편은 세 가지였습니다.\n'
       '반복되는 행정문의와 업무시간 외 공백, 외국인 연수생의 언어 장벽. 223개 과정 중 나에게 맞는 과정 찾기. 그리고 넓은 캠퍼스에서의 길찾기와 위험요인 신고입니다.\n'

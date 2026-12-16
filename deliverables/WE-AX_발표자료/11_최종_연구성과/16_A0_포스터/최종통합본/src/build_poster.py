@@ -335,7 +335,7 @@ for i, (t, role) in enumerate(STEPS):
     text(sx + 3, sy + sh_ - 9, sw - 6, 9, role, size=18, font=F_SEMI, color=fg, name=f'Ⅱ-절차{i+1}-주체')
     if c_ < 3: arrow(sx + sw + 0.8, sy + sh_ / 2, sx + sw + sg - 0.8, sy + sh_ / 2, color=SUB, lw=0.8, name=f'Ⅱ-절차{i+1}-화살표')
 text(px + 6, y + RA_H - 10.5, pw2 - 12, 9,
-     [[('산학협력  ', {'font': F_XB, 'color': PICK}), ('지도교수 정기 연구지도 6회(Zoom) · 석사논문 지도 · 알고리즘 기술 자문', {})]], size=19, color=INK, name='Ⅱ-절차-산학협력')
+     [[('산학협력  ', {'font': F_XB, 'color': PICK}), ('지도교수 정기 연구지도 6회(2026.9.22~11월, Zoom) · 석사논문 지도 · 알고리즘 기술 자문', {})]], size=19, color=INK, name='Ⅱ-절차-산학협력')
 y += RA_H + 5
 
 # ── 분석·구현 방법
