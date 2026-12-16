@@ -1,0 +1,34 @@
+flowchart TB
+  CAND["공통 후보 조건 (세 알고리즘 공통)<br/>① 업종 규칙 filterIndustry: 제조업이 아니면 '공통' 과정만<br/>② 수강한 과정 및 같은 이름 과정 제외 (이력이 있을 때)<br/>③ 특화과정 제외 pickAllow: PICK_EXCLUDE 5개 과정,<br/>SSUP-152는 식품·HACCP 언급 시만"]
+
+  subgraph L1["R1 — 직접 선택 (pick-engine.js)"]
+    direction TB
+    A1["입력: 업종 · 직무 드롭다운<br/>doPick"]
+    R1["R1 태그 매칭 recommendByTags<br/>score = |U ∩ T_c|<br/>정렬: score → |U ∩ T_c| / |T_c| → 과정 코드<br/>score > 0 만"]
+    U1["개강 예정 과정 우선 preferUpcoming<br/>(예정 과정이 3개 이상이면 그 과정만)"]
+    O1["추천 카드 3개<br/>일치 태그 · 적합도 · 산출 근거(basis)"]
+    A1 --> R1 --> U1 --> O1
+  end
+
+  subgraph L3["R3 — 자연어 요구 · TALK 추천 (pick-r3.js)"]
+    direction TB
+    A3["입력: 자연어 요구 doNLPick<br/>TALK 과정 추천 질문 talkPick"]
+    X["/api/extract 조건 추출 (AI)<br/>업종 9종 · 직무 14종 허용 목록, 직무 최대 3개<br/>실패 · 7초 초과 → 키워드 규칙 nlExtractFallback"]
+    R3["R3 하이브리드 recommendHybrid<br/>S = α·S_tag + β·S_history + γ·S_text<br/>(α, β, γ) = (0.3, 0.2, 0.5)<br/>쓸 수 없는 요소는 빼고 재정규화<br/>입력 문장 자체가 S_text 질의"]
+    U3["상위 30개 중 올해 남은 일정이 있는 과정을 앞으로<br/>(순위 유지)"]
+    O3["추천 카드 3개<br/>요소별 점수 막대 · 가중치 · 추천 이유"]
+    A3 --> X --> R3 --> U3 --> O3
+  end
+
+  subgraph L2["R2 — 수강이력 시연 (pick-engine.js)"]
+    direction TB
+    A2["입력: 가상 연수생 수강이력<br/>doPick2 (고정 시드 18명)"]
+    R2["R2 수강이력 코사인 recommendByHistory<br/>v_t = 수강 과정 태그 빈도<br/>cos = Σ_{t∈T_c} v_t / (‖v‖ · √|T_c|)<br/>정렬: cos → 과정 코드, cos > 0 만"]
+    U2["개강 예정 과정 우선 preferUpcoming"]
+    O2["추천 카드 3개<br/>+ 숨긴 과정이 상위 5개에 드는지 표시"]
+    A2 --> R2 --> U2 --> O2
+  end
+
+  CAND -.-> L1
+  CAND -.-> L3
+  CAND -.-> L2

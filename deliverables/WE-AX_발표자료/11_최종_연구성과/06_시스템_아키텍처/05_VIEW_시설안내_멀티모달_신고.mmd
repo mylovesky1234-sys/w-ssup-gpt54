@@ -1,0 +1,25 @@
+flowchart LR
+  subgraph NAV["시설 안내 (브라우저)"]
+    direction TB
+    N1["목적지 건물 버튼 선택<br/>wfGo"] --> N2["ROUTE_DATA 조회<br/>정문 기준 미리 그린 고정 도보 경로 8곳<br/>(최단경로 탐색 아님)"]
+    N2 --> N3["캠퍼스 지도 위 경로선<br/>단계별 안내 · 거리 · 소요시간<br/>ROUTE_TR로 언어별 표시"]
+    N4["건물 이름 자유 입력<br/>aiWayFind"] --> N5["/api/chat 단순 요청<br/>캠퍼스 배치 설명을 근거로 AI 안내 문장"]
+    N5 --> N6{"ROUTE_DATA에<br/>있는 건물인가?"}
+    N6 -->|예| N3
+    N6 -->|아니오| N7["AI 안내 문장만 표시"]
+    N7 ~~~ Q1
+    Q1["QR 스캔 openQR"] --> Q2["카메라 영상 → jsQR 해독<br/>결과 표시 · 링크면 열기 확인"]
+  end
+
+  subgraph REP["멀티모달 불편신고"]
+    direction TB
+    R1["사진 촬영 · 선택<br/>analyzeImg"] --> R2["/api/chat (이미지 포함)<br/>사진 분석 전용 지시문 VISION_PROMPT"]
+    R2 --> R3["Claude Haiku 4.5 Vision<br/>첫 줄 '유형: ○○' + 상황 설명 2줄 이내"]
+    R3 --> R4["첫 줄 유형 파싱 → 유형 버튼 자동 선택<br/>전기·조명 / 냉난방 / 시설파손<br/>인터넷 / 청소·위생 / 기타"]
+    R4 --> R5["사용자가 유형 직접 변경 가능 (srt)<br/>신고 내용 작성"]
+    R5 --> R6["/api/report<br/>출처 확인 · 요청 제한 · 8,000자 제한"]
+    R6 --> R7["Redis 신고 기록<br/>본문 마스킹 · 500자 · 180일 보관<br/>(사진은 저장하지 않음)"]
+    R6 --> R8["Resend 메일로 담당자 발송"]
+    R7 --> R9["관리자 대시보드<br/>위험신고 목록 · 처리 상태 관리"]
+  end
+  NAV ~~~ REP

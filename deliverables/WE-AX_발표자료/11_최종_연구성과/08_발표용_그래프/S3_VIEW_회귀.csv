@@ -1,0 +1,11 @@
+﻿group,item,pass,total
+VIEW,길찾기,20,20
+VIEW,건물 검색,1,1
+VIEW,QR,2,2
+VIEW,불편신고,3,3
+VIEW,사진 신고,3,4
+VIEW,공통,1,1
+회귀,단위·API 테스트(node --test),49,49
+회귀,기능 점검 e2e(TALK·PICK·VIEW),25,25
+회귀,피드백·출처 e2e,14,14
+회귀,관리자 대시보드 e2e,10,10

@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="345.6pt" viewBox="0 0 864 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-16T00:42:54.365742</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 864 345.6 
+L 864 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 41.56 282.536 
+L 851.04 282.536 
+L 851.04 47.757187 
+L 41.56 47.757187 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m49b3c4d3ad" d="M 0 0 
+L 0 3.5 
+" style="stroke: #666666; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m49b3c4d3ad" x="152.726499" y="282.536" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'WenQuanYi Zen Hei'; text-anchor: middle; fill: #666666" x="152.726499" y="299.133656" transform="rotate(-0 152.726499 299.133656)">R3 Full</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m49b3c4d3ad" x="348.442166" y="282.536" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'WenQuanYi Zen Hei'; text-anchor: middle; fill: #666666" x="348.442166" y="299.133656" transform="rotate(-0 348.442166 299.133656)">R3 w/o Text</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m49b3c4d3ad" x="544.157834" y="282.536" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 12px; font-family: 'WenQuanYi Zen Hei'; text-anchor: middle; fill: #666666" x="544.157834" y="299.133656" transform="rotate(-0 544.157834 299.133656)">R1</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m49b3c4d3ad" x="739.873501" y="282.536" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 12px; font-family: 'WenQuanYi Zen Hei'; text-anchor: middle; fill: #666666" x="739.873501" y="299.133656" transform="rotate(-0 739.873501 299.133656)">BM25</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5">
+      <path d="M 41.56 282.536 
+L 851.04 282.536 
+" clip-path="url(#pd16d9c4439)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <defs>
+       <path id="m9867912c22" d="M 0 0 
+L -3.5 0 
+" style="stroke: #666666; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m9867912c22" x="41.56" y="282.536" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 12px; font-family: 'WenQuanYi Zen Hei'; text-anchor: end; fill: #666666" x="34.56" y="287.334828" transform="rotate(-0 34.56 287.334828)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7">
+      <path d="M 41.56 235.580238 
+L 851.04 235.580238 
+" clip-path="url(#pd16d9c4439)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m9867912c22" x="41.56" y="235.580238" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 12px; font-family: 'WenQuanYi Zen Hei'; text-anchor: end; fill: #666666" x="34.56" y="240.379066" transform="rotate(-0 34.56 240.379066)">20</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_9">
+      <path d="M 41.56 188.624475 
+L 851.04 188.624475 
+" clip-path="url(#pd16d9c4439)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m9867912c22" x="41.56" y="188.624475" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 12px; font-family: 'WenQuanYi Zen Hei'; text-anchor: end; fill: #666666" x="34.56" y="193.423303" transform="rotate(-0 34.56 193.423303)">40</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_11">
+      <path d="M 41.56 141.668712 
+L 851.04 141.668712 
+" clip-path="url(#pd16d9c4439)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m9867912c22" x="41.56" y="141.668712" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 12px; font-family: 'WenQuanYi Zen Hei'; text-anchor: end; fill: #666666" x="34.56" y="146.467541" transform="rotate(-0 34.56 146.467541)">60</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_13">
+      <path d="M 41.56 94.71295 
+L 851.04 94.71295 
+" clip-path="url(#pd16d9c4439)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m9867912c22" x="41.56" y="94.71295" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 12px; font-family: 'WenQuanYi Zen Hei'; text-anchor: end; fill: #666666" x="34.56" y="99.511778" transform="rotate(-0 34.56 99.511778)">80</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_15">
+      <path d="M 41.56 47.757187 
+L 851.04 47.757187 
+" clip-path="url(#pd16d9c4439)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m9867912c22" x="41.56" y="47.757187" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 12px; font-family: 'WenQuanYi Zen Hei'; text-anchor: end; fill: #666666" x="34.56" y="52.556016" transform="rotate(-0 34.56 52.556016)">100</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 78.354545 282.536 
+L 152.726499 282.536 
+L 152.726499 88.82092 
+L 78.354545 88.82092 
+z
+" clip-path="url(#pd16d9c4439)" style="fill: #257de0; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 152.726499 282.536 
+L 227.098453 282.536 
+L 227.098453 117.278061 
+L 152.726499 117.278061 
+z
+" clip-path="url(#pd16d9c4439)" style="fill: #f47230; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 274.070213 282.536 
+L 348.442166 282.536 
+L 348.442166 108.633499 
+L 274.070213 108.633499 
+z
+" clip-path="url(#pd16d9c4439)" style="fill: #257de0; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 348.442166 282.536 
+L 422.81412 282.536 
+L 422.81412 156.128058 
+L 348.442166 156.128058 
+z
+" clip-path="url(#pd16d9c4439)" style="fill: #f47230; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 469.78588 282.536 
+L 544.157834 282.536 
+L 544.157834 134.641948 
+L 469.78588 134.641948 
+z
+" clip-path="url(#pd16d9c4439)" style="fill: #257de0; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 544.157834 282.536 
+L 618.529787 282.536 
+L 618.529787 187.654866 
+L 544.157834 187.654866 
+z
+" clip-path="url(#pd16d9c4439)" style="fill: #f47230; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 665.501547 282.536 
+L 739.873501 282.536 
+L 739.873501 110.751503 
+L 665.501547 110.751503 
+z
+" clip-path="url(#pd16d9c4439)" style="fill: #257de0; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 739.873501 282.536 
+L 814.245455 282.536 
+L 814.245455 123.728166 
+L 739.873501 123.728166 
+z
+" clip-path="url(#pd16d9c4439)" style="fill: #f47230; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 41.56 282.536 
+L 41.56 47.757187 
+" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 41.56 282.536 
+L 851.04 282.536 
+" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'WenQuanYi Zen Hei'; text-anchor: middle" x="115.540522" y="86.473132" transform="rotate(-0 115.540522 86.473132)">82.5</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'WenQuanYi Zen Hei'; text-anchor: middle" x="189.912476" y="114.930273" transform="rotate(-0 189.912476 114.930273)">70.4</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'WenQuanYi Zen Hei'; text-anchor: middle" x="311.25619" y="106.285711" transform="rotate(-0 311.25619 106.285711)">74.1</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10px; font-family: 'WenQuanYi Zen Hei'; text-anchor: middle" x="385.628143" y="153.78027" transform="rotate(-0 385.628143 153.78027)">53.8</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10px; font-family: 'WenQuanYi Zen Hei'; text-anchor: middle" x="506.971857" y="132.29416" transform="rotate(-0 506.971857 132.29416)">63.0</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10px; font-family: 'WenQuanYi Zen Hei'; text-anchor: middle" x="581.34381" y="185.307077" transform="rotate(-0 581.34381 185.307077)">40.4</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 10px; font-family: 'WenQuanYi Zen Hei'; text-anchor: middle" x="702.687524" y="108.403715" transform="rotate(-0 702.687524 108.403715)">73.2</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 10px; font-family: 'WenQuanYi Zen Hei'; text-anchor: middle" x="777.059478" y="121.380378" transform="rotate(-0 777.059478 121.380378)">67.6</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 14.4px; font-family: 'WenQuanYi Zen Hei'; text-anchor: middle; fill: #191919" x="446.3" y="41.757187" transform="rotate(-0 446.3 41.757187)">신규 사용자 vs 수강이력 보유 사용자 NDCG@5(%)</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_13">
+     <path d="M 665.79 93.357187 
+L 842.64 93.357187 
+Q 845.04 93.357187 845.04 90.957187 
+L 845.04 56.157187 
+Q 845.04 53.757187 842.64 53.757187 
+L 665.79 53.757187 
+Q 663.39 53.757187 663.39 56.157187 
+L 663.39 90.957187 
+Q 663.39 93.357187 665.79 93.357187 
+z
+" style="fill: #ffffff; opacity: 0.8; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="patch_14">
+     <path d="M 668.19 68.154844 
+L 692.19 68.154844 
+L 692.19 59.754844 
+L 668.19 59.754844 
+z
+" style="fill: #257de0; stroke: #ffffff; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 12px; font-family: 'WenQuanYi Zen Hei'; text-anchor: start" x="701.79" y="68.154844" transform="rotate(-0 701.79 68.154844)">수강이력 없음(신규) n=10</text>
+    </g>
+    <g id="patch_15">
+     <path d="M 668.19 86.154844 
+L 692.19 86.154844 
+L 692.19 77.754844 
+L 668.19 77.754844 
+z
+" style="fill: #f47230; stroke: #ffffff; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 12px; font-family: 'WenQuanYi Zen Hei'; text-anchor: start" x="701.79" y="86.154844" transform="rotate(-0 701.79 86.154844)">수강이력 있음 n=20</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_22">
+   <text style="font-size: 9.5px; font-family: 'WenQuanYi Zen Hei'; fill: #666666" transform="translate(8.64 328.770671)">독립 30명을 수강이력 유무로 나눔(표본이 작아 CI 넓음, r3-ablation.json에 CI 기록). 신규 사용자는 이력 요소가 없어 태그·텍스트만으로 재정규화. 측정</text>
+   <text style="font-size: 9.5px; font-family: 'WenQuanYi Zen Hei'; fill: #666666" transform="translate(8.64 339.124187)">2026-12-16</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd16d9c4439">
+   <rect x="41.56" y="47.757187" width="809.48" height="234.778813"/>
+  </clipPath>
+ </defs>
+</svg>

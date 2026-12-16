@@ -1,0 +1,28 @@
+flowchart TD
+  Q["사용자 질문<br/>외국어 모드면 답변 언어 요청 문구 덧붙임"] --> P1{"한국어 모드이고<br/>과정 추천 질문인가?<br/>(TALK_PICK_RE)"}
+  P1 -->|예| PK["PICK 엔진으로 답변<br/>/api/extract → R3 추천 카드"]
+  P1 -->|아니오| P2{"한국어 모드이고<br/>안내 카드 42종 키워드 일치?"}
+  P2 -->|예| CARD["안내 카드로 즉시 답변<br/>(AI 호출 없음)"]
+  P2 -->|아니오| C1
+
+  subgraph SERVER["/api/chat (api/chat.js)"]
+    C1["① 질문 분류 classifyQuestion<br/>AI 30토큰 · 5초 제한<br/>11개 분야 중 최대 2개"]
+    C1 -->|"실패 · 시간 초과 · 해석 불가"| KW["키워드 규칙 분류<br/>keywordClassify"]
+    KW -->|일치 분야 없음| FULL["전체 지식 프롬프트로 답변<br/>(route = full)"]
+    C1 --> OOS{"'범위 밖'으로<br/>분류되었나?"}
+    KW --> OOS
+    OOS -->|아니오| SEL
+    OOS -->|예| K2{"키워드 재확인"}
+    K2 -->|"일치 분야로 교정 ·<br/>인사·날씨·맛집(기본 정보)"| SEL
+    K2 -->|"한글 2자 미만<br/>(외국어 질문)"| FF["foreignFull 경로<br/>전체 지식 + 추측 방지 규칙<br/>(재확인 생략)"]
+    K2 -->|그 외| REF1["표준 안내 + 담당자 연락처<br/>답변 모델 호출 없음<br/>미해결 질문 저장 (out_of_scope)"]
+    SEL["② 근거 구성 buildWorkflowPrompt<br/>기본 정보 + 분야별 지식 섹션<br/>과정·일정 분야면 과정명 2-gram 코사인 상위 5개"]
+    SEL --> GEN["③ 템플릿 규칙 + 답변 언어 규칙(langRule)<br/>스트리밍 답변 생성"]
+    FF --> GEN
+    GEN --> M{"응답 첫머리가 [[…]] 표시인가?<br/>(markerState: [[근거없음]]·번역된<br/>짧은 표시 포함)"}
+    M -->|아니오| ANS["답변 + 출처 칩<br/>+ AI 처리정보(wssup_trace)"]
+    M -->|"예 (foreignFull)"| REF2
+    M -->|"예 (분기형)"| R["④ 재확인 retryWithFullKnowledge<br/>전체 지식 + 템플릿 + langRule<br/>1회만 호출"]
+    R -->|답을 찾음| ANS2["재확인 답변 출력<br/>(rescued, AI 처리정보에 표시)"]
+    R -->|"다시 근거없음<br/>· 오류"| REF2["언어별 표준 안내 + 담당자 연락처<br/>미해결 질문 저장 (no_evidence)"]
+  end

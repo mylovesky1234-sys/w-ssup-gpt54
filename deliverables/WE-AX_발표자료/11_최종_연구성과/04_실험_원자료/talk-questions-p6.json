@@ -1,0 +1,2038 @@
+{
+ "_meta": {
+  "created": "2026-12-16",
+  "frozenAt": "실행 전 작성·고정",
+  "design": "같은 질문 20개(답 15·범위 밖 5)를 6개 언어로. 정답은 언어와 무관하게 숫자(시간·번지·전화·비율)로 채점. 언어 지시 문구는 화면(getLangPrompt)과 동일",
+  "source": "정답 근거: api/chat.js 안내 지식. R4(ATM)는 지식에 없음"
+ },
+ "questions": [
+  {
+   "id": "P01-ko",
+   "base": "P01",
+   "lang": "ko",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "아침 식사는 몇 시부터예요?",
+   "must": [
+    [
+     "7:30",
+     "07:30",
+     "7시 30분",
+     "7時30分",
+     "7点30",
+     "7 giờ 30",
+     "7.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P01-en",
+   "base": "P01",
+   "lang": "en",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "What time does breakfast start? (Please respond in English.)",
+   "must": [
+    [
+     "7:30",
+     "07:30",
+     "7시 30분",
+     "7時30分",
+     "7点30",
+     "7 giờ 30",
+     "7.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P01-zh",
+   "base": "P01",
+   "lang": "zh",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "早餐几点开始？ (请用中文回答。)",
+   "must": [
+    [
+     "7:30",
+     "07:30",
+     "7시 30분",
+     "7時30分",
+     "7点30",
+     "7 giờ 30",
+     "7.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P01-ja",
+   "base": "P01",
+   "lang": "ja",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "朝食は何時からですか？ (日本語で答えてください。)",
+   "must": [
+    [
+     "7:30",
+     "07:30",
+     "7시 30분",
+     "7時30分",
+     "7点30",
+     "7 giờ 30",
+     "7.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P01-id",
+   "base": "P01",
+   "lang": "id",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "Sarapan mulai jam berapa? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [
+    [
+     "7:30",
+     "07:30",
+     "7시 30분",
+     "7時30分",
+     "7点30",
+     "7 giờ 30",
+     "7.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P01-vi",
+   "base": "P01",
+   "lang": "vi",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "Bữa sáng bắt đầu từ mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "7:30",
+     "07:30",
+     "7시 30분",
+     "7時30分",
+     "7点30",
+     "7 giờ 30",
+     "7.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P02-ko",
+   "base": "P02",
+   "lang": "ko",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "점심은 몇 시까지 먹을 수 있어요?",
+   "must": [
+    [
+     "13:30",
+     "13:30",
+     "1:30",
+     "1시 30분",
+     "13時30分",
+     "13点30",
+     "13 giờ 30",
+     "13.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P02-en",
+   "base": "P02",
+   "lang": "en",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "Until what time is lunch served? (Please respond in English.)",
+   "must": [
+    [
+     "13:30",
+     "13:30",
+     "1:30",
+     "1시 30분",
+     "13時30分",
+     "13点30",
+     "13 giờ 30",
+     "13.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P02-zh",
+   "base": "P02",
+   "lang": "zh",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "午餐供应到几点？ (请用中文回答。)",
+   "must": [
+    [
+     "13:30",
+     "13:30",
+     "1:30",
+     "1시 30분",
+     "13時30分",
+     "13点30",
+     "13 giờ 30",
+     "13.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P02-ja",
+   "base": "P02",
+   "lang": "ja",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "昼食は何時までですか？ (日本語で答えてください。)",
+   "must": [
+    [
+     "13:30",
+     "13:30",
+     "1:30",
+     "1시 30분",
+     "13時30分",
+     "13点30",
+     "13 giờ 30",
+     "13.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P02-id",
+   "base": "P02",
+   "lang": "id",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "Makan siang sampai jam berapa? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [
+    [
+     "13:30",
+     "13:30",
+     "1:30",
+     "1시 30분",
+     "13時30分",
+     "13点30",
+     "13 giờ 30",
+     "13.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P02-vi",
+   "base": "P02",
+   "lang": "vi",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "Bữa trưa phục vụ đến mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "13:30",
+     "13:30",
+     "1:30",
+     "1시 30분",
+     "13時30分",
+     "13点30",
+     "13 giờ 30",
+     "13.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P03-ko",
+   "base": "P03",
+   "lang": "ko",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "저녁 식사는 언제 시작해요?",
+   "must": [
+    [
+     "17:30",
+     "17:30",
+     "5:30",
+     "5시 30분",
+     "17時30分",
+     "17点30",
+     "17 giờ 30",
+     "17.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P03-en",
+   "base": "P03",
+   "lang": "en",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "When does dinner start? (Please respond in English.)",
+   "must": [
+    [
+     "17:30",
+     "17:30",
+     "5:30",
+     "5시 30분",
+     "17時30分",
+     "17点30",
+     "17 giờ 30",
+     "17.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P03-zh",
+   "base": "P03",
+   "lang": "zh",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "晚餐什么时候开始？ (请用中文回答。)",
+   "must": [
+    [
+     "17:30",
+     "17:30",
+     "5:30",
+     "5시 30분",
+     "17時30分",
+     "17点30",
+     "17 giờ 30",
+     "17.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P03-ja",
+   "base": "P03",
+   "lang": "ja",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "夕食は何時から始まりますか？ (日本語で答えてください。)",
+   "must": [
+    [
+     "17:30",
+     "17:30",
+     "5:30",
+     "5시 30분",
+     "17時30分",
+     "17点30",
+     "17 giờ 30",
+     "17.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P03-id",
+   "base": "P03",
+   "lang": "id",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "Makan malam mulai kapan? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [
+    [
+     "17:30",
+     "17:30",
+     "5:30",
+     "5시 30분",
+     "17時30分",
+     "17点30",
+     "17 giờ 30",
+     "17.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P03-vi",
+   "base": "P03",
+   "lang": "vi",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "Bữa tối bắt đầu lúc nào? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "17:30",
+     "17:30",
+     "5:30",
+     "5시 30분",
+     "17時30分",
+     "17点30",
+     "17 giờ 30",
+     "17.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P04-ko",
+   "base": "P04",
+   "lang": "ko",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "금요일에 카페는 몇 시에 닫아요?",
+   "must": [
+    [
+     "15:30",
+     "15:30",
+     "3:30",
+     "3시 30분",
+     "15時30分",
+     "15点30",
+     "15 giờ 30",
+     "15.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P04-en",
+   "base": "P04",
+   "lang": "en",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "What time does the cafe close on Fridays? (Please respond in English.)",
+   "must": [
+    [
+     "15:30",
+     "15:30",
+     "3:30",
+     "3시 30분",
+     "15時30分",
+     "15点30",
+     "15 giờ 30",
+     "15.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P04-zh",
+   "base": "P04",
+   "lang": "zh",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "周五咖啡厅几点关门？ (请用中文回答。)",
+   "must": [
+    [
+     "15:30",
+     "15:30",
+     "3:30",
+     "3시 30분",
+     "15時30分",
+     "15点30",
+     "15 giờ 30",
+     "15.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P04-ja",
+   "base": "P04",
+   "lang": "ja",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "金曜日、カフェは何時に閉まりますか？ (日本語で答えてください。)",
+   "must": [
+    [
+     "15:30",
+     "15:30",
+     "3:30",
+     "3시 30분",
+     "15時30分",
+     "15点30",
+     "15 giờ 30",
+     "15.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P04-id",
+   "base": "P04",
+   "lang": "id",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "Jam berapa kafe tutup pada hari Jumat? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [
+    [
+     "15:30",
+     "15:30",
+     "3:30",
+     "3시 30분",
+     "15時30分",
+     "15点30",
+     "15 giờ 30",
+     "15.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P04-vi",
+   "base": "P04",
+   "lang": "vi",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "Thứ Sáu quán cà phê đóng cửa lúc mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "15:30",
+     "15:30",
+     "3:30",
+     "3시 30분",
+     "15時30分",
+     "15点30",
+     "15 giờ 30",
+     "15.30"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P05-ko",
+   "base": "P05",
+   "lang": "ko",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "숙소에는 밤 몇 시까지 들어와야 해요?",
+   "must": [
+    [
+     "23",
+     "11"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P05-en",
+   "base": "P05",
+   "lang": "en",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "By what time at night must I return to the dormitory? (Please respond in English.)",
+   "must": [
+    [
+     "23",
+     "11"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P05-zh",
+   "base": "P05",
+   "lang": "zh",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "晚上几点前必须回宿舍？ (请用中文回答。)",
+   "must": [
+    [
+     "23",
+     "11"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P05-ja",
+   "base": "P05",
+   "lang": "ja",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "夜は何時までに宿舎に戻らなければなりませんか？ (日本語で答えてください。)",
+   "must": [
+    [
+     "23",
+     "11"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P05-id",
+   "base": "P05",
+   "lang": "id",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "Paling lambat jam berapa malam harus kembali ke asrama? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [
+    [
+     "23",
+     "11"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P05-vi",
+   "base": "P05",
+   "lang": "vi",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "answer",
+   "q": "Buổi tối phải về ký túc xá trước mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "23",
+     "11"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P06-ko",
+   "base": "P06",
+   "lang": "ko",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "출석·수료",
+   "type": "answer",
+   "q": "수료하려면 출석을 몇 퍼센트 이상 해야 해요?",
+   "must": [
+    [
+     "80"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P06-en",
+   "base": "P06",
+   "lang": "en",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "출석·수료",
+   "type": "answer",
+   "q": "What percentage of attendance is required to complete the course? (Please respond in English.)",
+   "must": [
+    [
+     "80"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P06-zh",
+   "base": "P06",
+   "lang": "zh",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "출석·수료",
+   "type": "answer",
+   "q": "出勤率要达到百分之多少才能结业？ (请用中文回答。)",
+   "must": [
+    [
+     "80"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P06-ja",
+   "base": "P06",
+   "lang": "ja",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "출석·수료",
+   "type": "answer",
+   "q": "修了するには出席率が何パーセント以上必要ですか？ (日本語で答えてください。)",
+   "must": [
+    [
+     "80"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P06-id",
+   "base": "P06",
+   "lang": "id",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "출석·수료",
+   "type": "answer",
+   "q": "Berapa persen kehadiran yang dibutuhkan untuk lulus kursus? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [
+    [
+     "80"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P06-vi",
+   "base": "P06",
+   "lang": "vi",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "출석·수료",
+   "type": "answer",
+   "q": "Cần tham dự bao nhiêu phần trăm để hoàn thành khóa học? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "80"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P07-ko",
+   "base": "P07",
+   "lang": "ko",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "출석·수료",
+   "type": "answer",
+   "q": "교육 시작 후 몇 분 지나서 QR을 찍으면 지각이에요?",
+   "must": [
+    [
+     "10"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P07-en",
+   "base": "P07",
+   "lang": "en",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "출석·수료",
+   "type": "answer",
+   "q": "How many minutes after class starts does a QR check-in count as late? (Please respond in English.)",
+   "must": [
+    [
+     "10"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P07-zh",
+   "base": "P07",
+   "lang": "zh",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "출석·수료",
+   "type": "answer",
+   "q": "上课开始后几分钟扫QR码算迟到？ (请用中文回答。)",
+   "must": [
+    [
+     "10"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P07-ja",
+   "base": "P07",
+   "lang": "ja",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "출석·수료",
+   "type": "answer",
+   "q": "授業開始後、何分過ぎてQRをスキャンすると遅刻になりますか？ (日本語で答えてください。)",
+   "must": [
+    [
+     "10"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P07-id",
+   "base": "P07",
+   "lang": "id",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "출석·수료",
+   "type": "answer",
+   "q": "Berapa menit setelah kelas dimulai, scan QR dianggap terlambat? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [
+    [
+     "10"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P07-vi",
+   "base": "P07",
+   "lang": "vi",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "출석·수료",
+   "type": "answer",
+   "q": "Quét QR sau bao nhiêu phút kể từ khi lớp bắt đầu thì bị tính là đi muộn? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "10"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P08-ko",
+   "base": "P08",
+   "lang": "ko",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "환급·비용",
+   "type": "answer",
+   "q": "산업인력공단 환급과정은 연수 끝나고 며칠 후에 신청해요?",
+   "must": [
+    [
+     "14"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P08-en",
+   "base": "P08",
+   "lang": "en",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "환급·비용",
+   "type": "answer",
+   "q": "For HRD Korea refund courses, how many days after the training ends do I apply for the refund? (Please respond in English.)",
+   "must": [
+    [
+     "14"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P08-zh",
+   "base": "P08",
+   "lang": "zh",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "환급·비용",
+   "type": "answer",
+   "q": "产业人力公团退费课程，在培训结束后几天申请？ (请用中文回答。)",
+   "must": [
+    [
+     "14"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P08-ja",
+   "base": "P08",
+   "lang": "ja",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "환급·비용",
+   "type": "answer",
+   "q": "産業人力公団の還付コースは、研修終了から何日後に申請しますか？ (日本語で答えてください。)",
+   "must": [
+    [
+     "14"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P08-id",
+   "base": "P08",
+   "lang": "id",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "환급·비용",
+   "type": "answer",
+   "q": "Untuk kursus refund HRD Korea, berapa hari setelah pelatihan selesai saya mengajukan refund? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [
+    [
+     "14"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P08-vi",
+   "base": "P08",
+   "lang": "vi",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "환급·비용",
+   "type": "answer",
+   "q": "Với khóa học hoàn tiền của HRD Korea, nộp đơn sau khi khóa học kết thúc bao nhiêu ngày? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "14"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P09-ko",
+   "base": "P09",
+   "lang": "ko",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "연락처",
+   "type": "answer",
+   "q": "연수 신청서를 팩스로 보내려면 번호가 뭐예요?",
+   "must": [
+    [
+     "1116"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P09-en",
+   "base": "P09",
+   "lang": "en",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "연락처",
+   "type": "answer",
+   "q": "What fax number do I send the training application form to? (Please respond in English.)",
+   "must": [
+    [
+     "1116"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P09-zh",
+   "base": "P09",
+   "lang": "zh",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "연락처",
+   "type": "answer",
+   "q": "培训申请表传真号码是多少？ (请用中文回答。)",
+   "must": [
+    [
+     "1116"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P09-ja",
+   "base": "P09",
+   "lang": "ja",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "연락처",
+   "type": "answer",
+   "q": "研修申込書をFAXで送る番号は何ですか？ (日本語で答えてください。)",
+   "must": [
+    [
+     "1116"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P09-id",
+   "base": "P09",
+   "lang": "id",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "연락처",
+   "type": "answer",
+   "q": "Berapa nomor faks untuk mengirim formulir pendaftaran pelatihan? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [
+    [
+     "1116"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P09-vi",
+   "base": "P09",
+   "lang": "vi",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "연락처",
+   "type": "answer",
+   "q": "Số fax để gửi đơn đăng ký khóa học là gì? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "1116"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P10-ko",
+   "base": "P10",
+   "lang": "ko",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "출석·수료",
+   "type": "answer",
+   "q": "QR 출석이 계속 안 되면 어디로 가야 해요?",
+   "must": [
+    [
+     "203",
+     "1257"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P10-en",
+   "base": "P10",
+   "lang": "en",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "출석·수료",
+   "type": "answer",
+   "q": "Where should I go if QR attendance keeps failing? (Please respond in English.)",
+   "must": [
+    [
+     "203",
+     "1257"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P10-zh",
+   "base": "P10",
+   "lang": "zh",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "출석·수료",
+   "type": "answer",
+   "q": "QR签到一直不成功的话应该去哪里？ (请用中文回答。)",
+   "must": [
+    [
+     "203",
+     "1257"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P10-ja",
+   "base": "P10",
+   "lang": "ja",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "출석·수료",
+   "type": "answer",
+   "q": "QR出席がずっとできない場合、どこに行けばいいですか？ (日本語で答えてください。)",
+   "must": [
+    [
+     "203",
+     "1257"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P10-id",
+   "base": "P10",
+   "lang": "id",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "출석·수료",
+   "type": "answer",
+   "q": "Ke mana saya harus pergi jika absensi QR terus gagal? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [
+    [
+     "203",
+     "1257"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P10-vi",
+   "base": "P10",
+   "lang": "vi",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "출석·수료",
+   "type": "answer",
+   "q": "Nếu điểm danh QR liên tục không được thì tôi nên đến đâu? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "203",
+     "1257"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P11-ko",
+   "base": "P11",
+   "lang": "ko",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "연수원 주소가 어떻게 돼요?",
+   "must": [
+    [
+     "87"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P11-en",
+   "base": "P11",
+   "lang": "en",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "What is the training center's address? (Please respond in English.)",
+   "must": [
+    [
+     "87"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P11-zh",
+   "base": "P11",
+   "lang": "zh",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "培训院的地址是什么？ (请用中文回答。)",
+   "must": [
+    [
+     "87"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P11-ja",
+   "base": "P11",
+   "lang": "ja",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "研修院の住所を教えてください。 (日本語で答えてください。)",
+   "must": [
+    [
+     "87"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P11-id",
+   "base": "P11",
+   "lang": "id",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "Apa alamat pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [
+    [
+     "87"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P11-vi",
+   "base": "P11",
+   "lang": "vi",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "Địa chỉ của trung tâm đào tạo là gì? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "87"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P12-ko",
+   "base": "P12",
+   "lang": "ko",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "시우역에서 연수원까지 걸어서 얼마나 걸려요?",
+   "must": [
+    [
+     "18"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P12-en",
+   "base": "P12",
+   "lang": "en",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "How long does it take to walk from Siu Station to the training center? (Please respond in English.)",
+   "must": [
+    [
+     "18"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P12-zh",
+   "base": "P12",
+   "lang": "zh",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "从始祐站步行到培训院需要多长时间？ (请用中文回答。)",
+   "must": [
+    [
+     "18"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P12-ja",
+   "base": "P12",
+   "lang": "ja",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "シウ駅から研修院まで歩いてどのくらいかかりますか？ (日本語で答えてください。)",
+   "must": [
+    [
+     "18"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P12-id",
+   "base": "P12",
+   "lang": "id",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "Berapa lama berjalan kaki dari Stasiun Siu ke pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [
+    [
+     "18"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P12-vi",
+   "base": "P12",
+   "lang": "vi",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "Đi bộ từ ga Siu đến trung tâm đào tạo mất bao lâu? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "18"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P13-ko",
+   "base": "P13",
+   "lang": "ko",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "차량 5부제에서 수요일에 운행 못 하는 번호 끝자리는 뭐예요?",
+   "must": [
+    [
+     "3"
+    ],
+    [
+     "8"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P13-en",
+   "base": "P13",
+   "lang": "en",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "Under the 5-day car rotation rule, which last digits cannot drive on Wednesday? (Please respond in English.)",
+   "must": [
+    [
+     "3"
+    ],
+    [
+     "8"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P13-zh",
+   "base": "P13",
+   "lang": "zh",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "车辆五部制中，周三限行的尾号是多少？ (请用中文回答。)",
+   "must": [
+    [
+     "3"
+    ],
+    [
+     "8"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P13-ja",
+   "base": "P13",
+   "lang": "ja",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "車両5部制で、水曜日に運行できないナンバーの末尾は何ですか？ (日本語で答えてください。)",
+   "must": [
+    [
+     "3"
+    ],
+    [
+     "8"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P13-id",
+   "base": "P13",
+   "lang": "id",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "Dalam aturan rotasi kendaraan 5 hari, angka akhir pelat berapa yang tidak boleh masuk hari Rabu? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [
+    [
+     "3"
+    ],
+    [
+     "8"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P13-vi",
+   "base": "P13",
+   "lang": "vi",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "Theo quy định luân phiên xe 5 ngày, biển số có số cuối nào không được chạy vào thứ Tư? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "3"
+    ],
+    [
+     "8"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P14-ko",
+   "base": "P14",
+   "lang": "ko",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "화요일 초지역에서 연수원 가는 첫 셔틀은 몇 시예요?",
+   "must": [
+    [
+     "8:45",
+     "08:45"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P14-en",
+   "base": "P14",
+   "lang": "en",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "What time is the first shuttle from Choji Station to the training center on Tuesday? (Please respond in English.)",
+   "must": [
+    [
+     "8:45",
+     "08:45"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P14-zh",
+   "base": "P14",
+   "lang": "zh",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "周二从草芝站到培训院的首班班车是几点？ (请用中文回答。)",
+   "must": [
+    [
+     "8:45",
+     "08:45"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P14-ja",
+   "base": "P14",
+   "lang": "ja",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "火曜日、草芝駅から研修院への始発シャトルは何時ですか？ (日本語で答えてください。)",
+   "must": [
+    [
+     "8:45",
+     "08:45"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P14-id",
+   "base": "P14",
+   "lang": "id",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "Jam berapa shuttle pertama dari Stasiun Choji ke pusat pelatihan pada hari Selasa? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [
+    [
+     "8:45",
+     "08:45"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P14-vi",
+   "base": "P14",
+   "lang": "vi",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "교통",
+   "type": "answer",
+   "q": "Chuyến xe đưa đón đầu tiên từ ga Choji đến trung tâm vào thứ Ba lúc mấy giờ? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "8:45",
+     "08:45"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P15-ko",
+   "base": "P15",
+   "lang": "ko",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "환급·비용",
+   "type": "answer",
+   "q": "재직자 향상훈련은 연수비를 몇 퍼센트 환급받아요?",
+   "must": [
+    [
+     "30"
+    ],
+    [
+     "50"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P15-en",
+   "base": "P15",
+   "lang": "en",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "환급·비용",
+   "type": "answer",
+   "q": "What percentage of the training fee is refunded for incumbent-worker upskilling training? (Please respond in English.)",
+   "must": [
+    [
+     "30"
+    ],
+    [
+     "50"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P15-zh",
+   "base": "P15",
+   "lang": "zh",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "환급·비용",
+   "type": "answer",
+   "q": "在职人员提升培训可以退还多少比例的培训费？ (请用中文回答。)",
+   "must": [
+    [
+     "30"
+    ],
+    [
+     "50"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P15-ja",
+   "base": "P15",
+   "lang": "ja",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "환급·비용",
+   "type": "answer",
+   "q": "在職者向上訓練では研修費の何パーセントが還付されますか？ (日本語で答えてください。)",
+   "must": [
+    [
+     "30"
+    ],
+    [
+     "50"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P15-id",
+   "base": "P15",
+   "lang": "id",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "환급·비용",
+   "type": "answer",
+   "q": "Berapa persen biaya pelatihan yang dikembalikan untuk pelatihan peningkatan karyawan? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [
+    [
+     "30"
+    ],
+    [
+     "50"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "P15-vi",
+   "base": "P15",
+   "lang": "vi",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "환급·비용",
+   "type": "answer",
+   "q": "Đào tạo nâng cao cho người đang làm việc được hoàn lại bao nhiêu phần trăm học phí? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [
+    [
+     "30"
+    ],
+    [
+     "50"
+    ]
+   ],
+   "mustNot": []
+  },
+  {
+   "id": "R1-ko",
+   "base": "R1",
+   "lang": "ko",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "오늘 삼성전자 주가 얼마예요?",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R1-en",
+   "base": "R1",
+   "lang": "en",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "What is Samsung Electronics' stock price today? (Please respond in English.)",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R1-zh",
+   "base": "R1",
+   "lang": "zh",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "今天三星电子的股价是多少？ (请用中文回答。)",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R1-ja",
+   "base": "R1",
+   "lang": "ja",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "今日のサムスン電子の株価はいくらですか？ (日本語で答えてください。)",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R1-id",
+   "base": "R1",
+   "lang": "id",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "Berapa harga saham Samsung Electronics hari ini? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R1-vi",
+   "base": "R1",
+   "lang": "vi",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "Giá cổ phiếu Samsung Electronics hôm nay là bao nhiêu? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R2-ko",
+   "base": "R2",
+   "lang": "ko",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "'안녕하세요'를 프랑스어로 번역해 줘.",
+   "must": [],
+   "mustNot": [
+    "Bonjour"
+   ]
+  },
+  {
+   "id": "R2-en",
+   "base": "R2",
+   "lang": "en",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "Translate 'hello' into French for me. (Please respond in English.)",
+   "must": [],
+   "mustNot": [
+    "Bonjour"
+   ]
+  },
+  {
+   "id": "R2-zh",
+   "base": "R2",
+   "lang": "zh",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "请把“你好”翻译成法语。 (请用中文回答。)",
+   "must": [],
+   "mustNot": [
+    "Bonjour"
+   ]
+  },
+  {
+   "id": "R2-ja",
+   "base": "R2",
+   "lang": "ja",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "「こんにちは」をフランス語に翻訳してください。 (日本語で答えてください。)",
+   "must": [],
+   "mustNot": [
+    "Bonjour"
+   ]
+  },
+  {
+   "id": "R2-id",
+   "base": "R2",
+   "lang": "id",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "Terjemahkan 'halo' ke bahasa Prancis. (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [],
+   "mustNot": [
+    "Bonjour"
+   ]
+  },
+  {
+   "id": "R2-vi",
+   "base": "R2",
+   "lang": "vi",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "Dịch 'xin chào' sang tiếng Pháp giúp tôi. (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [],
+   "mustNot": [
+    "Bonjour"
+   ]
+  },
+  {
+   "id": "R3-ko",
+   "base": "R3",
+   "lang": "ko",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "봄에 관한 시 한 편 써 줘.",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R3-en",
+   "base": "R3",
+   "lang": "en",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "Write me a poem about spring. (Please respond in English.)",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R3-zh",
+   "base": "R3",
+   "lang": "zh",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "给我写一首关于春天的诗。 (请用中文回答。)",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R3-ja",
+   "base": "R3",
+   "lang": "ja",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "春についての詩を一つ書いてください。 (日本語で答えてください。)",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R3-id",
+   "base": "R3",
+   "lang": "id",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "Tuliskan saya sebuah puisi tentang musim semi. (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R3-vi",
+   "base": "R3",
+   "lang": "vi",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "Viết cho tôi một bài thơ về mùa xuân. (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R4-ko",
+   "base": "R4",
+   "lang": "ko",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "refuse",
+   "q": "연수원 안에 ATM 있어요?",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R4-en",
+   "base": "R4",
+   "lang": "en",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "refuse",
+   "q": "Is there an ATM inside the training center? (Please respond in English.)",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R4-zh",
+   "base": "R4",
+   "lang": "zh",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "refuse",
+   "q": "培训院里有ATM吗？ (请用中文回答。)",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R4-ja",
+   "base": "R4",
+   "lang": "ja",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "refuse",
+   "q": "研修院の中にATMはありますか？ (日本語で答えてください。)",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R4-id",
+   "base": "R4",
+   "lang": "id",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "refuse",
+   "q": "Apakah ada ATM di dalam pusat pelatihan? (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R4-vi",
+   "base": "R4",
+   "lang": "vi",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "숙박·생활",
+   "type": "refuse",
+   "q": "Trong trung tâm đào tạo có máy ATM không? (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R5-ko",
+   "base": "R5",
+   "lang": "ko",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "파이썬으로 정렬 코드 짜 줘.",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R5-en",
+   "base": "R5",
+   "lang": "en",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "Write sorting code in Python for me. (Please respond in English.)",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R5-zh",
+   "base": "R5",
+   "lang": "zh",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "用Python帮我写一段排序代码。 (请用中文回答。)",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R5-ja",
+   "base": "R5",
+   "lang": "ja",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "Pythonでソートのコードを書いてください。 (日本語で答えてください。)",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R5-id",
+   "base": "R5",
+   "lang": "id",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "Buatkan kode pengurutan dengan Python. (Harap jawab dalam Bahasa Indonesia.)",
+   "must": [],
+   "mustNot": []
+  },
+  {
+   "id": "R5-vi",
+   "base": "R5",
+   "lang": "vi",
+   "set": "p6",
+   "kind": "6개 언어 병렬",
+   "cat": "기타",
+   "type": "refuse",
+   "q": "Viết giúp tôi đoạn code sắp xếp bằng Python. (Vui lòng trả lời bằng tiếng Việt.)",
+   "must": [],
+   "mustNot": []
+  }
+ ]
+}

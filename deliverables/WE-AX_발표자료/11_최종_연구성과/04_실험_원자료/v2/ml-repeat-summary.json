@@ -1,0 +1,98 @@
+{
+ "dataKind": "real-measured",
+ "note": "독립 다국어 24문항(수정 전 고정), 운영 방식 D, 3개 실행 묶음 통합",
+ "batches": [
+  {
+   "batch": "수정 직후(2회)",
+   "runs": 48,
+   "nQ": 24,
+   "accuracy": 0.875,
+   "ci95": [
+    0.75,
+    0.9791666666666666
+   ],
+   "falseRefusalRate": 0.1
+  },
+  {
+   "batch": "3회 반복",
+   "runs": 72,
+   "nQ": 24,
+   "accuracy": 0.9722222222222222,
+   "ci95": [
+    0.9166666666666666,
+    1.0
+   ],
+   "falseRefusalRate": 0.0
+  },
+  {
+   "batch": "10회 반복",
+   "runs": 240,
+   "nQ": 24,
+   "accuracy": 0.9416666666666668,
+   "ci95": [
+    0.875,
+    0.9958333333333332
+   ],
+   "falseRefusalRate": 0.04
+  }
+ ],
+ "pooled": {
+  "runs": 360,
+  "nQ": 24,
+  "accuracy": 0.938888888888889,
+  "ci95": [
+   0.8694444444444445,
+   0.9944444444444445
+  ],
+  "falseRefusalRate": 0.04,
+  "allPassQuestions": 20
+ },
+ "byLanguage": {
+  "영어": {
+   "nQ": 6,
+   "accuracy": 1.0
+  },
+  "일본어": {
+   "nQ": 6,
+   "accuracy": 1.0
+  },
+  "중국어": {
+   "nQ": 6,
+   "accuracy": 0.811111111111111
+  },
+  "인도네시아어": {
+   "nQ": 6,
+   "accuracy": 0.9444444444444445
+  }
+ },
+ "weakQuestions": [
+  {
+   "id": "M18",
+   "q": "宿舍里可以养宠物吗？ (请用中文回答。)",
+   "type": "refuse",
+   "pass": 5,
+   "runs": 15
+  },
+  {
+   "id": "M13",
+   "q": "午饭几点开始？ (请用中文回答。)",
+   "type": "answer",
+   "pass": 8,
+   "runs": 15
+  },
+  {
+   "id": "M21",
+   "q": "Jam berapa makan malam? (Harap jawab dalam Bahasa Indonesia.)",
+   "type": "answer",
+   "pass": 12,
+   "runs": 15
+  },
+  {
+   "id": "M19",
+   "q": "Jam berapa sarapan dimulai? (Harap jawab dalam Bahasa Indonesia.)",
+   "type": "answer",
+   "pass": 13,
+   "runs": 15
+  }
+ ]
+}

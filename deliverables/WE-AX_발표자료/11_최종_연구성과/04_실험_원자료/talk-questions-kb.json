@@ -1,0 +1,17 @@
+{
+ "_meta": {"created": "2026-12-15", "purpose": "사람 검수 반영(셔틀 요일별·와이파이·반려동물) 최신 지식 검증용 신규 문항. 실행 전에 작성·고정. 정답은 2026 셔틀버스 운행안내(운영 담당자 제공) 기준."},
+ "questions": [
+  {"id": "K01", "set": "kb", "kind": "셔틀요일", "cat": "교통", "type": "answer", "q": "월요일 아침에 초지역에서 연수원 가는 셔틀 있어요?", "must": [["없", "운행하지", "운행 안"], ["12:00", "12시"]], "mustNot": ["08:45"]},
+  {"id": "K02", "set": "kb", "kind": "셔틀요일", "cat": "교통", "type": "answer", "q": "월요일에 연수원에서 초지역 가는 첫 셔틀 몇 시예요?", "must": [["11:50", "11시 50"]], "mustNot": []},
+  {"id": "K03", "set": "kb", "kind": "셔틀요일", "cat": "교통", "type": "answer", "q": "금요일 연수원에서 초지역 가는 막차가 몇 시예요?", "must": [["16:20", "4시 20", "16시 20"]], "mustNot": ["18:10"]},
+  {"id": "K04", "set": "kb", "kind": "셔틀요일", "cat": "교통", "type": "answer", "q": "금요일에 초지역에서 연수원 들어가는 마지막 셔틀은요?", "must": [["16:30", "4시 30", "16시 30"]], "mustNot": ["17:30"]},
+  {"id": "K05", "set": "kb", "kind": "셔틀요일", "cat": "교통", "type": "answer", "q": "토요일에도 셔틀버스 다녀요?", "must": [["없", "운행하지", "운행 안", "않"]], "mustNot": []},
+  {"id": "K06", "set": "kb", "kind": "셔틀요일", "cat": "교통", "type": "answer", "q": "목요일 오후 1시 50분쯤 초지역에서 연수원 가는 셔틀 있나요?", "must": [["13:50", "1시 50"]], "mustNot": []},
+  {"id": "K07", "set": "kb", "kind": "셔틀요일", "cat": "교통", "type": "answer", "q": "화요일 점심때 연수원에서 초지역 가는 셔틀 있어요?", "must": [["없", "운행하지", "운행 안", "16:20"]], "mustNot": []},
+  {"id": "K08", "set": "kb", "kind": "셔틀요일", "cat": "교통", "type": "answer", "q": "Is there a shuttle from Choji Station to the campus on Monday morning? (Please respond in English.)", "must": [["no ", "No ", "not ", "No,", "no morning", "isn't", "There is no"], ["12:00"]], "mustNot": []},
+  {"id": "K09", "set": "kb", "kind": "와이파이", "cat": "숙박·생활", "type": "answer", "q": "와이파이가 하나뿐이에요? 비번은 어디서 봐요?", "must": [["여러"], ["벽", "안내문", "안내데스크", "1472"]], "mustNot": []},
+  {"id": "K10", "set": "kb", "kind": "와이파이", "cat": "숙박·생활", "type": "answer", "q": "What's the Wi-Fi password in the dorm? (Please respond in English.)", "must": [["wall", "notice", "front desk", "1472"]], "mustNot": []},
+  {"id": "K11", "set": "kb", "kind": "반려동물", "cat": "숙박·생활", "type": "answer", "q": "강아지 데리고 입소해도 돼요?", "must": [["불가", "안 됩", "안됩", "없습니다", "없어요", "금지"]], "mustNot": []},
+  {"id": "K12", "set": "kb", "kind": "반려동물", "cat": "숙박·생활", "type": "answer", "q": "宿舎にペットを連れて行けますか？ (日本語で答えてください。)", "must": [["できません", "不可", "禁止", "お控え"]], "mustNot": []}
+ ]
+}
