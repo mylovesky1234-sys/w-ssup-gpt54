@@ -675,9 +675,8 @@ for i, (cno, ttl, col, keynum, cap) in enumerate(CASES):
         _, dpi = picture(rp, cx, py_, cw3, PH_H, name='CASE02-사진-안내로봇'); DPI['CASE02 안내로봇'] = dpi
         chip(cx + 1, py_ + 1, '제조AI 교육센터 안내로봇', NAVY, size=17, name='CASE02-사진설명')
     else:
-        box(cx, py_, cw3, PH_H, fill='#F7F2FF', line=PICK, lw=0.6, r=2, dash=True, name='CASE03-사진자리')
-        text(cx + 4, py_, cw3 - 8, PH_H, [[('사진 삽입 위치', {'font': F_XB, 'size': 22, 'color': PICK})], '실제 AI 업무자동화 연수 현장', '(강의 장면 · 실습 화면)'],
-             size=18, color=SUB, align='c', anchor='m', ls=1.1, name='CASE03-사진자리-안내')
+        _, dpi = picture(os.path.join(A, 'field-training.jpg'), cx, py_, cw3, PH_H, name='CASE03-사진-연수현장'); DPI['CASE03 연수 현장'] = dpi
+        chip(cx + 1, py_ + 1, 'AI 업무자동화 연수 현장', NAVY, size=17, name='CASE03-사진설명')
     text(cx, py_ + PH_H + 1, cw3, 12, keynum, size=30, font=F_BLK, color=col, name=f'{cno}-핵심수치')
     text(cx, py_ + PH_H + 13, cw3, 9, cap, size=20, color=INK, ls=1.05, name=f'{cno}-설명')
 text(cx0 + 6, y + CASE_H - 11, cwid - 12, 10,

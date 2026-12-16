@@ -547,9 +547,8 @@ for i, (cno, ttl, col, key, cap, scope) in enumerate(CASES):
         picture(rp, px_, py_, pxw, PH6, name='CASE02-안내로봇')
         chip(px_ + 1, py_ + 1, '제조AI 교육센터 안내로봇', NAVY, size=10.5, name='CASE02-사진설명')
     else:
-        box(px_, py_, pxw, PH6, fill='#F7F2FF', line=PICK, lw=0.4, r=2, dash=True, name='CASE03-사진자리')
-        text(px_ + 3, py_, pxw - 6, PH6, [[('사진 삽입 위치', {'font': F_XB, 'size': 14, 'color': PICK})], 'AI 업무자동화 연수 현장'],
-             size=12, color=SUB, align='c', anchor='m', ls=1.2, name='CASE03-사진자리안내')
+        picture(os.path.join(A, 'field-training.jpg'), px_, py_, pxw, PH6, name='CASE03-연수현장')
+        chip(px_ + 1, py_ + 1, 'AI 업무자동화 연수 현장', NAVY, size=10.5, name='CASE03-사진설명')
     text(cx + 4, py_ + PH6 + 2.5, cw3 - 8, 10, key, size=18, font=F_BLK, color=col, name=f'{cno}-핵심')
     text(cx + 4, py_ + PH6 + 12.5, cw3 - 8, 7, cap, size=13, font=F_SEMI, name=f'{cno}-설명')
     text(cx + 4, py_ + PH6 + 19.5, cw3 - 8, 6, '※ ' + scope, size=11, color=SUB, name=f'{cno}-범위')
