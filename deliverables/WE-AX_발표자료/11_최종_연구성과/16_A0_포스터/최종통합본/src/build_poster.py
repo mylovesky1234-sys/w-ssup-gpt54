@@ -188,8 +188,8 @@ HH = 128
 box(0, 0, W, HH, fill=NAVY, name='머리글-배경')
 for i, col in enumerate((TALK, PICK, VIEW)):
     box(W / 3 * i, HH - 2.6, W / 3, 2.6, fill=col, name=f'머리글-색띠-{i}')
-text(M, 9, 560, 10, [[('2026 WE-AX CHALLENGE  연구성과 포스터', {'font': F_XB, 'color': GOLD}),
-                       ('   |   인하대학교 공학대학원 인공지능융합전공', {'color': '#C9D2EE'})]], size=22, name='머리글-행사·소속')
+text(M, 9, 560, 10, [[('Work·Education·AX Project', {'font': F_XB, 'color': GOLD}),
+                       ('   |   2026 연구성과 포스터', {'color': '#C9D2EE'})]], size=22, name='머리글-행사·소속')
 text(M, 21, 655, 62, ['생성형 AI 기반 교육·연수 통합지원 서비스',
                       [('「W-SSUP」', {'color': GOLD}), (' 개발 — 측정 기반 고도화', {})]],
      size=74, font=F_XB, color=WHITE, ls=1.0, name='머리글-연구제목')
@@ -197,14 +197,15 @@ box(M, 86, 655, 19, fill='#22305E', r=2, name='머리글-핵심메시지-배경'
 box(M, 86, 2.2, 19, fill=GOLD, name='머리글-핵심메시지-선')
 text(M + 7, 86, 645, 19, [[('고객의 목소리에서 시작된 AX', {'color': GOLD}), (', 측정하며 고친 현장 AI', {'color': WHITE})]],
      size=40, font=F_XB, anchor='m', name='머리글-핵심메시지')
-text(M, 110, 655, 13, [[('연구진 ', {}), ('박성수 · 최지훈', {'font': F_XB, 'color': WHITE}), ('   지도교수 ', {}),
-                        ('김도국', {'font': F_XB, 'color': WHITE})]], size=26, color='#C9D2EE', name='머리글-연구진')
-text(M + 330, 111, 330, 11, 'W-SSUP(왓썹) · 중소벤처기업연수원 AI 비서', size=22, color='#9FAEDB', align='r', name='머리글-서비스설명')
-# 로고 자리(공식 로고 파일 받으면 교체)
-for j, lg in enumerate(['인하대학교\n로고 자리', '앵커사업본부\n로고 자리']):
-    lx_ = 596 + j * 60
-    box(lx_, 22, 55, 24, fill=None, line='#9FAEDB', lw=0.6, r=2, dash=True, name=f'로고자리{j+1}')
-    text(lx_, 22, 55, 24, lg.split('\n'), size=17, color='#C9D2EE', align='c', anchor='m', ls=1.0, check=False, name=f'로고자리{j+1}-글')
+text(M, 110, 655, 13, [[('참여자 ', {}), ('박성수 · 최지훈', {'font': F_XB, 'color': WHITE}), (' (인하대학교 공학대학원 인공지능융합전공)', {'size': 21}),
+                        ('   지도교수 ', {}), ('김도국', {'font': F_XB, 'color': WHITE})]], size=26, color='#C9D2EE', name='머리글-참여자')
+# 공식 로고(WE-AX 포스터 템플릿 제공 파일) — 남색 배경에서 보이도록 흰 판 위에 배치
+box(585, 9, 126, 73, fill=WHITE, r=3, name='로고-배경')
+from PIL import Image as _I
+for j, (fn, lw_, ly0) in enumerate([('logo_inha_aicenter.png', 110, 12.5), ('logo_inha_anchor.png', 110, 46)]):
+    iw, ih = _I.open(os.path.join(A, fn)).size
+    SH.add_picture(os.path.join(A, fn), Mm(585 + (126 - lw_) / 2), Mm(ly0), Mm(lw_), Mm(lw_ * ih / iw)).name = f'로고{j+1}'
+box(593, 44, 110, 0.4, fill=LINE, name='로고-구분선')
 # QR
 QX, QW = W - M - 100, 100
 box(QX, 9, QW, 116, fill=WHITE, r=3, name='QR-카드')
@@ -341,103 +342,126 @@ y += RA_H + 5
 MB_TOP = y
 MB_H = 212
 card(M, y, CW, MB_H, 'Ⅱ-분석구현-카드')
-yy = subhead(M + 6, y + 5, CW - 12, '분석·구현 방법', note='시스템 구조와 핵심 알고리즘')
-# 시스템 구조(레인)
-ay = yy + 1; AH = 84
-ux, uw = M + 6, 92
-box(ux, ay, uw, AH, fill=NAVY, r=3, name='구조-사용자-배경')
-text(ux + 4, ay + 5, uw - 8, AH - 10, [[('사용자', {'size': 28, 'font': F_XB, 'color': GOLD})],
-                                      '연수생', 'PC·휴대폰 웹', '6개 언어', '음성 입력(STT)'],
-     size=22, color=WHITE, ls=1.12, align='c', anchor='m', name='구조-사용자')
-adx_w = 96; adx = M + CW - 6 - adx_w
-box(adx, ay, adx_w, AH, fill='#3A4560', r=3, name='구조-관리자-배경')
-text(adx + 4, ay + 5, adx_w - 8, AH - 10, [[('관리자·운영', {'size': 28, 'font': F_XB, 'color': GOLD})],
-                                          '운영 대시보드', '미해결 질문 수집', '위험신고 상태관리', '개인정보 마스킹'],
-     size=22, color=WHITE, ls=1.12, align='c', anchor='m', name='구조-관리자')
-lx0 = ux + uw + 9; lx1 = adx - 9
+yy = subhead(M + 6, y + 5, CW - 12, '분석·구현 방법')
+# 시스템 구조 — 논문 Figure 1 형식(사용자 → 서비스 모듈 ← 지식베이스, 아래 공통 계층), 내용은 최종 운영 버전
+ay = yy + 1; AH = 76
+ARW = '#B7C6EA'
+def icon_user(cx, cy, r, name):
+    shape(MSO_SHAPE.OVAL, cx - r, cy - r, 2 * r, 2 * r, NAVY, name=name + '-원')
+    shape(MSO_SHAPE.OVAL, cx - r * 0.28, cy - r * 0.52, r * 0.56, r * 0.56, WHITE, name=name + '-머리')
+    shape(MSO_SHAPE.ROUND_2_SAME_RECTANGLE, cx - r * 0.5, cy + r * 0.1, r * 1.0, r * 0.45, WHITE, name=name + '-몸')
+def icon_db(cx, cy, r, name):
+    shape(MSO_SHAPE.OVAL, cx - r, cy - r, 2 * r, 2 * r, NAVY, name=name + '-원')
+    c = shape(MSO_SHAPE.CAN, cx - r * 0.42, cy - r * 0.55, r * 0.84, r * 1.1, WHITE, name=name + '-원통')
+def side(x, w, title, lines, icon, nm):
+    icon(x + w / 2, ay + 14, 12, nm + '-아이콘')
+    text(x, ay + 28, w, 12, title, size=26, font=F_XB, color=NAVY, align='c', anchor='m', ls=1.0, check=False, name=nm + '-제목')
+    box(x, ay + 42, w, AH - 42, fill='#EDF0F6', r=2, name=nm + '-설명배경')
+    text(x + 2, ay + 42, w - 4, AH - 42, lines, size=19, color=INK, align='c', anchor='m', ls=1.0, name=nm + '-설명')
+ux, uw = M + 6, 86
+side(ux, uw, '사용자', ['연수생', 'PC·휴대폰 웹', '6개 언어', '음성 입력'], icon_user, '구조-사용자')
+kbw = 92; kbx = M + CW - 6 - kbw
+side(kbx, kbw, '지식베이스', ['안내 지식 11개 분야', '안내 카드 42종', '2026 과정 223개', '건물 8곳 경로'], icon_db, '구조-지식베이스')
+lx0 = ux + uw + 12; lx1 = kbx - 12
+shape(MSO_SHAPE.RIGHT_ARROW, ux + uw + 2, ay + 36, 8, 8, ARW, name='구조-화살표-사용자')
+shape(MSO_SHAPE.LEFT_ARROW, lx1 + 2, ay + 36, 8, 8, ARW, name='구조-화살표-지식베이스')
 lg = 6; lw3 = (lx1 - lx0 - 2 * lg) / 3
-SCREENS = {'TALK': ('screen_talk_mobile_crop.png', '답변 + 참고 자료 표시'), 'PICK': ('screen_pick_mobile_crop.png', '추천 + 점수 산출 근거'),
-           'VIEW': ('screen_view_mobile_crop.png', '정문 기준 단계별 길찾기')}
-LANES = [('TALK', '질의응답', TALK, TALK_LT, '분야 분류\n→ 선별 지식 답변\n→ 필요 시 재확인', '안내 지식 11개 분야\n안내 카드 42종'),
-         ('PICK', '과정 추천', PICK, PICK_LT, '자연어 조건 추출\n→ R3 하이브리드\n점수 계산', '2026 연간과정 223개\n직무 태그 14종'),
-         ('VIEW', '시설 안내·신고', VIEW, VIEW_LT, '고정 경로 길찾기\n+ 사진 유형 분류\n(멀티모달 LLM)', '건물 8곳 경로\n신고 유형 6개')]
-for i, (k, t, col, lt, ai, data) in enumerate(LANES):
+SCREENS = {'TALK': ('screen_talk_mobile_crop.png', '답변 + 참고 자료'), 'PICK': ('screen_pick_mobile_crop.png', '추천 + 점수 근거'),
+           'VIEW': ('screen_view_mobile_crop.png', '단계별 길찾기')}
+LANES = [('TALK', '질의응답', TALK, TALK_LT, '분야 분류\n→ 선별 지식 답변\n→ 필요 시 재확인'),
+         ('PICK', '과정 추천', PICK, PICK_LT, '자연어 조건 추출\n→ R3 하이브리드\n점수 계산'),
+         ('VIEW', '시설 안내·신고', VIEW, VIEW_LT, '고정 경로 길찾기\n+ 사진 유형 분류\n(멀티모달 LLM)')]
+for i, (k, t, col, lt, ai) in enumerate(LANES):
     lx = lx0 + i * (lw3 + lg)
-    box(lx, ay, lw3, 13, fill=col, r=2, name=f'구조-{k}-서비스배경')
-    text(lx, ay, lw3, 13, [[(k + ' ', {'font': F_BLK}), (t, {'font': F_SEMI, 'size': 24})]], size=28, color=WHITE, align='c', anchor='m', check=False, name=f'구조-{k}-서비스')
-    SCH = AH - 15; SCW = SCH * 1170 / 1585
-    sx_ = lx + lw3 - SCW
-    box(sx_ - 0.6, ay + 14.4, SCW + 1.2, SCH + 1.2, fill='#1D2333', r=2.2, name=f'구조-{k}-화면테두리')
-    picture(os.path.join(A, SCREENS[k][0]), sx_, ay + 15, SCW, SCH, name=f'구조-{k}-실제화면')
-    lw_in = lw3 - SCW - 3
-    box(lx, ay + 15, lw_in, 30, fill=lt, r=2, name=f'구조-{k}-AI배경')
-    text(lx + 2, ay + 15, lw_in - 4, 30, ai.split('\n'), size=21, font=F_SEMI, align='c', anchor='m', ls=1.05, name=f'구조-{k}-AI')
-    text(lx + 1, ay + 47, lw_in - 2, 16, data.split('\n'), size=19, color=SUB, align='c', anchor='m', ls=1.05, name=f'구조-{k}-데이터')
-    text(lx + 1, ay + 62, lw_in - 2, 18, [[('실제 화면 ▶', {'font': F_XB, 'color': col})], SCREENS[k][1]], size=19, align='c', anchor='m', ls=1.05, name=f'구조-{k}-화면설명')
-# 층 이름(레인 왼쪽 세로 라벨 대신 가운데 위 작은 표시)
-arrow(ux + uw + 0.8, ay + 7, lx0 - 0.8, ay + 7, color=NAVY, lw=1.0, name='구조-화살표-사용자')
-arrow(lx1 + 0.5, ay + 30, adx - 0.8, ay + 30, color=NAVY, lw=1.0, name='구조-화살표-관리자')
-text(lx0, ay + AH + 2, lx1 - lx0, 9, 'LLM(Claude Haiku 4.5)은 서버에서만 호출 · 분류·답변·사진 분석·조건 추출 공통 · 추천 점수 계산은 브라우저에서(AI 호출 없음)',
-     size=18, color=SUB, align='c', name='구조-공통기반')
+    box(lx, ay, lw3, AH, fill=WHITE, line='#C9D3EA', lw=0.5, r=3, name=f'구조-{k}-모듈')
+    box(lx + (lw3 - 74) / 2, ay - 4, 74, 11, fill=col, r=5.5, name=f'구조-{k}-서비스배경')
+    text(lx + (lw3 - 74) / 2, ay - 4, 74, 11, [[(k + ' ', {'font': F_BLK}), (t, {'font': F_SEMI, 'size': 22})]], size=26, color=WHITE, align='c', anchor='m', check=False, name=f'구조-{k}-서비스')
+    SCH = AH - 12; SCW = SCH * 1170 / 1585
+    sx_ = lx + lw3 - SCW - 2.5
+    box(sx_ - 0.6, ay + 8.4, SCW + 1.2, SCH + 1.2, fill='#1D2333', r=2.2, name=f'구조-{k}-화면테두리')
+    picture(os.path.join(A, SCREENS[k][0]), sx_, ay + 9, SCW, SCH, name=f'구조-{k}-실제화면')
+    lw_in = sx_ - lx - 4
+    box(lx + 2.5, ay + 10, lw_in, 34, fill=lt, r=2, name=f'구조-{k}-AI배경')
+    text(lx + 3.5, ay + 10, lw_in - 2, 34, ai.split('\n'), size=21, font=F_SEMI, align='c', anchor='m', ls=1.05, name=f'구조-{k}-AI')
+    text(lx + 2.5, ay + 50, lw_in, 22, [[('실제 화면 ▶', {'font': F_XB, 'color': col})], SCREENS[k][1]], size=19, align='c', anchor='m', ls=1.08, name=f'구조-{k}-화면설명')
+# 공통 계층(논문 Figure 1의 'LLM 연동 계층' 형식)
+by = ay + AH + 3; bh = 15
+box(M + 6, by, CW - 12, bh, fill=NAVY, r=2.5, name='구조-공통계층-배경')
+text(M + 10, by, 70, bh, '공통 계층', size=24, font=F_XB, color=GOLD, anchor='m', check=False, name='구조-공통계층-제목')
+bw1 = 392; bx1 = M + 80; bx2 = bx1 + bw1 + 4; bw2 = M + CW - 9 - bx2
+box(bx1, by + 2, bw1, bh - 4, fill=WHITE, r=1.8, name='구조-LLM연동-배경')
+text(bx1 + 3, by + 2, bw1 - 6, bh - 4, [[('LLM 연동  ', {'font': F_XB, 'color': NAVY}), ('Claude Haiku 4.5 서버 호출 · 분류·답변·사진 분석·조건 추출 · 추천 점수는 브라우저 계산', {})]],
+     size=18, anchor='m', name='구조-LLM연동')
+box(bx2, by + 2, bw2, bh - 4, fill=WHITE, r=1.8, name='구조-운영-배경')
+text(bx2 + 3, by + 2, bw2 - 6, bh - 4, [[('운영  ', {'font': F_XB, 'color': NAVY}), ('관리자 대시보드 · 미해결 질문 · 위험신고 상태관리 · 개인정보 마스킹', {})]],
+     size=18, anchor='m', name='구조-운영')
 
 # 세부 알고리즘 3개 패널
-my = ay + AH + 12; MH = MB_TOP + MB_H - 5 - my
+my = by + bh + 4; MH = MB_TOP + MB_H - 5 - my; print("ARCH my-MB_TOP", my - MB_TOP, "MH", MH)
 tw_ = 318; pkw = 262; vw = CW - 12 - tw_ - pkw - 2 * 6
-# ─ TALK 분기 흐름도
+# ─ TALK 흐름(논문 Figure 2(b) 형식: 진한 단계 = LLM 호출)
 tx = M + 6
 box(tx, my, tw_, MH, fill=TALK_LT, r=3, name='TALK흐름-배경')
 text(tx + 5, my + 3, tw_ - 10, 12, [[('TALK ', {'font': F_BLK, 'color': TALK}), ('분기형 지식 선별 + 조건부 재확인', {})]], size=26, font=F_XB, name='TALK흐름-제목')
-def node(x, y, w, h, label, fill=WHITE, line=TALK, size=20, bold=False, color=INK, name=None, r=2):
-    box(x, y, w, h, fill=fill, line=line, lw=0.6, r=r, name=(name or label) + '-상자')
-    text(x + 1.5, y, w - 3, h, label.split('\n'), size=size, font=(F_XB if bold else F_SEMI), color=color, align='c', anchor='m', ls=1.0, name=(name or label) + '-글')
-fy = my + 17; nh = 16
-n1w = 50
-node(tx + 5, fy, n1w, nh, '질문', name='TALK흐름-질문')
-arrow(tx + 5 + n1w, fy + nh / 2, tx + 5 + n1w + 7, fy + nh / 2, color=TALK, name='TALK흐름-a1')
-node(tx + 5 + n1w + 7, fy, 100, nh, '분야 분류\n(11개 중 최대 2개)', name='TALK흐름-분류')
-arrow(tx + 5 + n1w + 107, fy + nh / 2, tx + 5 + n1w + 114, fy + nh / 2, color=TALK, name='TALK흐름-a2')
-w3 = tw_ - 10 - n1w - 114
-node(tx + 5 + n1w + 114, fy, w3, nh, '선별 지식으로\n답변 생성', name='TALK흐름-선별답변')
-dy = fy + nh + 6; dwid, dh = 112, 22
-dcx = tx + 5 + n1w + 114 + w3 / 2; dxx = dcx - dwid / 2
-arrow(dcx, fy + nh, dcx, dy, color=TALK, name='TALK흐름-a3')
-d = shape(MSO_SHAPE.DIAMOND, dxx, dy, dwid, dh, WHITE, name='TALK흐름-판단-도형'); d.line.color.rgb = C(TALK); d.line.width = Mm(0.6)
-text(dxx, dy, dwid, dh, '근거가 있나?', size=20, font=F_XB, color=TALK, align='c', anchor='m', check=False, name='TALK흐름-판단')
-yesx = tx + 5; yw = 100
-node(yesx, dy + 3, yw, 16, '답변 + 출처 표시', fill=TALK, line=TALK, color=WHITE, bold=True, name='TALK흐름-답변')
-arrow(dxx, dy + dh / 2, yesx + yw, dy + dh / 2, color=TALK, name='TALK흐름-a4')
-text(yesx + yw + 2, dy + dh / 2 - 8.5, 40, 8, '있음', size=18, font=F_XB, color=TALK, check=False, name='TALK흐름-있음')
-ry_ = dy + dh + 9
-text(dcx + 2.5, dy + dh + 0.5, 90, 8, '없음 [[근거없음]]', size=18, font=F_XB, color=RED, check=False, name='TALK흐름-없음1')
-node(dcx - 62, ry_, 124, 16, '전체 지식으로 1회 재확인', fill=GOLD_LT, line='#C99A16', bold=True, name='TALK흐름-재확인')
-arrow(dcx, dy + dh, dcx, ry_, color=RED, name='TALK흐름-a5')
-arrow(dcx - 62, ry_ + 2, yesx + yw - 6, dy + 19, color=TALK, name='TALK흐름-a6')
-text(yesx + yw + 4, dy + 19.5, 40, 8, '찾음', size=18, font=F_XB, color=TALK, check=False, name='TALK흐름-찾음')
-node(yesx, ry_, yw - 14, 16, '표준 안내 + 담당자', fill=WHITE, line=SUB, name='TALK흐름-표준안내')
-arrow(dcx - 62, ry_ + 11, yesx + yw - 14, ry_ + 11, color=SUB, name='TALK흐름-a7')
-text(yesx + yw - 12, ry_ + 2.5, 40, 8, '그래도 없음', size=17, font=F_SEMI, color=SUB, check=False, name='TALK흐름-없음2')
-text(tx + 5, ry_ + 18, tw_ - 10, 9, '※ 재확인은 근거가 없을 때만 실행 — 모든 질문이 거치는 단계가 아님', size=18, color=SUB, name='TALK흐름-주석')
+def chev(x, y, w, h, label, dark, first=False, nm=''):
+    kind = MSO_SHAPE.PENTAGON if first else MSO_SHAPE.CHEVRON
+    sh_ = SH.add_shape(kind, Mm(x), Mm(y), Mm(w), Mm(h))
+    sh_.adjustments[0] = 0.28 if not first else 0.28
+    sh_.fill.solid(); sh_.fill.fore_color.rgb = C(TALK if dark else WHITE)
+    sh_.line.color.rgb = C(TALK); sh_.line.width = Mm(0.5); sh_.shadow.inherit = False; _name(sh_, nm + '-도형')
+    text(x + (3 if first else 5), y, w - (8 if first else 10), h, label.split('\n'), size=19, font=F_XB, color=(WHITE if dark else TALK), align='c', anchor='m', ls=0.98, check=False, name=nm)
+fy = my + 28; nh = 17; x0 = tx + 5; avail = tw_ - 10; ov = 2.5
+ws = [48, 90, 92, avail - 48 - 90 - 92 + 3 * ov]
+labels = [('질문', False), ('① 분야 분류\n(11개 중 최대 2개)', True), ('② 선별 지식\n답변 생성', True), ('답변\n+ 출처', False)]
+xs = []; cx_ = x0
+for n_, (w_, (lb, dk)) in enumerate(zip(ws, labels)):
+    xs.append(cx_); chev(cx_, fy, w_, nh, lb, dk, first=(n_ == 0), nm=f'TALK흐름-단계{n_+1}'); cx_ += w_ - ov
+endx = xs[3] + ws[3] / 2
+# 범위 밖 점선(위)
+c1 = xs[1] + ws[1] / 2; ty_ = my + 22.5
+for (a, b, c_, d_) in [(c1, fy, c1, ty_), (c1, ty_, endx, ty_)]:
+    cn = SH.add_connector(MSO_CONNECTOR.STRAIGHT, Mm(a), Mm(b), Mm(c_), Mm(d_)); cn.line.color.rgb = C(SUB); cn.line.width = Mm(0.5)
+    from pptx.enum.dml import MSO_LINE; cn.line.dash_style = MSO_LINE.DASH; _name(cn, 'TALK흐름-범위밖선')
+a_ = arrow(endx, ty_, endx, fy, color=SUB, lw=0.5, name='TALK흐름-범위밖화살표')
+text(c1 + 3, ty_ - 7.5, 120, 7.5, '범위 밖 → 표준 안내(답변 생성 없음)', size=17, font=F_SEMI, color=SUB, check=False, name='TALK흐름-범위밖')
+# 근거 없음 → 재확인(아래)
+c2 = xs[2] + ws[2] / 2; ry_ = fy + nh + 11; rw = 118
+arrow(c2, fy + nh, c2, ry_, color=RED, lw=0.8, name='TALK흐름-근거없음화살표')
+text(c2 + 2, fy + nh + 1.5, 70, 8, '근거 없음', size=17, font=F_XB, color=RED, check=False, name='TALK흐름-근거없음')
+box(c2 - rw / 2, ry_, rw, 15, fill=GOLD_LT, line='#C99A16', lw=0.6, r=2, name='TALK흐름-재확인-상자')
+text(c2 - rw / 2, ry_, rw, 15, '③ 전체 지식으로 1회 재확인', size=19, font=F_XB, align='c', anchor='m', check=False, name='TALK흐름-재확인')
+arrow(c2 + rw / 2, ry_ + 7.5, endx, ry_ + 7.5, color=TALK, lw=0.8, name='TALK흐름-찾음선', head=False)
+arrow(endx, ry_ + 7.5, endx, fy + nh, color=TALK, lw=0.8, name='TALK흐름-찾음화살표')
+text(c2 + rw / 2 + 1, ry_ - 0.5, 30, 7.5, '찾음', size=17, font=F_XB, color=TALK, check=False, name='TALK흐름-찾음')
+arrow(c2 - rw / 2, ry_ + 7.5, x0 + 66, ry_ + 7.5, color=SUB, lw=0.6, name='TALK흐름-없음화살표')
+box(x0, ry_, 66, 15, fill=WHITE, line=SUB, lw=0.5, r=2, name='TALK흐름-표준안내-상자')
+text(x0, ry_, 66, 15, '표준 안내 + 담당자', size=18, font=F_SEMI, align='c', anchor='m', check=False, name='TALK흐름-표준안내')
+text(x0 + 67, ry_ - 7, 50, 7, '그래도 없음', size=16, color=SUB, check=False, name='TALK흐름-그래도없음')
+ly_ = ry_ + 18
+box(x0, ly_ + 1.5, 5, 5, fill=TALK, name='TALK흐름-범례1-칸'); text(x0 + 6.5, ly_, 70, 8, 'LLM 호출 단계', size=17, color=SUB, check=False, name='TALK흐름-범례1')
+box(x0 + 52, ly_ + 1.5, 5, 5, fill=WHITE, line=TALK, lw=0.4, name='TALK흐름-범례2-칸'); text(x0 + 58.5, ly_, 70, 8, 'LLM 없는 단계', size=17, color=SUB, check=False, name='TALK흐름-범례2')
+text(x0 + 105, ly_, tw_ - 115, 8, '※ 재확인은 근거가 없을 때만 실행', size=17, color=SUB, check=False, name='TALK흐름-주석')
 # ─ PICK R3
 kx = tx + tw_ + 6
 box(kx, my, pkw, MH, fill=PICK_LT, r=3, name='PICK구조-배경')
 text(kx + 5, my + 3, pkw - 10, 12, [[('PICK ', {'font': F_BLK, 'color': PICK}), ('R3 하이브리드 추천', {})]], size=26, font=F_XB, name='PICK구조-제목')
 comps = [('태그 (R1)', '업종·직무 태그 일치', '0.3'), ('이력 (R2)', '수강이력 유사도', '0.2'), ('텍스트 (BM25)', '자연어 요구 ↔ 과정 설명', '0.5')]
-cy0 = my + 17
+cy0 = my + 15
 for i, (t, dsc, wgt) in enumerate(comps):
-    cy = cy0 + i * 15
-    box(kx + 5, cy, 152, 14, fill=WHITE, r=2, name=f'PICK구조-요소{i+1}-상자')
-    text(kx + 8, cy, 146, 14, [[(t + '  ', {'font': F_XB, 'color': PICK}), (dsc, {'size': 18})]], size=20, anchor='m', name=f'PICK구조-요소{i+1}')
-    text(kx + 158, cy, 25, 14, '×' + wgt, size=22, font=F_XB, color=PICK, anchor='m', check=False, name=f'PICK구조-가중치{i+1}')
-    arrow(kx + 184, cy + 7, kx + 196, cy0 + 23, color=PICK, lw=0.7, name=f'PICK구조-a{i+1}')
-o = shape(MSO_SHAPE.OVAL, kx + 196, cy0 + 14, 18, 18, PICK, name='PICK구조-합-도형')
-text(kx + 196, cy0 + 14, 18, 18, 'Σ', size=30, font=F_BLK, color=WHITE, align='c', anchor='m', check=False, name='PICK구조-합')
-arrow(kx + 214, cy0 + 23, kx + 220, cy0 + 23, color=PICK, name='PICK구조-a4')
-text(kx + 220, cy0 + 9, pkw - 223, 28, ['상위', '5개', '추천'], size=20, font=F_XB, color=PICK, align='c', anchor='m', ls=0.95, check=False, name='PICK구조-결과')
-fy2 = cy0 + 45
-box(kx + 5, fy2, pkw - 10, 17, fill=WHITE, r=2, name='PICK구조-수식배경')
-text(kx + 5, fy2, pkw - 10, 17, [[('S = 0.3·S', {}), ('태그', {'size': 20}), (' + 0.2·S', {}), ('이력', {'size': 20}), (' + 0.5·S', {}), ('텍스트', {'size': 20})]],
+    cy = cy0 + i * 13.5
+    box(kx + 5, cy, 152, 13, fill=WHITE, r=2, name=f'PICK구조-요소{i+1}-상자')
+    text(kx + 8, cy, 146, 13, [[(t + '  ', {'font': F_XB, 'color': PICK}), (dsc, {'size': 18})]], size=20, anchor='m', name=f'PICK구조-요소{i+1}')
+    text(kx + 158, cy, 25, 13, '×' + wgt, size=22, font=F_XB, color=PICK, anchor='m', check=False, name=f'PICK구조-가중치{i+1}')
+    arrow(kx + 184, cy + 6.5, kx + 196, cy0 + 20, color=PICK, lw=0.7, name=f'PICK구조-a{i+1}')
+o = shape(MSO_SHAPE.OVAL, kx + 196, cy0 + 11, 18, 18, PICK, name='PICK구조-합-도형')
+text(kx + 196, cy0 + 11, 18, 18, 'Σ', size=30, font=F_BLK, color=WHITE, align='c', anchor='m', check=False, name='PICK구조-합')
+arrow(kx + 214, cy0 + 20, kx + 220, cy0 + 20, color=PICK, name='PICK구조-a4')
+text(kx + 220, cy0 + 6, pkw - 223, 28, ['상위', '5개', '추천'], size=20, font=F_XB, color=PICK, align='c', anchor='m', ls=0.95, check=False, name='PICK구조-결과')
+fy2 = cy0 + 41
+box(kx + 5, fy2, pkw - 10, 15, fill=WHITE, r=2, name='PICK구조-수식배경')
+text(kx + 5, fy2, pkw - 10, 15, [[('S = 0.3·S', {}), ('태그', {'size': 20}), (' + 0.2·S', {}), ('이력', {'size': 20}), (' + 0.5·S', {}), ('텍스트', {'size': 20})]],
      size=30, font=F_XB, color=PICK, align='c', anchor='m', check=False, name='PICK구조-수식')
-text(kx + 5, fy2 + 17.5, pkw - 10, 16, ['가중치: 개발 학습자 50명으로 결정 → 독립 30명으로 평가',
+text(kx + 5, fy2 + 15.5, pkw - 10, 16, ['가중치: 개발 학습자 50명으로 결정 → 독립 30명으로 평가',
                                      '이력이 없으면 태그·텍스트만 재정규화 · 요소별 점수 공개'],
      size=18, color=SUB, ls=1.0, space_after=0, name='PICK구조-주석')
 # ─ VIEW
@@ -446,11 +470,11 @@ box(vx, my, vw, MH, fill=VIEW_LT, r=3, name='VIEW구조-배경')
 text(vx + 5, my + 3, vw - 10, 12, [[('VIEW ', {'font': F_BLK, 'color': VIEW}), ('두 가지 기능', {})]], size=26, font=F_XB, name='VIEW구조-제목')
 for i, (t, chain) in enumerate([('길찾기', '건물 선택 → 정문 기준 고정 경로 → 지도·단계 안내'),
                                 ('사진 불편신고', '사진 → 멀티모달 LLM 유형 분류 → 확인·수정 → 담당자')]):
-    vy = my + 16 + i * 31
+    vy = my + 15 + i * 28
     text(vx + 5, vy, vw - 10, 10, t, size=24, font=F_XB, color=VIEW, check=False, name=f'VIEW구조-{t}-제목')
-    box(vx + 5, vy + 10.5, vw - 10, 18, fill=WHITE, r=1.5, name=f'VIEW구조-{t}-상자')
-    text(vx + 8, vy + 10.5, vw - 16, 18, chain, size=20, font=F_SEMI, anchor='m', ls=1.02, name=f'VIEW구조-{t}-흐름')
-text(vx + 5, my + 16 + 62 + 1, vw - 10, 16, ['건물 8곳 · 최단경로 탐색 아님', '유형 6개 · 사진은 저장 안 함'], size=17, color=SUB, ls=1.05, name='VIEW구조-주석')
+    box(vx + 5, vy + 10.5, vw - 10, 17, fill=WHITE, r=1.5, name=f'VIEW구조-{t}-상자')
+    text(vx + 8, vy + 10.5, vw - 16, 17, chain, size=20, font=F_SEMI, anchor='m', ls=1.02, name=f'VIEW구조-{t}-흐름')
+text(vx + 5, my + 72, vw - 10, 16, ['건물 8곳 · 최단경로 탐색 아님', '유형 6개 · 사진은 저장 안 함'], size=17, color=SUB, ls=1.05, name='VIEW구조-주석')
 y = MB_TOP + MB_H + 5
 
 # ═════════════════════════ Ⅲ. 연구 결과 ═════════════════════════
