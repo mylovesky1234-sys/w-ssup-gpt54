@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>W-SSUP A0 연구성과 포스터</title>
+<style>
+@font-face{font-family:P;src:url(fonts/Pretendard-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:P;src:url(fonts/Pretendard-Medium.woff2) format("woff2");font-weight:500}
+@font-face{font-family:P;src:url(fonts/Pretendard-SemiBold.woff2) format("woff2");font-weight:600}
+@font-face{font-family:P;src:url(fonts/Pretendard-Bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:P;src:url(fonts/Pretendard-ExtraBold.woff2) format("woff2");font-weight:800}
+@font-face{font-family:P;src:url(fonts/Pretendard-Black.woff2) format("woff2");font-weight:900}
+@page{size:841mm 1189mm;margin:0}
+:root{
+  --navy:#14214A;--navy2:#1E2F66;--ink:#1B2233;--sub:#5A6378;--line:#DDE2EE;--bg:#F3F5FA;
+  --talk:#2F6BFF;--talk-lt:#EAF0FF;--pick:#8B3DFF;--pick-lt:#F3EBFF;--view:#12A150;--view-lt:#E6F7EE;
+  --gold:#FFC94A;--red:#E0245E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:841mm;height:1189mm;background:var(--bg);color:var(--ink);font-family:P,sans-serif;font-size:6.2mm;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:841mm;height:1189mm;display:flex;flex-direction:column;overflow:hidden}
+b,strong{font-weight:700}
+.t{color:var(--talk)}.p{color:var(--pick)}.v{color:var(--view)}
+
+/* header */
+header{background:linear-gradient(120deg,#101A3D 0%,#1A2A5E 70%,#22357A 100%);color:#fff;padding:9mm 18mm 9mm;position:relative}
+header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3.2mm;background:linear-gradient(90deg,var(--talk) 0 33.3%,var(--pick) 33.3% 66.6%,var(--view) 66.6%)}
+.hrow{display:grid;grid-template-columns:262mm 1fr 92mm;gap:14mm;align-items:start}
+.pill{display:inline-block;border:.6mm solid rgba(255,255,255,.7);border-radius:20mm;padding:1.2mm 6mm;font-size:5.4mm;font-weight:700;letter-spacing:.5mm}
+.logo{font-size:40mm;font-weight:900;letter-spacing:-1.5mm;line-height:1;margin:5mm 0 2mm}
+.logo-sub{font-size:5.6mm;color:#B9C4E6}
+.slogan{font-size:10mm;font-weight:800;line-height:1.3;margin-top:4mm}
+.slogan span{color:var(--gold)}
+.title{font-size:15.5mm;font-weight:800;line-height:1.25;letter-spacing:-.3mm}
+.title em{font-style:normal;color:var(--gold)}
+.subtitle{font-size:8mm;font-weight:600;margin-top:4mm;color:#E1E7FA}
+.authors{font-size:6.6mm;margin-top:5mm;color:#C9D2EE}
+.authors b{color:#fff}
+.chips{display:flex;gap:4mm;margin-top:6mm;align-items:center;font-size:6.4mm;flex-wrap:wrap}
+.chip{border-radius:2.5mm;padding:1.2mm 4.5mm;font-weight:800;color:#fff}
+.chip.t{background:var(--talk)}.chip.p{background:var(--pick)}.chip.v{background:var(--view)}
+.chips .d{color:#D4DBF3;margin-right:3mm}
+.qr{background:#fff;border-radius:4mm;padding:4mm;text-align:center;color:var(--navy)}
+.qr img{width:100%;display:block}
+.qr div{font-size:5.6mm;font-weight:800;margin-top:2mm}
+.qr small{display:block;font-size:4.2mm;color:var(--view);font-weight:700}
+.affil{position:absolute;right:18mm;top:5mm;font-size:4.6mm;color:#B9C4E6}
+
+/* key numbers */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:6mm;padding:3mm 18mm 0}
+.kpi{background:#fff;border-radius:4mm;padding:4mm 6mm 4mm;border-top:2.2mm solid var(--c);box-shadow:0 .6mm 2mm rgba(20,33,74,.08)}
+.kpi .lb{font-size:5.2mm;font-weight:700;color:var(--c)}
+.kpi .num{font-size:15mm;font-weight:900;letter-spacing:-.6mm;line-height:1.1;margin:1mm 0}
+.kpi .num small{font-size:8mm;font-weight:800}
+.kpi .cd{font-size:5.3mm;color:var(--sub);line-height:1.35}
+
+/* grid */
+main{flex:1;display:flex;flex-direction:column;gap:5mm;padding:4mm 18mm 0}
+.row{display:grid;gap:7mm}
+.card{background:#fff;border-radius:4mm;padding:6mm 7mm;box-shadow:0 .6mm 2mm rgba(20,33,74,.08);display:flex;flex-direction:column;min-width:0}
+h2{display:flex;align-items:center;gap:3.5mm;font-size:10mm;font-weight:800;letter-spacing:-.3mm;margin-bottom:4mm;line-height:1.15}
+h2 .no{background:var(--navy);color:#fff;font-size:7mm;border-radius:2mm;padding:.6mm 3mm}
+h2 .en{font-size:5mm;font-weight:600;color:var(--sub);margin-left:auto}
+h3{font-size:7mm;font-weight:800;margin:3mm 0 2mm}
+.tag{display:inline-block;border-radius:1.6mm;padding:.2mm 2.6mm;color:#fff;font-weight:800;font-size:.85em;vertical-align:.3mm}
+.tag.t{background:var(--talk)}.tag.p{background:var(--pick)}.tag.v{background:var(--view)}
+ul{padding-left:6mm}li{margin:.8mm 0}
+.fig{width:100%;display:block;border-radius:2mm}
+.note{font-size:5mm;color:var(--sub);line-height:1.35}
+.sig{display:inline-block;background:#FFE9EF;color:var(--red);border-radius:1.4mm;padding:0 2mm;font-weight:800;font-size:.82em}
+.ns{display:inline-block;background:#EEF0F5;color:#5A6378;border-radius:1.4mm;padding:0 2mm;font-weight:800;font-size:.82em}
+
+/* problems */
+.probs{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.prob{border-radius:3mm;padding:4mm 4.5mm;background:var(--lt);border-left:2mm solid var(--c)}
+.prob h4{font-size:7.2mm;font-weight:800;color:var(--c);margin-bottom:1.5mm}
+.prob p{font-size:6mm;line-height:1.35}
+.goal{margin-top:4mm;background:var(--navy);color:#fff;border-radius:3mm;padding:4mm 5mm;font-size:6.2mm}
+.goal b{color:var(--gold)}
+
+/* flow */
+.flow{display:flex;flex-direction:column;gap:2.2mm}
+.step{display:flex;align-items:center;gap:3mm;border-radius:2.4mm;padding:3.4mm 4mm;font-size:6.4mm;font-weight:700;background:var(--talk-lt);border:.5mm solid #C9D7FF}
+.step .n{background:var(--talk);color:#fff;border-radius:50%;width:8mm;height:8mm;display:flex;align-items:center;justify-content:center;font-size:4.8mm;flex:none}
+.step.alt{background:#FFF6E0;border-color:#FFD98A}.step.alt .n{background:#F59F00}
+.step.fix{background:#E6F7EE;border-color:#A9E3C2}.step.fix .n{background:var(--view)}
+.step small{font-weight:500;color:var(--sub);margin-left:auto;font-size:4.6mm}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:4mm}
+.res div{background:var(--bg);border-radius:2.5mm;padding:3mm 4mm;font-size:5.4mm;line-height:1.3}
+.res b{display:block;font-size:9.5mm;font-weight:900;letter-spacing:-.4mm;color:var(--c,var(--ink))}
+
+.formula{background:var(--pick-lt);border:.6mm solid #DCC6FF;border-radius:3mm;padding:4mm 5mm;text-align:center}
+.formula .f{font-size:10.5mm;font-weight:800;color:#4B1D9A;letter-spacing:-.2mm}
+.formula .f sub{font-size:.55em}
+.formula .x{font-size:5.4mm;color:var(--sub);margin-top:1.5mm}
+
+table{width:100%;border-collapse:collapse;font-size:5.6mm}
+th{background:var(--navy);color:#fff;font-weight:700;padding:1.6mm 2mm}
+td{padding:1.4mm 2mm;border-bottom:.3mm solid var(--line);text-align:center}
+td:first-child{text-align:left;font-weight:700}
+.hl{color:var(--red);font-weight:800}
+
+.phones{display:flex;gap:4mm;justify-content:space-between}
+.phones img{width:31.5%;border-radius:3mm;border:.6mm solid var(--line)}
+.ph{display:flex;flex-direction:column;align-items:center;gap:1mm;width:31.5%;font-size:5.6mm;font-weight:700}
+.ph img{width:100%}
+
+.field{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:5mm}
+.case{border:.5mm solid var(--line);border-radius:3mm;padding:3.5mm 4mm;display:flex;flex-direction:column;gap:2mm}
+.case .k{font-size:4.6mm;font-weight:800;color:var(--red)}
+.case h4{font-size:6.8mm;font-weight:800;line-height:1.25}
+.case p{font-size:5.6mm;line-height:1.35}
+.ba{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6mm}
+.ba figure{position:relative}
+.ba img{width:100%;aspect-ratio:1.23;object-fit:cover;border-radius:1.6mm;display:block}
+.ba figcaption{position:absolute;left:1.5mm;bottom:1.5mm;font-size:4.4mm;font-weight:800;color:#fff;background:rgba(224,36,94,.92);border-radius:1mm;padding:0 1.4mm}
+.ba figure.a figcaption{background:rgba(18,161,80,.92)}
+.big{font-size:13mm;font-weight:900;letter-spacing:-.4mm;line-height:1.1}
+.robot{width:100%;flex:1;min-height:0;object-fit:cover;border-radius:2mm}
+.src{font-size:4.6mm;color:var(--sub)}
+
+.lim{display:grid;grid-template-columns:1fr 1fr;gap:5mm;font-size:6.8mm;background:var(--bg);border-radius:3mm;padding:4mm 5mm}
+.lim h4{font-size:7.2mm;font-weight:800;margin-bottom:1.5mm}
+.contrib{padding-left:8mm;font-size:6.8mm;margin-bottom:6mm}.contrib li{margin:2.4mm 0}
+.quote{margin-top:auto;background:var(--navy);color:#fff;border-radius:3mm;padding:6mm 6mm;font-size:7.6mm;font-weight:800;line-height:1.35}
+.quote span{color:var(--gold)}
+
+
+.arch{display:grid;grid-template-columns:1fr 13mm 1fr 13mm 1fr;align-items:stretch;flex:1}
+.layer{background:var(--bg);border-radius:3mm;padding:3.5mm;display:flex;flex-direction:column;gap:2.6mm;justify-content:space-between}
+.lh{font-size:6.2mm;font-weight:800;color:var(--navy)}.lh small{display:block;font-size:4.2mm;font-weight:600;color:var(--sub)}
+.bx{background:#fff;border:.5mm solid #C9D3EE;border-radius:2mm;padding:3mm 3mm;font-size:5.6mm;line-height:1.35}
+.bx small{font-size:3.8mm;color:var(--sub)}.bx.sec{background:#FFF6E0;border-color:#FFD98A}
+.arr{display:flex;align-items:center;justify-content:center;text-align:center;font-size:4mm;font-weight:800;color:var(--sub);line-height:1.2}
+code{font-family:P,sans-serif;font-weight:800;background:#FFF1CC;border-radius:1mm;padding:0 1.2mm;color:#8A5A00}
+.try{display:flex;gap:6mm;align-items:center;margin:5mm 0;border:.6mm dashed #B9C4E6;border-radius:3mm;padding:4mm 5mm;font-size:6.2mm;line-height:1.4}.try img{width:42mm;flex:none}.try b{font-size:7.6mm}.try span{color:var(--sub);font-size:5.4mm}.try .url{font-weight:800;color:var(--talk);font-size:6.4mm;margin-top:1mm}
+.part{display:flex;align-items:baseline;gap:4mm;background:var(--navy);color:#fff;border-radius:3mm;padding:2mm 6mm;margin-top:2mm}
+.part .pn,.kpihead .pn{font-size:5.6mm;font-weight:900;color:var(--navy);background:var(--gold);border-radius:1.6mm;padding:.4mm 3mm;letter-spacing:.3mm;align-self:center}
+.part .pe{font-size:8.5mm;font-weight:900;letter-spacing:.5mm}
+.part .pk{font-size:7.6mm;font-weight:800}
+.part .pd{font-size:5.8mm;color:#C9D2EE}
+.part .ps{margin-left:auto;font-size:5.4mm;font-weight:700;color:var(--gold)}
+.kpihead{display:flex;align-items:baseline;gap:4mm;padding:5mm 18mm 0}
+.kpihead .pk{font-size:8mm;font-weight:800;color:var(--navy)}
+.kpihead .pd{font-size:5.2mm;color:var(--sub)}
+
+.keymsg{margin-top:4mm;background:rgba(255,201,74,.14);border-left:2mm solid var(--gold);border-radius:1.5mm;padding:2mm 4mm;font-size:8mm;font-weight:700;color:#fff}
+.keymsg b{color:var(--gold);font-weight:900}
+.gloss{margin:4mm 18mm 0;background:#fff;border:.6mm dashed #B9C4E6;border-radius:3mm;padding:2.6mm 5mm;font-size:5.1mm;display:grid;grid-template-columns:auto 1fr 1fr;gap:1mm 6mm;align-items:baseline}
+.gloss>b{grid-row:span 2;font-size:6mm;color:var(--navy);align-self:center}
+.gloss i{font-style:normal;font-weight:800;color:var(--navy);background:var(--bg);border-radius:1mm;padding:0 1.6mm;margin-right:1.5mm}
+.cmp td{text-align:left;font-size:5.4mm;padding:1.8mm 2.5mm}.cmp td:nth-child(2){color:var(--sub)}.cmp td.up{color:var(--ink)}.cmp td.up b{color:var(--talk)}
+.cmp th{font-size:5.4mm;text-align:left;padding:2mm 2.5mm}.cmp th:last-child{background:var(--talk)}
+.legend{margin-top:3mm;font-size:5.2mm;color:var(--sub);background:var(--bg);border-radius:2mm;padding:2mm 3mm}
+.charts{display:grid;gap:6mm}.charts.c4{grid-template-columns:repeat(4,1fr)}.charts.c2{grid-template-columns:1fr 1fr}
+.chart h5{font-size:6.6mm;font-weight:800;margin-bottom:2.5mm}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:2.2mm 2.5mm;align-items:center;font-size:5.8mm}
+.bars span{font-weight:700;color:var(--sub)}
+.bars i{display:block;height:8.5mm;background:linear-gradient(90deg,#B8BFCD var(--w),#EEF0F5 var(--w));border-radius:1.2mm}
+.bars i.on.t{background:linear-gradient(90deg,var(--talk) var(--w),#EEF0F5 var(--w))}
+.bars i.on.p{background:linear-gradient(90deg,var(--pick) var(--w),#EEF0F5 var(--w))}
+.bars i.on.warn{background:linear-gradient(90deg,#F08A5D var(--w),#EEF0F5 var(--w))}
+.bars em{font-style:normal;font-weight:800;font-size:6mm}.bars em small{font-size:4.6mm;font-weight:700;color:var(--sub)}
+.cap{font-size:5.1mm;color:var(--sub);margin-top:2.5mm;line-height:1.4}.cap b{color:var(--ink)}
+.langs{display:flex;flex-direction:column;gap:2mm}
+.lg{display:grid;grid-template-columns:44mm 1fr 52mm;gap:3mm;align-items:center;font-size:5.8mm}
+.lg span{font-weight:700}.lg em{font-style:normal;font-weight:700;text-align:right}
+.lg i{display:block;height:11mm;border-radius:1.2mm;background:linear-gradient(#B8BFCD,#B8BFCD) left top/var(--b) 45% no-repeat,linear-gradient(var(--talk),var(--talk)) left bottom/var(--a) 45% no-repeat,#EEF0F5}
+.lg.hot span,.lg.hot em{color:var(--red)}
+.lgk{font-size:4.8mm;color:var(--sub);display:flex;align-items:center;gap:2mm;justify-content:flex-end}.lgk i{display:inline-block;width:6mm;height:3.5mm;border-radius:.8mm}.kb{background:#B8BFCD}.ka{background:var(--talk);margin-left:3mm}
+.checks{display:flex;flex-direction:column;gap:2.4mm}
+.checks div{display:grid;grid-template-columns:72mm 1fr 22mm;gap:3mm;align-items:center;font-size:5.8mm}
+.checks span{font-weight:700}.checks em{font-style:normal;font-weight:800;text-align:right}
+.checks i{display:block;height:8.5mm;border-radius:1.2mm;background:linear-gradient(90deg,var(--view) var(--w),#EEF0F5 var(--w))}
+.edu{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4mm;background:var(--pick-lt);border-radius:2mm;text-align:center}
+.edu .big{font-size:18mm}
+.scale{background:var(--view-lt);border-left:2mm solid var(--view);border-radius:2.5mm;padding:3.5mm 4.5mm;margin-bottom:4mm;font-size:5.8mm}.scale b{font-size:7mm;color:#0B7A3C}
+footer{margin-top:7mm;background:var(--navy);color:#C9D2EE;padding:5mm 18mm;font-size:5mm;line-height:1.4;display:flex;gap:10mm;align-items:center}
+footer b{color:#fff}
+
+/* ===== 간결판: 큰 글씨 ===== */
+html,body{font-size:7.6mm}
+.logo{font-size:44mm}.title{font-size:16mm}.keymsg{font-size:9.5mm;margin-top:5mm}.authors{font-size:7.4mm}
+.hrow{grid-template-columns:250mm 1fr 84mm}
+.qr div{font-size:7mm}
+.kpis{padding:7mm 18mm 0}
+.kpi .lb{font-size:7mm}.kpi .num{font-size:17mm}.kpi .cd{font-size:6.4mm}
+main{gap:6mm;padding:6mm 18mm 0}
+.part{padding:2.4mm 6mm}.part .pe{font-size:10mm}.part .pk{font-size:9.5mm}
+h2{font-size:12mm;margin-bottom:5mm}h2 .no{font-size:8.5mm}
+.prob{padding:4.5mm 5mm}.prob h4{font-size:9mm}.prob p{font-size:7.6mm}
+.cmp td,.cmp th{font-size:7.4mm;padding:2.6mm 3mm}
+.ph{font-size:7mm}
+.hflow{display:flex;align-items:center;gap:3mm}.hflow>b{font-size:9mm;color:var(--sub)}
+.hs{flex:1;text-align:center;background:var(--talk-lt);border:.6mm solid #C9D7FF;border-radius:3mm;padding:4mm 3mm;font-size:7.6mm;font-weight:800;line-height:1.3}
+.hs.alt{background:#FFF6E0;border-color:#FFD98A}.hs.fix{background:#E6F7EE;border-color:#A9E3C2}
+.charts.c3{grid-template-columns:repeat(3,1fr);gap:12mm}
+.chart h5{font-size:8.6mm;margin-bottom:3mm}
+.bars{font-size:7.6mm;gap:3mm 3.5mm}.bars i{height:11mm}.bars em{font-size:8mm}
+.cap{font-size:6.8mm;margin-top:3mm}
+.formula .f{font-size:13mm}.formula .x{font-size:7mm}.formula{padding:6mm}
+.lg{grid-template-columns:42mm 1fr 40mm;font-size:7.4mm}.lg i{height:12mm}.langs{gap:2.6mm}.lgk{font-size:6.2mm}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1}
+.tiles div{background:var(--bg);border-radius:3mm;border-left:2.4mm solid var(--c);padding:5mm 6mm;font-size:7.2mm;line-height:1.35;display:flex;flex-direction:column;justify-content:center}
+.tiles b{font-size:17mm;font-weight:900;color:var(--c);letter-spacing:-.5mm;line-height:1.1}
+.case h4{font-size:8.6mm}.case{padding:4.5mm 5mm;gap:3mm}
+.ba figcaption{font-size:5.4mm}.big{font-size:15mm}.edu .big{font-size:24mm}.edu p{font-size:8mm}
+.scale{font-size:7.2mm;padding:5mm 6mm}.scale b{font-size:9mm}
+.limx{font-size:7mm;margin-bottom:4mm}
+.quote{font-size:9mm;padding:7mm}
+footer{font-size:5.8mm;padding:5mm 18mm}
+.note{font-size:6mm}
+
+.lastrow .field{grid-template-columns:1.25fr 1fr;flex:1}
+.lastrow .stack{display:flex;flex-direction:column;gap:5mm}
+.lastrow .stack .case:last-child{flex:1}
+.lastrow .edu{display:flex;gap:10mm;justify-content:center;align-items:baseline;flex:1;align-content:center}
+.lastrow .edu p{margin:0}
+.lastrow .card:last-child{justify-content:space-between}
+.lastrow .scale b{font-size:9mm}
+.lastrow .limx{font-size:7.6mm}
+.lastrow .ba{grid-template-columns:1fr 1fr;gap:2.5mm}
+.lastrow .ba img{aspect-ratio:1.2}
+.lastrow .case p{font-size:7.6mm}
+.lastrow .robot{aspect-ratio:810/469;object-fit:cover;width:100%;height:auto;flex:none}
+.lastrow .edu{flex-direction:row !important;align-items:center !important}
+.lastrow .edu .big{font-size:26mm}
+.steps{display:flex;flex-direction:column;gap:5mm;margin:6mm 0}
+.st{display:flex;align-items:center;gap:5mm;background:#F5F7FB;border-radius:3mm;padding:8mm 6mm;font-size:8.6mm}
+.st div{flex:1}
+.sn{width:11mm;height:11mm;border-radius:50%;background:var(--navy,#1B2550);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:6.5mm;flex:none}
+.sa{font-weight:800;color:var(--talk)}.sa.p{color:var(--pick)}.sa.v{color:var(--view)}
+.limbox{border:0.6mm solid #E3E6EE;border-radius:3mm;padding:6mm 6mm;font-size:7.6mm;margin-bottom:6mm}
+.limbox ul{margin:2mm 0 0;padding-left:7mm}.limbox li{margin:1mm 0}
+.casecap{font-size:6.4mm !important;color:var(--sub);line-height:1.35}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div class="affil">인하대학교 공학대학원 인공지능융합전공</div>
+  <div class="hrow">
+    <div>
+      <span class="pill">2026 WE-AX CHALLENGE · 연구성과 포스터</span>
+      <div class="logo">W-SSUP</div>
+      <div class="logo-sub">What's up in SSUP? · 중소벤처기업연수원 AI 스마트비서</div>
+    </div>
+    <div style="padding-top:2mm">
+      <div class="title">생성형 AI 기반 교육·연수 통합지원 서비스<br>「W-SSUP」 개발 — <em>측정 기반 고도화</em></div>
+      <div class="keymsg">모르면 <b>지어내지 않고</b>, 비용은 <b>절반으로</b>, 추천은 <b>근거를 보여주는</b> AI 비서</div>
+      <div class="authors">연구진 <b>박성수 · 최지훈</b> &nbsp;|&nbsp; 지도교수 <b>김도국</b></div>
+    </div>
+    <div class="qr">
+      <img src="assets/qr-site.svg" alt="서비스 QR">
+      <div>지금 써보기</div>
+    </div>
+  </div>
+</header>
+
+<section class="kpis">
+  <div class="kpi" style="--c:var(--talk)"><div class="lb">범위 밖 질문 처리</div><div class="num">62.5→100<small>%</small></div><div class="cd">모르면 지어내지 않고 안내<br>(28문항×2회)</div></div>
+  <div class="kpi" style="--c:var(--talk)"><div class="lb">질문당 비용</div><div class="num">−50.5<small>%</small></div><div class="cd">정확도 저하 없이<br>(160문항×2회)</div></div>
+  <div class="kpi" style="--c:var(--pick)"><div class="lb">추천 적합도</div><div class="num">47.9→74.4<small>%</small></div><div class="cd">기존 방식 대비 +26.5%p<br>(독립 30명)</div></div>
+  <div class="kpi" style="--c:var(--view)"><div class="lb">다국어 정답률</div><div class="num">50.0→93.9<small>%</small></div><div class="cd">외국어 질문 오거절 해결<br>(24문항×15회)</div></div>
+  <div class="kpi" style="--c:var(--red)"><div class="lb">현장 위험요인</div><div class="num">11→11<small>건</small></div><div class="cd">발굴 → 개선<br>(신고 캠페인 전체)</div></div>
+</section>
+
+<main>
+  <div class="part"><span class="pn">PART 1</span><span class="pe">WHY</span><span class="pk">무엇을 풀었나</span></div>
+  <div class="row" style="grid-template-columns:225mm 1fr 215mm">
+    <div class="card">
+      <h2><span class="no">01</span>현장의 문제</h2>
+      <div style="display:flex;flex-direction:column;gap:3.5mm;flex:1">
+        <div class="prob" style="--c:var(--talk);--lt:var(--talk-lt)"><h4><span class="tag t">TALK</span> 반복 문의</h4><p>셔틀·식단·환급… 같은 질문, 언어 장벽</p></div>
+        <div class="prob" style="--c:var(--pick);--lt:var(--pick-lt)"><h4><span class="tag p">PICK</span> 과정 선택</h4><p>223개 과정 중 나에게 맞는 과정 찾기</p></div>
+        <div class="prob" style="--c:var(--view);--lt:var(--view-lt)"><h4><span class="tag v">VIEW</span> 현장 안내</h4><p>길찾기, 흩어진 불편·위험 신고</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2><span class="no">02</span>선행연구 → W-SSUP</h2>
+      <table class="cmp">
+        <tr><th style="width:24%"></th><th style="width:32%">선행연구(석사논문)</th><th>W-SSUP</th></tr>
+        <tr><td>형태</td><td>실험 시스템</td><td class="up"><b>실제 운영 서비스</b></td></tr>
+        <tr><td>기능</td><td>질의응답·추천</td><td class="up">+ <b>VIEW</b> 길찾기·사진 신고</td></tr>
+        <tr><td>질의응답</td><td>LLM 근거 검증</td><td class="up"><b>근거 없음 → 재확인</b></td></tr>
+        <tr><td>추천</td><td>태그·이력</td><td class="up">+ <b>R3 하이브리드</b>·근거 표시</td></tr>
+        <tr><td>언어</td><td>한국어</td><td class="up"><b>6개 언어</b>·음성·사진</td></tr>
+      </table>
+    </div>
+    <div class="card" style="padding-bottom:4mm">
+      <h2><span class="no">✓</span>운영 화면</h2>
+      <div class="phones">
+        <div class="ph"><img src="../09_PC_모바일_스크린샷/2차_PC_모바일_화면/모바일/iPhone13-talk.png"><span class="t">TALK</span></div>
+        <div class="ph"><img src="../09_PC_모바일_스크린샷/2차_PC_모바일_화면/모바일/iPhone13-pick.png"><span class="p">PICK</span></div>
+        <div class="ph"><img src="../09_PC_모바일_스크린샷/2차_PC_모바일_화면/모바일/iPhone13-view.png"><span class="v">VIEW</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part"><span class="pn">PART 2</span><span class="pe">HOW</span><span class="pk">어떻게 만들고, 얼마나 좋아졌나</span></div>
+  <div class="card">
+    <h2><span class="no">03</span><span class="tag t">TALK</span> 필요한 지식만 쓰고, 모르면 한 번 더 확인</h2>
+    <div class="hflow">
+      <div class="hs">질문 분류</div><b>→</b>
+      <div class="hs">필요한 지식만으로 답변</div><b>→</b>
+      <div class="hs alt">답이 없으면 <code>[[근거없음]]</code></div><b>→</b>
+      <div class="hs fix">전체 지식으로 재확인</div><b>→</b>
+      <div class="hs">그래도 없으면 문의처 안내</div>
+    </div>
+    <div class="charts c3" style="margin-top:5mm">
+      <div class="chart"><h5>정확도</h5>
+        <div class="bars">
+          <span>기존</span><i style="--w:91.9%"></i><em>91.9%</em>
+          <span>선별만</span><i style="--w:90.0%"></i><em>90.0%</em>
+          <span>운영</span><i class="on t" style="--w:95.9%"></i><em class="t">95.9%</em>
+        </div>
+        <p class="cap">재확인 효과 <b>+5.9%p</b> <span class="sig">유의</span></p></div>
+      <div class="chart"><h5>범위 밖 질문 처리</h5>
+        <div class="bars">
+          <span>기존</span><i style="--w:62.5%"></i><em>62.5%</em>
+          <span>선별만</span><i style="--w:100%"></i><em>100%</em>
+          <span>운영</span><i class="on t" style="--w:100%"></i><em class="t">100%</em>
+        </div>
+        <p class="cap">28문항×2회 기준 <b>+37.5%p</b> <span class="sig">유의</span></p></div>
+      <div class="chart"><h5>질문 1,000개당 비용</h5>
+        <div class="bars">
+          <span>기존</span><i style="--w:100%"></i><em>$7.48</em>
+          <span>선별만</span><i style="--w:30.9%"></i><em>$2.31</em>
+          <span>운영</span><i class="on t" style="--w:49.5%"></i><em class="t">$3.70</em>
+        </div>
+        <p class="cap">비용 <b>−50.5%</b> · 응답 3.0초 → 2.0초</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">04</span><span class="tag p">PICK</span> 점수를 보여주는 하이브리드 추천</h2>
+    <div class="row" style="grid-template-columns:250mm 1fr;gap:9mm;align-items:center">
+      <div class="formula">
+        <div class="f">S = 0.3·S<sub>태그</sub> + 0.2·S<sub>이력</sub> + 0.5·S<sub>텍스트</sub></div>
+        <div class="x">세 점수를 화면에 막대로 공개<br>가중치는 개발 50명에서 정하고, 독립 30명으로 평가</div>
+      </div>
+      <div class="chart"><h5>추천 적합도 (NDCG@5: 상위 5개가 얼마나 잘 맞나)</h5>
+        <div class="bars">
+          <span>기존 태그</span><i style="--w:47.9%"></i><em>47.9%</em>
+          <span>텍스트 검색</span><i style="--w:69.5%"></i><em>69.5%</em>
+          <span>R3 (운영)</span><i class="on p" style="--w:74.4%"></i><em class="p">74.4%</em>
+        </div>
+        <p class="cap">기존 대비 <b>+26.5%p</b> <span class="sig">유의</span> · 텍스트 검색과는 <span class="ns">유의차 없음</span> → 효과의 핵심은 텍스트 요소</p></div>
+    </div>
+  </div>
+
+  <div class="part"><span class="pn">PART 3</span><span class="pe">PROOF</span><span class="pk">정말 잘 되나</span></div>
+  <div class="row" style="grid-template-columns:1fr 1fr">
+    <div class="card">
+      <h2><span class="no">05</span>6개 언어 — 숨은 버그 발견·수정</h2>
+      <div class="langs">
+        <div class="lg"><span>한국어</span><i style="--b:100%;--a:100%"></i><em>100%</em></div>
+        <div class="lg"><span>영어</span><i style="--b:100%;--a:100%"></i><em>100%</em></div>
+        <div class="lg"><span>중국어</span><i style="--b:95%;--a:95%"></i><em>95%</em></div>
+        <div class="lg hot"><span>일본어</span><i style="--b:88.3%;--a:95%"></i><em>88→95%</em></div>
+        <div class="lg"><span>인니어</span><i style="--b:95%;--a:95%"></i><em>95%</em></div>
+        <div class="lg"><span>베트남어</span><i style="--b:100%;--a:100%"></i><em>100%</em></div>
+        <div class="lgk"><i class="kb"></i>수정 전 <i class="ka"></i>수정 후 · 20문항×3회</div>
+      </div>
+      <p class="cap" style="font-size:6.2mm">일본어만 낮은 원인(내부 표시가 번역됨)을 찾아 수정, 다른 언어 저하 없음</p>
+    </div>
+    <div class="card">
+      <h2><span class="no">06</span>기능 · 신뢰성 검증</h2>
+      <div class="tiles">
+        <div style="--c:var(--view)"><b>30/31</b>VIEW 기능 점검<br>(길찾기 20/20)</div>
+        <div style="--c:var(--talk)"><b>98/98</b>자동 회귀 테스트</div>
+        <div style="--c:var(--pick)"><b>93.5%</b>자동 채점 = 사람 채점<br>(77개 답변)</div>
+        <div style="--c:var(--navy)"><b>60/60</b>휴대폰 화면 점검<br>(6개 폭)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part"><span class="pn">PART 4</span><span class="pe">IMPACT</span><span class="pk">현장에서 무엇이 바뀌었나</span></div>
+  <div class="row lastrow" style="grid-template-columns:540mm 1fr;flex:1">
+    <div class="card">
+      <h2><span class="no">07</span>현장 적용</h2>
+      <div class="field">
+        <div class="case">
+          <h4>위험신고 캠페인</h4>
+          <div class="ba">
+            <figure><img src="assets/field-plug-before.png"><figcaption>BEFORE</figcaption></figure>
+            <figure class="a"><img src="assets/field-plug-after.png"><figcaption>AFTER</figcaption></figure>
+            <figure><img src="assets/field-stair-before.png"><figcaption>BEFORE</figcaption></figure>
+            <figure class="a"><img src="assets/field-stair-after.png"><figcaption>AFTER</figcaption></figure>
+          </div>
+          <p><span class="big">11건</span> 발굴 → <span class="big" style="color:var(--view)">11건</span> 개선</p>
+          <p class="casecap">노후 멀티탭 → 자동소화형 교체 · 계단 단차부 → 안전 도색 (캠페인 전체 기준)</p>
+        </div>
+        <div class="stack">
+        <div class="case">
+          <h4>안내로봇 설계 적용</h4>
+          <img class="robot" src="assets/field-robot.png">
+          <p class="casecap">제조AI 교육센터 안내로봇에 W-SSUP 서비스 설계 모델 적용</p>
+        </div>
+        <div class="case">
+          <h4>AI 연수 사례 교육</h4>
+          <div class="edu"><p><span class="big">6회</span> 운영</p><p><span class="big" style="color:var(--pick)">56명</span> 수료</p></div>
+          <p class="casecap">AI 업무자동화 연수에서 개발 사례로 교육</p>
+        </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2><span class="no">08</span>확산과 한계</h2>
+      <div class="scale"><b>데이터만 바꾸면 다른 기관에도</b><p>지식·과정·시설 데이터를 처리 로직과 분리 <span class="note">(타 기관 적용은 검증 전)</span></p></div>
+      <div class="steps">
+        <div class="st"><span class="sn">1</span><div><b>규정·FAQ 문서</b> 교체</div><span class="sa">→ TALK</span></div>
+        <div class="st"><span class="sn">2</span><div><b>과정 목록</b> 교체</div><span class="sa p">→ PICK</span></div>
+        <div class="st"><span class="sn">3</span><div><b>건물·시설 지도</b> 교체</div><span class="sa v">→ VIEW</span></div>
+      </div>
+      <div class="limbox"><b>한계와 다음 단계</b>
+        <ul><li>평가용 가상 데이터 · AI 판정자 정답 · 사람 검수 1인</li><li>다음: 실제 연수생 사용 평가, 검수 인원 확대 <span class="note">(계획)</span></li></ul></div>
+      <div class="quote">"AI를 쓰려고 문제를 찾은 게 아니라,<br><span>현장의 문제를 풀려고 AI를 썼습니다."</span></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div><b>통계</b> 부트스트랩 95% 신뢰구간 · <b>유의</b> = 우연으로 보기 어려운 차이 · <b>데이터</b> 평가용 가상 질문·프로필, 측정 2026-12-15~16 · 현장 수치는 연수원 내부 보고서 기준</div>
+</footer>
+</div>
+</body>
+</html>
