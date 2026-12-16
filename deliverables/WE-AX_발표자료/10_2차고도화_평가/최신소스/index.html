@@ -417,6 +417,37 @@ details[open] .faq-arr{transform:rotate(180deg);}
   #splash-zero p{font-size:20px !important;}
   #uname-input{font-size:17px !important;padding:12px 14px !important;}
   .splash-btn{font-size:20px;padding:15px;}
+  /* 3차: PC와 같은 톤 — 머리글에 W-SSUP 이름, 버튼은 아이콘, 하단 탭은 흰 바탕 + 선택 탭만 색 */
+  .hdr{padding:8px 10px 8px 12px;}
+  .hdr-txt{display:block !important;flex:1;min-width:0;}
+  .hdr-txt>div:first-child{gap:0 !important;}
+  .hdr-name{font-size:18px;line-height:1.1;}
+  .hdr-sub{font-size:11px;margin-top:1px;}
+  .kosme{padding:5px 7px;border-radius:9px;}
+  .kosme span{display:none;}
+  .kosme svg{width:16px;height:16px;}
+  .help-btn-pill,.lang-btn{padding:6px 8px;border-radius:12px;}
+  #chatlog-btn>span{font-size:0;}
+  #chatlog-btn>span::before{content:'📋';font-size:17px;}
+  .help-btn-pill{font-size:17px;}
+  .tabs{background:#fff !important;border-top:1px solid var(--border);box-shadow:0 -4px 16px rgba(30,40,90,.07) !important;padding:6px 8px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));gap:6px;}
+  .tab{color:var(--t2);border-radius:14px;font-weight:800;}
+  .tab-sub{color:var(--t2);}
+  .tab.on{background:var(--g-blue);color:#fff;box-shadow:0 4px 12px rgba(76,110,245,.25);}
+  #tab-pick.on{background:linear-gradient(135deg,#7048E8,#9775FA);box-shadow:0 4px 12px rgba(112,72,232,.25);}
+  #tab-view.on{background:linear-gradient(135deg,#0CA678,#20C997);box-shadow:0 4px 12px rgba(12,166,120,.25);}
+  .tab.on .tab-sub{color:rgba(255,255,255,.9);}
+  /* 단어 중간에서 줄이 바뀌지 않게(한국어 단어 단위 줄바꿈), 긴 영문·주소만 예외로 끊기 */
+  .app,.app *{word-break:keep-all;overflow-wrap:break-word;}
+  input::placeholder{text-overflow:ellipsis;}
+  input{text-overflow:ellipsis;}
+  .nl-pick-ta{height:96px !important;max-height:none !important;line-height:1.45;}
+  .course-bar{padding:9px 12px !important;border-radius:12px !important;}
+  .course-bar span[style*="font-size:22px"]{font-size:18px !important;}
+  #course-list-title{font-size:15px !important;}
+  #course-list-hdr{font-size:12px !important;}
+  #course-list-arrow{font-size:15px !important;}
+  #upanel-new .nl-pick-box>div[style*="align-items:flex-end"]{align-items:stretch !important;}
   #txtin::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .nl-pick-ta{font-size:15px;}
   .wf-input{font-size:15px;}
@@ -426,7 +457,7 @@ details[open] .faq-arr{transform:rotate(180deg);}
   .pw [style*="font-size:17px"],.vw [style*="font-size:17px"]{font-size:15px !important;}
 }
 @media(max-width:300px){.wf-dest-grid{grid-template-columns:minmax(0,1fr);}}
-@media(max-width:360px){#help-btn{display:none;}}
+@media(max-width:360px){#help-btn{display:none;}.hdr-sub{display:none;}}
 @media(max-width:599px){
   /* VIEW 빠른 선택: 소요시간 배지가 이름 위에 겹치지 않게 두 줄 구조 */
   .wf-dest-btn{display:grid !important;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ico txt" "ico time";align-items:center;column-gap:8px;row-gap:4px;}
@@ -1119,7 +1150,7 @@ details[open] .faq-arr{transform:rotate(180deg);}
           </div>
           <div id="talk-hist-items" style="display:none;margin-top:6px;"></div>
         </div>
-        <div style="font-size:13px;color:rgba(255,255,255,.5);text-align:center;margin-bottom:8px;">※ 출석률·이력은 데모용 샘플입니다. 실제 서비스에서는 SSUP 로그인 후 본인 정보가 표시됩니다.</div>
+        <div id="demo-note" style="font-size:13px;color:rgba(255,255,255,.5);text-align:center;margin-bottom:8px;">※ 출석률·이력은 데모용 샘플입니다. 실제 서비스에서는 SSUP 로그인 후 본인 정보가 표시됩니다.</div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
           <div style="background:rgba(255,255,255,.1);border-radius:10px;padding:8px;text-align:center;border:1px solid rgba(255,255,255,.08);" onclick="sq('연수 신청은 어떻게 해요?')" style="cursor:pointer;">
             <div style="font-size:20px;">📋</div><div style="font-size:18px;font-weight:700;color:rgba(255,255,255,.9);margin-top:3px;" data-i18n="quick-apply">연수 신청</div>
@@ -1315,7 +1346,7 @@ details[open] .faq-arr{transform:rotate(180deg);}
 
     <!-- 강의 일정표 -->
     <div style="margin-top:8px;">
-      <div onclick="toggleCourseList()" style="display:flex;align-items:center;justify-content:space-between;background:var(--surf);border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;cursor:pointer;">
+      <div class="course-bar" onclick="toggleCourseList()" style="display:flex;align-items:center;justify-content:space-between;background:var(--surf);border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;cursor:pointer;">
         <div style="display:flex;align-items:center;gap:8px;">
           <span style="font-size:22px;">📅</span>
           <div>
@@ -2656,7 +2687,9 @@ function dismissOnboarding(){
 function personalizeApp(name){
   try{
     const wc=document.getElementById('welcome-name');
+    window._wName=name;
     if(wc)wc.textContent=name+'님, 안녕하세요 😊';
+    applyDemoLang();
     document.querySelectorAll('.user-name').forEach(function(el){el.textContent=name;});
     var tu=document.getElementById('talk-username');if(tu)tu.textContent=name+'님';
   }catch(e){}
@@ -3705,8 +3738,23 @@ function applyUILang(l){
     if(_clInner){_clInner.innerHTML='';_courseListOpen=false;toggleCourseList();}
   }
 }
+/* 소개 카드의 인사말·출석률·데모 안내도 선택한 언어로 */
+function applyDemoLang(){
+  try{
+    var L=(typeof appLang!=='undefined'&&appLang)||'ko',n=window._wName;
+    var anon=!n||n==='연수생';
+    var G={ko:n?n+'님, 안녕하세요 😊':'안녕하세요 😊',en:anon?'Hello 😊':'Hello, '+n+' 😊',zh:anon?'您好 😊':n+'，您好 😊',ja:anon?'こんにちは 😊':n+'さん、こんにちは 😊',id:anon?'Halo 😊':'Halo, '+n+' 😊',vi:anon?'Xin chào 😊':'Xin chào, '+n+' 😊'};
+    var A={ko:'출석률 92%',en:'Attendance 92%',zh:'出勤率 92%',ja:'出席率 92%',id:'Kehadiran 92%',vi:'Chuyên cần 92%'};
+    var D={ko:'※ 출석률·이력은 데모용 샘플입니다. 실제 서비스에서는 SSUP 로그인 후 본인 정보가 표시됩니다.',en:'※ Attendance and history are demo samples. In the real service, your own information appears after SSUP login.',zh:'※ 出勤率和学习记录为演示样本。正式服务中登录SSUP后将显示本人信息。',ja:'※ 出席率・履歴はデモ用サンプルです。実際のサービスではSSUPにログインすると本人の情報が表示されます。',id:'※ Kehadiran dan riwayat adalah contoh demo. Pada layanan sebenarnya, data Anda tampil setelah login SSUP.',vi:'※ Chuyên cần và lịch sử là dữ liệu mẫu. Trong dịch vụ thực tế, thông tin của bạn sẽ hiển thị sau khi đăng nhập SSUP.'};
+    var wc=document.getElementById('welcome-name');if(wc&&(n||L!=='ko'))wc.textContent=G[L]||G.ko;
+    if(wc&&!n&&L==='ko')wc.textContent=G.ko;
+    var at=document.getElementById('talk-attend');if(at)at.textContent=A[L]||A.ko;
+    var dn=document.getElementById('demo-note');if(dn)dn.textContent=D[L]||D.ko;
+  }catch(e){}
+}
 function setLang(l,btn){
   appLang=l;
+  setTimeout(applyDemoLang,0);
   try{localStorage.setItem('w_appLang',l);}catch(e){}
   document.querySelectorAll('.lang-tab').forEach(function(b){
     b.classList.remove('on');

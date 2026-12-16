@@ -392,9 +392,10 @@ details[open] .faq-arr{transform:rotate(180deg);}
   #welcome-card{padding:14px !important;border-radius:18px !important;}
   .wc-avatar{display:none !important;}
   .wc-online{position:absolute;top:12px;right:12px;padding:3px 8px !important;}
-  .wc-online span{font-size:12px !important;}
-  .wc-head{padding-right:108px;}
-  .wc-online{max-width:104px;overflow:hidden;white-space:nowrap;}
+  .wc-online span{font-size:11px !important;}
+  .wc-online{padding:3px 6px !important;}
+  .wc-head{padding-right:90px;}
+  .wc-online{max-width:88px;overflow:hidden;white-space:nowrap;}
   #welcome-card [style*="font-size:18px"]{font-size:15px !important;}
   #welcome-card [style*="font-size:17px"]{font-size:15px !important;}
   #welcome-card [style*="font-size:15px"]{font-size:14px !important;}
@@ -443,6 +444,51 @@ details[open] .faq-arr{transform:rotate(180deg);}
   input{text-overflow:ellipsis;}
   .nl-pick-ta{height:96px !important;max-height:none !important;line-height:1.45;}
   .course-bar{padding:9px 12px !important;border-radius:12px !important;}
+  /* 4차: 첫 화면 정보량 줄이기 — 첫 말풍선과 겹치는 소개글 숨김, 일정은 접어서 시작 */
+  #welcome-profile,#welcome-card [data-i18n="welcome-intro"]{display:none !important;}
+  .wc-top{margin-bottom:8px !important;}
+  #welcome-card>div[style*="rgba(255,255,255,.12)"],#welcome-card>div[style*="rgba(255,255,255,.1);border-radius:10px;padding:8px 10px"]{padding:8px 10px !important;margin-bottom:6px !important;}
+  #welcome-card>div[style*="rgba(255,255,255,.12)"]>div:first-child{margin-bottom:0 !important;}
+  #demo-note{font-size:11px !important;margin-bottom:6px !important;}
+  .wc-tiles>div{padding:6px 4px !important;display:flex;align-items:center;justify-content:center;gap:4px;}
+  .wc-tiles>div>div:first-child{font-size:15px !important;}
+  .wc-tiles>div>div:last-child{font-size:13px !important;margin-top:0 !important;}
+  /* PICK: 설명 줄·배너 줄여서 입력과 조건 선택이 한눈에 */
+  .nl-pick-box [data-i18n="pick-nl-hint"]{display:none;}
+  .pick-hero{padding:12px 14px !important;margin-bottom:10px !important;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;}
+  .pick-hero [data-i18n="pick-hero-tag"],.pick-hero [data-i18n="pick-hero-desc"]{display:none;}
+  .pick-hero [data-i18n="pick-hero-title"]{font-size:17px !important;margin:0 !important;}
+  .pick-hero a{margin-top:0 !important;font-size:13px !important;padding:4px 10px !important;}
+  /* 5차: 차분한 톤 — 흰 바탕 + 포인트 색 하나(파랑), 채팅 앱 느낌 */
+  .msgs{background:#fff;}
+  #welcome-card{background:#F6F8FF !important;border:1px solid #E3E8FB;color:var(--t0) !important;box-shadow:none;}
+  #welcome-card>div[style*="border-radius:50%"]{display:none;}
+  #welcome-card [style*="color:#fff"]{color:var(--t0) !important;}
+  #welcome-card [style*="color:rgba(255,255,255"]{color:var(--t2) !important;}
+  #welcome-card [style*="background:rgba(255,255,255"]{background:#fff !important;border-color:#E3E8FB !important;}
+  #welcome-card [style*="background:rgba(32,201,151,.9)"],#welcome-card [style*="background:rgba(32,201,151,.9)"] *{background:var(--blue) !important;color:#fff !important;}
+  #talk-attend{background:var(--teal-lt) !important;color:var(--teal) !important;}
+  .qbar{background:#fff;border-bottom:1px solid var(--border);}
+  .qchip,.qchip:nth-child(n){background:#fff !important;color:var(--t1) !important;border:1px solid var(--border) !important;font-weight:600;}
+  .bbl.bot{border-color:var(--border);box-shadow:none;background:#F6F8FF;}
+  .bbl.me{background:var(--blue);}
+  [onclick="toggleFaq()"]{background:#F6F8FF !important;border-bottom:1px solid var(--border);}
+  [onclick="toggleFaq()"] [style*="color:#fff"]{color:var(--t0) !important;}
+  [onclick="toggleFaq()"] [style*="color:rgba(255,255,255"]{color:var(--t2) !important;}
+  .ibar{background:#fff;}
+  .tab.on,#tab-pick.on,#tab-view.on{background:var(--blue-lt);color:var(--blue);box-shadow:none;}
+  .tab.on .tab-sub{color:var(--blue);}
+  .pick-hero{background:#fff !important;color:var(--t0) !important;border:1px solid var(--border);}
+  .pick-hero a{background:var(--blue-lt) !important;border-color:transparent !important;color:var(--blue) !important;}
+  .nl-pick-box{background:#fff;border:1px solid var(--border);}
+  .nl-pick-box [data-i18n="pick-nl-title"]{color:var(--t0) !important;}
+  .nl-pbtn,.pbtn{background:var(--blue) !important;box-shadow:none !important;}
+  .nl-pick-box{background:#fff !important;border:1px solid var(--border) !important;}
+  /* 소개 카드는 인사 + 오늘 일정 한 줄만(출석률·수강 이력·바로가기 타일은 PC에서만) */
+  #talk-attend,#talk-attend+span,#demo-note,.wc-tiles{display:none !important;}
+  #welcome-card>div:has(#talk-hist-items){display:none !important;}
+  #welcome-card{padding:12px 14px !important;}
+  #welcome-card>div[style*="rgba(255,255,255,.12)"]{margin-bottom:0 !important;}
   .course-bar span[style*="font-size:22px"]{font-size:18px !important;}
   #course-list-title{font-size:15px !important;}
   #course-list-hdr{font-size:12px !important;}
@@ -1151,7 +1197,7 @@ details[open] .faq-arr{transform:rotate(180deg);}
           <div id="talk-hist-items" style="display:none;margin-top:6px;"></div>
         </div>
         <div id="demo-note" style="font-size:13px;color:rgba(255,255,255,.5);text-align:center;margin-bottom:8px;">※ 출석률·이력은 데모용 샘플입니다. 실제 서비스에서는 SSUP 로그인 후 본인 정보가 표시됩니다.</div>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+        <div class="wc-tiles" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
           <div style="background:rgba(255,255,255,.1);border-radius:10px;padding:8px;text-align:center;border:1px solid rgba(255,255,255,.08);" onclick="sq('연수 신청은 어떻게 해요?')" style="cursor:pointer;">
             <div style="font-size:20px;">📋</div><div style="font-size:18px;font-weight:700;color:rgba(255,255,255,.9);margin-top:3px;" data-i18n="quick-apply">연수 신청</div>
           </div>
@@ -4757,6 +4803,10 @@ function showFloor(bld,fl,btn){
 (function(){var t=document.getElementById('main-tabs'),a=document.querySelector('.app');if(!t||!a)return;
 function f(){if(window.innerWidth<600)a.style.paddingBottom=t.offsetHeight+'px';else a.style.paddingBottom='';}
 if(window.ResizeObserver)new ResizeObserver(f).observe(t);window.addEventListener('resize',f);f();})();
+</script>
+<script>
+/* 휴대폰: 오늘 일정은 접힌 상태로 시작(머리줄을 누르면 펼침) */
+(function(){if(window.innerWidth>=600)return;var b=document.getElementById('welcome-sched-items');if(!b)return;b.style.display='none';var h=b.previousElementSibling,a=h&&h.querySelector('.sched-arrow');if(a)a.textContent='▸';})();
 </script>
 </body>
 </html>
