@@ -1,0 +1,32 @@
+flowchart LR
+  subgraph CLIENT["① 사용자 브라우저 (PC · 모바일 · 6개 언어)"]
+    direction TB
+    IDX["index.html 정적 웹앱<br/>TALK 질의응답 · PICK 과정추천 · VIEW 시설안내"]
+    ENG["브라우저 내 추천 계산 (AI 호출 없음)<br/>pick-engine.js: R1 · R2<br/>pick-r3.js: BM25 · R3<br/>courses-2026.js: 2026 연간과정 223개"]
+    LIB["브라우저 라이브러리<br/>jsQR (QR 해독)<br/>카카오 지도 SDK (오시는 길)"]
+    OPS["admin.html 관리자 대시보드<br/>stats.html 이용 통계"]
+    IDX --> ENG
+    IDX -.-> LIB
+  end
+
+  subgraph EDGE["② Vercel Edge Functions (api/)"]
+    direction TB
+    CHAT["/api/chat<br/>TALK 답변 · 사진 유형 분류<br/>요약 · 번역 · 건물 검색"]
+    EXT["/api/extract<br/>자연어 → 업종 · 직무"]
+    ETC["/api/report 불편신고 · /api/feedback 답변 평가<br/>/api/track · /api/stats 이용 이벤트 · 통계"]
+    AD["/api/admin/*<br/>login · summary · reports · purge"]
+    CM["공통 모듈 (모든 API)<br/>_guard: 출처 확인 · IP별 요청 제한<br/>_pii: 개인정보 마스킹 · _track: 집계 · 로그<br/>_auth: 관리자 서명 토큰"]
+    CHAT ~~~ EXT ~~~ ETC ~~~ AD ~~~ CM
+  end
+
+  subgraph EXTS["③ 외부 서비스"]
+    direction TB
+    LLM["Anthropic Claude Haiku 4.5<br/>분류 · 답변 · Vision · 조건 추출<br/>(← /api/chat · /api/extract)"]
+    KMA["기상청 초단기실황 API<br/>(← /api/chat 날씨 질문)"]
+    MAIL["Resend 메일<br/>(← /api/report 담당자 발송)"]
+    KV[("Upstash Redis<br/>통계 · 피드백 · 미해결 질문 · 신고<br/>(← _track · 관리자 API)")]
+    LLM ~~~ KMA ~~~ MAIL ~~~ KV
+  end
+
+  CLIENT ==>|"HTTPS 요청<br/>(fetch · SSE 스트림)"| EDGE
+  EDGE ==>|"서버에서만 호출<br/>(API 키는 서버 환경변수)"| EXTS

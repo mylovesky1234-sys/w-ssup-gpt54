@@ -1,0 +1,44 @@
+flowchart LR
+  subgraph SRC["수집 (서비스 이용 중 자동 기록)"]
+    direction TB
+    S1["/api/chat<br/>질문 수 · 분야 · 분류 방식(llm/keyword/full)<br/>토큰 · 응답시간(방식별) · 재확인 · 거절 · 오류"]
+    S2["/api/feedback<br/>좋아요/싫어요 · 사유 · 부정 의견(마스킹)"]
+    S3["/api/track<br/>방문 · 탭 이용 · PICK 경로<br/>안내 카드 답변 · 업종/직무/추천 과정"]
+    S4["/api/report<br/>불편신고(마스킹)"]
+    S5["logUnresolved<br/>미해결 질문(범위 밖 · 근거 부족)"]
+  end
+
+  subgraph DB["Upstash Redis (_track.js)"]
+    direction TB
+    K1["stats:all · stats:날짜<br/>필드별 누적 · 일별 400일"]
+    K2["fb:log · unres:log<br/>최근 500건 · 90일"]
+    K3["rep:items<br/>최대 1,000건 · 180일"]
+    K4["키 접두어로 운영 / 미리보기 / 개발 데이터 분리"]
+  end
+
+  subgraph API["관리자 API (_auth.js · HMAC 서명 8시간 토큰)"]
+    direction TB
+    A1["/api/admin/login<br/>환경변수 비밀번호 · 분당 6회 제한"]
+    A2["/api/admin/summary<br/>조회 기간 최대 90일"]
+    A3["/api/admin/reports<br/>접수 → 처리중 → 완료 · 조치 메모<br/>(대시보드에서 변경 → Redis 갱신)"]
+    A4["/api/admin/purge<br/>목록 · 신고 · 기간 통계 삭제"]
+  end
+
+  subgraph UI["admin.html 대시보드"]
+    direction TB
+    U1["AI Ops 지표<br/>평균 응답시간 · 입력/출력 토큰 · 추정 비용<br/>API 오류율 · 근거 부족 안내율 · 대체 처리율"]
+    U2["질문 분야별 건수 · 답변 근거 처리<br/>미해결 질문"]
+    U3["PICK 관심 업종 · 직무 TOP<br/>많이 추천된 과정 · 추천 도움 평가"]
+    U4["답변 평가 · 싫어요 사유 분포<br/>최근 부정 평가 의견"]
+    U5["유형별 신고 · 위험신고 목록 상태 관리"]
+    U6["?demo=1 시연 샘플 모드<br/>운영 데이터와 분리 · 삭제 불가"]
+  end
+
+    S1 ~~~ S2 ~~~ S3 ~~~ S4 ~~~ S5
+    K1 ~~~ K2 ~~~ K3 ~~~ K4
+    A1 ~~~ A2 ~~~ A3 ~~~ A4
+    U1 ~~~ U2 ~~~ U3 ~~~ U4 ~~~ U5 ~~~ U6
+
+  SRC ==>|"track · pushLog · HSET<br/>(마스킹 후 저장)"| DB
+  DB ==>|"HGETALL · LRANGE · HVALS"| API
+  API ==>|"Bearer 토큰 인증 후 JSON"| UI
