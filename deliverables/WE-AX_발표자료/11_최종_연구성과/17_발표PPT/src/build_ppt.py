@@ -537,8 +537,8 @@ for i, (cno, ttl, col, key, cap, scope) in enumerate(CASES):
     py_ = CY6 + 12.5; pxw = cw3 - 8; px_ = cx + 4
     if i == 0:
         bw_ = (pxw - 2) / 2
-        picture(os.path.join(A, 'field-plug-before.png'), px_, py_, bw_, PH6, name='CASE01-개선전')
-        picture(os.path.join(A, 'field-plug-after.png'), px_ + bw_ + 2, py_, bw_, PH6, name='CASE01-개선후')
+        picture(os.path.join(A, 'field-stair-before.png'), px_, py_, bw_, PH6, name='CASE01-개선전')
+        picture(os.path.join(A, 'field-stair-after.png'), px_ + bw_ + 2, py_, bw_, PH6, name='CASE01-개선후')
         chip(px_ + 1, py_ + 1, '개선 전', RED, size=11, name='CASE01-개선전표시')
         chip(px_ + bw_ + 3, py_ + 1, '개선 후', VIEW, size=11, name='CASE01-개선후표시')
     elif i == 1:

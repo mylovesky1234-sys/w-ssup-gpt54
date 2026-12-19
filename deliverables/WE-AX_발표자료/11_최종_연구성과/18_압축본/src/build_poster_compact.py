@@ -653,8 +653,8 @@ for i, (cno, ttl, col, keynum, cap) in enumerate(CASES):
         box(cx, py_, sw1, PH_H, fill='#EEF1F8', r=1.5, name='CASE01-화면-바탕')
         _, dpi = picture(os.path.join(A, 'case1_wssup_photo_report_screen.png'), cx, py_ + (PH_H - sh1) / 2 + 3, sw1, sh1, name='CASE01-사진-W-SSUP신고화면'); DPI['CASE01 W-SSUP 신고 화면'] = dpi
         bw_ = cw3 * 0.44 - 2; bh_ = (PH_H - 2) / 2
-        _, dpi = picture(os.path.join(A, 'field-plug-before.png'), cx + sw1 + 2, py_, bw_, bh_, name='CASE01-사진-개선전'); DPI['CASE01 멀티탭 개선 전'] = dpi
-        _, dpi = picture(os.path.join(A, 'field-plug-after.png'), cx + sw1 + 2, py_ + bh_ + 2, bw_, bh_, name='CASE01-사진-개선후'); DPI['CASE01 멀티탭 개선 후'] = dpi
+        _, dpi = picture(os.path.join(A, 'field-stair-before.png'), cx + sw1 + 2, py_, bw_, bh_, name='CASE01-사진-개선전'); DPI['CASE01 계단 개선 전'] = dpi
+        _, dpi = picture(os.path.join(A, 'field-stair-after.png'), cx + sw1 + 2, py_ + bh_ + 2, bw_, bh_, name='CASE01-사진-개선후'); DPI['CASE01 계단 개선 후'] = dpi
         for k_, yy_ in (('개선 전', py_), ('개선 후', py_ + bh_ + 2)):
             chip(cx + sw1 + 3, yy_ + 1, k_, RED if k_ == '개선 전' else VIEW, size=17, name=f'CASE01-{k_}-표시')
         chip(cx + 1.5, py_ + 1.5, 'W-SSUP 사진 신고 화면(시연)', NAVY, size=17, name='CASE01-화면-표시')
