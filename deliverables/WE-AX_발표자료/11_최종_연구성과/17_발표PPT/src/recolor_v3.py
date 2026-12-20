@@ -57,4 +57,13 @@ for si,s in enumerate(p.slides,1):
             F(f'CASE 0{i}-머리',BLUE); T(f'CASE 0{i}-핵심',DARK)
         F('CASE01-개선전표시-배경',GREY); F('CASE01-개선후표시-배경',BLUE)
         T('한계-제목','2B2F36'); F('맺음말-배경',BLUE)
+DROP={'바닥글','출처','S4-TALK-주의','S4-PICK-주의','P-주석','T-범례','T-범례칸'}
+for s in p.slides:
+    for sh in list(s.shapes):
+        if sh.name in DROP: sh._element.getparent().remove(sh._element)
+        elif sh.name in ('근거1-수치','근거2-수치'):
+            for r in list(sh.text_frame.paragraphs[0].runs):
+                t=r.text.replace('¹','').replace('²','')
+                if t.strip()=='' or r._r.find('{http://schemas.openxmlformats.org/drawingml/2006/main}rPr').get('baseline'): r._r.getparent().remove(r._r)
+                else: r.text=t
 p.save(dst)
