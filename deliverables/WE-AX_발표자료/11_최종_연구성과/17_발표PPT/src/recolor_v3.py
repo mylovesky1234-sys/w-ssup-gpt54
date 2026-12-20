@@ -89,4 +89,75 @@ for sh in p.slides[3].shapes:
         if n.startswith('S4-P'):
             if t>=148: tf(sh,150,150,1.136,1.0)
         elif t>=146: tf(sh,147,147,1.14,1.0)
+# 2번 장 좌우 줄맞춤
+for sh in p.slides[1].shapes:
+    n=sh.name
+    if n.startswith('연구목표') or n.startswith('목표'): tf(sh,99.2,99.2,(294.0-99.2)/198.4,1.0)
+    elif n.startswith('산학협력') or n.startswith('협력'): tf(sh,309.0,306.3,(504.1-306.3)/195.6,1.0)
+# 3번 장 VIEW 단계 상자
+import copy
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.dml.color import RGBColor
+s3=p.slides[2]; M={sh.name:sh for sh in s3.shapes}
+for n in ('V-길찾기-배경','V-길찾기-흐름','V-사진 불편신고-배경','V-사진 불편신고-흐름'):
+    M[n]._element.getparent().remove(M[n]._element)
+GREEN='00A868'
+def clone(src,name,x,y,w,h,cmap,text=None):
+    el=copy.deepcopy(M[src]._element); s3.shapes._spTree.append(el)
+    sh=s3.shapes[-1]; sh.name=name; sh.left,sh.top,sh.width,sh.height=Pt(x),Pt(y),Pt(w),Pt(h)
+    for c in el.iter(NS+'srgbClr'):
+        if c.get('val') in cmap: c.set('val',cmap[c.get('val')])
+    if text is not None:
+        r=sh.text_frame.paragraphs[0].runs; r[0].text=text
+        for q in r[1:]: q._r.getparent().remove(q._r)
+    return sh
+def steps(y0,items):
+    for k,t in enumerate(items):
+        y=y0+k*32; last=k==len(items)-1
+        if last:
+            clone('T-분류-상자',f'VN-상자{y}',760,y,155,24,{'0C6DF0':GREEN}); clone('T-분류',f'VN-글{y}',760,y,155,24,{},t)
+        else:
+            clone('T-선별-상자',f'VN-상자{y}',760,y,155,24,{'0C6DF0':GREEN}); clone('T-선별',f'VN-글{y}',760,y,155,24,{},t)
+            a=s3.shapes.add_shape(MSO_SHAPE.ISOSCELES_TRIANGLE,Pt(833),Pt(y+25.5),Pt(9),Pt(5)); a.rotation=180; a.name=f'VN-화살{y}'
+            a.fill.solid(); a.fill.fore_color.rgb=RGBColor.from_string(GREEN); a.line.fill.background(); a.shadow.inherit=False
+steps(295,['건물 선택','정문 기준 경로','지도·단계 안내'])
+steps(412,['사진 → AI 유형 분류','확인·수정 후 접수','관리자 상태관리'])
+# 5번 장 재배치
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+s5=p.slides[4]; M5={sh.name:sh for sh in s5.shapes}
+def geo(n,x,y,w,h):
+    sh=M5[n]; sh.left,sh.top,sh.width,sh.height=Pt(x),Pt(y),Pt(w),Pt(h); return sh
+def fs(n,scale=None,sizes=None):
+    k=0
+    for pp in M5[n].text_frame.paragraphs:
+        for r in pp.runs:
+            r.font.size=Pt(sizes[k]) if sizes else Pt(round(r.font.size.pt*scale*2)/2); k+=1
+def rm(n):
+    M5[n]._element.getparent().remove(M5[n]._element)
+FW=216; GAP=(892-4*FW)/3
+for i in range(1,5):
+    x=34+(i-1)*(FW+GAP)
+    geo(f'S5-화면{i}-테두리',x,99,FW,292)
+    geo(f'S5-화면{i}',x+3.5,102.5,209,285)
+    w=M5[f'S5-화면{i}-이름'].width/12700
+    for n in (f'S5-화면{i}-이름-배경',f'S5-화면{i}-이름'): geo(n,x+(FW-w)/2,396,w,20)
+Y=424; H=88
+geo('S5-다국어-카드',34,Y,300,H)
+geo('S5-다국어-제목',44,Y+5,150,18); fs('S5-다국어-제목',sizes=[12.5])
+for k,t in enumerate(('발견','원인','개선')):
+    y=Y+27+k*19.5
+    geo(f'S5-다국어-{t}표시-배경',44,y,28,15); geo(f'S5-다국어-{t}표시',44,y,28,15); fs(f'S5-다국어-{t}표시',sizes=[9.5])
+    geo(f'S5-다국어-{t}',77,y-2,112,19); fs(f'S5-다국어-{t}',sizes=[11])
+geo('S5-일본어-이름',196,Y+5,132,13); fs('S5-일본어-이름',sizes=[9.5])
+geo('S5-일본어-값',196,Y+16,132,22); fs('S5-일본어-값',sizes=[13,11,16])
+geo('S5-일본어-범위밖이름',196,Y+45,132,13); fs('S5-일본어-범위밖이름',sizes=[9.5])
+geo('S5-일본어-범위밖',196,Y+56,132,22); fs('S5-일본어-범위밖',sizes=[13,11,16])
+rm('S5-다국어-주석')
+TW=(892-300-8-2*8)/3; TH=(H-8)/2
+for i in range(1,7):
+    c=(i-1)%3; r=(i-1)//3; x=342+c*(TW+8); y=Y+r*(TH+8)
+    geo(f'S5-검증{i}',x,y,TW,TH); geo(f'S5-검증{i}-선',x,y,4,TH)
+    a=geo(f'S5-검증{i}-수치',x+8,y,88,TH); a.text_frame.vertical_anchor=MSO_ANCHOR.MIDDLE; fs(f'S5-검증{i}-수치',sizes=[15.5 if i==2 else 19])
+    b=geo(f'S5-검증{i}-이름',x+96,y,TW-100,TH); b.text_frame.vertical_anchor=MSO_ANCHOR.MIDDLE; b.text_frame.paragraphs[0].alignment=PP_ALIGN.LEFT; fs(f'S5-검증{i}-이름',sizes=[11])
+    rm(f'S5-검증{i}-설명')
 p.save(dst)
