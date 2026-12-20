@@ -1,0 +1,453 @@
+"""결과보고서 HWPX 보강: 문구 3곳, 빠진 실험·그림 추가 (표 양식은 그대로).
+usage: python3 -I hwpx_edit.py <원본 풀린 폴더> <출력 폴더> <그림 폴더> <그래프 폴더>
+"""
+import sys, os, re, shutil, random
+from PIL import Image
+
+src, out, rfig, gdir, g8 = sys.argv[1:6]
+if os.path.exists(out):
+    shutil.rmtree(out)
+shutil.copytree(src, out)
+SEC = os.path.join(out, 'Contents', 'section0.xml')
+HPF = os.path.join(out, 'Contents', 'content.hpf')
+s = open(SEC, encoding='utf-8').read()
+
+random.seed(20261220)
+used = set(re.findall(r'id="(\d+)"', s))
+def nid():
+    while True:
+        v = str(random.randint(1_000_000_000, 2_147_000_000))
+        if v not in used:
+            used.add(v); return v
+
+def esc(t):
+    return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+# ---------- 1. 문구 3곳 ----------
+for a, b in [('"What\'s up?" + SSUP', '"What\'s up" in SSUP'),
+             ('점수로 상위 5개', '점수로 상위 3개'),
+             ('사람 검수 1인', '사람 검수 2인'),
+             ('추천 순위 품질 47.9%', '추천 순위 적합도 47.9%'),
+             (' - BM25보다 낫다고 주장하지 않음, 불리한 결과도 그대로 공개', ' - 불리한 결과도 그대로 공개'),
+             ('C 10.9% → D 4.3% (재확인으로 줄였으나 0은 아님)', 'C 10.9% → D 4.3% (재확인으로 감소)'),
+             ('유의하지 않음 → 기여 미확인', '유의하지 않음')]:
+    assert s.count(a) == 1, a
+    s = s.replace(a, b)
+
+# ---------- 2. 팀원 표 : 양식 그대로 둠(수정 안 함) ----------
+
+# ---------- 3. 그림 등록 ----------
+hpf = open(HPF, encoding='utf-8').read()
+bindir = os.path.join(out, 'BinData')
+imgs = {}
+def add_img(key, path, maxw=2600, jpeg=False):
+    n = 4 + len(imgs)
+    im = Image.open(path).convert('RGB')
+    if im.size[0] > maxw:
+        im = im.resize((maxw, round(im.size[1] * maxw / im.size[0])), Image.LANCZOS)
+    ext = 'jpg' if jpeg else 'png'
+    fn = f'image{n}.{ext}'
+    if jpeg: im.save(os.path.join(bindir, fn), 'JPEG', quality=90)
+    else: im.save(os.path.join(bindir, fn), 'PNG', optimize=True)
+    imgs[key] = (f'image{n}', im.size)
+    mt = 'image/jpg' if jpeg else 'image/png'
+    return f'<opf:item id="image{n}" href="BinData/{fn}" media-type="{mt}" isEmbeded="1"/>'
+items = []
+items.append(add_img('system', os.path.join(rfig, 'fig_system.png')))
+items.append(add_img('field', os.path.join(rfig, 'fig_field.png'), jpeg=True))
+for k, f in [('G1', 'G1_TALK_ABCD_정확도.png'), ('G2', 'G2_TALK_비용_응답시간.png'),
+             ('S1', 'S1_6개언어_병렬비교.png'), ('G4', 'G4_PICK_방식비교.png'),
+             ('G5', 'G5_R3_구성요소제거.png'), ('G6', 'G6_R3_가중치민감도.png')]:
+    items.append(add_img(k, os.path.join(gdir, f)))
+items.append(add_img('G8', g8))
+hpf = hpf.replace('<opf:item id="section0"', ''.join(items) + '<opf:item id="section0"')
+open(HPF, 'w', encoding='utf-8').write(hpf)
+
+# ---------- 4. 문단 만들기 ----------
+def P(pr, runs):
+    r = ''.join(f'<hp:run charPrIDRef="{c}"><hp:t>{esc(t)}</hp:t></hp:run>' for c, t in runs)
+    return f'<hp:p id="{nid()}" paraPrIDRef="{pr}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">{r}</hp:p>'
+def bullet(*runs): return P(24, runs)          # ◦ 줄 (15 보통, 18 굵게)
+def sub(t): return P(25, [(15, t)])           # - 줄
+def cap(t): return P(26, [(18, f'【 {t} 】')])  # 표·그림 제목
+def blank(): return f'<hp:p id="{nid()}" paraPrIDRef="30" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="19"/></hp:p>'
+SYSW = int(os.environ.get('SYSW', '46000'))
+GSCALE = float(os.environ.get('GSCALE', '1.0'))     # 그래프(시스템 구성·현장 사진 제외) 공통 배율
+def pic(key, w=46000):
+    ref, (px, py) = imgs[key]
+    if key not in ('system', 'field'): w = round(w * GSCALE)
+    h = round(w * py / px); dw, dh = px * 75, py * 75; pid = nid()
+    x = (f'<hp:pic id="{pid}" zOrder="{300 + len(used) % 500}" numberingType="PICTURE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" href="" groupLevel="0" instid="{pid}" reverse="0">'
+         f'<hp:offset x="0" y="0"/><hp:orgSz width="{w}" height="{h}"/><hp:curSz width="{w}" height="{h}"/><hp:flip horizontal="0" vertical="0"/>'
+         f'<hp:rotationInfo angle="0" centerX="{w // 2}" centerY="{h // 2}" rotateimage="1"/><hp:renderingInfo><hc:transMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/>'
+         f'<hc:scaMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/><hc:rotMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/></hp:renderingInfo>'
+         f'<hc:img binaryItemIDRef="{ref}" bright="0" contrast="0" effect="REAL_PIC" alpha="0"/>'
+         f'<hp:imgRect><hc:pt0 x="0" y="0"/><hc:pt1 x="{w}" y="0"/><hc:pt2 x="{w}" y="{h}"/><hc:pt3 x="0" y="{h}"/></hp:imgRect>'
+         f'<hp:imgClip left="0" right="{dw}" top="0" bottom="{dh}"/><hp:inMargin left="0" right="0" top="0" bottom="0"/><hp:imgDim dimwidth="{dw}" dimheight="{dh}"/><hp:effects/>'
+         f'<hp:sz width="{w}" widthRelTo="ABSOLUTE" height="{h}" heightRelTo="ABSOLUTE" protect="0"/>'
+         f'<hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="PARA" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>'
+         f'<hp:outMargin left="0" right="0" top="0" bottom="0"/></hp:pic>')
+    return f'<hp:p id="{nid()}" paraPrIDRef="26" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="13">{x}</hp:run><hp:run charPrIDRef="0"><hp:t/></hp:run></hp:p>'
+
+def after(anchor, xml):
+    global s
+    assert s.count(anchor) == 1, anchor
+    k = s.index(anchor); e = s.index('</hp:p>', k) + 7
+    s = s[:e] + xml + s[e:]
+
+# 연구개발 내용: 시스템 구성 그림
+after(' - 언어 : 6개 언어', cap('그림 1. W-SSUP 시스템 구성과 핵심 알고리즘') + pic('system', w=SYSW))
+# TALK 결과 그래프
+after(' - 자료 약 3.7배', cap('그림 2. TALK 4개 구성 비교 : 정확도·범위 밖 처리·잘못된 거절률') + pic('G1')
+      + cap('그림 3. TALK 4개 구성 비교 : 비용·입력 토큰·응답시간') + pic('G2')
+      + cap('그림 4. 사람 검수(2인)와 자동 채점 비교') + pic('G8'))
+# 다국어: 언어별 결과 + 그래프
+after(' - 같은 20문항으로 다시 잰', sub(' - 언어별 최종 정답률 : 한국어·영어·베트남어 100%, 중국어·일본어·인도네시아어 95.0% (언어별 20문항×3회)'.replace(' -  - ', ' - '))
+      + cap('그림 5. 6개 언어 비교 : 수정 전(회색)·수정 후(색)') + pic('S1'))
+# PICK: 이력 사용자, AI 검수, 가중치 민감도 + 그래프
+after('◦ 신규 사용자(이력 없음 10명)', bullet((15, '◦ 이력 있는 사용자(20명) : 40.4% → 70.4%')))
+after('◦ 사람 블라인드 검수(10명)',
+      bullet((15, '◦ 현재 서비스 AI 검수(독립 30명, AI 판정자 3회 다수결) : 1순위 적절 '), (18, '55.2% → 90.0%'))
+      + bullet((15, '◦ 가중치 민감도(66개 조합) : 독립 30명에서 '), (18, '98%가 기존 태그(R1)보다 높음'), (15, ', 개발 데이터 재표본 1,000회에서 선택 가중치가 가장 자주 1위(24%)'))
+      + cap('그림 6. PICK 추천 방식 비교 (독립 가상 학습자 30명, NDCG@5)') + pic('G4')
+      + cap('그림 7. R3 구성요소 제거 실험') + pic('G5')
+      + cap('그림 8. R3 가중치 민감도') + pic('G6'))
+# ----- 심사 관점 보강 : 평가 기준, 비교 방식 풀이, 오류 원인, 종합 고찰 -----
+def mk_table(widths, rows):
+    """rows[0]은 머리 줄. 양식 안쪽 표와 같은 모양(머리 21, 본문 22)."""
+    out = []; hs = []
+    for ri, row in enumerate(rows):
+        hgt = 1400 if ri == 0 else 1933; hs.append(hgt); tcs = ''
+        for ci, txt in enumerate(row):
+            head = ri == 0 or ci == 0
+            bfid = 21 if ri == 0 else 22
+            pr, cpr = (29, 13) if head else (28, 12)
+            para = f'<hp:p id="{nid()}" paraPrIDRef="{pr}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="{cpr}"><hp:t>{esc(txt)}</hp:t></hp:run></hp:p>'
+            tcs += (f'<hp:tc name="" header="0" hasMargin="1" protect="0" editable="0" dirty="0" borderFillIDRef="{bfid}">'
+                    f'<hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">{para}</hp:subList>'
+                    f'<hp:cellAddr colAddr="{ci}" rowAddr="{ri}"/><hp:cellSpan colSpan="1" rowSpan="1"/><hp:cellSz width="{widths[ci]}" height="{hgt}"/>'
+                    f'<hp:cellMargin left="510" right="510" top="141" bottom="141"/></hp:tc>')
+        out.append(f'<hp:tr>{tcs}</hp:tr>')
+    W_, H_ = sum(widths), sum(hs)
+    return (f'<hp:p id="{nid()}" paraPrIDRef="27" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="15">'
+            f'<hp:tbl id="{nid()}" zOrder="{250 + len(used) % 40}" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="0" rowCnt="{len(rows)}" colCnt="{len(widths)}" cellSpacing="0" borderFillIDRef="20" noAdjust="0">'
+            f'<hp:sz width="{W_}" widthRelTo="ABSOLUTE" height="{H_}" heightRelTo="ABSOLUTE" protect="0"/>'
+            f'<hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>'
+            f'<hp:outMargin left="0" right="0" top="0" bottom="0"/><hp:inMargin left="510" right="510" top="141" bottom="141"/>'
+            + ''.join(out) + '</hp:tbl></hp:run><hp:run charPrIDRef="15"><hp:t/></hp:run></hp:p>')
+def before(anchor, xml):
+    global s
+    assert s.count(anchor) == 1, anchor
+    k = s.rfind('<hp:p ', 0, s.index(anchor))
+    s = s[:k] + xml + s[k:]
+def head(t): return P(0, [(18, t)])
+# (1) 평가 기준
+after('◦ TALK 비교 조건 : A 전체 자료', cap('평가 지표 정의') + mk_table([9000, 40000], [
+    ['지표', '정의'],
+    ['TALK 정확도', '필수 키워드(숫자 등) 포함 + 금지 표현 없음을 자동 채점'],
+    ['범위 밖 처리', '자료에 없는 질문에 지어내지 않고 표준 안내(담당자 문의)로 답한 비율'],
+    ['잘못된 거절', "답할 수 있는 질문에 '근거 없음' 안내를 한 비율"],
+    ['언어 일치', '질문에 요청한 언어의 글자로 답했는지(자동 판정)'],
+]) + cap('실험 구성 요약') + mk_table([9500, 19750, 19750], [
+    ['실험', '규모·반복', '비교·측정'],
+    ['TALK 구성 비교', '한국어 160문항×4개 조건×2회', '정확도·범위 밖 처리·비용·시간'],
+    ['다국어', '24문항×15회, 20문항×6개 언어×3회', '수정 전·후 정답률, 언어 일치'],
+    ['PICK 방식 비교', '독립 가상 학습자 30명', '무작위·R1·R2·BM25·R3 비교'],
+    ['R3 분석', '제거 8조건, 가중치 66개 조합', '요소별 기여, 가중치 안정성'],
+    ['사람 검수', '운영 담당자 2인 블라인드 채점', 'TALK 답변·PICK 10명 비교'],
+]))
+# (2) 일본어 오류의 원인
+after('◦ 6개 언어 비교(20문항×6개 언어×3회)', sub(" - 원인 : 일본어 답변에서 내부 '근거 없음' 표시가 번역되어 서버가 인식하지 못함 → 표시 인식 규칙 보완, 일본어 범위 밖 처리 73.3% → 100%(5문항×3회)"))
+# (3) 비교 방식 풀이
+after(' - Hit@5 : 상위 5개 안에', sub(' - 비교 방식 : R1 태그 일치(선행연구) / R2 수강이력 / BM25 텍스트 검색(일반적 기준 방식) / R3 태그·이력·텍스트 합산(본 연구)')
+      + sub(' - 서비스 화면에는 상위 3개를 추천, 성능 평가는 상위 5개 기준으로 측정'))
+# (4) 종합 고찰
+before('□ 연구의 한계와 보완 계획',
+       head('□ 종합 고찰')
+       + bullet((15, '◦ (구조 설계) 분기형 선별만 쓰면 비용은 가장 낮지만 정확도가 90.0%로 하락 → \'근거 없음\'일 때만 재확인하는 조건부 구조로 '), (18, '95.9%까지 회복'), (15, ', 비용·속도·정확도의 균형점 확인'))
+       + bullet((15, '◦ (추천 설계) 구성요소 제거 실험에서 텍스트 점수를 빼면 '), (18, '−13.8%p(유의)'), (15, ' → 문장형 요구 반영이 추천 향상의 핵심 요인'))
+       + bullet((15, '◦ (개발 방법) 측정 → 원인 분석 → 수정 → 고정 문항 재검증을 반복, 일본어 오류처럼 측정 없이는 드러나지 않는 문제를 발견·해결'))
+       + bullet((15, '◦ (현장성) 6개 언어·사진 신고·길찾기를 하나의 서비스로 묶어 휴대폰·PC에서 검증하고 연수원 제도에 적용')))
+# 현장 적용: 연수 활용, 체험평가, 사진
+after('◦ 제조AI 교육센터 안내로봇에',
+      bullet((15, '◦ AI 업무자동화 연수('), (18, '6회 운영·56명 수료'), (15, ')에서 W-SSUP 개발 사례를 "나도 만들 수 있다" 실전 사례로 활용'))
+      + bullet((15, '◦ 개발 기간 동안 내부 직원 체험평가 의견을 상시 반영해 기능 개선'))
+      + cap('그림 9. 현장 적용 사례') + pic('field'))
+
+# ----- 항목에 맞게 배치 : '불편 → 한계 → 해결' 표는 해결 내용이므로 연구개발 내용 맨 앞으로 -----
+capt = '【 연수생 불편 → 기존 방식의 한계 → W-SSUP 해결 】'
+assert s.count(capt) == 1
+k0 = s.rfind('<hp:p ', 0, s.index(capt)); k1 = s.index('</hp:p>', s.index('</hp:tbl>', k0)) + 7
+moved = s[k0:k1]; assert moved.count('<hp:tbl ') == 1
+s = s[:k0] + s[k1:]
+before('□ 서비스 구성', head('□ 해결 방향 : 불편별 대응 기능') + moved)
+
+# ----- 구현 화면(스크린샷) : 시스템 구성 그림 바로 뒤로 (서비스 구성 → 시스템 → 실제 화면) -----
+capt2 = '【 구현 화면 : 웹 배포 완료, 실제 동작 화면 】'
+assert s.count(capt2) == 1
+k0 = s.rfind('<hp:p ', 0, s.index(capt2)); k1 = s.index('</hp:p>', s.index('</hp:tbl>', k0)) + 7
+moved2 = s[k0:k1]; assert moved2.count('<hp:tbl ') == 1 and moved2.count('<hp:pic') == 3
+s = s[:k0] + s[k1:]
+moved2 = re.sub(r'<hp:linesegarray>.*?</hp:linesegarray>', '', moved2, flags=re.S)
+SHOT = float(os.environ.get('SHOT', '1.0'))            # 스크린샷 3장 표 배율
+if SHOT != 1.0:
+    def _sc(m): return f'{m.group(1)}{round(int(m.group(2)) * SHOT)}{m.group(3)}{round(int(m.group(4)) * SHOT)}'
+    # 사진 크기(가로·세로)와 칸·표 크기를 함께 줄임
+    moved2 = re.sub(r'(<hp:(?:sz|curSz) width=")(\d+)(" (?:widthRelTo="ABSOLUTE" )?height=")(\d+)', _sc, moved2)
+    moved2 = re.sub(r'(<hp:cellSz width=")(\d+)(" height=")(\d+)', _sc, moved2)
+sysref = f'binaryItemIDRef="{imgs["system"][0]}"'
+assert s.count(sysref) == 1
+e = s.index('</hp:p>', s.index(sysref)) + 7
+s = s[:e] + moved2 + s[e:]
+
+# ---------- 5. 연구개발 필요성 맨 위 : 요약 박스 ----------
+HDR = os.path.join(out, 'Contents', 'header.xml')
+h = open(HDR, encoding='utf-8').read()
+bf = re.search(r'<hh:borderFill id="21".*?</hh:borderFill>', h, re.S).group(0)
+bf23 = (bf.replace('id="21"', 'id="23"').replace('width="0.15 mm" color="#999999"', 'width="0.3 mm" color="#000000"')
+          .replace('faceColor="#E5E5E5"', 'faceColor="#F2F2F2"'))
+lastbf = re.findall(r'<hh:borderFill id="\d+".*?</hh:borderFill>', h, re.S)[-1]
+assert lastbf.startswith('<hh:borderFill id="22"')
+h = h.replace(lastbf, lastbf + bf23).replace('<hh:borderFills itemCnt="22"', '<hh:borderFills itemCnt="23"')
+c18 = re.search(r'<hh:charPr id="18".*?</hh:charPr>', h, re.S).group(0)
+c15 = re.search(r'<hh:charPr id="15".*?</hh:charPr>', h, re.S).group(0)
+c20 = c18.replace('id="18"', 'id="20"').replace('height="1100" textColor="#000000"', 'height="1200" textColor="#000000"')
+c21 = c15.replace('id="15"', 'id="21"').replace('height="1100" textColor="#000000"', 'height="950" textColor="#000000"')
+last = re.findall(r'<hh:charPr id="\d+".*?</hh:charPr>', h, re.S)[-1]
+h = h.replace(last, last + c20 + c21).replace('<hh:charProperties itemCnt="20"', '<hh:charProperties itemCnt="22"')
+open(HDR, 'w', encoding='utf-8').write(h)
+
+first = '◦ 연수원 현장의 3대 불편을 AI 스마트비서'
+lastt = '"What\'s up" in SSUP(SME Skill Up Platform)'
+assert s.count(first) == 1 and s.count(lastt) == 1
+a = s.rfind('<hp:p ', 0, s.index(first)); b = s.index('</hp:p>', s.index(lastt)) + 7
+old = re.sub(r'<[^>]+>', '', s[a:b])
+assert 'ZERO' in old and '추진 배경' not in old, old
+def cp(runs): return P(28, runs)
+inner = (cp([(20, '연수원 현장의 3대 불편을 하나의 AI 스마트비서로 해결할 필요')])
+         + cp([(15, '· (행정) 반복 문의가 많고, 업무시간 외에는 답변 공백')])
+         + cp([(15, '· (과정) 223개 과정 중 나에게 맞는 과정 찾기 어려움')])
+         + cp([(15, '· (현장) 넓은 캠퍼스 길찾기, 불편·위험 신고 번거로움')])
+         + cp([(15, '· (기존 챗봇) 비용·지연이 크고, 자료에 없는 질문도 지어내는 한계')])
+         + cp([(15, '· 목표 : TALK(행정) → PICK(과정) → VIEW(현장) 통합 「W-SSUP」 개발·현장 적용')])
+         + cp([(21, 'W-SSUP(왓썹) = "What\'s up" in SSUP (SME Skill Up Platform)')]))
+W, H = 49000, 11800
+tid = nid()
+box = (f'<hp:p id="{nid()}" paraPrIDRef="27" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="15">'
+       f'<hp:tbl id="{tid}" zOrder="{200 + len(used) % 50}" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="0" rowCnt="1" colCnt="1" cellSpacing="0" borderFillIDRef="23" noAdjust="0">'
+       f'<hp:sz width="{W}" widthRelTo="ABSOLUTE" height="{H}" heightRelTo="ABSOLUTE" protect="0"/>'
+       f'<hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>'
+       f'<hp:outMargin left="0" right="0" top="0" bottom="0"/><hp:inMargin left="1000" right="1000" top="600" bottom="600"/>'
+       f'<hp:tr><hp:tc name="" header="0" hasMargin="1" protect="0" editable="0" dirty="0" borderFillIDRef="23">'
+       f'<hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">{inner}</hp:subList>'
+       f'<hp:cellAddr colAddr="0" rowAddr="0"/><hp:cellSpan colSpan="1" rowSpan="1"/><hp:cellSz width="{W}" height="{H}"/>'
+       f'<hp:cellMargin left="1000" right="1000" top="600" bottom="600"/></hp:tc></hp:tr></hp:tbl></hp:run><hp:run charPrIDRef="15"><hp:t/></hp:run></hp:p>')
+s = s[:a] + box + blank() + s[b:]
+
+# ---------- 6. 안쪽 표 : 회사 표 스타일 (맑은 고딕 11pt, 맨 위 굵은 선, 머리행 아래 이중선, 좌우 바깥 세로선 없음, 머리행 회색) ----------
+import math
+# ---- 맑은 고딕 글자 폭(em), 한글 PDF에서 실측 ----
+_WT = {' ': 0.5, '·': 0.212, ',': 0.22, '.': 0.227, ':': 0.228, "'": 0.231, '(': 0.305, ')': 0.316, '"': 0.393, '/': 0.396,
+       '-': 0.411, '–': 0.5, '$': 0.54, '【': 0.52, '】': 0.52, '「': 0.563, '」': 0.563, '~': 0.688, '×': 0.691, '+': 0.703,
+       '%': 0.83, '→': 0.961, '−': 0.973, '◦': 0.974, '@': 1.0, '●': 1.0, '◐': 1.0, '□': 1.0, '①': 1.014, '②': 1.014,
+       '③': 1.014, '④': 1.014, '⑤': 1.014, '⑥': 1.014, 'I': 0.268, 'i': 0.25, 'l': 0.25, 'j': 0.25, 'f': 0.3, 't': 0.33,
+       'r': 0.35, 'W': 1.0, 'M': 0.92, 'm': 0.8, 'w': 0.72}
+def wid(t):
+    t = t.replace('&amp;', '&').replace('&lt;', '<').replace('&gt;', '>')
+    w = 0
+    for ch in t:
+        if ch in _WT: w += _WT[ch]
+        elif '\uac00' <= ch <= '\ud7a3' or '\u3131' <= ch <= '\u318e': w += 1.0
+        elif ch.isdigit(): w += 0.55
+        elif 'A' <= ch <= 'Z': w += 0.64
+        elif 'a' <= ch <= 'z': w += 0.5
+        else: w += 0.6
+    return w
+def nlines(t, avail, fs=1100, safety=1.03, word=True):
+    """한 문단의 줄 수 : 어절(띄어쓰기) 단위로 줄바꿈, 칸보다 긴 어절만 글자 단위로 끊김"""
+    sp = wid(' ') * fs * safety
+    n, line = 1, 0.0
+    for wd in t.split(' '):
+        if wd == '':
+            line += sp; continue
+        w = wid(wd) * fs * safety
+        if line > 0 and line + sp + w > avail:
+            n += 1; line = 0.0
+        elif line > 0:
+            line += sp
+        if w > avail:
+            n += math.ceil((line + w) / avail) - 1; line = (line + w) % avail
+        else:
+            line += w
+    return n
+TFS = 1100                       # 표 글자 크기 11pt
+CMV = 280                        # 칸 위아래 여백(약 1 mm) : 글자가 선에 붙지 않게
+def tbl_spans(s):
+    st = [m.start() for m in re.finditer(r'<hp:tbl ', s)][1:]
+    return [(a, s.index('</hp:tbl>', a) + 9) for a in st]
+# 테두리 정의 9종을 맨 뒤에 차례로 추가
+h = open(HDR, encoding='utf-8').read()
+def mkbf(bid, top, bottom, left, right, face=None):
+    def b(name, spec):
+        typ, wdt = spec
+        return f'<hh:{name}Border type="{typ}" width="{wdt}" color="#000000"/>'
+    fill = f'<hc:fillBrush><hc:winBrush faceColor="{face}" hatchColor="#FF000000" alpha="0"/></hc:fillBrush>' if face else ''
+    return (f'<hh:borderFill id="{bid}" threeD="0" shadow="0" centerLine="NONE" breakCellSeparateLine="0">'
+            '<hh:slash type="NONE" Crooked="0" isCounter="0"/><hh:backSlash type="NONE" Crooked="0" isCounter="0"/>'
+            + b('left', left) + b('right', right) + b('top', top) + b('bottom', bottom) + fill + '</hh:borderFill>')
+THICK, THIN, DBL, NO = ('SOLID', '0.4 mm'), ('SOLID', '0.12 mm'), ('DOUBLE_SLIM', '0.5 mm'), ('NONE', '0.1 mm')
+BF = {}; nxt = 24; add = ''
+for kind, top, bottom, face in (('H', THICK, DBL, '#E5E5E5'), ('F', DBL, THIN, None), ('B', THIN, THIN, None)):
+    for pos, left, right in (('first', NO, THIN), ('mid', THIN, THIN), ('last', THIN, NO)):
+        BF[(kind, pos)] = nxt; add += mkbf(nxt, top, bottom, left, right, face); nxt += 1
+lastbf = re.findall(r'<hh:borderFill id="\d+".*?</hh:borderFill>', h, re.S)[-1]
+assert lastbf.startswith('<hh:borderFill id="23"')
+h = h.replace(lastbf, lastbf + add).replace('<hh:borderFills itemCnt="23"', f'<hh:borderFills itemCnt="{nxt - 1}"')
+# 사진이 든 표는 그대로 두되 선만 검은 가는 선으로
+for bid in ('21', '22'):
+    bb = re.search(rf'<hh:borderFill id="{bid}".*?</hh:borderFill>', h, re.S).group(0)
+    h = h.replace(bb, re.sub(r'width="0.15 mm" color="#999999"', 'width="0.12 mm" color="#000000"', bb))
+open(HDR, 'w', encoding='utf-8').write(h)
+report = []
+for a, b in reversed(tbl_spans(s)):
+    tb = s[a:b]
+    if '<hp:pic' in tb or 'borderFillIDRef="23"' in tb: continue
+    tcs = re.findall(r'<hp:tc\b.*?</hp:tc>', tb, re.S)
+    info = []
+    for tc in tcs:
+        c, r = map(int, re.search(r'colAddr="(\d+)" rowAddr="(\d+)"', tc).groups())
+        cs, rs = map(int, re.search(r'colSpan="(\d+)" rowSpan="(\d+)"', tc).groups())
+        w, hh_ = map(int, re.search(r'cellSz width="(\d+)" height="(\d+)"', tc).groups())
+        ml, mr = map(int, re.search(r'cellMargin left="(\d+)" right="(\d+)"', tc).groups())
+        paras = [''.join(re.findall(r'<hp:t>([^<]*)</hp:t>', q)) for q in re.findall(r'<hp:p .*?</hp:p>', tc, re.S)]
+        info.append(dict(tc=tc, c=c, r=r, w=w, m=ml + mr, paras=paras))
+        assert cs == 1 and rs == 1
+    ncol = max(x['c'] for x in info) + 1; nrow = max(x['r'] for x in info) + 1
+    W0 = [next(x['w'] for x in info if x['c'] == k) for k in range(ncol)]
+    def lines(x, W):
+        avail = W[x['c']] - x['m']
+        return sum(nlines(p, avail) for p in x['paras'])
+    def cost(W):
+        rows = sum(max(lines(x, W) for x in info if x['r'] == r) for r in range(nrow))
+        hdr = sum(lines(x, W) - len(x['paras']) for x in info if x['r'] == 0 or x['c'] == 0)   # 머리 칸·첫 칸이 끊기는 것이 가장 나쁨
+        return (hdr, rows, sum(lines(x, W) for x in info))
+    # 머리 칸(과 첫 칸)이 한 줄에 들어가는 최소 폭부터 잡고 남는 폭을 나눔
+    def need(x):
+        w = 3500
+        while any(nlines(p_, w - x['m']) > 1 for p_ in x['paras']) and w < 30000: w += 100
+        return w
+    minw = [max([3500] + [need(x) for x in info if x['c'] == c and (x['r'] == 0 or c == 0)]) for c in range(ncol)]
+    TOT = sum(W0)
+    if sum(minw) <= TOT:
+        extra = [max(0, W0[c] - minw[c]) for c in range(ncol)]; rest = TOT - sum(minw); se = sum(extra) or 1
+        Wst = [minw[c] + rest * extra[c] // se for c in range(ncol)]; Wst[-1] += TOT - sum(Wst)
+    else:
+        minw = [3500] * ncol; Wst = W0[:]
+    W = min([W0[:], Wst], key=cost); best = cost(W); improved = True
+    while improved:
+        improved = False
+        for i in range(ncol):
+            for j in range(ncol):
+                if i == j: continue
+                for k in (2000, 1000, 500, 250, 100):
+                    Vv = W[:]; Vv[i] += k; Vv[j] -= k
+                    if Vv[j] < minw[j]: continue
+                    cv = cost(Vv)
+                    if cv < best: W, best, improved = Vv, cv, True
+    newh = {}
+    for r in range(nrow):
+        L = max(lines(x, W) for x in info if x['r'] == r)
+        newh[r] = max(1700 if r == 0 else 1900, round(TFS + TFS * 1.4 * (L - 1) + 2 * CMV + 40))
+    nt = tb
+    for x in info:
+        kind = 'H' if x['r'] == 0 else ('F' if x['r'] == 1 else 'B')
+        pos = 'first' if x['c'] == 0 else ('last' if x['c'] == ncol - 1 else 'mid')
+        tc2 = re.sub(r'cellSz width="\d+" height="\d+"', f'cellSz width="{W[x["c"]]}" height="{newh[x["r"]]}"', x['tc'])
+        tc2 = re.sub(r'<hp:linesegarray>.*?</hp:linesegarray>', '', tc2, flags=re.S)
+        tc2 = re.sub(r'(<hp:tc [^>]*borderFillIDRef=")\d+(")', rf'\g<1>{BF[(kind, pos)]}\2', tc2, count=1)
+        tc2 = re.sub(r'(<hp:cellMargin left="\d+" right="\d+" top=")\d+(" bottom=")\d+', rf'\g<1>{CMV}\g<2>{CMV}', tc2)
+        tc2 = tc2.replace('charPrIDRef="12"', 'charPrIDRef="15"').replace('charPrIDRef="13"', 'charPrIDRef="18"')
+        assert x['tc'] in nt
+        nt = nt.replace(x['tc'], tc2, 1)
+    nt = re.sub(r'(<hp:sz width="\d+" widthRelTo="\w+" height=")\d+(")', lambda m: m.group(1) + str(sum(newh.values())) + m.group(2), nt, count=1)
+    s = s[:a] + nt + s[b:]
+    report.append((info[0]['paras'][0][:8], W0, W, cost(W0), best))
+for r in reversed(report): print('표', r)
+
+# ---------- 7. 쪽번호 + 제목·그림 제목이 페이지 끝에 혼자 남지 않게 ----------
+colpr = '<hp:ctrl><hp:colPr id="" type="NEWSPAPER" layout="LEFT" colCount="1" sameSz="1" sameGap="0"/></hp:ctrl>'
+assert s.count(colpr) == 1 and 'pageNum' not in s
+s = s.replace(colpr, colpr + '<hp:ctrl><hp:pageNum pos="BOTTOM_CENTER" formatType="DIGIT" sideChar="-"/></hp:ctrl>')
+h = open(HDR, encoding='utf-8').read()
+newpp = ''
+for src_id, new_id in (('0', '31'), ('26', '32')):
+    pp = re.search(rf'<hh:paraPr id="{src_id}".*?</hh:paraPr>', h, re.S).group(0)
+    np_ = pp.replace(f'id="{src_id}"', f'id="{new_id}"', 1).replace('keepWithNext="0"', 'keepWithNext="1"').replace('keepLines="0"', 'keepLines="1"')
+    assert 'keepWithNext="1"' in np_
+    newpp += np_
+lastpp = re.findall(r'<hh:paraPr id="\d+".*?</hh:paraPr>', h, re.S)[-1]
+assert 'id="30"' in lastpp[:20]
+h = h.replace(lastpp, lastpp + newpp).replace('<hh:paraProperties itemCnt="31"', '<hh:paraProperties itemCnt="33"')
+open(HDR, 'w', encoding='utf-8').write(h)
+def keep(m):
+    body = m.group(0)
+    t_ = ''.join(re.findall(r'<hp:t>([^<]*)</hp:t>', body))
+    if m.group(1) == '0' and t_.startswith('□'): return body.replace('paraPrIDRef="0"', 'paraPrIDRef="31"', 1)
+    if m.group(1) == '26' and t_.startswith('【'): return body.replace('paraPrIDRef="26"', 'paraPrIDRef="32"', 1)
+    return body
+s = re.sub(r'<hp:p [^>]*paraPrIDRef="(0|26)"[^>]*>(?:(?!<hp:p ).)*?</hp:p>', keep, s, flags=re.S)
+print('keep: 제목', s.count('paraPrIDRef="31"'), '그림·표 제목', s.count('paraPrIDRef="32"'))
+# 짧은 묶음(□ 제목 + 아래 글 9줄 이하)은 쪽이 바뀌어도 갈라지지 않게 서로 붙임
+h = open(HDR, encoding='utf-8').read(); newpp = ''
+for src_id, new_id in (('24', '33'), ('25', '34')):
+    pp = re.search(rf'<hh:paraPr id="{src_id}".*?</hh:paraPr>', h, re.S).group(0)
+    newpp += pp.replace(f'id="{src_id}"', f'id="{new_id}"', 1).replace('keepWithNext="0"', 'keepWithNext="1"').replace('keepLines="0"', 'keepLines="1"')
+lastpp = re.findall(r'<hh:paraPr id="\d+".*?</hh:paraPr>', h, re.S)[-1]
+assert 'id="32"' in lastpp[:20]
+h = h.replace(lastpp, lastpp + newpp).replace('<hh:paraProperties itemCnt="33"', '<hh:paraProperties itemCnt="35"')
+open(HDR, 'w', encoding='utf-8').write(h)
+ngrp = 0; pos = 0
+while True:
+    m = re.search(r'<hp:p [^>]*paraPrIDRef="31"[^>]*>.*?</hp:p>', s[pos:], re.S)
+    if not m: break
+    k = pos + m.end(); items = []
+    while True:
+        m2 = re.match(r'<hp:p [^>]*paraPrIDRef="(\d+)"[^>]*>.*?</hp:p>', s[k:], re.S)
+        if not m2 or m2.group(1) not in ('24', '25') or '<hp:tbl' in m2.group(0) or '<hp:pic' in m2.group(0): break
+        items.append((k, k + m2.end(), m2.group(1))); k += m2.end()
+    if 2 <= len(items) <= 9:
+        for a_, b_, pid in reversed(items[:-1]):      # 마지막 줄은 붙이지 않음
+            s = s[:a_] + s[a_:b_].replace(f'paraPrIDRef="{pid}"', f'paraPrIDRef="{33 if pid == "24" else 34}"', 1) + s[b_:]
+        ngrp += 1
+    pos = k
+print('한 쪽에 묶은 묶음', ngrp)
+
+
+# ---------- 8. 바깥 내용 칸 4개 : 예전에 저장된 높이가 최소 높이로 남아 빈 공간이 생김 → 내용에 맞춰 늘도록 ----------
+for row in (8, 10, 12, 14):
+    pat = rf'(<hp:cellAddr colAddr="0" rowAddr="{row}"/><hp:cellSpan colSpan="\d+" rowSpan="1"/><hp:cellSz width="\d+" height=")(\d+)(")'
+    assert len(re.findall(pat, s)) == 1, row
+    s = re.sub(pat, r'\g<1>2000\g<3>', s)
+
+# ---------- 9. 안쪽 표·요약 박스 : 어절(단어) 단위 줄 나눔 (한글에서 KEEP_WORD=글자, BREAK_WORD=어절) ----------
+h = open(HDR, encoding='utf-8').read(); newpp = ''
+for src_id, new_id in (('28', '35'), ('29', '36')):
+    pp = re.search(rf'<hh:paraPr id="{src_id}".*?</hh:paraPr>', h, re.S).group(0)
+    np_ = pp.replace(f'id="{src_id}"', f'id="{new_id}"', 1).replace('breakNonLatinWord="KEEP_WORD"', 'breakNonLatinWord="BREAK_WORD"')
+    assert 'BREAK_WORD' in np_
+    newpp += np_
+lastpp = re.findall(r'<hh:paraPr id="\d+".*?</hh:paraPr>', h, re.S)[-1]
+assert 'id="34"' in lastpp[:20]
+h = h.replace(lastpp, lastpp + newpp).replace('<hh:paraProperties itemCnt="35"', '<hh:paraProperties itemCnt="37"')
+open(HDR, 'w', encoding='utf-8').write(h)
+nchg = 0
+for a, b in reversed(tbl_spans(s)):
+    tb = s[a:b]
+    if '<hp:pic' in tb: continue
+    nt = tb.replace('paraPrIDRef="28"', 'paraPrIDRef="35"').replace('paraPrIDRef="29"', 'paraPrIDRef="36"')
+    nchg += tb.count('paraPrIDRef="28"') + tb.count('paraPrIDRef="29"')
+    s = s[:a] + nt + s[b:]
+print('어절 단위로 바꾼 표 문단', nchg)
+
+open(SEC, 'w', encoding='utf-8').write(s)
+print('ok', len(imgs), 'images')
