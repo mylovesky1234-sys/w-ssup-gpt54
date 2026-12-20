@@ -263,6 +263,14 @@ for si in range(1,6):
             for pa in sh.text_frame.paragraphs: pa.alignment=_AL.RIGHT
         elif sh.name=='제목': sh.top=Pt(20)
         elif sh.name=='부제': sh.top=Pt(61)
+# 키커 한글로
+KR={1:'02   문제와 목표',2:'03   시스템과 알고리즘',3:'04   실험 → 개선',4:'05   구현과 검증',5:'06   현장 적용과 확산'}
+for si,t in KR.items():
+    for sh in p.slides[si].shapes:
+        if sh.name=='키커':
+            rs=[r for pa in sh.text_frame.paragraphs for r in pa.runs]
+            rs[0].text=t
+            for r in rs[1:]: r.text=''
 # 마지막 장: 시연 영상(누르면 재생)
 VID=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','18_압축본','W-SSUP_서비스소개_전체기능_29초_음악.mp4')
 sv=p.slides.add_slide(p.slides[0].slide_layout)
