@@ -283,8 +283,8 @@ M5b={sh.name:sh for sh in p.slides[4].shapes}
 for i,(title,val) in T5.items():
     box=M5b[f'S5-검증{i}']; x,y,w,h=box.left,box.top,box.width,box.height
     nm=M5b[f'S5-검증{i}-이름']; nu=M5b[f'S5-검증{i}-수치']
-    nm.left,nm.top,nm.width,nm.height=x,y+Pt(7),w,Pt(20)
-    nu.left,nu.top,nu.width,nu.height=x,y+Pt(25),w,h-Pt(27)
+    nm.left,nm.top,nm.width,nm.height=x,y+Pt(5),w,Pt(18)
+    nu.left,nu.top,nu.width,nu.height=x,y+Pt(21),w,h-Pt(22)
     for sh,runs in ((nm,[(title,2)]),(nu,val)):
         tf=sh.text_frame; tf.vertical_anchor=_AN5.MIDDLE; tf.word_wrap=False
         for m in ('margin_left','margin_right','margin_top','margin_bottom'): setattr(tf,m,0)
@@ -296,6 +296,6 @@ for i,(title,val) in T5.items():
             r=base if k==0 else para.add_run()
             r.text=t; r.font.name='Pretendard SemiBold'; r.font.bold=False
             if big==2: r.font.size=Pt(14); r.font.color.rgb=RGBColor.from_string('242424')
-            elif big==1: r.font.size=Pt(26); r.font.color.rgb=RGBColor.from_string('0C6DF0')
-            else: r.font.size=Pt(14); r.font.color.rgb=RGBColor.from_string('0C6DF0')
+            elif big==1: r.font.size=Pt(31); r.font.color.rgb=RGBColor.from_string('0C6DF0')
+            else: r.font.size=Pt(15); r.font.color.rgb=RGBColor.from_string('0C6DF0')
 p.save(dst)
