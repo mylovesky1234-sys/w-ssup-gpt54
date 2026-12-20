@@ -264,7 +264,7 @@ for si in range(1,6):
         elif sh.name=='제목': sh.top=Pt(20)
         elif sh.name=='부제': sh.top=Pt(61)
 # 키커 한글로
-KR={1:'02   문제와 목표',2:'03   시스템과 알고리즘',3:'04   실험 → 개선',4:'05   구현과 검증',5:'06   현장 적용과 확산'}
+KR={1:'Ⅰ   연구의 필요성 및 목적',2:'Ⅱ   연구 내용',3:'Ⅲ   연구 결과',4:'Ⅲ   연구 결과',5:'Ⅳ   논의 및 결론'}
 for si,t in KR.items():
     for sh in p.slides[si].shapes:
         if sh.name=='키커':
