@@ -352,19 +352,32 @@ function mark(d){document.querySelectorAll('[data-d]').forEach(function(x){x.cla
 // ── 시연용 샘플(실제 데이터 아님: 화면 구성·발표 시연용. 배너로 항상 표시) ──
 function demoData(r){
   var days=[],seed=7;var rnd=function(){seed=(seed*16807)%2147483647;return seed/2147483647;};
+  var sp=function(c,n,pre,map){for(var k in map)c[pre+k]=Math.round(n*map[k]);};
   for(var t=Date.parse(r.from+'T00:00:00Z');t<=Date.parse(r.to+'T00:00:00Z');t+=86400000){
-    var chat=Math.round(18+rnd()*30),pick=Math.round(6+rnd()*14);
-    days.push({date:ymd(new Date(t)),counts:{visit:Math.round(chat*0.7),'tab:talk':chat,'tab:pick':pick+4,'tab:view':Math.round(rnd()*9),chat:chat,pick:pick,report:Math.round(rnd()*2),'chat:이미지':Math.round(rnd()*3),
-      'chat:교통':Math.round(chat*.28),'chat:숙박·생활':Math.round(chat*.22),'chat:결제·환불':Math.round(chat*.14),'chat:출석·수료':Math.round(chat*.12),'chat:과정·일정':Math.round(chat*.1),
-      'pick:industry':Math.round(pick*.5),'pick:nl':Math.round(pick*.3),'pick:talk':Math.round(pick*.2),
-      'pickjob:생산·품질':Math.round(pick*.4),'pickjob:스마트공장·제조AI':Math.round(pick*.3),'pickjob:계층·리더십':Math.round(pick*.2),'pickind:제조업':Math.round(pick*.7),'pickind:서비스업':Math.round(pick*.2),
-      'fb:up':Math.round(chat*.25),'fb:down':Math.round(chat*.03),'fb:reason:부정확함':1,'fb:reason:오래된 정보':Math.round(rnd()*1),
-      'tok_in:branch':chat*1900,'tok_out:branch':chat*140,'lat_ms:branch':chat*2600,'lat_n:branch':chat,'cls:llm':chat-1,'cls:keyword':1,refusal:Math.round(chat*.06),'refusal:out_of_scope':Math.round(chat*.04),'refusal:no_evidence':Math.round(chat*.02),'err:chat':rnd()>.8?1:0}});
+    var wk=new Date(t).getUTCDay(),lo=(wk===0||wk===6)?0.35:1;
+    var chat=Math.round((34+rnd()*38)*lo),card=Math.round(chat*(.35+rnd()*.2)),pick=Math.round((12+rnd()*18)*lo),img=Math.round(rnd()*6*lo),full=Math.round(chat*.21),br=chat-full;
+    var c={visit:Math.round((chat+card)*0.62),'tab:talk':chat+card,'tab:pick':pick+6,'tab:view':Math.round((8+rnd()*12)*lo),chat:chat,'chat:card':card,pick:pick,report:Math.round(rnd()*3*lo),'chat:이미지':img,
+      'fb:up':Math.round(chat*.27),'fb:down':Math.round(chat*.03),'fb:up:pick':Math.round(pick*.3),'fb:down:pick':rnd()>.7?1:0,
+      'tok_in:branch':br*1800,'tok_out:branch':br*150,'lat_ms:branch':br*1850,'lat_n:branch':br,
+      'tok_in:full':full*7700,'tok_out:full':full*190,'lat_ms:full':full*3100,'lat_n:full':full,
+      'tok_in:image':img*1500,'tok_out:image':img*120,'lat_ms:image':img*2900,'lat_n:image':img,
+      'cls:llm':chat-2,'cls:keyword':1,'cls:full':1,refusal:Math.round(chat*.07),'refusal:out_of_scope':Math.round(chat*.05),'refusal:no_evidence':Math.round(chat*.02),'err:chat':rnd()>.85?1:0};
+    sp(c,chat,'chat:',{'교통':.2,'숙박·생활':.18,'과정·일정':.13,'결제·환불':.11,'출석·수료':.1,'신청·취소':.08,'고용보험 환급':.06,'연락처':.05,'이러닝':.04,'회원·기업정보':.03,'범위 밖':.05});
+    sp(c,pick,'pick:',{industry:.42,nl:.31,history:.12,talk:.15});
+    sp(c,pick,'pickind:',{'제조업':.52,'IT·소프트웨어':.14,'서비스업':.1,'유통·물류':.08,'식품·외식':.06,'바이오·헬스케어':.05,'건설·부동산':.03,'기타':.02});
+    sp(c,pick,'pickjob:',{'생산·품질':.38,'스마트공장·제조AI':.33,'계층·리더십':.22,'경영·전략':.18,'설비·자동화':.15,'영업·마케팅':.13,'HR·교육':.1,'안전·환경':.08});
+    sp(c,pick,'pickcourse:',{'SSUP-017':.3,'SSUP-015':.26,'SSUP-010':.24,'SSUP-016':.2,'SSUP-019':.17,'SSUP-022':.14,'SSUP-021':.11,'SSUP-002':.08});
+    sp(c,Math.max(1,c['fb:down']),'fb:reason:',{'부정확함':.4,'오래된 정보':.3,'질문과 무관':.15,'너무 길거나 어려움':.15});
+    days.push({date:ymd(new Date(t)),counts:c});
   }
-  var total={};
+  var H=36e5,now=Date.now(),total={};
+  var fb=[['교통','오래된 정보','셔틀 시간이 바뀐 것 같아요','최신 시간표 반영 필요',1],['숙박·생활','부정확함','기숙사 세탁실은 몇 시까지 쓸 수 있나요?','운영 시간이 실제와 달라요',9],['결제·환불','너무 길거나 어려움','환불 규정을 알려주세요','표로 짧게 보여주면 좋겠어요',27],['과정·일정','질문과 무관','다음 달 품질 과정 일정이 궁금해요','다른 과정이 안내됐어요',52],['출석·수료','부정확함','지각은 몇 분부터인가요?','',75],['고용보험 환급','오래된 정보','환급 신청 서류가 뭔가요?','양식이 바뀐 것 같아요',120]];
+  var un=[['수료 후 재교육 지원금이 있나요?','범위 밖','out_of_scope',2],['연수원 근처 약국 위치를 알려주세요','범위 밖','out_of_scope',7],['주말에도 체육관을 쓸 수 있나요?','숙박·생활','no_evidence',16],['강의 녹화본을 받을 수 있나요?','이러닝','no_evidence',30],['자격증 시험 접수도 여기서 하나요?','범위 밖','out_of_scope',49],['법인카드 분할 결제가 되나요?','결제·환불','no_evidence',71],['전기차 충전기가 있나요?','교통','no_evidence',98]];
+  var rp=[['시설','3층 복도 조명이 깜빡여요','received','',5,0],['안전','생활관 앞 보도블록이 들떠 있어요','received','',11,0],['안전','계단 난간이 흔들려요','progress','시설팀 점검 예정',30,0],['청소·위생','2층 화장실 세면대 물이 잘 안 내려가요','progress','배관 업체 방문 예정',44,0],['시설','강의실 에어컨 소음','done','필터 교체 완료',80,20],['전기·조명','대강당 뒤편 콘센트 덮개 파손','done','덮개 교체 완료',104,26],['안전','주차장 진입로 바닥 미끄러움','done','미끄럼 방지 도색 완료',150,70],['냉난방','생활관 4층 난방이 약해요','done','밸브 조정 완료',190,9],['인터넷','세미나실 와이파이 끊김','done','공유기 교체 완료',240,31]];
   return {enabled:true,scope:'demo',range:r,total:total,days:days,
-    feedback:[{t:Date.now()-3600e3,cat:'교통',reason:'오래된 정보',q:'[샘플] 셔틀 시간이 바뀐 것 같아요',comment:'[샘플] 최신 시간표 반영 필요'}],
-    unresolved:[{t:Date.now()-7200e3,q:'[샘플] 수료 후 재교육 지원금이 있나요?',cat:'범위 밖',why:'out_of_scope'}],reports:[{id:'demo0001',t:Date.now()-5*36e5,category:'시설',message:'[샘플] 3층 복도 조명이 깜빡여요',status:'received',note:''},{id:'demo0002',t:Date.now()-30*36e5,category:'안전',message:'[샘플] 계단 난간이 흔들려요',status:'progress',note:'시설팀 점검 예정'},{id:'demo0003',t:Date.now()-80*36e5,category:'시설',message:'[샘플] 강의실 에어컨 소음',status:'done',note:'필터 교체 완료',doneAt:Date.now()-60*36e5}]};
+    feedback:fb.map(function(x){return {t:now-x[4]*H,cat:x[0],reason:x[1],q:'[샘플] '+x[2],comment:x[3]?'[샘플] '+x[3]:''};}),
+    unresolved:un.map(function(x){return {t:now-x[3]*H,q:'[샘플] '+x[0],cat:x[1],why:x[2]};}),
+    reports:rp.map(function(x,i){var o={id:'demo'+('000'+(i+1)).slice(-4),t:now-x[4]*H,category:x[0],message:'[샘플] '+x[1],status:x[2],note:x[3]};if(x[5])o.doneAt=o.t+x[5]*H;return o;})};
 }
 
 // ── 시작 ──
