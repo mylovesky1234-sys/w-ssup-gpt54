@@ -1,3 +1,4 @@
+import os
 import sys
 from pptx import Presentation
 from pptx.util import Pt
@@ -134,31 +135,31 @@ def fs(n,scale=None,sizes=None):
             r.font.size=Pt(sizes[k]) if sizes else Pt(round(r.font.size.pt*scale*2)/2); k+=1
 def rm(n):
     M5[n]._element.getparent().remove(M5[n]._element)
-FW=216; GAP=(892-4*FW)/3
+FW=188; FH=254; GAP=(892-4*FW)/3
 for i in range(1,5):
     x=34+(i-1)*(FW+GAP)
-    geo(f'S5-화면{i}-테두리',x,99,FW,292)
-    geo(f'S5-화면{i}',x+3.5,102.5,209,285)
+    geo(f'S5-화면{i}-테두리',x,99,FW,FH)
+    geo(f'S5-화면{i}',x+3,102,FW-6,FH-6)
     w=M5[f'S5-화면{i}-이름'].width/12700
-    for n in (f'S5-화면{i}-이름-배경',f'S5-화면{i}-이름'): geo(n,x+(FW-w)/2,396,w,20)
-Y=424; H=88
+    for n in (f'S5-화면{i}-이름-배경',f'S5-화면{i}-이름'): geo(n,x+(FW-w)/2,99+FH+5,w,20)
+Y=99+FH+34; H=512-Y
 geo('S5-다국어-카드',34,Y,300,H)
-geo('S5-다국어-제목',44,Y+5,150,18); fs('S5-다국어-제목',sizes=[12.5])
+geo('S5-다국어-제목',46,Y+8,150,22); fs('S5-다국어-제목',sizes=[15])
 for k,t in enumerate(('발견','원인','개선')):
-    y=Y+27+k*19.5
-    geo(f'S5-다국어-{t}표시-배경',44,y,28,15); geo(f'S5-다국어-{t}표시',44,y,28,15); fs(f'S5-다국어-{t}표시',sizes=[9.5])
-    geo(f'S5-다국어-{t}',77,y-2,112,19); fs(f'S5-다국어-{t}',sizes=[11])
-geo('S5-일본어-이름',196,Y+5,132,13); fs('S5-일본어-이름',sizes=[9.5])
-geo('S5-일본어-값',196,Y+16,132,22); fs('S5-일본어-값',sizes=[13,11,16])
-geo('S5-일본어-범위밖이름',196,Y+45,132,13); fs('S5-일본어-범위밖이름',sizes=[9.5])
-geo('S5-일본어-범위밖',196,Y+56,132,22); fs('S5-일본어-범위밖',sizes=[13,11,16])
+    y=Y+40+k*27
+    geo(f'S5-다국어-{t}표시-배경',46,y,32,18); geo(f'S5-다국어-{t}표시',46,y,32,18); fs(f'S5-다국어-{t}표시',sizes=[11])
+    geo(f'S5-다국어-{t}',84,y-2,112,22); fs(f'S5-다국어-{t}',sizes=[12.5])
+geo('S5-일본어-이름',204,Y+10,126,16); fs('S5-일본어-이름',sizes=[11.5])
+geo('S5-일본어-값',204,Y+26,126,28); fs('S5-일본어-값',sizes=[15,12,19])
+geo('S5-일본어-범위밖이름',204,Y+64,126,16); fs('S5-일본어-범위밖이름',sizes=[11.5])
+geo('S5-일본어-범위밖',204,Y+80,126,28); fs('S5-일본어-범위밖',sizes=[15,12,19])
 rm('S5-다국어-주석')
 TW=(892-300-8-2*8)/3; TH=(H-8)/2
 for i in range(1,7):
     c=(i-1)%3; r=(i-1)//3; x=342+c*(TW+8); y=Y+r*(TH+8)
-    geo(f'S5-검증{i}',x,y,TW,TH); geo(f'S5-검증{i}-선',x,y,4,TH)
-    a=geo(f'S5-검증{i}-수치',x+8,y,88,TH); a.text_frame.vertical_anchor=MSO_ANCHOR.MIDDLE; fs(f'S5-검증{i}-수치',sizes=[15.5 if i==2 else 19])
-    b=geo(f'S5-검증{i}-이름',x+96,y,TW-100,TH); b.text_frame.vertical_anchor=MSO_ANCHOR.MIDDLE; b.text_frame.paragraphs[0].alignment=PP_ALIGN.LEFT; fs(f'S5-검증{i}-이름',sizes=[11])
+    geo(f'S5-검증{i}',x,y,TW,TH); geo(f'S5-검증{i}-선',x,y,TW,4)
+    a=geo(f'S5-검증{i}-수치',x,y+7,TW,TH-30); a.text_frame.vertical_anchor=MSO_ANCHOR.MIDDLE
+    b=geo(f'S5-검증{i}-이름',x,y+TH-25,TW,20); b.text_frame.vertical_anchor=MSO_ANCHOR.MIDDLE
     rm(f'S5-검증{i}-설명')
 # 표지 로고: 포스터와 같은 흰색 로고, 흰 상자 없이
 import os
@@ -176,7 +177,7 @@ for sh in p.slides[2].shapes:
 for i in range(1,7):
     setc(M5[f'S5-검증{i}'],'fill','E8F1FE'); setc(M5[f'S5-검증{i}-선'],'fill',BLUE)
     setc(M5[f'S5-검증{i}-수치'],'text',BLUE); setc(M5[f'S5-검증{i}-이름'],'text',DARK)
-    fs(f'S5-검증{i}-수치',sizes=[17 if i==2 else 21]); fs(f'S5-검증{i}-이름',sizes=[11.5])
+    fs(f'S5-검증{i}-수치',sizes=[25]); fs(f'S5-검증{i}-이름',sizes=[12.5])
 for i in range(1,5): setc(M5[f'S5-화면{i}-테두리'],'fill','C9D1DC')
 # 6번 장 한계 글 줄이기
 for sh in p.slides[5].shapes:
@@ -197,6 +198,62 @@ for sh in list(p.slides[2].shapes):
             for q in r[1:]: q._r.getparent().remove(q._r)
         for pp in ps[2:]: pp._p.getparent().remove(pp._p)
         sh.text_frame.vertical_anchor=MSO_ANCHOR.MIDDLE
+# 포스터처럼 깔끔하게: 그림자 제거, 흰 카드에 얇은 테두리, 굵은 글꼴 한 단계 낮춤, 흰 배경
+from lxml import etree
+for si,sl in enumerate(p.slides,1):
+    for e in list(sl._element.iter(NS+'effectLst')):
+        for c in list(e): e.remove(c)
+    if si==1: continue
+    for e in sl._element.iter():
+        if e.get('typeface') in ('Pretendard Black','Pretendard ExtraBold'): e.set('typeface','Pretendard SemiBold')
+    for sh in sl.shapes:
+        if sh.name=='배경': setc(sh,'fill','FFFFFF')
+        elif sh.shape_type==1 and sh.name!='상단색띠0':
+            try:
+                if sh.fill.type==1 and str(sh.fill.fore_color.rgb)=='FFFFFF' and sh.line.fill.type!=1:
+                    sh.line.color.rgb=RGBColor.from_string('DDE3EC'); sh.line.width=Pt(0.75)
+            except Exception: pass
+# 그림자 완전 제거(테마에서 물려받는 그림자까지)
+PN='{http://schemas.openxmlformats.org/presentationml/2006/main}'
+for sl in p.slides:
+    for sp in sl._element.iter(PN+'spPr'):
+        if sp.find(NS+'effectLst') is None:
+            e=etree.SubElement(sp,NS+'effectLst')
+            ln=sp.find(NS+'ln')
+            if ln is not None: ln.addnext(e)
+for sl in p.slides:
+    for e in sl._element.iter(NS+'effectRef'): e.set('idx','0')
+# 맺음말 한 줄
+for sh in p.slides[5].shapes:
+    if sh.name=='맺음말':
+        ps=sh.text_frame.paragraphs
+        if len(ps)>1:
+            first=True
+            for r in list(ps[1].runs):
+                if first: r.text=' '+r.text; first=False
+                ps[0]._p.append(r._r)
+            ps[1]._p.getparent().remove(ps[1]._p)
+# 6번 장 맺음말 띠 낮추기 + 위 카드 늘리기
+M6={sh.name:sh for sh in p.slides[5].shapes}
+def g6(n,x,y,w,h):
+    sh=M6[n]; sh.left,sh.top,sh.width,sh.height=Pt(x),Pt(y),Pt(w),Pt(h)
+g6('맺음말-배경',34,464,892,48); g6('맺음말-선',34,464,5,48); g6('맺음말',57,464,680,48)
+g6('QR-배경',776,467,42,42); g6('QR',778,469,38,38); g6('QR-설명',825,464,96,48)
+for sh in p.slides[5].shapes:
+    if sh.name.startswith('확산') or sh.name.startswith('한계'): tf(sh,346,346,1.22,1.08)
+# 전체 가독성: 작은 글씨 1pt 키우고, 옅은 회색 글씨는 한 단계 진하게
+from pptx.dml.color import RGBColor as _RGB
+for si in range(1,6):
+    for sh in p.slides[si].shapes:
+        if not sh.has_text_frame or sh.name=='쪽번호': continue
+        keep=sh.name.startswith(('S4-T흐름','S4-P흐름')) or sh.name in ('S4-P-제거-텍스트-값','S4-P-제거-해석','S4-T핵심4-설명','QR-설명')
+        for para in sh.text_frame.paragraphs:
+            for r in para.runs:
+                z=r.font.size.pt if r.font.size else None
+                if z and 10<=z<=14.5 and not keep: r.font.size=Pt(z+1)
+                try: c=str(r.font.color.rgb)
+                except Exception: c=None
+                if c in ('4B5563','5B6472','6B7390'): r.font.color.rgb=_RGB.from_string('333A45')
 # 마지막 장: 시연 영상(누르면 재생)
 VID=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','18_압축본','W-SSUP_서비스소개_전체기능_29초_음악.mp4')
 sv=p.slides.add_slide(p.slides[0].slide_layout)
