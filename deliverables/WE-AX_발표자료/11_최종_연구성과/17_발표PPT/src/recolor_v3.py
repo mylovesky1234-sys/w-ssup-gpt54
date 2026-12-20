@@ -177,4 +177,12 @@ for i in range(1,7):
     setc(M5[f'S5-검증{i}'],'fill',BLUE); setc(M5[f'S5-검증{i}-선'],'fill','FFBC0A')
     setc(M5[f'S5-검증{i}-수치'],'text','FFFFFF'); setc(M5[f'S5-검증{i}-이름'],'text','FFFFFF')
     fs(f'S5-검증{i}-수치',sizes=[17 if i==2 else 21]); fs(f'S5-검증{i}-이름',sizes=[11.5])
+# 6번 장 한계 글 줄이기
+for sh in p.slides[5].shapes:
+    if sh.name=='한계-본문':
+        ps=sh.text_frame.paragraphs
+        for pp,t in zip(ps,('한계   가상 질문·학습자 평가 · 사람 검수 2인','향후   연수생 평가 확대 · 효과 측정 · 타기관 적용')):
+            r=pp.runs; r[0].text=t; r[0].font.size=Pt(15)
+            for q in r[1:]: q._r.getparent().remove(q._r)
+        for pp in ps[2:]: pp._p.getparent().remove(pp._p)
 p.save(dst)
