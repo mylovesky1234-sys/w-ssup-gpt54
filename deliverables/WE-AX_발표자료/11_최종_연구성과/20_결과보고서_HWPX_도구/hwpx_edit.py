@@ -297,7 +297,7 @@ def mkbf(bid, top, bottom, left, right, face=None):
             + b('left', left) + b('right', right) + b('top', top) + b('bottom', bottom) + fill + '</hh:borderFill>')
 THICK, THIN, DBL, NO = ('SOLID', '0.4 mm'), ('SOLID', '0.12 mm'), ('DOUBLE_SLIM', '0.5 mm'), ('NONE', '0.1 mm')
 BF = {}; nxt = 24; add = ''
-for kind, top, bottom, face in (('H', THICK, DBL, '#E5E5E5'), ('F', DBL, THIN, None), ('B', THIN, THIN, None)):
+for kind, top, bottom, face in (('H', THICK, DBL, '#E5E5E5'), ('F', DBL, THIN, None), ('B', THIN, THIN, None), ('E', THIN, THIN, '#FDEBDD')):
     for pos, left, right in (('first', NO, THIN), ('mid', THIN, THIN), ('last', THIN, NO)):
         BF[(kind, pos)] = nxt; add += mkbf(nxt, top, bottom, left, right, face); nxt += 1
 lastbf = re.findall(r'<hh:borderFill id="\d+".*?</hh:borderFill>', h, re.S)[-1]
@@ -308,7 +308,7 @@ for bid in ('21', '22'):
     bb = re.search(rf'<hh:borderFill id="{bid}".*?</hh:borderFill>', h, re.S).group(0)
     h = h.replace(bb, re.sub(r'width="0.15 mm" color="#999999"', 'width="0.12 mm" color="#000000"', bb))
 open(HDR, 'w', encoding='utf-8').write(h)
-report = []
+report = []; nemph = 0
 for a, b in reversed(tbl_spans(s)):
     tb = s[a:b]
     if '<hp:pic' in tb or 'borderFillIDRef="23"' in tb: continue
@@ -354,6 +354,11 @@ for a, b in reversed(tbl_spans(s)):
                     if Vv[j] < minw[j]: continue
                     cv = cost(Vv)
                     if cv < best: W, best, improved = Vv, cv, True
+    # W-SSUP 최종 줄 강조(연한 주황 바탕 + 굵게) : 그래프의 '주황 = W-SSUP'과 맞춤
+    EMPH = {('조건', 'D'), ('방식', 'R3 하이브리드(최종)')}
+    head0 = next(x['paras'][0] for x in info if x['r'] == 0 and x['c'] == 0)
+    emph_rows = {x['r'] for x in info if x['c'] == 0 and x['r'] > 0 and (head0, x['paras'][0]) in EMPH}
+    nemph += len(emph_rows)
     newh = {}
     for r in range(nrow):
         L = max(lines(x, W) for x in info if x['r'] == r)
@@ -361,18 +366,22 @@ for a, b in reversed(tbl_spans(s)):
     nt = tb
     for x in info:
         kind = 'H' if x['r'] == 0 else ('F' if x['r'] == 1 else 'B')
+        if x['r'] in emph_rows: kind = 'E'
         pos = 'first' if x['c'] == 0 else ('last' if x['c'] == ncol - 1 else 'mid')
         tc2 = re.sub(r'cellSz width="\d+" height="\d+"', f'cellSz width="{W[x["c"]]}" height="{newh[x["r"]]}"', x['tc'])
         tc2 = re.sub(r'<hp:linesegarray>.*?</hp:linesegarray>', '', tc2, flags=re.S)
         tc2 = re.sub(r'(<hp:tc [^>]*borderFillIDRef=")\d+(")', rf'\g<1>{BF[(kind, pos)]}\2', tc2, count=1)
         tc2 = re.sub(r'(<hp:cellMargin left="\d+" right="\d+" top=")\d+(" bottom=")\d+', rf'\g<1>{CMV}\g<2>{CMV}', tc2)
         tc2 = tc2.replace('charPrIDRef="12"', 'charPrIDRef="15"').replace('charPrIDRef="13"', 'charPrIDRef="18"')
+        if x['r'] in emph_rows: tc2 = tc2.replace('charPrIDRef="15"', 'charPrIDRef="18"')
         assert x['tc'] in nt
         nt = nt.replace(x['tc'], tc2, 1)
     nt = re.sub(r'(<hp:sz width="\d+" widthRelTo="\w+" height=")\d+(")', lambda m: m.group(1) + str(sum(newh.values())) + m.group(2), nt, count=1)
     s = s[:a] + nt + s[b:]
     report.append((info[0]['paras'][0][:8], W0, W, cost(W0), best))
 for r in reversed(report): print('표', r)
+print('강조 줄', nemph)
+assert nemph == 2
 
 # ---------- 7. 쪽번호 + 제목·그림 제목이 페이지 끝에 혼자 남지 않게 ----------
 colpr = '<hp:ctrl><hp:colPr id="" type="NEWSPAPER" layout="LEFT" colCount="1" sameSz="1" sameGap="0"/></hp:ctrl>'
@@ -448,6 +457,21 @@ for a, b in reversed(tbl_spans(s)):
     nchg += tb.count('paraPrIDRef="28"') + tb.count('paraPrIDRef="29"')
     s = s[:a] + nt + s[b:]
 print('어절 단위로 바꾼 표 문단', nchg)
+
+# ---------- 10. 소제목(□) 12pt 굵게 : 새 글자 모양 22를 맨 뒤에 추가해 제목 문단에만 적용 ----------
+h = open(HDR, encoding='utf-8').read()
+c18 = re.search(r'<hh:charPr id="18".*?</hh:charPr>', h, re.S).group(0)
+c22 = c18.replace('id="18"', 'id="22"', 1).replace('height="1100"', 'height="1200"', 1)
+assert 'height="1200"' in c22
+lastc = re.findall(r'<hh:charPr id="\d+".*?</hh:charPr>', h, re.S)[-1]
+assert lastc.startswith('<hh:charPr id="21"')
+h = h.replace(lastc, lastc + c22).replace('<hh:charProperties itemCnt="22"', '<hh:charProperties itemCnt="23"')
+open(HDR, 'w', encoding='utf-8').write(h)
+def big(m):
+    t_ = ''.join(re.findall(r'<hp:t>([^<]*)</hp:t>', m.group(0)))
+    return m.group(0).replace('charPrIDRef="18"', 'charPrIDRef="22"') if t_.startswith('□') else m.group(0)
+s = re.sub(r'<hp:p [^>]*paraPrIDRef="31"[^>]*>(?:(?!<hp:p ).)*?</hp:p>', big, s, flags=re.S)
+print('12pt 소제목', s.count('charPrIDRef="22"'))
 
 open(SEC, 'w', encoding='utf-8').write(s)
 print('ok', len(imgs), 'images')
