@@ -298,4 +298,25 @@ for i,(title,val) in T5.items():
             if big==2: r.font.size=Pt(14); r.font.color.rgb=RGBColor.from_string('242424')
             elif big==1: r.font.size=Pt(31); r.font.color.rgb=RGBColor.from_string('0C6DF0')
             else: r.font.size=Pt(15); r.font.color.rgb=RGBColor.from_string('0C6DF0')
+# 평가 반영: 4장 중복 칸 제거, 5장 '일본어' 명시, 6장 로봇 사진 밝게, '가능성' 중복 제거
+import io as _io
+from PIL import Image as _Im, ImageEnhance as _En
+M4c={sh.name:sh for sh in p.slides[3].shapes}
+for n in ('S4-P핵심2-배경','S4-P핵심2-수치','S4-P핵심2-설명'): M4c[n]._element.getparent().remove(M4c[n]._element)
+bg=M4c['S4-P핵심1-배경']; bg.top=Pt(345); bg.height=Pt(154)
+M4c['S4-P핵심1-수치'].top=Pt(372); M4c['S4-P핵심1-수치'].height=Pt(50)
+M4c['S4-P핵심1-설명'].top=Pt(426); M4c['S4-P핵심1-설명'].height=Pt(29)
+M5c={sh.name:sh for sh in p.slides[4].shapes}
+r=M5c['S5-일본어-범위밖이름'].text_frame.paragraphs[0].runs
+r[0].text='일본어 범위 밖 처리'
+for x in r[1:]: x.text=''
+S6c=p.slides[5]; M6c={sh.name:sh for sh in S6c.shapes}
+pic=M6c['CASE02-안내로봇']
+rid=pic._element.blipFill.blip.rEmbed; part=S6c.part.related_part(rid)
+im=_Im.open(_io.BytesIO(part.blob)).convert('RGB')
+im=_En.Brightness(im).enhance(1.45); im=_En.Contrast(im).enhance(1.05)
+buf=_io.BytesIO(); im.save(buf,'JPEG' if part.content_type.endswith('jpeg') else 'PNG',quality=92); part._blob=buf.getvalue()
+rr=M6c['확산-제목'].text_frame.paragraphs[0].runs
+rr[0].text='확산 가능성'
+for x in rr[1:]: x._r.getparent().remove(x._r)
 p.save(dst)
