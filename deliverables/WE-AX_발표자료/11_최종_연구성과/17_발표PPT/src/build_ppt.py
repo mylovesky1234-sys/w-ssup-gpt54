@@ -264,7 +264,7 @@ for i, (n_, d_) in enumerate(STATS):
     card(sx, 134, sw_, 32, f'근거{i+1}')
     text(sx + 4, 136, sw_ - 8, 15, n_, size=32, font=F_BLK, color=NAVY, check=False, name=f'근거{i+1}-수치')
     text(sx + 4, 153, sw_ - 8, 9, d_, size=14, color=SUB, name=f'근거{i+1}-설명')
-text(LX, 168.5, LW, 5, '¹ 연수원 내부 자료(2026 사내 AX 챌린지 발표) — 집계 기준연도 확인 필요   ² 석사논문 4-1절 문의 이력(개인정보 가림, 평가에는 미사용)',
+text(LX, 168.5, LW, 5, '¹ 연수원 내부 자료(2026 사내 AX 챌린지 발표, 매년 약 3만 명 수준)   ² 석사논문 4-1절 문의 이력(개인정보 가림, 평가에는 미사용)',
      size=10.5, color=SUB, name='출처')
 RX = LX + LW + 8; RW = W - M - RX
 card(RX, 35, RW, 70, '연구목표-카드')
@@ -287,7 +287,7 @@ for i, (t_, who, col) in enumerate(FLOW):
     box(RX + 5, fy, 1.4, 8, fill=col, name=f'협력{i+1}-선')
     text(RX + 9, fy, RW - 36, 8, f'{i+1}  {t_}', size=15, font=F_SEMI, anchor='m', name=f'협력{i+1}')
     text(RX + RW - 27, fy, 20, 8, who, size=12, font=F_XB, color=col, align='r', anchor='m', check=False, name=f'협력{i+1}-주체')
-text(RX + 5, 161, RW - 10, 15, [[('지도교수 정기 연구지도 6회', {'font': F_XB, 'color': PICK})], [('2026.9.22~10.27 · Zoom · 논문 지도·기술 자문', {'size': 12, 'color': SUB})]],
+text(RX + 5, 161, RW - 10, 15, [[('지도교수 정기 연구지도 6회', {'font': F_XB, 'color': PICK})], [('2026.9.22~11월 · Zoom · 논문 지도·기술 자문', {'size': 12, 'color': SUB})]],
      size=15, ls=1.1, name='산학협력-실적')
 notes(s, 40, '연수원은 연간 약 3만 명이 이용하는 현장입니다. 현장의 불편은 세 가지였습니다.\n'
       '반복되는 행정문의와 업무시간 외 공백, 외국인 연수생의 언어 장벽. 223개 과정 중 나에게 맞는 과정 찾기. 그리고 넓은 캠퍼스에서의 길찾기와 위험요인 신고입니다.\n'
@@ -537,8 +537,8 @@ for i, (cno, ttl, col, key, cap, scope) in enumerate(CASES):
     py_ = CY6 + 12.5; pxw = cw3 - 8; px_ = cx + 4
     if i == 0:
         bw_ = (pxw - 2) / 2
-        picture(os.path.join(A, 'field-plug-before.png'), px_, py_, bw_, PH6, name='CASE01-개선전')
-        picture(os.path.join(A, 'field-plug-after.png'), px_ + bw_ + 2, py_, bw_, PH6, name='CASE01-개선후')
+        picture(os.path.join(A, 'field-stair-before.png'), px_, py_, bw_, PH6, name='CASE01-개선전')
+        picture(os.path.join(A, 'field-stair-after.png'), px_ + bw_ + 2, py_, bw_, PH6, name='CASE01-개선후')
         chip(px_ + 1, py_ + 1, '개선 전', RED, size=11, name='CASE01-개선전표시')
         chip(px_ + bw_ + 3, py_ + 1, '개선 후', VIEW, size=11, name='CASE01-개선후표시')
     elif i == 1:
@@ -547,9 +547,8 @@ for i, (cno, ttl, col, key, cap, scope) in enumerate(CASES):
         picture(rp, px_, py_, pxw, PH6, name='CASE02-안내로봇')
         chip(px_ + 1, py_ + 1, '제조AI 교육센터 안내로봇', NAVY, size=10.5, name='CASE02-사진설명')
     else:
-        box(px_, py_, pxw, PH6, fill='#F7F2FF', line=PICK, lw=0.4, r=2, dash=True, name='CASE03-사진자리')
-        text(px_ + 3, py_, pxw - 6, PH6, [[('사진 삽입 위치', {'font': F_XB, 'size': 14, 'color': PICK})], 'AI 업무자동화 연수 현장'],
-             size=12, color=SUB, align='c', anchor='m', ls=1.2, name='CASE03-사진자리안내')
+        picture(os.path.join(A, 'field-training.jpg'), px_, py_, pxw, PH6, name='CASE03-연수현장')
+        chip(px_ + 1, py_ + 1, 'AI 업무자동화 연수 현장', NAVY, size=10.5, name='CASE03-사진설명')
     text(cx + 4, py_ + PH6 + 2.5, cw3 - 8, 10, key, size=18, font=F_BLK, color=col, name=f'{cno}-핵심')
     text(cx + 4, py_ + PH6 + 12.5, cw3 - 8, 7, cap, size=13, font=F_SEMI, name=f'{cno}-설명')
     text(cx + 4, py_ + PH6 + 19.5, cw3 - 8, 6, '※ ' + scope, size=11, color=SUB, name=f'{cno}-범위')

@@ -335,7 +335,7 @@ for i, (t, role) in enumerate(STEPS):
     text(sx + 3, sy + sh_ - 9, sw - 6, 9, role, size=18, font=F_SEMI, color=fg, name=f'Ⅱ-절차{i+1}-주체')
     if c_ < 3: arrow(sx + sw + 0.8, sy + sh_ / 2, sx + sw + sg - 0.8, sy + sh_ / 2, color=SUB, lw=0.8, name=f'Ⅱ-절차{i+1}-화살표')
 text(px + 6, y + RA_H - 10.5, pw2 - 12, 9,
-     [[('산학협력  ', {'font': F_XB, 'color': PICK}), ('지도교수 정기 연구지도 6회(2026.9.22~10.27, Zoom) · 석사논문 지도 · 알고리즘 기술 자문', {})]], size=19, color=INK, name='Ⅱ-절차-산학협력')
+     [[('산학협력  ', {'font': F_XB, 'color': PICK}), ('지도교수 정기 연구지도 6회(2026.9.22~11월, Zoom) · 석사논문 지도 · 알고리즘 기술 자문', {})]], size=19, color=INK, name='Ⅱ-절차-산학협력')
 y += RA_H + 5
 
 # ── 분석·구현 방법
@@ -664,8 +664,8 @@ for i, (cno, ttl, col, keynum, cap) in enumerate(CASES):
     if i == 0:
         _, dpi = picture(os.path.join(A, 'case1_wssup_photo_report_screen.png'), cx, py_, cw3 * 0.56, PH_H, name='CASE01-사진-W-SSUP신고화면'); DPI['CASE01 W-SSUP 신고 화면'] = dpi
         bw_ = cw3 * 0.44 - 2; bh_ = (PH_H - 2) / 2
-        _, dpi = picture(os.path.join(A, 'field-plug-before.png'), cx + cw3 * 0.56 + 2, py_, bw_, bh_, name='CASE01-사진-개선전'); DPI['CASE01 멀티탭 개선 전'] = dpi
-        _, dpi = picture(os.path.join(A, 'field-plug-after.png'), cx + cw3 * 0.56 + 2, py_ + bh_ + 2, bw_, bh_, name='CASE01-사진-개선후'); DPI['CASE01 멀티탭 개선 후'] = dpi
+        _, dpi = picture(os.path.join(A, 'field-stair-before.png'), cx + cw3 * 0.56 + 2, py_, bw_, bh_, name='CASE01-사진-개선전'); DPI['CASE01 계단 개선 전'] = dpi
+        _, dpi = picture(os.path.join(A, 'field-stair-after.png'), cx + cw3 * 0.56 + 2, py_ + bh_ + 2, bw_, bh_, name='CASE01-사진-개선후'); DPI['CASE01 계단 개선 후'] = dpi
         for k_, yy_ in (('개선 전', py_), ('개선 후', py_ + bh_ + 2)):
             chip(cx + cw3 * 0.56 + 3, yy_ + 1, k_, RED if k_ == '개선 전' else VIEW, size=17, name=f'CASE01-{k_}-표시')
         chip(cx + 1, py_ + 1, 'W-SSUP 사진 신고 화면(시연)', NAVY, size=17, name='CASE01-화면-표시')
@@ -675,9 +675,8 @@ for i, (cno, ttl, col, keynum, cap) in enumerate(CASES):
         _, dpi = picture(rp, cx, py_, cw3, PH_H, name='CASE02-사진-안내로봇'); DPI['CASE02 안내로봇'] = dpi
         chip(cx + 1, py_ + 1, '제조AI 교육센터 안내로봇', NAVY, size=17, name='CASE02-사진설명')
     else:
-        box(cx, py_, cw3, PH_H, fill='#F7F2FF', line=PICK, lw=0.6, r=2, dash=True, name='CASE03-사진자리')
-        text(cx + 4, py_, cw3 - 8, PH_H, [[('사진 삽입 위치', {'font': F_XB, 'size': 22, 'color': PICK})], '실제 AI 업무자동화 연수 현장', '(강의 장면 · 실습 화면)'],
-             size=18, color=SUB, align='c', anchor='m', ls=1.1, name='CASE03-사진자리-안내')
+        _, dpi = picture(os.path.join(A, 'field-training.jpg'), cx, py_, cw3, PH_H, name='CASE03-사진-연수현장'); DPI['CASE03 연수 현장'] = dpi
+        chip(cx + 1, py_ + 1, 'AI 업무자동화 연수 현장', NAVY, size=17, name='CASE03-사진설명')
     text(cx, py_ + PH_H + 1, cw3, 12, keynum, size=30, font=F_BLK, color=col, name=f'{cno}-핵심수치')
     text(cx, py_ + PH_H + 13, cw3, 9, cap, size=20, color=INK, ls=1.05, name=f'{cno}-설명')
 text(cx0 + 6, y + CASE_H - 11, cwid - 12, 10,
