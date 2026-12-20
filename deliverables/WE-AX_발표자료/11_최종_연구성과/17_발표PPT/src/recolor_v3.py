@@ -66,4 +66,27 @@ for s in p.slides:
                 t=r.text.replace('¹','').replace('²','')
                 if t.strip()=='' or r._r.find('{http://schemas.openxmlformats.org/drawingml/2006/main}rPr').get('baseline'): r._r.getparent().remove(r._r)
                 else: r.text=t
+A=NS
+def tf(sh,oy,ny,ky,kf):
+    t,h=sh.top/12700,sh.height/12700
+    sh.top=Pt(ny+(t-oy)*ky); sh.height=Pt(h*ky)
+    for e in sh._element.iter():
+        if e.get('sz') and e.tag.startswith(A): e.set('sz',str(int(round(int(e.get('sz'))*kf/50)*50)))
+HEADN=('배경','상단색띠0','키커','제목','부제','쪽번호')
+for sh in p.slides[1].shapes:
+    if sh.name not in HEADN and sh.left/12700<610: tf(sh,98,98,1.09,1.04)
+for sh in p.slides[2].shapes:
+    n=sh.name; h0=sh.height
+    for pre,oy,ky in (('T-',281,1.27),('P-',274,1.33),('V-',272,1.18)):
+        if n.startswith(pre):
+            tf(sh,oy,oy,ky,1.12)
+            if n in ('P-합-도형','P-합'):
+                cy=sh.top+sh.height//2; sh.height=h0; sh.top=cy-h0//2
+for sh in p.slides[3].shapes:
+    n=sh.name
+    if n.startswith('S4-') and not n.endswith('-카드'):
+        t=sh.top/12700
+        if n.startswith('S4-P'):
+            if t>=148: tf(sh,150,150,1.136,1.0)
+        elif t>=146: tf(sh,147,147,1.14,1.0)
 p.save(dst)
