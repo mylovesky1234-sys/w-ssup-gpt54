@@ -160,4 +160,12 @@ for i in range(1,7):
     a=geo(f'S5-검증{i}-수치',x+8,y,88,TH); a.text_frame.vertical_anchor=MSO_ANCHOR.MIDDLE; fs(f'S5-검증{i}-수치',sizes=[15.5 if i==2 else 19])
     b=geo(f'S5-검증{i}-이름',x+96,y,TW-100,TH); b.text_frame.vertical_anchor=MSO_ANCHOR.MIDDLE; b.text_frame.paragraphs[0].alignment=PP_ALIGN.LEFT; fs(f'S5-검증{i}-이름',sizes=[11])
     rm(f'S5-검증{i}-설명')
+# 표지 로고: 포스터와 같은 흰색 로고, 흰 상자 없이
+import os
+s1=p.slides[0]
+for sh in list(s1.shapes):
+    if sh.name in ('로고-배경','로고-구분선','로고1','로고2'): sh._element.getparent().remove(sh._element)
+AD=os.path.join(os.path.dirname(os.path.abspath(__file__)),'assets')
+a=s1.shapes.add_picture(os.path.join(AD,'logo_white_1.png'),Pt(51),Pt(452),height=Pt(30)); a.name='로고1'
+b=s1.shapes.add_picture(os.path.join(AD,'logo_white_2.png'),Pt(51)+a.width+Pt(22),Pt(451),height=Pt(32)); b.name='로고2'
 p.save(dst)
