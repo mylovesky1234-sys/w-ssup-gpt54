@@ -31,10 +31,10 @@ for si,s in enumerate(p.slides,1):
         for n in ('하단색띠0','하단색띠1','하단색띠2'):
             for sh in N[n]: sh._element.getparent().remove(sh._element)
     else:
-        b=N['상단색띠0'][0]; b.width=Pt(960); b.height=Pt(91); F('상단색띠0',BLUE)
+        b=N['상단색띠0'][0]; b.width=Pt(960); b.height=Pt(7); F('상단색띠0',BLUE)
         for n in ('상단색띠1','상단색띠2'):
             for sh in N[n]: sh._element.getparent().remove(sh._element)
-        T('키커','CFE2FD'); T('제목','FFFFFF'); T('부제','E8F1FE')
+        T('키커',BLUE); T('제목',DARK); T('부제','4B5563')
     if si==2:
         T('AS-IS-머리',GREY); T('TO-BE-머리',BLUE)
         for k in ('TALK','PICK','VIEW'):
