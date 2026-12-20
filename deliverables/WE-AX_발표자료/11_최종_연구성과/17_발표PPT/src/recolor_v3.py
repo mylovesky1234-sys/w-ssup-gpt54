@@ -271,10 +271,4 @@ for si,t in KR.items():
             rs=[r for pa in sh.text_frame.paragraphs for r in pa.runs]
             rs[0].text=t
             for r in rs[1:]: r.text=''
-# 마지막 장: 시연 영상(누르면 재생)
-VID=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','18_압축본','W-SSUP_서비스소개_전체기능_29초_음악.mp4')
-sv=p.slides.add_slide(p.slides[0].slide_layout)
-for sh in list(sv.shapes): sh._element.getparent().remove(sh._element)
-bg=sv.shapes.add_shape(MSO_SHAPE.RECTANGLE,0,0,Pt(960),Pt(540)); bg.fill.solid(); bg.fill.fore_color.rgb=RGBColor(0,0,0); bg.line.fill.background(); bg.name='배경'
-mv=sv.shapes.add_movie(VID,0,0,Pt(960),Pt(540),poster_frame_image=os.path.join(AD,'video_poster.png'),mime_type='video/mp4'); mv.name='시연영상'
 p.save(dst)
