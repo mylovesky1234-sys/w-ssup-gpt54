@@ -319,4 +319,12 @@ buf=_io.BytesIO(); im.save(buf,'JPEG' if part.content_type.endswith('jpeg') else
 rr=M6c['확산-제목'].text_frame.paragraphs[0].runs
 rr[0].text='확산 가능성'
 for x in rr[1:]: x._r.getparent().remove(x._r)
+# 오른쪽 위 장 이름 크게
+for si in range(1,6):
+    for sh in p.slides[si].shapes:
+        if sh.name=='키커':
+            sh.left,sh.top,sh.width,sh.height=Pt(500),Pt(26),Pt(426),Pt(26)
+            sh.text_frame.word_wrap=False
+            for pa in sh.text_frame.paragraphs:
+                for r in pa.runs: r.font.size=Pt(18)
 p.save(dst)
