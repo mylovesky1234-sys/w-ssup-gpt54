@@ -172,11 +172,12 @@ b=s1.shapes.add_picture(os.path.join(AD,'logo_white_2.png'),Pt(51)+a.width+Pt(22
 for sh in p.slides[2].shapes:
     if sh.name.startswith('계층') and sh.name.endswith('-머리'): setc(sh,'fill','E8F1FE')
     if sh.name.startswith('계층') and sh.name.endswith('-제목'): setc(sh,'text',BLUE)
-# 5번 장 하단 상자 강조: 파란 바탕 + 흰 숫자
+# 5번 장 하단 상자: 옅은 파랑 바탕 + 파란 숫자 (차분하게), 화면 테두리도 옅게
 for i in range(1,7):
-    setc(M5[f'S5-검증{i}'],'fill',BLUE); setc(M5[f'S5-검증{i}-선'],'fill','FFBC0A')
-    setc(M5[f'S5-검증{i}-수치'],'text','FFFFFF'); setc(M5[f'S5-검증{i}-이름'],'text','FFFFFF')
+    setc(M5[f'S5-검증{i}'],'fill','E8F1FE'); setc(M5[f'S5-검증{i}-선'],'fill',BLUE)
+    setc(M5[f'S5-검증{i}-수치'],'text',BLUE); setc(M5[f'S5-검증{i}-이름'],'text',DARK)
     fs(f'S5-검증{i}-수치',sizes=[17 if i==2 else 21]); fs(f'S5-검증{i}-이름',sizes=[11.5])
+for i in range(1,5): setc(M5[f'S5-화면{i}-테두리'],'fill','C9D1DC')
 # 6번 장 한계 글 줄이기
 for sh in p.slides[5].shapes:
     if sh.name=='한계-본문':
@@ -185,6 +186,17 @@ for sh in p.slides[5].shapes:
             r=pp.runs; r[0].text=t; r[0].font.size=Pt(15)
             for q in r[1:]: q._r.getparent().remove(q._r)
         for pp in ps[2:]: pp._p.getparent().remove(pp._p)
+# 3번 장 위 상자 글 줄이기
+SHORT={'계층1-내용':('PC · 휴대폰 웹','6개 언어 · 음성 입력'),'계층3-내용':('LLM 분류·답변·사진 분석','R3 하이브리드 추천'),'계층4-내용':('지식 11분야 · 과정 223개','대시보드 · 신고 관리')}
+for sh in list(p.slides[2].shapes):
+    if sh.name=='계층3-모델': sh._element.getparent().remove(sh._element)
+    elif sh.name in SHORT:
+        ps=sh.text_frame.paragraphs
+        for pp,t in zip(ps,SHORT[sh.name]):
+            r=pp.runs; r[0].text=t; r[0].font.size=Pt(r[0].font.size.pt+2)
+            for q in r[1:]: q._r.getparent().remove(q._r)
+        for pp in ps[2:]: pp._p.getparent().remove(pp._p)
+        sh.text_frame.vertical_anchor=MSO_ANCHOR.MIDDLE
 # 마지막 장: 시연 영상(누르면 재생)
 VID=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','18_압축본','W-SSUP_서비스소개_전체기능_29초_음악.mp4')
 sv=p.slides.add_slide(p.slides[0].slide_layout)
