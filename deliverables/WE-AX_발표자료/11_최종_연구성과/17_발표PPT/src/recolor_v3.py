@@ -254,6 +254,15 @@ for si in range(1,6):
                 try: c=str(r.font.color.rgb)
                 except Exception: c=None
                 if c in ('4B5563','5B6472','6B7390'): r.font.color.rgb=_RGB.from_string('333A45')
+# 키커(장 번호)를 오른쪽 위로, 제목·부제는 위로 당김
+from pptx.enum.text import PP_ALIGN as _AL
+for si in range(1,6):
+    for sh in p.slides[si].shapes:
+        if sh.name=='키커':
+            sh.left,sh.top,sh.width,sh.height=Pt(560),Pt(30),Pt(366),Pt(20)
+            for pa in sh.text_frame.paragraphs: pa.alignment=_AL.RIGHT
+        elif sh.name=='제목': sh.top=Pt(20)
+        elif sh.name=='부제': sh.top=Pt(61)
 # 마지막 장: 시연 영상(누르면 재생)
 VID=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','18_압축본','W-SSUP_서비스소개_전체기능_29초_음악.mp4')
 sv=p.slides.add_slide(p.slides[0].slide_layout)
