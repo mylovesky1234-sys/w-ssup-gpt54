@@ -1,0 +1,60 @@
+import sys
+from pptx import Presentation
+from pptx.util import Pt
+src,dst=sys.argv[1],sys.argv[2]
+NS='{http://schemas.openxmlformats.org/drawingml/2006/main}'
+P='{http://schemas.openxmlformats.org/presentationml/2006/main}'
+G={'2F6BFF':'0C6DF0','12A150':'00A868','14214A':'2B2F36','1B2233':'242424','4A5368':'4B5563',
+   'EAF0FF':'E8F1FE','F3EBFF':'F1E9FF','EEE5FF':'F1E9FF','E6F7EE':'E3F8EF','DCE5FB':'D6E6FC',
+   'FFC94A':'FFBC0A','F3F5FA':'F5F7FB','B7C6EA':'B6D3FB','C9D2EE':'E8F1FE','0E1430':'1F2329'}
+BLUE,DARK,GREY='0C6DF0','242424','5B6472'
+def clrs(sh,part):
+    for c in sh._element.iter(NS+'srgbClr'):
+        intext=any(a.tag==P+'txBody' for a in c.iterancestors())
+        if part=='any' or (part=='text')==intext: yield c
+def setc(sh,part,new,only=None):
+    for c in clrs(sh,part):
+        if only is None or c.get('val') in only: c.set('val',new)
+p=Presentation(src)
+for si,s in enumerate(p.slides,1):
+    for c in s._element.iter(NS+'srgbClr'):
+        v=c.get('val').upper()
+        if v in G: c.set('val',G[v])
+    N={}
+    for sh in list(s.shapes): N.setdefault(sh.name,[]).append(sh)
+    def T(name,new,only=None):
+        for sh in N[name]: setc(sh,'text',new,only)
+    def F(name,new,only=None):
+        for sh in N[name]: setc(sh,'fill',new,only)
+    if si==1:
+        F('배경',BLUE); F('슬로건-배경','0A58C6')
+        for n in ('하단색띠0','하단색띠1','하단색띠2'):
+            for sh in N[n]: sh._element.getparent().remove(sh._element)
+    else:
+        b=N['상단색띠0'][0]; b.width=Pt(960); b.height=Pt(91); F('상단색띠0',BLUE)
+        for n in ('상단색띠1','상단색띠2'):
+            for sh in N[n]: sh._element.getparent().remove(sh._element)
+        T('키커','CFE2FD'); T('제목','FFFFFF'); T('부제','E8F1FE')
+    if si==2:
+        T('AS-IS-머리',GREY); T('TO-BE-머리',BLUE)
+        for k in ('TALK','PICK','VIEW'):
+            F(k+'-TO-BE','E8F1FE'); T(k+'-TO-BE제목',BLUE)
+        F('목표3-배경','E8F1FE'); T('목표3-제목',BLUE)
+        for i in '1234':
+            F(f'협력{i}-선',BLUE); T(f'협력{i}-주체',BLUE)
+        T('산학협력-실적',BLUE,{'8B3DFF'})
+    if si==3:
+        T('T-부족','C99A16'); 
+        for sh in N['T-a부족']: setc(sh,'any','C99A16')
+    if si==4:
+        F('S4-T흐름4-도형','D6E6FC')
+    if si==5:
+        F('S5-다국어-발견표시-배경',GREY); F('S5-다국어-원인표시-배경',GREY)
+        for i in '123456':
+            F(f'S5-검증{i}-선',BLUE); T(f'S5-검증{i}-수치',BLUE)
+    if si==6:
+        for i in '123':
+            F(f'CASE 0{i}-머리',BLUE); T(f'CASE 0{i}-핵심',DARK)
+        F('CASE01-개선전표시-배경',GREY); F('CASE01-개선후표시-배경',BLUE)
+        T('한계-제목','2B2F36'); F('맺음말-배경',BLUE)
+p.save(dst)
