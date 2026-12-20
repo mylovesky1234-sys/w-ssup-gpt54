@@ -168,4 +168,13 @@ for sh in list(s1.shapes):
 AD=os.path.join(os.path.dirname(os.path.abspath(__file__)),'assets')
 a=s1.shapes.add_picture(os.path.join(AD,'logo_white_1.png'),Pt(51),Pt(452),height=Pt(30)); a.name='로고1'
 b=s1.shapes.add_picture(os.path.join(AD,'logo_white_2.png'),Pt(51)+a.width+Pt(22),Pt(451),height=Pt(32)); b.name='로고2'
+# 3번 장 위 상자 머리: 어두운 띠 -> 옅은 파랑 띠 + 파란 글씨
+for sh in p.slides[2].shapes:
+    if sh.name.startswith('계층') and sh.name.endswith('-머리'): setc(sh,'fill','E8F1FE')
+    if sh.name.startswith('계층') and sh.name.endswith('-제목'): setc(sh,'text',BLUE)
+# 5번 장 하단 상자 강조: 파란 바탕 + 흰 숫자
+for i in range(1,7):
+    setc(M5[f'S5-검증{i}'],'fill',BLUE); setc(M5[f'S5-검증{i}-선'],'fill','FFBC0A')
+    setc(M5[f'S5-검증{i}-수치'],'text','FFFFFF'); setc(M5[f'S5-검증{i}-이름'],'text','FFFFFF')
+    fs(f'S5-검증{i}-수치',sizes=[17 if i==2 else 21]); fs(f'S5-검증{i}-이름',sizes=[11.5])
 p.save(dst)
