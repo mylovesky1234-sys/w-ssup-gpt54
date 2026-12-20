@@ -271,4 +271,31 @@ for si,t in KR.items():
             rs=[r for pa in sh.text_frame.paragraphs for r in pa.runs]
             rs[0].text=t
             for r in rs[1:]: r.text=''
+# 5번 장 아래 칸: 기능 이름이 먼저, 큰 숫자로 성과 강조
+from pptx.enum.text import PP_ALIGN as _AL5, MSO_ANCHOR as _AN5
+T5={1:('다국어 지원',[('6개',1),(' 언어',0)]),
+    2:('다국어 정답률',[('95~100%',1)]),
+    3:('길찾기·신고 기능',[('31개 중 ',0),('30개',1),(' 통과',0)]),
+    4:('안정적 운영',[('자동 테스트 ',0),('98/98',1)]),
+    5:('휴대폰 최적화',[('화면 점검 ',0),('60/60',1)]),
+    6:('사진 신고 AI 분류',[('6개',1),(' 유형',0)])}
+M5b={sh.name:sh for sh in p.slides[4].shapes}
+for i,(title,val) in T5.items():
+    box=M5b[f'S5-검증{i}']; x,y,w,h=box.left,box.top,box.width,box.height
+    nm=M5b[f'S5-검증{i}-이름']; nu=M5b[f'S5-검증{i}-수치']
+    nm.left,nm.top,nm.width,nm.height=x,y+Pt(7),w,Pt(20)
+    nu.left,nu.top,nu.width,nu.height=x,y+Pt(25),w,h-Pt(27)
+    for sh,runs in ((nm,[(title,2)]),(nu,val)):
+        tf=sh.text_frame; tf.vertical_anchor=_AN5.MIDDLE; tf.word_wrap=False
+        for m in ('margin_left','margin_right','margin_top','margin_bottom'): setattr(tf,m,0)
+        para=tf.paragraphs[0]; para.alignment=_AL5.CENTER
+        old=para.runs
+        for r in old[1:]: r._r.getparent().remove(r._r)
+        base=old[0]
+        for k,(t,big) in enumerate(runs):
+            r=base if k==0 else para.add_run()
+            r.text=t; r.font.name='Pretendard SemiBold'; r.font.bold=False
+            if big==2: r.font.size=Pt(14); r.font.color.rgb=RGBColor.from_string('242424')
+            elif big==1: r.font.size=Pt(26); r.font.color.rgb=RGBColor.from_string('0C6DF0')
+            else: r.font.size=Pt(14); r.font.color.rgb=RGBColor.from_string('0C6DF0')
 p.save(dst)
