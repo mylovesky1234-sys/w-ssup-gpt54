@@ -11,6 +11,9 @@ ORANGE, GRAY, LORANGE, DGRAY = '#F47230', '#B9BDC5', '#F8B990', '#6B7078'
 # 1) 글꼴
 code = code.replace("for f in ['/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc']:",
                     f"for f in ['{FD}/NotoSansKR-Bold.ttf', '{FD}/NotoSansKR-Regular.ttf']:")
+# 1-2) 그림 3 축 제목 : 비용이 추정치임을 밝힘(공개 단가 기준)
+assert "'질문당 비용(USD/1,000문항)'" in code
+code = code.replace("'질문당 비용(USD/1,000문항)'", "'질문 1,000건당 추정 비용(USD)'")
 # 2) 색
 code = code.replace("BLUE, ORANGE, TEAL, GRAY, RED = '#257de0', '#f47230', '#00b894', '#b0b4bd', '#d6336c'",
                     f"BLUE, ORANGE, TEAL, GRAY, RED = '{GRAY}', '{ORANGE}', '{ORANGE}', '{GRAY}', '{ORANGE}'\nLORANGE, DGRAY = '{LORANGE}', '{DGRAY}'")

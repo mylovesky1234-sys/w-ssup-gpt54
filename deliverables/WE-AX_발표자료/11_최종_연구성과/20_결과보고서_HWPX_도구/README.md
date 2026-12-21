@@ -12,7 +12,7 @@
 
 실행 예 (압축 푼 원본 폴더 `in/x`):
 ```
-SYSW=40000 SHOT=1.0 GSCALE=1.0 python3 -I hwpx_edit.py in/x out/x <그림폴더> <08_발표용_그래프> <G8 png>
+SYSW=40000 SHOT=1.0 GSCALE=0.95 python3 -I hwpx_edit.py in/x out/x <그림폴더> <08_발표용_그래프> <G8 png>
 python3 -I sim.py out/x
 python3 -I rezip.py in/report.hwpx out/x "26-2.WE-AX_결과보고서_박성수.hwpx"
 ```

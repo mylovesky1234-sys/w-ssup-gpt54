@@ -1,5 +1,5 @@
 // R3 구성요소 제거 실험(Ablation, AI 호출 없음)
-// 사용: node scripts/eval-r3-ablation.mjs
+// 사용: node scripts/eval-r3-ablation.mjs   (보조: K=3 node scripts/eval-r3-ablation.mjs → r3-ablation-k3.json, 서비스 상위 3개 기준)
 // - 조건: R3 Full / w/o Tag / w/o History / w/o Text / R1 / R2 / BM25 / Random
 //   · w/o 조건은 해당 요소 가중치를 0으로 두고 남은 요소 가중치를 합 1로 비례 재배분(pick-r3.js recommendHybrid 정규화 그대로)
 //   · R1·R2·BM25는 서비스·2차 평가와 같은 원래 알고리즘(pick-engine.js / pick-r3.js) — 정규화·동점 처리가 R3 단일 요소와 다르므로
@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 
-const K = 5;
+const K = Number(process.env.K || 5);
 const ctx = {}; vm.createContext(ctx);
 for (const f of ['courses-2026.js', 'pick-engine.js', 'pick-r3.js']) vm.runInContext(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx);
 const { SSUPPick, SSUPPickR3, SSUP_ANNUAL: C } = ctx;
@@ -95,9 +95,9 @@ for (const [key, set] of Object.entries(SETS)) {
   if (key === 'test') res.rowsTest = rows;
 }
 const dir = new URL('../data/eval/v2/', import.meta.url);
-fs.writeFileSync(new URL('r3-ablation.json', dir), JSON.stringify(res, null, 1));
+fs.writeFileSync(new URL(K === 5 ? 'r3-ablation.json' : `r3-ablation-k${K}.json`, dir), JSON.stringify(res, null, 1));
 const cols = ['id', 'hasHistory', 'truthN', 'poolN', ...Object.keys(COND).flatMap((n) => MET.map((m) => `${n}:${m}`))];
-fs.writeFileSync(new URL('r3-ablation-rows.csv', dir), '﻿' + cols.join(',') + '\n' + res.rowsTest.map((r) => [r.id, r.hasHistory, r.truthN, r.poolN, ...Object.keys(COND).flatMap((n) => MET.map((m) => r.m[n][m].toFixed(4)))].join(',')).join('\n'));
+fs.writeFileSync(new URL(K === 5 ? 'r3-ablation-rows.csv' : `r3-ablation-k${K}-rows.csv`, dir), '﻿' + cols.join(',') + '\n' + res.rowsTest.map((r) => [r.id, r.hasHistory, r.truthN, r.poolN, ...Object.keys(COND).flatMap((n) => MET.map((m) => r.m[n][m].toFixed(4)))].join(',')).join('\n'));
 
 const P = (x) => (x == null ? '—' : (x * 100).toFixed(1) + '%');
 const S = (x) => (x == null ? '—' : (x >= 0 ? '+' : '') + (x * 100).toFixed(1));

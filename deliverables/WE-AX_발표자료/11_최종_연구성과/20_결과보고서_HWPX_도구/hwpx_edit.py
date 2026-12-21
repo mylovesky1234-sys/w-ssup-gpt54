@@ -404,6 +404,16 @@ for bid in ('21', '22'):
     bb = re.search(rf'<hh:borderFill id="{bid}".*?</hh:borderFill>', h, re.S).group(0)
     h = h.replace(bb, re.sub(r'width="0.15 mm" color="#999999"', 'width="0.12 mm" color="#000000"', bb))
 open(HDR, 'w', encoding='utf-8').write(h)
+# 표 안 문구 보완(13단계와 같은 취지) : 칸 너비 계산 전에 바꿔야 줄바꿈 계산이 맞음
+for a_, b_ in [
+    ('사진 한 장 AI 분류', '사진 기반 AI 분류'),
+    ('답 못한 질문을 모아 자료 보완(선순환)', '미응답 질의를 모아 자료 보완(선순환)'),
+    ('자료에 없는 질문에 지어내지 않고 표준 안내(담당자 문의)로 답한 비율', '자료에 없는 질문에 임의 답변 없이 표준 안내·담당자 연결로 답한 비율'),
+    ('범위 밖 질문 표준 안내 35/56건 → 56/56건', '범위 밖 질문 안내(표준 안내·담당자 연결) 35/56건 → 56/56건'),
+    ('분야별 자료 선별(RAG)', '분야 분류 기반 자료 선별(RAG 방식)'),
+]:
+    assert s.count(a_) == 1, a_
+    s = s.replace(a_, b_)
 report = []; nemph = 0
 def _orphan1(t, avail, fs, safety):
     sp = wid(' ') * fs * safety; cur = 0.0; last = ''; n = 1
@@ -618,30 +628,45 @@ for pid, v in IND.items():
 open(HDR, 'w', encoding='utf-8').write(h)
 print('글머리 들여쓰기 ◦', nb['o'], '-', nb['d'])
 
-# ---------- 11-2. 표 정렬 통일 : 같은 열은 같은 정렬 (설명 글 = 왼쪽, 짧은 이름·숫자·판단 = 가운데), 머리행 제외 ----------
-ALIGN = {'선행연구(석사논문) 대비 고도화': {1: 'L'},
-         'WE-AX 참가신청서 계획 대비 최종 결과': {1: 'L'},
-         'TALK 4개 구성 비교': {1: 'C'},
-         'PICK 비교 판단 (NDCG@5)': {2: 'C'},
-         '중간보고 이슈 6건 → 해결 결과': {1: 'L', 2: 'L'},
-         '연구의 한계와 보완 계획': {0: 'L', 1: 'L'}}
-nal = 0
-for capt_, cols_ in ALIGN.items():
-    ci = s.index('【 ' + capt_); ta = s.index('<hp:tbl ', ci); tb_ = s.index('</hp:tbl>', ta) + 9
-    assert '<hp:tbl ' not in s[ta + 8:tb_], capt_
+# ---------- 11-2. 표 정렬 : 회사 보고서 방식 (짧은 이름·숫자·판단 = 가운데, 문장 = 양쪽 정렬), 머리행은 가운데 ----------
+# 회사 보고서(제조AI 인력양성 추진계획) 표 안 정렬 분석 : 머리행·첫 열·짧은 단어 = 가운데, 문장·글머리 설명 = 양쪽 정렬
+h = open(HDR, encoding='utf-8').read()
+pp35 = re.search(r'<hh:paraPr id="35".*?</hh:paraPr>', h, re.S).group(0)
+pp37 = pp35.replace('id="35"', 'id="37"', 1).replace('<hh:align horizontal="LEFT"', '<hh:align horizontal="JUSTIFY"', 1)
+assert 'JUSTIFY' in pp37
+lastpp = re.findall(r'<hh:paraPr id="\d+".*?</hh:paraPr>', h, re.S)[-1]
+assert 'id="36"' in lastpp[:20]
+h = h.replace(lastpp, lastpp + pp37).replace('<hh:paraProperties itemCnt="37"', '<hh:paraProperties itemCnt="38"')
+open(HDR, 'w', encoding='utf-8').write(h)
+LONG = 16   # 이 글자 수를 넘는 칸이 있는 열은 문장 열(양쪽 정렬)
+nal = 0; decided = []
+for m_ in list(re.finditer(r'【 ([^】]*?) 】', s)):
+    ta = s.find('<hp:tbl ', m_.end())
+    if ta < 0 or ta - m_.end() > 600: continue          # 제목 바로 뒤에 표가 있는 경우만(그림 제외)
+    tb_ = s.index('</hp:tbl>', ta) + 9
     t_ = s[ta:tb_]
+    if '<hp:pic' in t_ or '<hp:tbl ' in t_[8:]: continue
+    cells = []
+    for c in re.findall(r'<hp:tc .*?</hp:tc>', t_, re.S):
+        col, row = map(int, re.search(r'colAddr="(\d+)" rowAddr="(\d+)"', c).groups())
+        tx = ''.join(re.findall(r'<hp:t>([^<]*)</hp:t>', c))
+        cells.append((col, row, tx))
+    ncol = max(c for c, r, x in cells) + 1
+    mode = {c: ('J' if any(len(x) > (24 if c == 0 else LONG) for cc, r, x in cells if cc == c and r > 0) else 'C') for c in range(ncol)}   # 첫 열(항목명)은 더 길어야 문장으로 봄
+    if m_.group(1).startswith('TALK 4개 구성 비교'): mode[1] = 'C'   # 구성 이름 열
+    decided.append((m_.group(1)[:16], ''.join(mode[c] for c in range(ncol))))
     def fix(m):
         global nal
         c = m.group(0)
         col, row = map(int, re.search(r'colAddr="(\d+)" rowAddr="(\d+)"', c).groups())
-        if row == 0 or col not in cols_: return c
-        want = '35' if cols_[col] == 'L' else '36'
-        n_ = re.sub(r'paraPrIDRef="(?:28|29|35|36)"', f'paraPrIDRef="{want}"', c)
+        want = '36' if row == 0 or mode[col] == 'C' else '37'
+        n_ = re.sub(r'paraPrIDRef="(?:28|29|35|36|37)"', f'paraPrIDRef="{want}"', c)
         nal += n_ != c
         return n_
     t_ = re.sub(r'<hp:tc .*?</hp:tc>', fix, t_, flags=re.S)
     s = s[:ta] + t_ + s[tb_:]
 print('정렬을 바꾼 칸', nal)
+for d_ in decided: print('   ', d_)
 
 # ---------- 12. 핵심 수치 굵게 (본문 ◦·- 문단만, 표 제외) ----------
 BOLD = ['88.3% → 95.0%', '73.3% → 100%', 'R1 63.0% → R3 82.5%', 'R1 40.4% → R3 70.4%']   # 나머지 핵심 수치는 원문에서 이미 굵게
@@ -654,6 +679,51 @@ for t_ in BOLD:
         + f'<hp:run charPrIDRef="18"><hp:t>{t_}</hp:t></hp:run>' + (f'<hp:run charPrIDRef="15"><hp:t>{m.group(3)}</hp:t></hp:run>' if m.group(3) else '')
     s = s[:m.start()] + rep + s[m.end():]; nbold += 1
 print('굵게 처리한 핵심 수치', nbold)
+
+# ---------- 13. 2026-12-21 최종 보완(GPT 검토 반영, 원자료 대조) : 문체 정제·기준 명시·선정 근거 ----------
+def R(t): return f'<hp:t>{t}</hp:t>'
+POL = [
+    # 문체 : 구어체 → 보고서 문체
+    (R('◦ (기존) 등록된 질문만 답하고, 표현이 조금만 달라도 못 알아들음'), R('◦ (기존) 등록된 질문만 답하고, 질문 표현이 달라지면 인식하지 못함')),
+    ('모르는 질문은 지어내지 않기', '근거 부족 시 임의 답변 방지'),
+    ('사진 한 장으로 끝나는 불편·위험 신고', '사진 기반 간편 불편·위험 신고'),
+    ('□ TALK 성능 : 비용·시간 절감, 모르는 질문은 지어내지 않음', '□ TALK 성능 : 비용·시간 절감, 근거 없는 질문은 임의 답변 대신 안내'),
+    ('□ 다국어 성능 : 측정으로 문제를 찾아 해결', '□ 다국어 성능 : 성능 측정 기반 오류 분석 및 개선'),
+    (R('   - 불리한 결과도 그대로 공개'), R('   - 개선 효과와 한계를 함께 제시')),
+    ('재검증·불리한 결과 공개의', '재검증·한계 결과 병기의'),
+    ('(VIEW) 사진 한 장 신고 + 자동', '(VIEW) 사진 기반 간편 신고 + 자동'),
+    ('(관리자) 답 못한 질문을 모아', '(관리자) 미응답 질의를 모아'),
+    # 정확성 : 범위 밖 판정 기준(표준 안내 또는 담당자 연결), 일반화 범위, RAG 구조
+    (" ◦ 통계 : 부트스트랩 2,000회 95% 신뢰구간, 구간이 0을 포함하지 않으면 '유의'", " ◦ 통계 : 문항 단위 부트스트랩 2,000회(반복 측정은 문항별 묶음) 95% 신뢰구간, 0 미포함 시 '유의'"),
+    (R(' ◦ 운영 D vs 초기 A : 범위 밖 질문 표준 안내 '), R(' ◦ 운영 D vs 초기 A : 범위 밖 질문 안내 ')),
+    ('자료가 늘수록 절감 확대', '자료 규모 확대 시 절감 폭 증가 경향(4단계 실험 범위)'),
+    # 분모 병기 (원자료 : 사람 검수 R1은 추천 결과가 있는 9명, AI 판정 R1은 29명)
+    ('1순위 적절 R1 44.4% → R3 80.0% (소표본, 방향 확인 수준)', '1순위 적절 R1 44.4%(4/9명) → R3 80.0%(8/10명) (소표본, 방향 확인 수준)'),
+    (R('R1 55.2% → R3 90.0%'), R('R1 55.2%(16/29명) → R3 90.0%(27/30명)')),
+    # 현장 성과 : 기여 범위 구분
+    (R(' ◦ 연수원 「위험신고119」 시행계획(2026.10.26.)에 W-SSUP 사진+AI 신고 방식 '), R(' ◦ (직접 적용) 연수원 「위험신고119」 시행계획(2026.10.26.)에 W-SSUP 사진+AI 신고 방식 ')),
+    (R(' ◦ 위험요인 '), R(' ◦ (연계 성과) 위험요인 ')),
+    ('◦ 제조AI 교육센터 안내로봇에 W-SSUP 서비스 설계 모델 적용(코드 연동 아님)', '◦ (기술 확산) 제조AI 교육센터 안내로봇에 W-SSUP 서비스 설계 모델 반영(코드 연동 아님)'),
+    (R(' ◦ AI 업무자동화 연수('), R(' ◦ (교육 확산) AI 업무자동화 연수(')),
+]
+for a_, b_ in POL:
+    assert s.count(a_) == 1, a_
+    s = s.replace(a_, b_)
+def ins_after(anchor, xml):
+    global s
+    assert s.count(anchor) == 1, anchor
+    k = s.index(anchor); e = s.index('</hp:p>', k) + 7
+    s = s[:e] + xml + s[e:]
+def sub2(t): return P(25, [(15, '   - ' + t)])
+def bul2(*runs): return P(24, [(runs[0][0], ' ' + runs[0][1])] + list(runs[1:]))
+# 통계 : 반복 측정 처리
+# TALK : B 대비 D 선정 근거 (D−B 정확도 차이는 검정하지 않음)
+ins_after('C는 가장 저렴하지만', sub2('B 대비 D : 추정 비용 −48%, 응답 +0.13초 → 운영 방식으로 선정(정확도 차이 미검정)'))
+# PICK : 서비스 기준(상위 3개) 보조 지표 — r3-ablation-k3.json
+ins_after('상위 5개 기준으로 측정', sub2('상위 3개 기준 보조 측정 : NDCG@3 51.4% → 82.1%(유의), Hit@3 80.0% → 96.7%'))
+# PICK : 이력 가중치 유지 근거 — r3-ablation.json (개발 50명·평가 30명)
+ins_after('98%가 선행연구 태그(R1)보다 높음', bul2((15, '◦ 이력 점수 유지 : 개발 50명에서 정한 가중치를 평가에 고정 적용, 이력 제거 효과는 개발 −1.3%p·평가 +1.5%p로 모두 유의하지 않음 → 실제 수강이력으로 추가 검증')))
+print('최종 보완', len(POL), '곳 + 4줄 추가')
 
 open(SEC, 'w', encoding='utf-8').write(s)
 print('ok', len(imgs), 'images')
