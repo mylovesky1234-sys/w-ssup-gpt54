@@ -5,6 +5,7 @@ import sys, os, re, shutil, random
 from PIL import Image
 
 src, out, rfig, gdir, g8 = sys.argv[1:6]
+ROADMAP = sys.argv[6]                      # 단계별 확산 로드맵 그림
 if os.path.exists(out):
     shutil.rmtree(out)
 shutil.copytree(src, out)
@@ -84,6 +85,7 @@ for k, f in [('G1', 'G1_TALK_ABCD_정확도.png'), ('G2', 'G2_TALK_비용_응답
              ('G5', 'G5_R3_구성요소제거.png'), ('G6', 'G6_R3_가중치민감도.png')]:
     items.append(add_img(k, os.path.join(gdir, f)))
 items.append(add_img('G8', g8))
+items.append(add_img('roadmap', ROADMAP))
 hpf = hpf.replace('<opf:item id="section0"', ''.join(items) + '<opf:item id="section0"')
 open(HPF, 'w', encoding='utf-8').write(hpf)
 
@@ -230,6 +232,31 @@ sysref = f'binaryItemIDRef="{imgs["system"][0]}"'
 assert s.count(sysref) == 1
 e = s.index('</hp:p>', s.index(sysref)) + 7
 s = s[:e] + moved2 + s[e:]
+
+# ----- 기대효과·활용방안 : 연구개발 내용(TALK·PICK·VIEW·관리자·검증)과 짝 맞춤 + 로드맵 그림 -----
+k0 = s.rfind('<hp:p ', 0, s.index('□ 기대효과'))
+kc = s.index('【 단계별 확산 로드맵 】')
+k1 = s.index('</hp:p>', s.index('</hp:tbl>', kc)) + 7
+old_seg = s[k0:k1]; assert old_seg.count('<hp:tbl ') == 1
+new_seg = (head('□ 기대효과')
+    + bullet((15, '◦ (과학·기술적 측면)'))
+    + sub(' - (TALK) 분기형 선별 + 조건부 재확인으로 비용 절감·정확도 유지를 함께 달성한 구조')
+    + sub(' - (PICK) 세 점수 합산·근거 공개와 구성요소 제거 실험으로 설명 가능한 추천 제시')
+    + sub(' - (검증) 개발/평가 분리·고정 문항 재검증·불리한 결과 공개의 공공 AI 검증 절차 확보')
+    + bullet((15, '◦ (경제적·산업적 측면)'))
+    + sub(' - (TALK) 반복 문의를 시간 제약 없이 6개 언어로 1차 응대, 모르는 질문은 담당자 연결')
+    + sub(' - (PICK) 문장 한 줄로 223개 과정 중 맞는 과정과 추천 이유 확인')
+    + sub(' - (VIEW) 사진 한 장 신고 + 자동 분류·전달로 신고 문턱 완화, 「위험신고119」 공식 채택')
+    + sub(' - (관리자) 답 못한 질문을 모아 자료를 보완하는 선순환으로 응답 범위 지속 확대')
+    + sub(' - (비용) 질문당 AI 비용 약 절반(160문항×2회 기준 −50.5%), 자료가 늘수록 절감 확대')
+    + blank()
+    + head('□ 활용방안')
+    + bullet((15, '◦ (적용 중) 「위험신고119」 사진+AI 신고 운영, 제조AI 교육센터 안내로봇에 W-SSUP 설계 모델 적용, AI 업무자동화 연수(6회·56명) 사례로 활용'))
+    + bullet((15, '◦ (고도화) 운영 로그로 문의 감소·만족도 측정, 사람 정답셋 확대, 안내 자료 정기 보완'))
+    + bullet((15, '◦ (로봇 연동) 안내로봇에 TALK·PICK·VIEW를 직접 연동해 음성 대화·과정 추천·길안내 제공'))
+    + bullet((15, '◦ (타 기관 확산) 자료·과정·시설 정보만 바꿔 지방연수원 등에 적용'))
+    + cap('그림 10. 단계별 확산 로드맵') + pic('roadmap'))
+s = s[:k0] + new_seg + s[k1:]
 
 # ---------- 5. 연구개발 필요성 맨 위 : 요약 박스 ----------
 HDR = os.path.join(out, 'Contents', 'header.xml')
