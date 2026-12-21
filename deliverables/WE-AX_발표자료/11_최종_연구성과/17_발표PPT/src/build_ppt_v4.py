@@ -211,7 +211,7 @@ def chevrons(x, y, w, h, items, name, size=12.5):
 # ════════════════════════════════════════════════════════════════════
 # v4(2026-12-21): 업체 발표자료(7장) 구성·문구를 그대로 따르되 A0 포스터 디자인 언어로 재구성
 #  - 포스터 색: 파랑 #0C6DF0 · 배경 #F2F5FA · 노랑 #FFBC0A · 보라 #8B3DFF
-#  - 표지 파란 전면 + 핵심 성과 5칸(포스터 머리와 같음), 본문 파란 제목 띠 + 포스터 장 구분(Ⅰ~Ⅳ)
+#  - 표지 파란 전면(성과 숫자는 본문에서), 본문 파란 제목 띠 + 포스터 장 구분(Ⅰ~Ⅳ)
 #  - 4장 막대그래프, 6장 하단 파란 마무리 띠(포스터 마무리 문장)
 #  - 문구 수정: 2026 WE·AX Project / 초기 버전(A)·선행연구 태그(R1) / 추천 적합도(NDCG@5)
 #    / 「위험신고119」 공식 채택 / 외국어 정답률 50.0%→93.9% / 각주는 텍스트 요소 기여로
@@ -275,38 +275,31 @@ s = new_slide()
 box(0, 0, W, H, fill=B, name='배경')
 shape(MSO_SHAPE.OVAL, 200, -60, 190, 170, B2, name='장식원1')
 shape(MSO_SHAPE.OVAL, -40, 150, 120, 90, BD, name='장식원2')
+DY = 20  # 성과 칸을 빼고 왼쪽 글을 세로 가운데로
 bw = tw_mm('2026 WE·AX Project', 13, F_XB) + 9
-box(18, 13, bw, 8.5, fill=WHITE, r=4.2, name='행사명-배경')
-text(18, 13, bw, 8.5, '2026 WE·AX Project', size=13, font=F_XB, color=B, align='c', anchor='m', check=False, name='행사명')
-text(18, 27, 178, 9, '생성형 AI 기반 교육·연수 통합지원 서비스', size=20, font=F_SEMI, color=WHITE, name='연구제목-1')
-text(18, 36, 178, 24, 'W-SSUP 개발', size=58, font=F_BLK, color=WHITE, name='연구제목-2')
-text(18, 61, 178, 9, "What's up? SSUP에 궁금한 거, 다 해결해 줄게", size=19, font=F_XB, color=Y, name='슬로건')
-text(18, 71, 178, 6, 'SSUP = SME Skill Up Platform', size=12, font=F_SEMI, color=PALE2, name='SSUP풀이')
-box(18, 83, 172, 0.4, fill=PALE2, name='구분선')
-text(18, 88, 178, 9, '고객의 목소리에서 시작된 AX, 측정하며 고친 현장 AI', size=17, font=F_XB, color=WHITE, name='부제')
-text(18, 101, 178, 16, [[('연구진  ', {'color': PALE2, 'size': 13}), ('박성수 · 최지훈', {'font': F_XB}),
+box(18, 13 + DY, bw, 8.5, fill=WHITE, r=4.2, name='행사명-배경')
+text(18, 13 + DY, bw, 8.5, '2026 WE·AX Project', size=13, font=F_XB, color=B, align='c', anchor='m', check=False, name='행사명')
+text(18, 27 + DY, 178, 9, '생성형 AI 기반 교육·연수 통합지원 서비스', size=20, font=F_SEMI, color=WHITE, name='연구제목-1')
+text(18, 36 + DY, 178, 27, 'W-SSUP 개발', size=58, font=F_BLK, color=WHITE, name='연구제목-2')
+text(18, 61 + DY, 178, 9, "What's up? SSUP에 궁금한 거, 다 해결해 줄게", size=19, font=F_XB, color=Y, name='슬로건')
+text(18, 71 + DY, 178, 6, 'SSUP = SME Skill Up Platform', size=12, font=F_SEMI, color=PALE2, name='SSUP풀이')
+box(18, 83 + DY, 165, 0.4, fill=PALE2, name='구분선')
+text(18, 88 + DY, 178, 9, '고객의 목소리에서 시작된 AX, 측정하며 고친 현장 AI', size=17, font=F_XB, color=WHITE, name='부제')
+text(18, 101 + DY, 178, 16, [[('연구진  ', {'color': PALE2, 'size': 13}), ('박성수 · 최지훈', {'font': F_XB}),
                           ('      지도교수  ', {'color': PALE2, 'size': 13}), ('김도국', {'font': F_XB})],
                          [('인하대학교 공학대학원 인공지능융합전공', {'color': PALE2, 'size': 13})]], size=16, color=WHITE, ls=1.3, name='연구진')
 for i, fn in enumerate(('logo_white_1.png', 'logo_white_2.png')):
     iw, ih = Image.open(os.path.join(LA, fn)).size; lh = 10
-    SH.add_picture(os.path.join(LA, fn), Mm(18 + i * 52), Mm(122), Mm(lh * iw / ih), Mm(lh)).name = f'로고{i+1}'
-PH = 92; PW = PH * 1170 / 1585
-for fn, x, y, nm in (('screen_talk_mobile_crop.png', 199, 33, 'TALK'), ('screen_view_mobile_crop.png', 262, 33, 'VIEW'), ('screen_pick_mobile_crop.png', 230.5, 22, 'PICK')):
+    SH.add_picture(os.path.join(LA, fn), Mm(18 + i * 52), Mm(124 + DY), Mm(lh * iw / ih), Mm(lh)).name = f'로고{i+1}'
+PH = 112; PW = PH * 1170 / 1585
+XT, XP, XV, YS, YP = 190, 222.5, 253, 40, 27
+for fn, x, y, nm in (('screen_talk_mobile_crop.png', XT, YS, 'TALK'), ('screen_view_mobile_crop.png', XV, YS, 'VIEW'), ('screen_pick_mobile_crop.png', XP, YP, 'PICK')):
     phone(fn, x, y, PH, '표지-' + nm + '화면')
-for lab, sub_, col, cx, cy in (('TALK', '행정문의', TALK, 199 + PW / 2, 128), ('PICK', '과정추천', PICK, 230.5 + PW / 2, 117), ('VIEW', '길찾기·신고', VIEW, 262 + PW / 2, 128)):
+for lab, sub_, col, cx, cy in (('TALK', '행정문의', TALK, XT + PW / 2, YS + PH + 4), ('PICK', '과정추천', PICK, XP + PW / 2, YP + PH + 4), ('VIEW', '길찾기·신고', VIEW, XV + PW / 2, YS + PH + 4)):
     w_ = tw_mm(f'{lab}  {sub_}', 12, F_XB) + 7
     box(cx - w_ / 2, cy, w_, 7.5, fill=col, line=WHITE, lw=0.4, r=3.7, name=f'표지칩-{lab}-배경')
     text(cx - w_ / 2, cy, w_, 7.5, f'{lab}  {sub_}', size=12, font=F_XB, color=WHITE, align='c', anchor='m', check=False, name=f'표지칩-{lab}')
-# 핵심 성과 5칸(A0 포스터 머리와 같은 순서·표현)
-KP = [('TALK  범위 밖 질문 안내', '35/56건 → 56/56건'), ('TALK  질문당 AI 비용', '50.5% 절감'),
-      ('PICK  추천 적합도(NDCG@5)', '47.9% → 74.4%'), ('TALK  외국어 정답률', f'{ML_B} → {ML_A}'), ('VIEW  현장 위험요인', '11건 발굴 → 11건 개선')]
-kx, kw, kg = 12, (W - 24 - 4 * 3.5) / 5, 3.5
-for i, (lab, val) in enumerate(KP):
-    x = kx + i * (kw + kg)
-    box(x, 145, kw, 31, fill=BD, r=2.5, name=f'성과{i+1}-배경')
-    text(x + 4, 149, kw - 8, 6, lab, size=11, font=F_SEMI, color=PALE2, check=False, name=f'성과{i+1}-이름')
-    text(x + 4, 157, kw - 8, 14, val, size=fit(val, kw - 8, 19, F_BLK, 12), font=F_BLK, color=WHITE if i != 1 else Y, anchor='m', check=False, name=f'성과{i+1}-값')
-text(12, 180, W - 24, 5, '※ 성능 수치는 고정 평가 문항 기준이며, 위험요인 11건은 AI 성능평가와 별개인 연수원 현장 실적입니다.', size=10, color=PALE2, check=False, name='표지-주석')
+text(W - 12 - 120, H - 9, 120, 5, '실제 서비스 화면 · 최종 배포 버전(휴대폰)', size=10, color=PALE2, align='r', check=False, name='표지-화면설명')
 
 # ═════════════ 2. 왜 W-SSUP인가 ═════════════
 s = new_slide()
