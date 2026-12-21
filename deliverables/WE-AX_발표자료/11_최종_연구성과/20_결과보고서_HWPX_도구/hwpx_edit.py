@@ -52,7 +52,7 @@ for a, b in [('"What\'s up?" + SSUP', '"What\'s up" in SSUP'),
              ('1순위 적절 44.4% → 80.0% (표본이 작아 방향 확인 수준)', '1순위 적절 R1 44.4% → R3 80.0% (소표본, 방향 확인 수준)'),
              ('비용 −50.5%, 응답 −34.9%', '응답 −34.9%, 범위 밖 안내 56/56건'),
              ('조감도 길찾기(한·영), QR 안내', '조감도 길찾기(6개 언어), QR 안내'),
-             ('한·영 조감도 길찾기, QR 시설 안내', '6개 언어 조감도 길찾기, QR 시설 안내'),
+             ('한·영 조감도 길찾기, QR 시설 안내', '6개 언어 조감도 길찾기, QR 안내'),
              # 2026-12-21 최종 보완 : 기술적 정확성 · 실험/현장 구분 · 비용 추정 명시
              ('<hp:t>분기형 선별만</hp:t>', '<hp:t>분기형 선별 + 추측 방지</hp:t>'),
              ('/ C 분기형만 /', '/ C 분기형 선별+추측 방지 /'),
@@ -63,7 +63,7 @@ for a, b in [('"What\'s up?" + SSUP', '"What\'s up" in SSUP'),
              ('핵심 성과 5가지', '핵심 성과 : 실험 성과와 현장 운영 성과'),
              ('계획 7개 항목 구현·검증 완료, 웹 배포·시연 가능', '계획 7개 항목 구현·검증 완료, 중간보고 이슈 6건 대응·개선, 웹 배포'),
              ('비용 −50.5%, 응답 3.03초 → 1.97초', 'API 추정 비용 −50.5%, 응답 3.03초 → 1.97초'),
-             ('「위험신고119」 공식 채택, 위험요인 11건 발굴·11건 개선', '「위험신고119」 공식 채택, 위험요인 11건 발굴·11건 개선, AI 업무자동화 연수 6회·56명 수료'),
+             ('「위험신고119」 공식 채택, 위험요인 11건 발굴·11건 개선', '「위험신고119」 공식 채택, 위험요인 11건 발굴·개선, AI 업무자동화 연수 6회·56명 수료'),
              ('캠페인 전체 실적(AI 성능과 별개)', '연수원 운영 실적(AI 성능 실험과 별개)'),
              # 같은 말 통일 : '전체 자료 입력'
              ('전체 입력 97.2% vs 분기형 88.9%', '전체 자료 입력 97.2% vs 분기형 88.9%'),
@@ -72,6 +72,8 @@ for a, b in [('"What\'s up?" + SSUP', '"What\'s up" in SSUP'),
              ('기준) 분석 결과, 반복', '기준) 분석, 반복')]:
     assert s.count(a) == 1, a
     s = s.replace(a, b)
+assert s.count('(중간 ◐ → 완료)') == 2
+s = s.replace('(중간 ◐ → 완료)', '(중간◐→완료)')  # 괄호 묶음이 줄 중간에서 끊기지 않게
 
 _i = s.index('핵심 성과 : 실험 성과와 현장 운영 성과'); _j = s.index('□ 계획 대비 달성')
 _seg = s[_i:_j]
@@ -283,15 +285,7 @@ new_seg = (head('□ 기대효과')
     + bullet((15, '◦ (고도화) 운영 로그로 문의 감소·만족도 측정, 사람 정답셋 확대, 안내 자료 정기 보완'))
     + bullet((15, '◦ (로봇 연동) 안내로봇에 TALK·PICK·VIEW를 직접 연동해 음성 대화·과정 추천·길안내 제공'))
     + bullet((15, '◦ (타 기관 확산) 자료·과정·시설 정보만 바꿔 지방연수원 등에 적용'))
-    + cap('그림 10. 단계별 확산 로드맵') + pic('roadmap')
-    + blank()
-    + head('□ 주요 참고자료')
-    + bullet((15, '◦ 선행 석사학위논문 (TALK 분기형 질의응답·PICK 태그·이력 추천의 기반 연구)'))
-    + bullet((15, '◦ 2026 WE·AX Project 참가신청서 및 중간보고서'))
-    + bullet((15, '◦ W-SSUP 성능평가 원자료 (TALK·다국어·PICK·VIEW 실험 결과)'))
-    + bullet((15, '◦ 연수원 「위험신고119」 시행계획 (2026.10.26.)'))
-    + bullet((15, '◦ 연수원 비계량 실적보고서 (안전관리 노력도)'))
-    + bullet((15, '◦ W-SSUP 실제 서비스 : https://w-ssup-gpt54.vercel.app/')))
+    + cap('그림 10. 단계별 확산 로드맵') + pic('roadmap'))
 s = s[:k0] + new_seg + s[k1:]
 
 # ---------- 5. 연구개발 필요성 맨 위 : 요약 박스 ----------
@@ -403,6 +397,13 @@ for bid in ('21', '22'):
     h = h.replace(bb, re.sub(r'width="0.15 mm" color="#999999"', 'width="0.12 mm" color="#000000"', bb))
 open(HDR, 'w', encoding='utf-8').write(h)
 report = []; nemph = 0
+def _orphan(t, avail, fs=1100, safety=1.03):
+    sp = wid(' ') * fs * safety; cur = 0.0; last = ''; n = 1
+    for wd in t.split(' '):
+        w = wid(wd) * fs * safety
+        if cur > 0 and cur + sp + w > avail: n += 1; cur = 0.0; last = ''
+        cur += (sp if cur > 0 else 0) + w; last = (last + ' ' + wd).strip()
+    return n > 1 and wid(last) < 4.5
 for a, b in reversed(tbl_spans(s)):
     tb = s[a:b]
     if '<hp:pic' in tb or 'borderFillIDRef="23"' in tb: continue
@@ -425,7 +426,8 @@ for a, b in reversed(tbl_spans(s)):
         rows = sum(max(lines(x, W) for x in info if x['r'] == r) for r in range(nrow))
         hdr = sum(lines(x, W) - len(x['paras']) for x in info if x['r'] == 0 or x['c'] == 0)   # 머리 칸·첫 칸이 끊기는 것이 가장 나쁨
         over = sum(1 for x in info for p_ in x['paras'] for wd in p_.split(' ') if wid(wd) * 1100 * 1.03 > W[x['c']] - x['m'])   # 칸보다 긴 어절(글자 단위로 끊김) 금지
-        return (hdr, over, rows, sum(lines(x, W) for x in info))
+        orph = sum(1 for x in info for p_ in x['paras'] if _orphan(p_, W[x['c']] - x['m']))   # 마지막 줄에 1~2글자만 남는 경우
+        return (hdr, over, rows, sum(lines(x, W) for x in info), orph)
     # 머리 칸(과 첫 칸)이 한 줄에 들어가는 최소 폭부터 잡고 남는 폭을 나눔
     def need(x):
         w = 3500
@@ -438,17 +440,33 @@ for a, b in reversed(tbl_spans(s)):
         Wst = [minw[c] + rest * extra[c] // se for c in range(ncol)]; Wst[-1] += TOT - sum(Wst)
     else:
         minw = [3500] * ncol; Wst = W0[:]
-    W = min([W0[:], Wst], key=cost); best = cost(W); improved = True
-    while improved:
+    def climb(W):
+        best = cost(W); improved = True
+        while improved:
+            improved = False
+            for i in range(ncol):
+                for j in range(ncol):
+                    if i == j: continue
+                    for k in (2000, 1000, 500, 250, 100):
+                        Vv = W[:]; Vv[i] += k; Vv[j] -= k
+                        if Vv[j] < minw[j]: continue
+                        cv = cost(Vv)
+                        if cv < best: W, best, improved = Vv, cv, True
+        return W, best
+    W, best = min((climb(W0[:]), climb(Wst[:])), key=lambda t: t[1])   # 두 출발점에서 각각 다듬고 더 나은 쪽
+    # 줄 수는 그대로(전체 +1줄까지) 두고, 마지막 줄에 1~2글자만 남는 칸을 줄이는 폭 조정
+    improved = True
+    while improved and best[4] > 0:
         improved = False
         for i in range(ncol):
             for j in range(ncol):
                 if i == j: continue
-                for k in (2000, 1000, 500, 250, 100):
+                for k in range(100, 4100, 100):
                     Vv = W[:]; Vv[i] += k; Vv[j] -= k
                     if Vv[j] < minw[j]: continue
                     cv = cost(Vv)
-                    if cv < best: W, best, improved = Vv, cv, True
+                    if cv[:3] <= best[:3] and cv[3] <= best[3] + 1 and cv[4] < best[4]:
+                        W, best, improved = Vv, cv, True
     # W-SSUP 최종 줄 강조(연한 주황 바탕 + 굵게) : 그래프의 '주황 = W-SSUP'과 맞춤
     EMPH = {('조건', 'D'), ('방식', 'R3 하이브리드(최종)')}
     head0 = next(x['paras'][0] for x in info if x['r'] == 0 and x['c'] == 0)
@@ -588,6 +606,31 @@ for pid, v in IND.items():
     h = h.replace(blk, nbk)
 open(HDR, 'w', encoding='utf-8').write(h)
 print('글머리 들여쓰기 ◦', nb['o'], '-', nb['d'])
+
+# ---------- 11-2. 표 정렬 통일 : 같은 열은 같은 정렬 (설명 글 = 왼쪽, 짧은 이름·숫자·판단 = 가운데), 머리행 제외 ----------
+ALIGN = {'선행연구(석사논문) 대비 고도화': {1: 'L'},
+         'WE-AX 참가신청서 계획 대비 최종 결과': {1: 'L'},
+         'TALK 4개 구성 비교': {1: 'C'},
+         'PICK 비교 판단 (NDCG@5)': {2: 'C'},
+         '중간보고 이슈 6건 → 해결 결과': {1: 'L', 2: 'L'},
+         '연구의 한계와 보완 계획': {0: 'L', 1: 'L'}}
+nal = 0
+for capt_, cols_ in ALIGN.items():
+    ci = s.index('【 ' + capt_); ta = s.index('<hp:tbl ', ci); tb_ = s.index('</hp:tbl>', ta) + 9
+    assert '<hp:tbl ' not in s[ta + 8:tb_], capt_
+    t_ = s[ta:tb_]
+    def fix(m):
+        global nal
+        c = m.group(0)
+        col, row = map(int, re.search(r'colAddr="(\d+)" rowAddr="(\d+)"', c).groups())
+        if row == 0 or col not in cols_: return c
+        want = '35' if cols_[col] == 'L' else '36'
+        n_ = re.sub(r'paraPrIDRef="(?:28|29|35|36)"', f'paraPrIDRef="{want}"', c)
+        nal += n_ != c
+        return n_
+    t_ = re.sub(r'<hp:tc .*?</hp:tc>', fix, t_, flags=re.S)
+    s = s[:ta] + t_ + s[tb_:]
+print('정렬을 바꾼 칸', nal)
 
 # ---------- 12. 핵심 수치 굵게 (본문 ◦·- 문단만, 표 제외) ----------
 BOLD = ['88.3% → 95.0%', '73.3% → 100%', 'R1 63.0% → R3 82.5%', 'R1 40.4% → R3 70.4%']   # 나머지 핵심 수치는 원문에서 이미 굵게
