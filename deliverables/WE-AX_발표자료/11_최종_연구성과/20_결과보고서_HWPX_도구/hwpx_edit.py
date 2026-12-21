@@ -51,6 +51,8 @@ for a, b in [('"What\'s up?" + SSUP', '"What\'s up" in SSUP'),
              ('사용자(이력 없음 10명) : 63.0% → 82.5%', '사용자(이력 없음 10명) : R1 63.0% → R3 82.5%'),
              ('1순위 적절 44.4% → 80.0% (표본이 작아 방향 확인 수준)', '1순위 적절 R1 44.4% → R3 80.0% (소표본, 방향 확인 수준)'),
              ('비용 −50.5%, 응답 −34.9%', '응답 −34.9%, 범위 밖 안내 56/56건'),
+             ('조감도 길찾기(한·영), QR 안내', '조감도 길찾기(6개 언어), QR 안내'),
+             ('한·영 조감도 길찾기, QR 시설 안내', '6개 언어 조감도 길찾기, QR 시설 안내'),
              # 같은 말 통일 : '전체 자료 입력'
              ('전체 입력 97.2% vs 분기형 88.9%', '전체 자료 입력 97.2% vs 분기형 88.9%'),
              ('전체 입력 방식의 34%', '전체 자료 입력의 34%'),
@@ -388,7 +390,8 @@ for a, b in reversed(tbl_spans(s)):
     def cost(W):
         rows = sum(max(lines(x, W) for x in info if x['r'] == r) for r in range(nrow))
         hdr = sum(lines(x, W) - len(x['paras']) for x in info if x['r'] == 0 or x['c'] == 0)   # 머리 칸·첫 칸이 끊기는 것이 가장 나쁨
-        return (hdr, rows, sum(lines(x, W) for x in info))
+        over = sum(1 for x in info for p_ in x['paras'] for wd in p_.split(' ') if wid(wd) * 1100 * 1.03 > W[x['c']] - x['m'])   # 칸보다 긴 어절(글자 단위로 끊김) 금지
+        return (hdr, over, rows, sum(lines(x, W) for x in info))
     # 머리 칸(과 첫 칸)이 한 줄에 들어가는 최소 폭부터 잡고 남는 폭을 나눔
     def need(x):
         w = 3500

@@ -3,6 +3,7 @@ d = sys.argv[1]
 s = open(d + '/Contents/section0.xml', encoding='utf-8').read()
 h = open(d + '/Contents/header.xml', encoding='utf-8').read()
 ns = {}
+import math; ns["math"] = math
 exec(open('/tmp/claude-0/s/608267489123/scratchpad/hwp_tool/wmodel_snip.py', encoding='utf-8').read(), ns)
 nl = ns['nlines']
 # charPr heights
