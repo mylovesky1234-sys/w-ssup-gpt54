@@ -52,7 +52,9 @@ for a, b in [('"What\'s up?" + SSUP', '"What\'s up" in SSUP'),
              ('비용 −50.5%, 응답 −34.9%', '응답 −34.9%, 범위 밖 안내 56/56건'),
              # 같은 말 통일 : '전체 자료 입력'
              ('전체 입력 97.2% vs 분기형 88.9%', '전체 자료 입력 97.2% vs 분기형 88.9%'),
-             ('전체 입력 방식의 34%', '전체 자료 입력의 34%')]:
+             ('전체 입력 방식의 34%', '전체 자료 입력의 34%'),
+             # 3칸 들여쓰기 후 한 줄 유지
+             ('기준) 분석 결과, 반복', '기준) 분석, 반복')]:
     assert s.count(a) == 1, a
     s = s.replace(a, b)
 
@@ -253,13 +255,13 @@ a = s.rfind('<hp:p ', 0, s.index(first)); b = s.index('</hp:p>', s.index(lastt))
 old = re.sub(r'<[^>]+>', '', s[a:b])
 assert 'ZERO' in old and '추진 배경' not in old, old
 def cp(runs): return P(28, runs)
-inner = (cp([(20, '연수원 현장의 3대 불편을 하나의 AI 스마트비서로 해결할 필요')])
-         + cp([(15, '· (행정) 반복 문의가 많고, 업무시간 외에는 답변 공백')])
-         + cp([(15, '· (과정) 223개 과정 중 나에게 맞는 과정 찾기 어려움')])
-         + cp([(15, '· (현장) 넓은 캠퍼스 길찾기, 불편·위험 신고 번거로움')])
-         + cp([(15, '· (기존 챗봇) 등록된 질문만 답하고, 표현이 조금만 달라도 못 알아들음')])
-         + cp([(15, '· 목표 : TALK(행정) → PICK(과정) → VIEW(현장) 통합 「W-SSUP」 개발·현장 적용')])
-         + cp([(21, 'W-SSUP(왓썹) = "What\'s up" in SSUP (SME Skill Up Platform)')]))
+inner = (cp([(20, '연수원 현장의 주요 불편사항을 AI 스마트비서 「W-SSUP」으로 해결 추진')])
+         + cp([(15, '◦ (행정) 반복 문의가 많고, 업무시간 외에는 답변 공백')])
+         + cp([(15, '◦ (과정) 223개 과정 중 나에게 맞는 과정 찾기 어려움')])
+         + cp([(15, '◦ (현장) 넓은 캠퍼스 길찾기, 불편·위험 신고 번거로움')])
+         + cp([(15, '◦ (기존) 등록된 질문만 답하고, 표현이 조금만 달라도 못 알아들음')])
+         + cp([(15, '◦ (목표) TALK(행정) → PICK(과정) → VIEW(현장) 통합 「W-SSUP」 개발·현장 적용')])
+         + cp([(21, '※ W-SSUP(왓썹) = "What\'s up" in SSUP (SME Skill Up Platform)')]))
 W, H = 49000, 11800
 tid = nid()
 box = (f'<hp:p id="{nid()}" paraPrIDRef="27" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="15">'
@@ -501,6 +503,27 @@ def big(m):
     return m.group(0).replace('charPrIDRef="18"', 'charPrIDRef="22"') if t_.startswith('□') else m.group(0)
 s = re.sub(r'<hp:p [^>]*paraPrIDRef="31"[^>]*>(?:(?!<hp:p ).)*?</hp:p>', big, s, flags=re.S)
 print('12pt 소제목', s.count('charPrIDRef="22"'))
+
+# ---------- 11. 회사 보고서 글머리 체계 : □ → ' ◦'(1칸) → '   -'(3칸), 내어쓰기도 기호 뒤에 맞춤 ----------
+IND = {'24': 2020, '33': 2020, '25': 2780, '34': 2780}   # ◦ 줄 / - 줄 내어쓰기(HWPUNIT, 11pt 기준)
+nb = {'o': 0, 'd': 0}
+def lead(m):
+    p_ = m.group(0)
+    i_ = p_.find('<hp:t>') + 6
+    if p_[i_:].startswith('◦'):
+        nb['o'] += 1; return p_[:i_] + ' ' + p_[i_:]
+    if p_[i_:].startswith(' - '):
+        nb['d'] += 1; return p_[:i_] + '  ' + p_[i_:]
+    return p_
+s = re.sub(r'<hp:p [^>]*paraPrIDRef="(?:24|25|33|34)"[^>]*>(?:(?!<hp:p ).)*?</hp:p>', lead, s, flags=re.S)
+h = open(HDR, encoding='utf-8').read()
+for pid, v in IND.items():
+    blk = re.search(rf'<hh:paraPr id="{pid}".*?</hh:paraPr>', h, re.S).group(0)
+    nbk = re.sub(r'<hc:intent value="-?\d+"', f'<hc:intent value="-{v}"', blk)
+    assert nbk != blk or f'value="-{v}"' in blk
+    h = h.replace(blk, nbk)
+open(HDR, 'w', encoding='utf-8').write(h)
+print('글머리 들여쓰기 ◦', nb['o'], '-', nb['d'])
 
 open(SEC, 'w', encoding='utf-8').write(s)
 print('ok', len(imgs), 'images')
