@@ -68,7 +68,7 @@ llmAgree = {'LLM정답_Y': mean([1 if v['g'] == 'O' else 0 for v in llm if v['ll
             'LLM정답_N': mean([1 if v['g'] == 'O' else 0 for v in llm if v['llmTruth'] != 'Y']),
             'nY': sum(1 for v in llm if v['llmTruth'] == 'Y'), 'nN': sum(1 for v in llm if v['llmTruth'] != 'Y')}
 
-out = {'dataKind': 'human-review(blind)', 'note': '운영 담당자 1인 블라인드 채점. TALK 답변은 다국어 수정 전 ablation 1회차. PICK은 독립 30명 중 10명.',
+out = {'dataKind': 'human-review(blind)', 'note': '운영 담당자 2인 블라인드 채점. TALK 답변은 다국어 수정 전 ablation 1회차. PICK은 독립 30명 중 10명.',
        'talk': {'byConfig': T, 'scoredAnswers': len(talk), 'D_minus_A_accuracy': {'mean': mean(pairs), 'ci95': boot_diff(pairs), 'nQ': len(pairs)},
                 'D_minus_A_fabricated': {'mean': mean(pairsF), 'ci95': boot_diff(pairsF), 'nQ': len(pairsF)},
                 'autoVsHuman': {'agreement': mean([1 if (r['acc'] == 1) == (r['auto'] == 'O') else 0 for r in allr]), 'confusion': conf, 'disagreements': disagree},

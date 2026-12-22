@@ -1,6 +1,6 @@
 {
  "dataKind": "human-review(blind)",
- "note": "운영 담당자 1인 블라인드 채점. TALK 답변은 다국어 수정 전 ablation 1회차. PICK은 독립 30명 중 10명.",
+ "note": "운영 담당자 2인 블라인드 채점. TALK 답변은 다국어 수정 전 ablation 1회차. PICK은 독립 30명 중 10명.",
  "talk": {
   "byConfig": {
    "A": {

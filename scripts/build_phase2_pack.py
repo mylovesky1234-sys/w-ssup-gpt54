@@ -88,7 +88,7 @@ if mr:
 hr = opt('human-review-summary.json')
 if hr:
     Tb = hr['talk']['byConfig']; av = hr['talk']['autoVsHuman']
-    table('표 H1. TALK 사람 검수(운영 담당자 1인, 블라인드, 20문항 × 4방식)', ['조건', '채점 답변', '정확(O)', '충분성(1~3 평균)', '지어낸 내용 있음', '자동 채점과 일치'],
+    table('표 H1. TALK 사람 검수(운영 담당자 2인, 블라인드, 20문항 × 4방식)', ['조건', '채점 답변', '정확(O)', '충분성(1~3 평균)', '지어낸 내용 있음', '자동 채점과 일치'],
           [[c, v['n'], P(v['accurate']), f"{v['sufficiency']:.2f}", P(v['fabricated']), P(v['autoAgree'])] for c, v in Tb.items()],
           f"D−A 정확: {hr['talk']['D_minus_A_accuracy']['mean']*100:+.1f}%p · 지어낸 내용 D−A {hr['talk']['D_minus_A_fabricated']['mean']*100:+.1f}%p [{hr['talk']['D_minus_A_fabricated']['ci95'][0]*100:.1f}, {hr['talk']['D_minus_A_fabricated']['ci95'][1]*100:.1f}](유의하지 않음). 자동 채점-사람 일치 {P(av['agreement'])}: 사람O·자동O {av['confusion']['사람O_자동O']}, 사람X·자동O {av['confusion']['사람X_자동O']}, 사람O·자동X {av['confusion']['사람O_자동X']}, 사람X·자동X {av['confusion']['사람X_자동X']}. 불일치는 대부분 와이파이 질문(V28) — 키워드는 맞지만 실제 운영(여러 네트워크·벽 부착 안내)과 다름. 답변은 다국어 수정 전 ablation 1회차.", 'TALK')
     Pb = hr['pick']['byMethod']; d = hr['pick']['R3_minus_R1_score']; lt = hr['pick']['llmTruthVsHuman']

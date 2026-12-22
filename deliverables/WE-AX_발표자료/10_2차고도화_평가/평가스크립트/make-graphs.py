@@ -95,6 +95,6 @@ pk = h['pick']['byMethod'] if 'pick' in h and 'byMethod' in h['pick'] else None
 names = list(ai)
 bars(axs[1], [n.replace(' 기존', '').replace('+제외', '+특화제외') for n in names], [ai[n]['O'] for n in names], None, [S1, S1, S2, S2], ylim=(0, 100))
 axs[1].set_title('PICK AI 검수(30명): 추천이 적절(O) 비율(%)', color=INK, fontsize=12)
-fig.text(0.01, 0.01, '왼쪽: 운영 담당자 1인, 문항 약 20개/구성 — 표본이 작아 구성 간 차이는 유의하지 않음. 오른쪽: AI 판정자(사람 판정과 정확 일치 61.2%), 보조 지표.', color=INK2, fontsize=9.5)
+fig.text(0.01, 0.01, '왼쪽: 운영 담당자 2인, 문항 약 20개/구성 — 표본이 작아 구성 간 차이는 유의하지 않음. 오른쪽: AI 판정자(사람 판정과 정확 일치 61.2%), 보조 지표.', color=INK2, fontsize=9.5)
 fig.tight_layout(rect=(0, 0.05, 1, 1)); fig.savefig(f'{OUT}/05_검수결과.png'); plt.close(fig)
 print('저장:', sorted(os.listdir(OUT)))

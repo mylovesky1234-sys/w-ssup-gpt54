@@ -605,7 +605,7 @@ yy = subhead(vx2 + 6, y + 5, vw2 - 12, '⑤ 보조 검증', col=VIEW)
 TILES = [(f'{view_pass}/{view_tot}', 'VIEW 기능 검증', '길찾기 20/20 포함', VIEW),
          (f'{reg_pass}/{reg_tot}', '회귀 테스트', '단위·API 49 + 화면 49', TALK),
          ('60/60', '휴대폰 화면 점검', '6개 폭 × 10개 점검', TALK),
-         ('93.5%', '자동·사람 채점 일치', '77개 답변(사람 1인)', PICK)]
+         ('93.5%', '자동·사람 채점 일치', '77개 답변(사람 2인)', PICK)]
 tw2 = (vw2 - 12 - 5) / 2; th2 = (L_H - (yy - y) - 6 - 4) / 2
 for i, (num, t, sub_, col) in enumerate(TILES):
     tx2 = vx2 + 6 + (i % 2) * (tw2 + 5); ty2 = yy + (i // 2) * (th2 + 4)
@@ -678,7 +678,7 @@ LM_H = 50
 lmw = 500
 card(M, y, lmw, LM_H, 'Ⅳ-한계-카드')
 yy = subhead(M + 6, y + 4, lmw - 12, '한계 및 향후 과제', col=RED)
-LIMS = [[('한계 ', {'font': F_XB, 'color': RED}), ('가상 질문·학습자 평가 · AI 판정자 · 사람 검수 1인', {})],
+LIMS = [[('한계 ', {'font': F_XB, 'color': RED}), ('가상 질문·학습자 평가 · AI 판정자 · 사람 검수 2인', {})],
         [('미측정 ', {'font': F_XB, 'color': RED}), ('실제 문의 감소·만족도 · 다른 기관 적용(설계상 가능성)', {})],
         [('향후 ', {'font': F_XB, 'color': VIEW}), ('실제 연수생 사용 평가 · 사람 검수 확대', {})]]
 text(M + 6, yy, lmw - 12, LM_H - (yy - y) - 1, LIMS, size=24, ls=1.0, space_after=0, name='한계-본문')

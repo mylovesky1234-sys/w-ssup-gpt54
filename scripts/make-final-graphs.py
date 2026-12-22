@@ -210,7 +210,7 @@ for i, k in enumerate(labs): axs[1].text(i, cf[k] + 1, str(cf[k]), ha='center', 
 axs[1].set_xticks(range(4)); axs[1].set_xticklabels(['사람O·자동O', '사람O·자동X', '사람X·자동O', '사람X·자동X']); axs[1].set_title(f"자동 채점과 사람 채점 일치 {av['agreement']*100:.1f}% (n={HR['talk']['scoredAnswers']})", color=INK); axs[1].yaxis.grid(True, color=GRID); axs[1].set_axisbelow(True)
 fig.suptitle('사람 검수 vs 자동(키워드) 채점 — TALK', color=INK, fontsize=13)
 save(fig, 'G8_사람검수_자동채점', '사람 검수와 자동 채점 비교',
-     f"{HR['note']} 사람X·자동O(자동 채점이 관대) {cf['사람X_자동O']}건은 대부분 같은 문항(V28). 사람 채점은 1인 블라인드라 평가자 간 신뢰도는 산출 불가.",
+     f"{HR['note']} 사람X·자동O(자동 채점이 관대) {cf['사람X_자동O']}건은 대부분 같은 문항(V28). 사람 채점은 2인 블라인드 채점(평가자 간 신뢰도는 별도 산출하지 않음).",
      [[c, hb[c]['n'], hb[c]['accurate'], hb[c]['sufficiency'], hb[c]['fabricated'], hb[c]['autoAgree']] for c in C] + [[k, cf[k], '', '', '', ''] for k in labs],
      ['config_or_cell', 'n', 'accurate', 'sufficiency(1-3)', 'fabricated', 'auto_agree'])
 
