@@ -137,7 +137,10 @@ const CLASSIFY_TIMEOUT_MS = 5000;
 // 평가 전용 구성요소 제거 실험(Ablation) 스위치. 운영 환경에는 설정하지 않으므로 기본 동작은 그대로(D와 같음).
 //  A: 전체 지식 + 과정 검색 근거 / B: A + 추측 방지([[근거없음]]→표준 안내)
 //  C: 분기형 지식 선별 + 추측 방지(재확인 없음) / D: C + 전체 지식 재확인(현재 운영 방식)
+//  E~H: 일반 RAG 비교군(문단 검색 상위 k개 + 추측 방지, F·H는 재확인 추가). 검색 함수는 평가 스크립트가 넣어 준다(scripts/eval-rag-lib.mjs).
 const ablation = () => (typeof process !== 'undefined' && process.env && process.env.EVAL_ABLATION) || '';
+const RAG_ABL = { E: false, F: true, G: false, H: true }; // 값 = 재확인 여부
+const evalRag = () => (typeof globalThis !== 'undefined' && globalThis.__WSSUP_EVAL_RAG) || null;
 
 const CATEGORY_SECTIONS = {
   '신청·취소': ['연수 신청 및 취소', '과정 신청/취소/변경'],
@@ -593,6 +596,14 @@ export default async function handler(req) {
       if (abl === 'B') systemPrompt += `\n${TEMPLATE_RULES}`;
     }
 
+    const ragAbl = Object.prototype.hasOwnProperty.call(RAG_ABL, abl) && evalRag() && !simple && !image?.data && message;
+    if (ragAbl) {
+      // 분기형과 같은 틀(머리말·기본 정보·답변 규칙·추측 방지)에서 근거 고르는 방법만 바꾼다. 과정 근거는 A·B처럼 매번 붙인다.
+      systemPrompt = `${PROMPT_PARTS.head}\n\n## 주요 안내 정보\n\n${evalRag()(message, PROMPT_PARTS)}\n\n${PROMPT_PARTS.rules}\n${TEMPLATE_RULES}`;
+      const ev = courseEvidence(message);
+      if (ev) systemPrompt += `\n\n${ev}`;
+    }
+
     if (needsWeather(message)) {
       const weatherInfo = await getWeather();
       if (weatherInfo) { systemPrompt += `\n\n${weatherInfo}`; extraSources.push({ k: '실시간', n: '기상청 단기예보' }); }
@@ -649,8 +660,8 @@ export default async function handler(req) {
     const mode = image?.data ? 'image' : workflowCategory ? 'branch' : 'full';
     const lang = detectLang(message);
     // 워크플로우 답변은 모델이 "[[근거없음]]" 만 출력하면 표준 안내문으로 바꿔 보낸다. (맨 앞 몇 글자만 확인하고 나머지는 그대로 통과)
-    const checkMarker = !!workflowCategory || abl === 'B' || foreignFull;
-    const noRetry = abl === 'B' || abl === 'C' || foreignFull; // foreignFull은 이미 전체 지식이라 재확인 불필요
+    const checkMarker = !!workflowCategory || abl === 'B' || foreignFull || !!ragAbl;
+    const noRetry = abl === 'B' || abl === 'C' || foreignFull || (!!ragAbl && !RAG_ABL[abl]); // foreignFull은 이미 전체 지식이라 재확인 불필요
     let tokIn = clsUsage.in, tokOut = clsUsage.out, buf = '', text = '';
     let decided = !checkMarker, refused = false, retried = false, rescued = false;
     const held = [];

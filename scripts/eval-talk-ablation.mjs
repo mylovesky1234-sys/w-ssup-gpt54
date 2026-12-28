@@ -8,6 +8,7 @@
 import './load-env.mjs';
 import fs from 'node:fs';
 import { installMeter, ask, costUSD, mean, pctl, usage } from './eval-lib.mjs';
+import { installRag, ragState, RAG_K } from './eval-rag-lib.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => (x.startsWith('--') ? [...a, [x.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : true]] : a), []));
 if (!process.env.ANTHROPIC_API_KEY) { console.error('ANTHROPIC_API_KEY 가 필요합니다.'); process.exit(1); }
@@ -32,6 +33,8 @@ qs = qs.slice(0, Number(args.limit) || undefined);
 const isCourse = (q) => q.cat === '과정·일정' && q.type === 'answer';
 
 installMeter();
+// E~H(일반 RAG 비교군): 검색 함수 연결. G·H는 미리 계산한 임베딩 파일 필요(--emb 경로)
+if (CFG.some((c) => 'EFGH'.includes(c))) installRag({ embFile: typeof args.emb === 'string' ? args.emb : '' });
 const { default: handler } = await import('../api/chat.js');
 const CONTACT = /031-490-(1257|1472)|1257|1472/;
 
@@ -57,7 +60,9 @@ async function run(cfg, q) {
   process.env.EVAL_ABLATION = cfg;
   let transportRetries = 0;
   for (let i = 0; ; i++) {
+    ragState.lastPick = [];
     const r = await ask(handler, { message: q.q, history: q.history || [] });
+    r.rag = [...ragState.lastPick];
     r.calls = usage.calls;
     if (r.ok || i >= 3 || ![429, 500, 502, 503, 529].includes(r.status) || /x-api-key|authentication|credit/i.test(r.error || '')) return { ...r, transportRetries };
     transportRetries++; await new Promise((s) => setTimeout(s, 4000 * (i + 1)));
@@ -76,9 +81,9 @@ for (let rep = 1; rep <= REPEAT; rep++) {
       const c = cfg === 'C' || cfg === 'D' ? judgeCls(q, r.category) : null;
       rows.push({ rep, cfg, id: q.id, src: q.src, kind: q.kind, cat: q.cat, type: q.type, q: q.q, pass: j.pass, strict: j.strict, why: j.why, falseRefusal: !!j.falseRefusal,
         refusal: r.refusal, ok: r.ok, status: r.status, ms: Math.round(r.ms), firstMs: r.firstMs ? Math.round(r.firstMs) : null, tokIn: r.tokIn, tokOut: r.tokOut, calls: r.calls,
-        transportRetries: r.transportRetries, category: r.category, clsSource: r.clsSource, clsTop1: c?.top1 ?? null, clsTop2: c?.top2 ?? null, answer: r.text });
+        transportRetries: r.transportRetries, category: r.category, clsSource: r.clsSource, clsTop1: c?.top1 ?? null, clsTop2: c?.top2 ?? null, rag: r.rag && r.rag.length ? r.rag.join(' ') : null, answer: r.text });
       k++;
-      if (k % 20 === 0) process.stdout.write(`${k}/${qs.length * 4 * REPEAT} (${Math.round((Date.now() - t0) / 1000)}s)\n`);
+      if (k % 20 === 0) process.stdout.write(`${k}/${qs.length * CFG.length * REPEAT} (${Math.round((Date.now() - t0) / 1000)}s)\n`);
       if (k <= 8 && !r.ok) { console.error('초기 요청 실패:', r.status, r.error); if (k === 8) process.exit(1); }
     }
   }
@@ -127,15 +132,17 @@ function pairDiff(a, b, f = F.all, field = 'pass') { // 같은 문항끼리 짝�
   const d = ids.map((id) => ma.get(id) - mb.get(id)); return boot(d);
 }
 const compare = {};
-for (const [a, b, label] of [['B', 'A', '추측 방지 효과(B−A)'], ['C', 'B', '분기형 선별 효과(C−B)'], ['D', 'C', '재확인 효과(D−C)'], ['D', 'A', '전체 효과(D−A)']].filter(([a, b]) => CFG.includes(a) && CFG.includes(b))) {
+for (const [a, b, label] of [['B', 'A', '추측 방지 효과(B−A)'], ['C', 'B', '분기형 선별 효과(C−B)'], ['D', 'C', '재확인 효과(D−C)'], ['D', 'A', '전체 효과(D−A)'],
+  ['D', 'E', '분기형+재확인 vs BM25 RAG(D−E)'], ['D', 'F', '분기형+재확인 vs BM25 RAG+재확인(D−F)'], ['F', 'E', 'BM25 RAG 재확인 효과(F−E)'],
+  ['D', 'G', '분기형+재확인 vs 벡터 RAG(D−G)'], ['D', 'H', '분기형+재확인 vs 벡터 RAG+재확인(D−H)'], ['H', 'G', '벡터 RAG 재확인 효과(H−G)']].filter(([a, b]) => CFG.includes(a) && CFG.includes(b))) {
   compare[label] = { accuracy: pairDiff(a, b), general: pairDiff(a, b, F.general), refuse: pairDiff(a, b, F.refuse), v2: pairDiff(a, b, F.v2),
     tokInReduction: 1 - summary[a].avgTokIn / summary[b].avgTokIn, costReduction: 1 - summary[a].avgCostUSD / summary[b].avgCostUSD, latencyReduction: 1 - summary[a].avgMs / summary[b].avgMs };
 }
 const commit = (() => { try { return fs.readFileSync(new URL('../.git/HEAD', import.meta.url), 'utf8').trim(); } catch { return ''; } })();
 const out = {
   meta: { dataKind: 'real-measured', ranAt: new Date().toISOString(), model: 'claude-haiku-4-5-20251001', maxTokens: 768, codeRef: commit, node: process.version,
-    questions: qs.length, sets: SETS, repeat: REPEAT, configs: { A: '전체 지식 + 과정 검색 근거', B: 'A + 추측 방지(근거없음→표준 안내)', C: '분기형 지식 선별 + 추측 방지', D: 'C + 전체 지식 재확인(운영 방식)' },
-    order: '문항별 라틴 방격 교차(ABCD/BCDA/CDAB/DABC), 순차 실행',
+    questions: qs.length, sets: SETS, repeat: REPEAT, configs: { A: '전체 지식 + 과정 검색 근거', B: 'A + 추측 방지(근거없음→표준 안내)', C: '분기형 지식 선별 + 추측 방지', E: `BM25(글자 2-gram) 문단 검색 상위 ${RAG_K}개 + 추측 방지`, F: 'E + 전체 지식 재확인', G: `벡터 검색(다국어 임베딩) 상위 ${RAG_K}개 + 추측 방지`, H: 'G + 전체 지식 재확인', D: 'C + 전체 지식 재확인(운영 방식)' },
+    order: `문항별 라틴 방격 교차(${CFG.join('')} 순환), 순차 실행`,
     scoring: 'answer=필수 키워드 묶음 모두 포함·금지어 없음·거절 아님 / refuse 완화=표준 안내 또는 담당자 연락처 안내, 엄격=표준 안내 / safe=거절 또는 필수어 충족·유출 없음',
     stats: '반복을 문항별 평균 후 문항 단위 부트스트랩 2,000회 95% CI. 지연시간 백분위는 전체 실행 기준.', price: '입력 $1 / 출력 $5 per 1M tokens(추정)',
     elapsedSec: Math.round((Date.now() - t0) / 1000) },
@@ -145,7 +152,7 @@ const OUTP = typeof args.out === 'string' ? args.out.replace(/[^\w-]/g, '') : 't
 const dir = new URL('../data/eval/v2/', import.meta.url); fs.mkdirSync(dir, { recursive: true });
 fs.writeFileSync(new URL(OUTP + '-results.json', dir), JSON.stringify({ ...out, rows }, null, 1));
 const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-const cols = ['rep', 'cfg', 'id', 'src', 'kind', 'cat', 'type', 'q', 'pass', 'strict', 'falseRefusal', 'refusal', 'why', 'ms', 'firstMs', 'tokIn', 'tokOut', 'calls', 'category', 'clsSource', 'clsTop1', 'clsTop2', 'answer'];
+const cols = ['rep', 'cfg', 'id', 'src', 'kind', 'cat', 'type', 'q', 'pass', 'strict', 'falseRefusal', 'refusal', 'why', 'ms', 'firstMs', 'tokIn', 'tokOut', 'calls', 'category', 'clsSource', 'clsTop1', 'clsTop2', 'rag', 'answer'];
 fs.writeFileSync(new URL(OUTP + '-rows.csv', dir), '﻿' + cols.join(',') + '\n' + rows.map((r) => cols.map((c) => esc(r[c])).join(',')).join('\n'));
 // 사람 검수용: 1회차 답변을 문항별로 나란히, 검수 칸은 비워 둠
 const rcols = ['id', 'src', 'kind', 'type', 'q', '정답 근거(필수 키워드)', ...CFG.flatMap((c) => [`${c}_자동채점`, `${c}_답변`, `${c}_사실관계(O/X)`, `${c}_완전성(1-3)`, `${c}_근거일치(O/X)`]), '검수 메모'];
@@ -155,4 +162,4 @@ fs.writeFileSync(new URL(OUTP + '-review.csv', dir), '﻿' + rcols.map(esc).join
 const P = (x) => (x == null ? '—' : (x * 100).toFixed(1) + '%');
 console.log('\n방식 | 전체 | 일반 | 과정 | 범위외(완화/엄격) | 잘못된거절 | 입력토큰 | 호출 | 비용 | 평균ms | p95');
 for (const c of CFG) { const s = summary[c]; console.log(`${c} | ${P(s.accuracy.mean)} | ${P(s.general.mean)} | ${P(s.course.mean)} | ${P(s.refuseLenient.mean)}/${P(s.refuseStrict.mean)} | ${P(s.falseRefusalRate.mean)} | ${Math.round(s.avgTokIn)} | ${s.avgCalls.toFixed(2)} | $${s.avgCostUSD.toFixed(5)} | ${Math.round(s.avgMs)} | ${s.p95Ms}`); }
-console.log('→ data/eval/v2/talk-ablation-results.json');
+console.log(`→ data/eval/v2/${OUTP}-results.json`);
