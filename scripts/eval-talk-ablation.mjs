@@ -25,6 +25,7 @@ if (SETS.includes('kb')) qs.push(...read('talk-questions-kb.json').questions.map
 if (SETS.includes('vi')) qs.push(...read('talk-questions-vi.json').questions.map((q) => ({ ...q, src: 'vi' })));
 if (SETS.includes('p6')) qs.push(...read('talk-questions-p6.json').questions.map((q) => ({ ...q, src: 'p6' })));
 if (SETS.includes('zh')) qs.push(...read('talk-questions-zh.json').questions.map((q) => ({ ...q, src: 'zh' })));
+if (SETS.includes('ho')) qs.push(...read('talk-questions-ho.json').questions.map((q) => ({ ...q, src: 'ho' }))); // 혼합 구성 검증용 새 문항(설계에 쓰지 않음)
 // --ids V29,M18 : 일부 문항만 / --key talk-key-update.json : 운영 지식 변경(12/15 사람 검수 반영)으로 정답이 바뀐 문항의 채점 기준 덮어쓰기(원본 문항 파일은 그대로 보존)
 if (typeof args.ids === 'string') { const want = new Set(args.ids.split(',')); qs = qs.filter((q) => want.has(q.id)); }
 const KEYUPD = typeof args.key === 'string' ? read(args.key.replace(/[^\w.-]/g, '')).overrides : {};
