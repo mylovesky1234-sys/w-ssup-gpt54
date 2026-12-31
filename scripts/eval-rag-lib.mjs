@@ -2,6 +2,7 @@
 // api/chat.js 는 EVAL_ABLATION 이 E~H 일 때만 globalThis.__WSSUP_EVAL_RAG(message, parts) 를 불러 근거 본문을 받는다.
 //  E: BM25(글자 2-gram) 상위 k개 문단 + 추측 방지        F: E + 전체 지식 재확인
 //  G: 벡터 검색(다국어 임베딩) 상위 k개 문단 + 추측 방지  H: G + 전체 지식 재확인
+//  I: 혼합. 분기형(D)이 고른 절은 빼고 나머지 문단에서 BM25 상위 k개를 골라 분기형 근거 뒤에 붙인다(exclude = 이미 넣은 절 제목).
 // 분기형(D)과 같은 조건이 되도록 '기본 정보' 절은 항상 넣고, 나머지 절을 문단으로 나눠 검색한다.
 import fs from 'node:fs';
 
@@ -65,10 +66,16 @@ export function denseIndex(embFile, chunks) {
 export const ragState = { lastPick: [], chunks: null };
 export function installRag({ embFile } = {}) {
   let bm25 = null, dense = null;
-  globalThis.__WSSUP_EVAL_RAG = (message, parts) => {
+  globalThis.__WSSUP_EVAL_RAG = (message, parts, exclude) => {
     if (!ragState.chunks) ragState.chunks = makeChunks(parts);
     const cfg = process.env.EVAL_ABLATION;
     let ids;
+    if (cfg === 'I') {
+      const skip = new Set(exclude || []);
+      ids = (bm25 ||= bm25Index(ragState.chunks))(message, ragState.chunks.length).filter((i) => !skip.has(ragState.chunks[i].title)).slice(0, RAG_K);
+      ragState.lastPick = ids;
+      return ids.map((i) => ragState.chunks[i].text).join('\n\n');
+    }
     if (cfg === 'E' || cfg === 'F') ids = (bm25 ||= bm25Index(ragState.chunks))(message, RAG_K);
     else ids = (dense ||= denseIndex(embFile, ragState.chunks))(message, RAG_K);
     ragState.lastPick = ids;

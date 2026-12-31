@@ -138,6 +138,7 @@ const CLASSIFY_TIMEOUT_MS = 5000;
 //  A: 전체 지식 + 과정 검색 근거 / B: A + 추측 방지([[근거없음]]→표준 안내)
 //  C: 분기형 지식 선별 + 추측 방지(재확인 없음) / D: C + 전체 지식 재확인(현재 운영 방식)
 //  E~H: 일반 RAG 비교군(문단 검색 상위 k개 + 추측 방지, F·H는 재확인 추가). 검색 함수는 평가 스크립트가 넣어 준다(scripts/eval-rag-lib.mjs).
+//  I: 혼합 구성. D와 같되 고른 분야 밖의 BM25 상위 k개 문단을 근거에 더하고, '범위 밖' 분류도 바로 거절하지 않고 이 근거로 한 번 답하게 한다.
 const ablation = () => (typeof process !== 'undefined' && process.env && process.env.EVAL_ABLATION) || '';
 const RAG_ABL = { E: false, F: true, G: false, H: true }; // 값 = 재확인 여부
 const evalRag = () => (typeof globalThis !== 'undefined' && globalThis.__WSSUP_EVAL_RAG) || null;
@@ -327,10 +328,15 @@ function sourcesFor(categories, message) {
   return out;
 }
 
-function buildWorkflowPrompt(categories, message) {
+function workflowTitles(categories) {
   const titles = new Set(ALWAYS_SECTIONS);
   for (const c of categories) (CATEGORY_SECTIONS[c] || []).forEach((t) => titles.add(t));
+  return titles;
+}
+function buildWorkflowPrompt(categories, message, extra = '') {
+  const titles = workflowTitles(categories);
   let body = [...titles].map((t) => PROMPT_PARTS.sections[t]).filter(Boolean).join('\n\n');
+  if (extra) body += `\n\n${extra}`; // 평가 전용(I): 검색으로 더한 문단
   if (categories.includes('과정·일정')) {
     const ev = courseEvidence(message);
     if (ev) body += `\n\n${ev}`;
@@ -560,7 +566,7 @@ export default async function handler(req) {
     const special = needsWeather(message) || needsRestaurant(message);
 
     const abl = ablation();
-    const useWorkflow = abl ? abl === 'C' || abl === 'D' : WORKFLOW_ENABLED;
+    const useWorkflow = abl ? abl === 'C' || abl === 'D' || abl === 'I' : WORKFLOW_ENABLED;
     if (useWorkflow && !simple && !image?.data && message) {
       let categories = await classifyQuestion(message, history, clsUsage);
       if (categories) clsSource = 'llm';
@@ -573,6 +579,7 @@ export default async function handler(req) {
         else if (special || SMALLTALK.test(message)) categories = ['범위 밖'];
         // 키워드 재확인은 한국어 단어로만 동작하므로, 한글이 거의 없는 외국어 질문은 바로 거절하지 않고
         // 전체 지식 + 추측 방지 규칙 경로로 보낸다(정보가 없으면 그 경로에서 표준 안내로 끝남).
+        else if (abl === 'I' && evalRag()) { /* 혼합(평가 전용): 바로 거절하지 않고 기본 정보 + 검색 문단으로 한 번 답하게 한다 */ }
         else if ((message.match(/[가-힣]/g) || []).length < 2) { categories = null; clsSource = 'full'; foreignFull = true; systemPrompt += `\n${TEMPLATE_RULES}`; }
         else {
           // 근거 부족: 모델을 호출하지 않고 표준 안내문 + 담당자 연락처로 답한다.
@@ -584,7 +591,8 @@ export default async function handler(req) {
         }
       }
       if (categories) {
-        systemPrompt = buildWorkflowPrompt(categories, message);
+        const extra = abl === 'I' && evalRag() ? evalRag()(message, PROMPT_PARTS, [...workflowTitles(categories)]) : '';
+        systemPrompt = buildWorkflowPrompt(categories, message, extra);
         workflowCategory = categories.join(',');
         categoriesUsed = categories;
       }
